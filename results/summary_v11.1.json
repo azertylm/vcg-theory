@@ -60,5 +60,55 @@
     "DeltaSigma_deficit_LCDM_iso_1Mpc": 2.24,
     "Quadrupole_e2_EFE_A1p5": 0.295,
     "Quadrupole_e2_Mach_M0p5": -0.212
+  },
+  "06_sparc_fit": {
+    "n_galaxies": 145,
+    "n_points": 2696,
+    "data_sources": {
+      "rotmod": "local cache",
+      "table1": "local cache"
+    },
+    "rms_dex_no_nuisance_mcgaugh": 0.1326,
+    "mcgaugh": {
+      "a0_1e-10": 1.062,
+      "sigma_int_dex": 0.0359,
+      "rms_dex": 0.0568,
+      "shape_k_p": [],
+      "delta_m2lnL": 0.0,
+      "delta_AIC": 0.0,
+      "delta_BIC": 0.0
+    },
+    "simple": {
+      "a0_1e-10": 1.1,
+      "sigma_int_dex": 0.036,
+      "rms_dex": 0.0569,
+      "shape_k_p": [],
+      "delta_m2lnL": 14.0,
+      "delta_AIC": 14.0,
+      "delta_BIC": 14.0
+    },
+    "single_band": {
+      "a0_1e-10": 0.829,
+      "sigma_int_dex": 0.0537,
+      "rms_dex": 0.0668,
+      "shape_k_p": [],
+      "delta_m2lnL": 1366.4,
+      "delta_AIC": 1366.4,
+      "delta_BIC": 1366.4
+    },
+    "ensemble": {
+      "a0_1e-10": 0.875,
+      "sigma_int_dex": 0.0358,
+      "rms_dex": 0.0568,
+      "shape_k_p": [
+        3.32,
+        4.19
+      ],
+      "delta_m2lnL": -1.2,
+      "delta_AIC": 2.8,
+      "delta_BIC": 14.6
+    },
+    "delta_AIC_ensemble_ml_prior_0p2dex": -4.9,
+    "delta_AIC_ensemble_profile_likelihood": 5.2
   }
 }

@@ -73,7 +73,7 @@ def run_and_return(make_plot=True):
         ax.plot(x_plot, mu_ens_plot, lw=2.4, color="#1f4e79", label="VCG 1D Ensemble ($k=3.18, p=4.28$)")
         ax.plot(x_plot, mu_mc_plot, lw=2.0, ls="--", color="#c0392b", label="McGaugh RAR (2016)")
         ax.plot(x_plot, mu_simple_plot, lw=1.6, ls=":", color="#7f8c8d", label=r"Simple $\mu(x)=x/(1+x)$")
-        ax.plot(x_plot, mu_single_plot, lw=1.6, ls="-.", color="#d35400", label=r"Single 1D band (excluded $9\sigma$)")
+        ax.plot(x_plot, mu_single_plot, lw=1.6, ls="-.", color="#d35400", label=r"Single 1D band (rejected by SPARC)")
         ax.set_xscale("log")
         ax.set_xlabel(r"$x = g_{\mathrm{obs}} / a_0$", fontsize=11)
         ax.set_ylabel(r"Interpolation function $\mu(x)$", fontsize=11)

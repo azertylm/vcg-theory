@@ -2,7 +2,7 @@
 run_all.py
 ----------
 Master reproducibility runner for VCG V11.1:
-  1. Executes all 5 scientific calculation modules
+  1. Executes all 6 scientific calculation modules
   2. Regenerates all 4 publication figures in figures/
   3. Writes machine-readable summary to results/summary_v11.1.json
   4. Runs automated unit tests in scripts/test_suite.py
@@ -26,6 +26,7 @@ MODULES = [
     ("03_growth_and_dynamical_khronon", True),
     ("04_obstructions_catalog", False),
     ("05_lcdm_euclid_erosita_forecast", True),
+    ("06_sparc_fit", False),
 ]
 
 def load_module(name):
@@ -56,7 +57,7 @@ def main():
     subprocess.run([sys.executable, os.path.join(SCRIPTS_DIR, "test_suite.py")], check=True)
 
     print("\n" + "=" * 72)
-    print("VCG V11.1 FULL SUITE PASSED: 5 SCRIPTS, 4 FIGURES, JSON SUMMARY, 6 TESTS.")
+    print("VCG V11.1 FULL SUITE PASSED: 6 SCRIPTS, 4 FIGURES, JSON SUMMARY, 7 TESTS.")
     print("=" * 72)
 
 if __name__ == "__main__":

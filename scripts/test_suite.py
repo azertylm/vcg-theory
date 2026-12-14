@@ -66,5 +66,15 @@ class TestVCGV111(unittest.TestCase):
             self.assertTrue(os.path.exists(path), f"Missing figure: {fname}")
             self.assertGreater(os.path.getsize(path), 10000, f"Empty figure: {fname}")
 
+    def test_07_sparc_fit(self):
+        s6 = self.data["06_sparc_fit"]
+        self.assertEqual(s6["n_points"], 2696)
+        for name in ("mcgaugh", "ensemble"):
+            self.assertLess(s6[name]["rms_dex"], 0.065)
+        # No decisive preference between the ensemble and McGaugh (AIC); BIC favours McGaugh.
+        self.assertLess(abs(s6["ensemble"]["delta_AIC"]), 10.0)
+        self.assertGreater(s6["ensemble"]["delta_BIC"], 0.0)
+        self.assertGreater(s6["single_band"]["delta_AIC"], 100.0)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
