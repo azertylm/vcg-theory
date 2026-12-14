@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or analysis in your research, please cite it as below."
+title: "Gravitational Coherence Vacuum (VCG): Consolidated Scientific Analysis and Reproducibility Suite (V11.1)"
+version: "11.1.0"
+date-released: "2026-12-14"
+license: "MIT"
+authors:
+  - family-names: "Richaud"
+    given-names: "Valentin"
+    email: "contact@alphabette.fr"
+repository-code: "https://github.com/azertylm/vcg-theory"
+keywords:
+  - modified gravity
+  - MOND
+  - khronometric gravity
+  - dark energy
+  - dark matter
+  - weak gravitational lensing
+  - structure formation

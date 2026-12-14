@@ -1,0 +1,64 @@
+{
+  "version": "VCG V11.1",
+  "date": "2026-12-14",
+  "01_high_branch_and_dark_energy": {
+    "prefactor_Omega_per_M1": 0.011194,
+    "M1_required_for_OmegaL_0p685": 61.19,
+    "M1_mcgaugh": 25.98,
+    "Omega_VCG_mcgaugh": 0.291,
+    "M1_1D_ensemble": 25.11,
+    "Omega_VCG_1D_ensemble": 0.281,
+    "f_UV_percent_at_250a0": 0.0577,
+    "RC100_z1_dilution_sigma": 0.17,
+    "RC100_z2_dilution_sigma": 1.39,
+    "RC100_combined_preference_sigma": 1.22,
+    "E_Lambda_meV": 2.24,
+    "l0_um": 88.08,
+    "xi_coincidence_AU_not_derivation": 79136.0
+  },
+  "02_form_s_khronon_relativity": {
+    "benchmark_alpha_nu": 1e-09,
+    "benchmark_c2": 0.002,
+    "abs_alpha2_PPN": 5e-10,
+    "cs_UV_over_c": 1412.1,
+    "cs_CMB_over_c": 0.1071,
+    "cs_cosmo_over_c": 0.00724,
+    "cs_cosmo_kms": 2171.7,
+    "cs_KiDS_kms": 902.1,
+    "E_sc_GeV": 2896000000000000.0,
+    "p_sc_GeV": 2048000000000.0,
+    "Cherenkov_threshold_AU_at_xi8200": 9310.5,
+    "delta_c14_1loop": 0.001349,
+    "EotWash_suppression_88um": 2.658e-77,
+    "GW170817_quadrupole_suppression": 5.981e-22
+  },
+  "03_growth_and_dynamical_khronon": {
+    "LCDM_f_sigma8_0": 0.427,
+    "QUMOND_zt20_ratio": 2.09,
+    "AQUAL_EFE_zt20_ratio": 1.49,
+    "Result61_a0z_QUMOND_fsigma8_0": 0.881,
+    "Result61_a0z_AQUAL_fsigma8_0": 0.763,
+    "DynamicalKhronon_nuHDM_k0p01": 1.32,
+    "DynamicalKhronon_nuHDM_k0p20": 12.36,
+    "DynamicalKhronon_DBI_k0p01": 0.25,
+    "DynamicalKhronon_DBI_k0p20": 2.06
+  },
+  "04_obstructions_catalog": {
+    "Result57_DBI_cluster_vs_KiDS_gap": 564.8,
+    "Result58_DBI2_z1_barrier_over_PhiGal": 0.57,
+    "Result65A_DDM_dipole_d_over_r_at_1Mpc": 16.3,
+    "Result71_CompactBaryons_SigmaCrit_cgs": 0.501,
+    "Result71_CompactBaryons_max_Rc_over_RE": 0.354,
+    "Result75_sigma8_over_KiDS_MW_acc_ratio": 18.5,
+    "Result75_sigma8_over_KiDS_Dwarf_acc_ratio": 401.8
+  },
+  "05_lcdm_euclid_erosita_forecast": {
+    "v_RAR_MW_kms": 179.4,
+    "v_VCG_eROSITA_1Mpc_kms": 197.3,
+    "v_LCDM_avg_1Mpc_kms": 129.7,
+    "v_LCDM_iso_1Mpc_kms": 119.8,
+    "DeltaSigma_deficit_LCDM_iso_1Mpc": 2.24,
+    "Quadrupole_e2_EFE_A1p5": 0.295,
+    "Quadrupole_e2_Mach_M0p5": -0.212
+  }
+}
