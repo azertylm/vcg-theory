@@ -21,14 +21,18 @@ Ce qui manque : une description complète de la bascule entre les deux phases. L
 
 ## 2. La théorie
 
-$$S=\int d^4x\,\sqrt{-g}\left\{\frac{M_{\rm Pl}^2}{2}\left[R-2\Lambda-c_2\,\tilde\theta^2\right]+\mathcal L_0(\varphi,\Phi_0)+\varphi\,\mathcal L_{\rm pol}[a_\mu]+\mathcal L_{\rm mat}\right\}$$
+```math
+S=\int d^4x\,\sqrt{-g}\left\{\frac{M_{\rm Pl}^2}{2}\left[R-2\Lambda-c_2\,\tilde\theta^2\right]+\mathcal L_0(\varphi,\Phi_0)+\varphi\,\mathcal L_{\rm pol}[a_\mu]+\mathcal L_{\rm mat}\right\}
+```
 
 - **Pas de terme c₁ ni c₃**, donc des ondes gravitationnelles à la vitesse de la lumière.
 - **Loi fermée du Selle 1** : μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), avec x = g/a₀.
 - **Filtre spatial** : O_ξ = (1 − ξ²Δ)⁻¹ lisse l'accélération sur la longueur de cohérence ξ. Il rétablit Newton aux petites échelles.
 - **Selle 0** : un champ scalaire complexe, qui redonne la poussière P(X) = M_D⁴ (X − 1)² à grande échelle (Résultat 305) :
 
-$$\mathcal L_0=(1-\varphi)\left[-g^{\mu\nu}\partial_\mu\Phi_0^*\,\partial_\nu\Phi_0-m^2|\Phi_0|^2-\lambda|\Phi_0|^4\right],\qquad \lambda=\frac{m^4}{4M_D^4}$$
+```math
+\mathcal L_0=(1-\varphi)\left[-g^{\mu\nu}\partial_\mu\Phi_0^*\,\partial_\nu\Phi_0-m^2|\Phi_0|^2-\lambda|\Phi_0|^4\right],\qquad \lambda=\frac{m^4}{4M_D^4}
+```
 
 Cette action est **incomplète** : elle ne donne pas la dynamique propre de φ, ni l'expulsion de la poussière.
 
