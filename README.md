@@ -1,45 +1,55 @@
-# Gravitational Coherence Vacuum (VCG) — Scientific Repository (V11.1)
+# Variable Khronometric Gravity (VCG) — V38.3
 
 [![VCG Reproducibility CI](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-V11.1-1f4e79.svg)]()
+[![Version](https://img.shields.io/badge/version-V38.3-1f4e79.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)]()
 
 **Author:** Valentin Richaud (`contact@alphabette.fr` · GitHub: `@azertylm`)  
-**Date:** December 14, 2026  
-**Status:** Exploratory theoretical physics research repository (not peer-reviewed; analytical & numerical verification assisted by AI).
+**Date:** December 16, 2026  
+**Status:** exploratory research, not peer-reviewed; analytical and numerical work assisted by AI.
+
+VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitationnelle*) asks whether one time field, the khronon, can act as cold dark matter on cosmic scales and as modified gravity inside quiet galaxies. An order field φ selects the phase:
+
+- **Saddle 0 (φ = 0):** a dust that plays the role of cold dark matter in the early Universe, clusters and giant ellipticals.
+- **Saddle 1 (φ = 1):** a polarised phase in quiet galaxies, with the closed law μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), filtered over a coherence length ξ.
 
 ---
 
-## Overview
+## Where it stands
 
-This repository consolidates the **Gravitational Coherence Vacuum (VCG)** research program (**V1.0 → V11.1**), including complete documentation (French synthesis, English preprint letter, errata ledger, and 23-mechanism catalog), a self-contained Python verification suite, automated unit tests, and publication-grade figures.
+| Topic | Result | Reading |
+| :--- | :--- | :--- |
+| Galaxy rotation curves (SPARC, 2,696 points) | a₀ = (0.77 ± 0.02) × 10⁻¹⁰ m/s²; Δ(−2 ln L) = +4.2 against McGaugh | Nearly as good, not better |
+| Solar System | Q₂ ∝ ξ⁻³; ξ ≥ 5.2 kau (Cassini 2026, 2σ), ξ ≥ 8.3 kau (dark density at Saturn) | Branch A (ξ = 40 pc) passes |
+| Wide binaries | Branch A: Newtonian. At ξ = 8.3 kau: +3% at 10 kau, +10 to +13% at 20 kau | Open test with Gaia DR4 |
+| Phase flip φ: 0 → 1 | The dust has to leave the galaxy, which takes about 2 Gyr | No complete equation yet |
 
-### What Holds (Constructive Sector)
-1. **1D High-Branch Mechanism (`scripts/01_high_branch_and_dark_energy.py`):** While any positive-temperature equilibrium medium screens gravity ($F''(Y) = -\mathrm{Var}(W)/T \le 0$, Lock A), two-level quantum modes adiabatically following their upper energy branch yield a strictly convex action. Tully–Fisher fixes a 1D van Hove singularity $\rho(\Delta) \propto \Delta^{-1/2}$; a Gamma ensemble of 1D chains matches 2,696 SPARC data points as well as the McGaugh relation, not better ($0.057\,\mathrm{dex}$ residual, $0.036\,\mathrm{dex}$ intrinsic scatter after per-galaxy marginalization; $\Delta\mathrm{AIC}=+2.8$, $\Delta\mathrm{BIC}=+14.6$; `scripts/06_sparc_fit.py`).
-2. **Vacuum Dark Energy ($w = -1$):** Threshold energy stored on the upper branch generates $\varepsilon_{\mathrm{vac}} = (a_0^2 / 8\pi G)\,M_1$ ($M_1 = 61.19$ for $\Omega_\Lambda = 0.685$ at $a_0 = 1.20 \times 10^{-10}\,\mathrm{m/s^2}$). Only the order of magnitude emerges without tuning; RC100 ($z \approx 1\text{--}2$) provides a modest $\sim 1.2\text{--}1.4\sigma$ preference for constant $a_0$.
-3. **Chronometric Form S & Quantum Stability (`scripts/02_form_s_khronon_relativity.py`):** Elliptic smoothing on $\xi \in [8\,200\,\mathrm{AU},\ 90\,\mathrm{pc}]$ with bare aether regulator $\alpha_{\mathrm{nu}} \le 3 \times 10^{-9}$ and $c_1+c_3=0$ passes Solar System bounds ($Q_2$, Saturn), GW170817, pulsar PPN limits, UV strong coupling ($E_{\mathrm{sc}} \sim 3 \times 10^{15}\,\mathrm{GeV}$, $p_{\mathrm{sc}} \sim 2 \times 10^{12}\,\mathrm{GeV}$), 1-loop radiative naturalness of $c_{14}(0)=2$, Eöt-Wash/Casimir bounds at $88\,\mu\mathrm{m}$, and adiabatic survival during BNS mergers.
-   - **Reconciled Khronon Speed (Correction #6):** Using Blas et al. (2011), $c_s^2 = c_2(2-c_{14})/[c_{14}(2+3c_2)]$ with $c_{14} = 2(1-\mu)$ yields $c_s \approx 0.01\,c$ on cosmic scales, placing VCG on the $c_s < 1$ branch of Wen et al. (2026) for DESI DR2 ($G_{\mathrm{cosmo}}/G_N = 0.9920 \pm 0.0025$).
+1 kau = 1,000 au. These numbers are recomputed by `scripts/07_audit_v38.py`.
 
-### What Remains Open (Cosmological Bottleneck)
-- **Catalog of 23 Quantitative Obstructions (`docs/CATALOGUE_OBSTRUCTIONS_23.md`, `scripts/04_obstructions_catalog.py`):** Explicitly retains methodological caveats (Newtonian Lyman-$\alpha$ bounds require MOND hydro re-evaluation; $11\,\mathrm{eV}$ sterile neutrinos $\nu$HDM are not closed by SPARC per Wittenburg et al. 2023, but fail cosmic growth per Russell et al. 2026; $\xi = (l_0 R_H^2)^{1/3} \approx 79\,100\,\mathrm{AU}$ is flagged as a dimensional coincidence).
-- **The Core Bottleneck (`scripts/03_growth_and_dynamical_khronon.py`):** Linear and dynamical khronon calculations confirm excess structure growth on $10\text{--}50\,\mathrm{Mpc}$ scales ($\sigma_8$, $f\sigma_8$), even though khronon free-fall shuts off MOND at Gpc scales.
+## Retracted claims
+
+The notes of cycles V30–V37 contained errors that are now corrected:
+
+- the ξ⁻⁷ law for the Solar System quadrupole, and with it "Branch B" (ξ = 3.1–4.1 kau), excluded by Cassini;
+- a₀ = 0.875 × 10⁻¹⁰ m/s² and its 1.4% match with the de Sitter horizon;
+- a phase flip completed in 9 Myr;
+- Bayes factors against ΛCDM and MOND, for which no likelihood was shown.
+
+The full list is in the [corrections register](docs/REGISTRE_CORRECTIONS_V30_V38.3.md) (French).
+
+## Open problems
+
+1. The action does not yet describe the flip itself, nor the expulsion of the dust.
+2. A single-stream dust cannot pass through itself, as the Bullet Cluster requires. A complex scalar field is the proposed cure; it has not been simulated.
+3. VCG predicts an 18% decline of lensing velocities between 250 and 800 kpc, while KiDS data stay roughly flat to 1 Mpc.
+4. The window ξ = 8.3–14 kau follows a mild excess in an early, unrefereed Gaia DR4 analysis (2.3σ), but conflicts with Palomar 14 at more than 4σ.
+5. Keeping gravitational waves at the speed of light needs a fine-tuning of about 10⁻¹².
+6. The V11.1 catalogue had closed neighbouring mechanisms (obstructions 1, 8 and 9). Why V38.3 would escape them remains to be shown, including the effect on S₈.
 
 ---
 
-## Documentation
-
-- [Synthèse scientifique consolidée V11.1 (FR)](docs/SYNTHESE_SCIENTIFIQUE_V11.1_FR.md)
-- [Short Preprint / Letter V11.1 (EN)](docs/LETTER_GREAT_DICHOTOMY_EN.md)
-- [Catalogue des 23 obstructions (FR)](docs/CATALOGUE_OBSTRUCTIONS_23.md)
-- [Registre chronologique des corrections V1.0 → V11.1 (FR)](docs/REGISTRE_CORRECTIONS_V1_V11.1.md)
-- [Claude Code Technical Briefing (`CLAUDE.md`)](CLAUDE.md)
-
-> **Reproducibility scope:** the SPARC fit is recomputed by `scripts/06_sparc_fit.py`, which downloads the SPARC data (Lelli, McGaugh & Schombert 2016, AJ 152, 157) and checks their fingerprints. The ensemble's best-fit $a_0$ is $0.875 \times 10^{-10}\,\mathrm{m/s^2}$, whereas figure 1 and the vacuum-energy numbers use $1.20 \times 10^{-10}$ (at the fitted value, the ensemble gives $\Omega \approx 0.15$). The unit tests check numerical invariants, not the physical validity of the theory.
-
----
-
-## Quick Start
+## Quick start
 
 ```bash
 git clone https://github.com/azertylm/vcg-theory.git
@@ -48,20 +58,38 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-Running `python run_all.py` executes all six verification scripts, runs the automated unit test suite (`scripts/test_suite.py`), exports `results/summary_v11.1.json`, and regenerates all four figures in `figures/`:
+`run_all.py` takes about three minutes. It downloads the SPARC data and checks their fingerprints, runs both suites, writes the JSON summaries in `results/` and runs the tests. The tests check calculations, not the physical validity of the theory.
 
-| Script | Scope | Output |
-| :--- | :--- | :--- |
-| `scripts/01_high_branch_and_dark_energy.py` | 1D High-Branch $\mu(x)$, $M_1 = 61.19$, RC100 ($1.2\text{--}1.4\sigma$) | `figures/fig01_mu_high_branch.png` |
-| `scripts/02_form_s_khronon_relativity.py` | Exact $c_s(\lambda)$, $E_{\mathrm{sc}}/p_{\mathrm{sc}}$, PPN, 1-loop $c_{14}(0)=2$, GW170817 | `figures/fig02_khronon_speed.png` |
-| `scripts/03_growth_and_dynamical_khronon.py` | Late $z_t$ scan, $a_0(z)$ pinch, exact dynamical khronon on FLRW | `figures/fig03_dynamical_khronon_growth.png` |
-| `scripts/04_obstructions_catalog.py` | DBI 1 & 2-param ($\times 565$), DDM, Compact baryons, KiDS/$\sigma_8$ inversion | stdout + JSON |
-| `scripts/05_lcdm_euclid_erosita_forecast.py` | $\Lambda$CDM (NFW+SHMR+2h) vs VCG+eROSITA CGM, Mach vs EFE lensing | `figures/fig04_euclid_erosita_lensing.png` |
-| `scripts/06_sparc_fit.py` | SPARC per-galaxy marginalized fit, 4 interpolation functions | stdout + JSON |
-| `scripts/test_suite.py` | Automated assertions verifying all V11.1 numerical invariants | pass/fail |
+| Path | Content |
+| :--- | :--- |
+| [`constants.yaml`](constants.yaml) | Single source of the V38.3 constants |
+| `scripts/07_audit_v38.py` | Field equation solver: quadrupole, wide binaries, SPARC, dust budget, quench, black holes |
+| `scripts/08_verification_v38_3.py` | Closed formulas, cross-checked against script 07 |
+| `scripts/test_suite_v38.py` | Tests of the V38.3 numbers |
+| `results/summary_v38.3.json` | Output of scripts 07 and 08 |
+| [`docs/SYNTHESE_V38.3_FR.md`](docs/SYNTHESE_V38.3_FR.md) | Current synthesis (French) |
+| [`docs/REGISTRE_CORRECTIONS_V30_V38.3.md`](docs/REGISTRE_CORRECTIONS_V30_V38.3.md) | Corrections, V30.0 to V38.3 (French) |
+| [`docs/notes/`](docs/notes/README.md) | Archive of the working notes, with their status (French) |
 
----
+## V11.1 archive
 
-## License & Contact
+V11.1 (December 14, 2026) explored a different microscopic origin, a one-dimensional "high branch" of the vacuum, and stopped at the growth of cosmic structures. It is kept for traceability: scripts 01–06, the four figures, and these documents:
+
+- [Synthesis V11.1 (FR)](docs/SYNTHESE_SCIENTIFIQUE_V11.1_FR.md) · [Letter V11.1 (EN)](docs/LETTER_GREAT_DICHOTOMY_EN.md)
+- [Catalogue of 23 obstructions (FR)](docs/CATALOGUE_OBSTRUCTIONS_23.md) · [Corrections V1.0 → V11.1 (FR)](docs/REGISTRE_CORRECTIONS_V1_V11.1.md)
+
+Its lower bound from Saturn's orbit, ξ ≥ 8,200 au, agrees with the 7,700 to 8,300 au found in V38.3. One caveat from V11.1 still applies to the archive: the ensemble's best-fit a₀ is 0.875 × 10⁻¹⁰ m/s², whereas figure 1 and the vacuum-energy numbers use 1.20 × 10⁻¹⁰.
+
+## Main external data
+
+- Cassini quadrupole: R. S. Park et al. 2026, [arXiv:2602.17884](https://arxiv.org/abs/2602.17884)
+- Galactic acceleration at the Sun: Gaia Collaboration (Klioner et al.) 2021, [arXiv:2012.02036](https://arxiv.org/abs/2012.02036)
+- Dark density at Saturn: N. P. Pitjev & E. V. Pitjeva 2013, [arXiv:1306.5534](https://arxiv.org/abs/1306.5534)
+- SPARC: F. Lelli, S. S. McGaugh & J. M. Schombert 2016, AJ 152, 157
+- Gaia DR4 wide binaries: C. Kupferberg 2026, [unrefereed analysis](https://github.com/connerkup/gaia-dr4-wide-binaries)
+- Weak lensing of isolated galaxies: T. Mistele et al. 2024, [arXiv:2406.09685](https://arxiv.org/abs/2406.09685)
+- Complex-field completion of dust: E. Babichev & S. Ramazanov 2017, [arXiv:1704.03367](https://arxiv.org/abs/1704.03367)
+
+## License & contact
 
 MIT License — **Valentin Richaud** (`contact@alphabette.fr`).

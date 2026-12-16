@@ -1,5 +1,7 @@
 # Vide à Cohérence Gravitationnelle (VCG) — Synthèse Scientifique Consolidée V11.1
 
+> **Archive V11.1 (14 décembre 2026).** La version actuelle est la V38.3 : voir la [synthèse V38.3](SYNTHESE_V38.3_FR.md).
+
 **Auteur :** Valentin Richaud (`contact@alphabette.fr`)  
 **Date :** 14 décembre 2026  
 **Statut :** Document exploratoire consolidé (V1.0 → V11.1), non évalué par des pairs. Calculs analytiques et numériques assistés par IA (Claude et Gemini) ; tous les points nécessitant une vérification indépendante ou une simulation complète sont explicitement signalés.

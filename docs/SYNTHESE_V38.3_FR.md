@@ -1,0 +1,96 @@
+# VCG — Synthèse V38.3
+
+**Auteur :** Valentin Richaud (`contact@alphabette.fr`) · **Date :** 16 décembre 2026
+
+**Statut :** recherche exploratoire, non relue par des pairs, calculs assistés par IA. Ce document remplace la synthèse V11.1 et le manuscrit maître V37.1.
+
+---
+
+## 1. En bref
+
+La VCG (Vide à Cohérence Gravitationnelle, ou Gravité Khronométrique Variable) ajoute à la Relativité générale un champ de temps, le khronon τ. Un paramètre d'ordre φ distingue ses deux phases.
+
+- **Selle 0 (φ = 0)** : une poussière qui joue le rôle de la matière noire froide, dans le cosmos jeune, les amas et les grandes elliptiques.
+- **Selle 1 (φ = 1)** : dans les galaxies calmes de masse moyenne, une gravité polarisée qui suit une loi fermée, sans matière noire locale.
+
+Ce qui tient aujourd'hui : la loi fermée décrit les courbes de rotation SPARC presque aussi bien que la relation de McGaugh, et la Branche A (ξ = 40 pc) passe le Système solaire.
+
+Ce qui manque : une description complète de la bascule entre les deux phases. La poussière doit sortir de la galaxie, et un champ à un seul flot ne suffit pas pour elle.
+
+---
+
+## 2. La théorie
+
+$$S=\int d^4x\,\sqrt{-g}\left\{\frac{M_{\rm Pl}^2}{2}\left[R-2\Lambda-c_2\,\tilde\theta^2\right]+\mathcal L_0(\varphi,\Phi_0)+\varphi\,\mathcal L_{\rm pol}[a_\mu]+\mathcal L_{\rm mat}\right\}$$
+
+- **Pas de terme c₁ ni c₃**, donc des ondes gravitationnelles à la vitesse de la lumière.
+- **Loi fermée du Selle 1** : μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), avec x = g/a₀.
+- **Filtre spatial** : O_ξ = (1 − ξ²Δ)⁻¹ lisse l'accélération sur la longueur de cohérence ξ. Il rétablit Newton aux petites échelles.
+- **Selle 0** : un champ scalaire complexe, qui redonne la poussière P(X) = M_D⁴ (X − 1)² à grande échelle (Résultat 305) :
+
+$$\mathcal L_0=(1-\varphi)\left[-g^{\mu\nu}\partial_\mu\Phi_0^*\,\partial_\nu\Phi_0-m^2|\Phi_0|^2-\lambda|\Phi_0|^4\right],\qquad \lambda=\frac{m^4}{4M_D^4}$$
+
+Cette action est **incomplète** : elle ne donne pas la dynamique propre de φ, ni l'expulsion de la poussière.
+
+---
+
+## 3. Paramètres
+
+Toutes les valeurs sont dans [`constants.yaml`](../constants.yaml).
+
+| Paramètre | Valeur | Origine |
+| :--- | :--- | :--- |
+| a₀ | (0,77 ± 0,02) × 10⁻¹⁰ m/s² | Ajustement sur SPARC |
+| c₂ | 2 × 10⁻³, entre 2,5 × 10⁻⁴ et 0,38 | Notes V29–V30, non recalculé |
+| ξ | 40 pc (Branche A), ou fenêtre 8,3–14 kau | Cassini, Saturne, Palomar 14, Gaia DR4 |
+| M_D | 274 eV à 5,8 × 10¹⁵ GeV | Petites structures, modes B |
+| m (boson du Selle 0) | indéterminée, plus de 2,3 × 10⁻²⁰ eV | Même coupure que pour M_D |
+
+1 kau = 1 000 unités astronomiques.
+
+---
+
+## 4. Résultats vérifiés
+
+Recalculés par `scripts/07_audit_v38.py`.
+
+| Sujet | Résultat | Portée |
+| :--- | :--- | :--- |
+| **SPARC** (2 696 points, 145 galaxies) | Dispersion 0,0570 dex, contre 0,0568 pour McGaugh ; Δ(−2 ln L) = +4,2 | Presque jeu égal, pas mieux |
+| **Système solaire** | Q₂ ≃ GM☉ x_e μ′(x_e) / (15 ξ³). Cassini 2026 : ξ ≥ 5,2 kau à 2σ. Saturne : ξ ≥ 8,3 kau | L'ancienne Branche B (3,1–4,1 kau) est exclue |
+| **Binaires larges** | Branche A : aucun écart à Newton. À ξ = 8,3 kau : +3 % à 10 kau, +10 à +13 % à 20 kau | Test ouvert avec Gaia DR4 |
+| **Bascule φ : 0 → 1** | Sortie de la poussière en environ 2 milliards d'années ; travail de 0,33 à 1,3 fois l'énergie de polarisation | La bascule en 9 millions d'années est impossible |
+| **Grand Nuage de Magellan** | Avec la vitesse de recul, rayon de quench de 27 kpc, pour une distance de 50 kpc | La Voie lactée reste en φ = 1 |
+| **Horizon de de Sitter** | a₀ vaut 0,89 fois cH_Λ/(2π) | Même ordre de grandeur, sans plus |
+
+Les valeurs de ce tableau supposent un champ galactique local de 1,917 × 10⁻¹⁰ m/s². Gaia EDR3 mesure 2,32 ± 0,16 ([Klioner et al. 2021](https://arxiv.org/abs/2012.02036)). Avec cette valeur, les bornes bougent peu : 5,1 kau pour Cassini, 7,7 kau pour Saturne.
+
+---
+
+## 5. Points ouverts
+
+1. **La bascule.** La charge de la poussière est conservée et sa densité est nulle en φ = 1 : elle doit donc sortir. Il manque l'équation de la paroi. Une trace est attendue : une coquille d'environ 1,3 × 10¹² M☉ vers 285 kpc, à chercher par lentillage faible.
+2. **Les fusions de galaxies.** Au quench, la poussière met 1,5 à 2,2 milliards d'années à retomber. Les temps de fusion de la V30.3 sont à refaire.
+3. **L'Amas du Boulet.** Il demande une poussière qui se traverse elle-même. Le champ complexe le permet en principe ; aucune simulation ne l'a montré. La définition du temps privilégié là où Φ₀ s'annule reste ouverte.
+4. **Le lentillage à grande distance.** La VCG prévoit un déclin de 18 % entre 250 et 800 kpc. Les vitesses tirées de KiDS restent à peu près plates jusqu'à 1 Mpc, et sont sûres jusqu'à 300 kpc ([Mistele et al. 2024](https://arxiv.org/abs/2406.09685)).
+5. **Le choix de ξ.** La fenêtre 8,3–14 kau suit un léger excès vu dans Gaia DR4 (2,3σ, analyse non relue), mais prévoit une dispersion trop forte dans Palomar 14, à plus de 4σ (V30.1, non recalculé). La Branche A fait l'inverse.
+6. **La vitesse des ondes gravitationnelles.** Les corrections quantiques estimées demandent un réglage fin au 10⁻¹².
+7. **La croissance des structures.** La V11.1 butait sur σ₈. Ici, la croissance reste celle de la matière noire froide tant que φ = 1 se limite aux galaxies récentes. Aucune simulation cosmologique ne l'a encore vérifié.
+8. **Le catalogue V11.1.** Il fermait déjà des mécanismes voisins : la poussière quadratique (n° 1) et la substance sombre à deux phases (n° 8 et 9). La V38.3 rouvre cette voie parce que la poussière sort de la galaxie. Or le n° 9 chiffrait la dispersion d'un halo à 4,5 × 10⁵³ J, avec une chute de S₈ de 25 à 30 %. Le calcul présent donne 1,4 à 5,4 × 10⁵² J pour une sortie jusqu'à 285 kpc, et la V36.3 estime l'effet sur S₈ à −0,015. Cet écart reste à expliquer.
+
+---
+
+## 6. Ce qui réfuterait la théorie
+
+- Un excès confirmé de plus de 10 % dans les binaires larges de moins de 15 kau, si la borne de Saturne tient.
+- Des vitesses de lentillage plates à ±3 % jusqu'à 1 Mpc, sur des spirales vraiment isolées (critère des notes V29.1 et V35.1).
+- Des galaxies naines de marée, à l'équilibre, sans aucun écart à Newton.
+- Une énergie noire variable confirmée à plus de 5σ, pour la version à Λ constante.
+
+---
+
+## 7. Ce qui n'a pas été revérifié
+
+Les démonstrations de stabilité et de causalité (Résultats 252, 255, 279, 280), les notes V12 à V29, les plans de satellites, les réseaux de pulsars, l'aube cosmique et le coût des simulations n'ont pas été recalculés. Les notes V38.1 et V38.3 n'ont pas été versées au dépôt.
+
+Voir aussi le [registre des corrections](REGISTRE_CORRECTIONS_V30_V38.3.md) et l'[archive des notes](notes/README.md).

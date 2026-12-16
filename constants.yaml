@@ -1,0 +1,51 @@
+# VCG: single source of constants (V38.3). Scripts 07 and 08 read this file; never hard-code these values.
+# Large exponents carry an explicit "+": without it, PyYAML reads 1.1e12 as a string, not a number.
+
+metadata:
+  version: "V38.3"
+  results_range: "1..310"
+  status: "Audit critique consolidé"
+  supersedes_legacy_file: "V11.1"
+
+fundamental_constants:
+  a0_2d_si: 7.7e-11                    # closed law mu_2D fitted to SPARC (Result 303)
+  a0_2d_uncertainty_si: 0.2e-11
+  c2_canonical: 2.0e-3
+  c2_range:
+    min: 2.5e-4
+    max: 0.38
+  xi_branch_a_pc: 40.0
+  xi_cassini_min_2sigma_kau: 5.2       # from Q2 = (1.6 +/- 1.8)e-27 s^-2, Park et al. 2026
+  xi_saturn_bound_kau: 8.3             # from the dark density allowed at Saturn, Pitjev & Pitjeva 2013
+  xi_branch_b_prime_range_kau:
+    min: 8.3
+    max: 14.0
+  m_d_min_ev: 274.0
+  m_d_max_gev: 5.8e+15
+  # Complex field of Saddle 0 (Result 305). The mass is not determined. The lower bound follows from the
+  # k >= 50 Mpc^-1 requirement that already sets m_d_min_ev (half-mode k = 4.5 (m/1e-22 eV)^(4/9) Mpc^-1).
+  # The draft value 1.6e-25 eV is hbar c / xi, a filter scale, not a particle mass: see the V38.3 register.
+  boson_mass_min_ev: 2.3e-20
+  boson_mass_canonical_ev: null
+
+reference_systems:
+  milky_way:
+    m200_msun: 1.1e+12
+    m_baryon_msun: 6.5e+10
+    e_pol_j: 4.14e+52
+    g_mw_si: 1.917e-10                   # Galactic field at the Sun used in note V38.0
+    g_mw_gaia_edr3_si: 2.32e-10          # measured: (2.32 +/- 0.16)e-10, Gaia Collaboration (Klioner et al.) 2021
+  lmc:
+    mass_msun: 1.4e+11
+    separation_kpc: 50.0
+    v_rel_kms: 327.0
+  m31_approach:
+    mass_msun: 1.5e+12
+    v_rel_kms: 380.0
+  saturn:
+    semi_major_axis_au: 9.58
+    cassini_q2_limit_1sigma_s2: 3.0e-27    # Hees et al. 2014: (3 +/- 3)e-27
+    cassini_q2_2026_s2: 1.6e-27            # Park et al. 2026, central value
+    cassini_q2_2026_sigma_s2: 1.8e-27      # Park et al. 2026, 1 sigma
+    dark_density_max_g_cm3: 1.1e-20        # Pitjev & Pitjeva 2013
+  h_lambda_s1: 1.808e-18

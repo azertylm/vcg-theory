@@ -3,36 +3,56 @@
 ## 1. Autorisations et rôle de Claude Code
 - **Permissions d'écriture autorisées :** tu es explicitement autorisé à créer, modifier, éditer et réorganiser tous les fichiers de ce dépôt, exécuter les scripts Python de vérification (`run_all.py`, `scripts/test_suite.py`), initialiser Git, créer des commits propres et pousser le dépôt sur GitHub (`https://github.com/azertylm/vcg-theory.git`).
 - **Auteur du projet :** Valentin Richaud (`contact@alphabette.fr` · GitHub : `azertylm`).
-- **Version actuelle du programme :** **VCG V11.1** (14 décembre 2026) — consolidation complète et corrigée de V1.0 à V11.1.
+- **Version actuelle du programme :** **VCG V38.3** (16 décembre 2026). La V11.1 (14 décembre 2026) est conservée comme archive.
 
 ---
 
 ## 2. Comprendre le projet en 2 minutes
 
-Le programme **Vide à Cohérence Gravitationnelle (VCG)** explore si la dynamique galactique attribuée à la matière noire (loi de Milgrom / RAR, $a_0 \approx 1{,}20 \times 10^{-10}\text{ m/s}^2$) et l'énergie noire ($\Omega_\Lambda = 0{,}685$, $w = -1$) peuvent émerger d'un milieu quantique hors équilibre remplissant le vide.
+Le programme **Vide à Cohérence Gravitationnelle (VCG)**, ou Gravité Khronométrique Variable, ajoute à la Relativité générale un champ de temps, le khronon $\tau$. Un paramètre d'ordre $\varphi$ distingue ses deux phases :
 
-### Ce qui tient scientifiquement (socle constructif)
-1. **Verrous thermodynamiques (A–D) & Branche haute 1D :** tout milieu à l'équilibre à $T > 0$ ekrante la gravité ($F''(Y) = -\mathrm{Var}(W)/T \le 0$). En revanche, des modes quantiques à deux niveaux suivant adiabatiquement leur **branche haute** (croisements évités de Landau–Zener) produisent un lagrangien convexe. La loi de Tully-Fisher baryonique impose une singularité de van Hove 1D ($\rho(\Delta) \propto \Delta^{-1/2}$). Un ensemble de chaînes 1D ($k=3{,}18, p=4{,}28$) ajuste 2 696 points SPARC (145 galaxies) au même niveau que McGaugh (dispersion résiduelle $0{,}057\text{ dex}$, intrinsèque $0{,}036\text{ dex}$ ; $\Delta\mathrm{AIC}=+2{,}8$, $\Delta\mathrm{BIC}=+14{,}6$ : aucun avantage ; `scripts/06_sparc_fit.py`).
-2. **Cohérence spatiale (Forme S khronométrique) :** toute théorie locale ($\xi = 0$) est exclue à $> 20\sigma$ par le quadrupôle solaire $Q_2$ (DE440). En filtrant la 4-accélération sur $\xi \in [8\,200\text{ UA},\ 90\text{ pc}]$ par contrainte elliptique khronométrique $(1 - \xi^2 D_\perp^2)\chi = \ln N$, avec $c_1 + c_3 = 0$ (GW170817, $\eta = 1$) et un petit terme d'éther nu $\alpha_{\rm nu} \le 3 \times 10^{-9}$ (PPN pulsars $|\alpha_2| < 1{,}6 \times 10^{-9}$), la théorie passe le Système solaire, repousse le couplage fort UV ($E_{\rm sc} \sim 3 \times 10^{15}\text{ GeV}$, $p_{\rm sc} \sim 2 \times 10^{12}\text{ GeV}$), protège la branche haute dans les fusions d'astres compacts (GW170817), est techniquement naturelle à 1 boucle pour $c_{14}(0) = 2$, et échappe à Eöt-Wash/Casimir à $l_0 = 88{,}1\,\mu\text{m}$.
-3. **Énergie noire ($w = -1$) :** l'énergie de seuil stockée dans le vide donne $\varepsilon_{\rm vac} = (a_0^2 / 8\pi G)\,M_1$ ($M_1 = 61{,}19$ pour $\Omega_\Lambda = 0{,}685$ à $a_0 = 1{,}20 \times 10^{-10}\text{ m/s}^2$). Seul l'ordre de grandeur émerge sans réglage ($0{,}12$–$0{,}28$ selon la forme lisse ; $0{,}685$ par ajout d'une sous-bande UV $\sim 0{,}06$–$0{,}2\%$ à $250\,a_0$).
-4. **Vitesse du khronon réconciliée (Correction #6) :** la formule exacte de Blas et al. (2011) $c_s^2 = c_2(2 - c_{14}) / [c_{14}(2 + 3 c_2)]$ avec $c_{14} = 2(1 - \mu)$ donne un khronon **subluminique** aux échelles cosmologiques ($c_s \approx 0{,}01\,c$), et supraluminique dans l'UV ($k\xi \gg 1$, $c_s \sim 1\,400\,c$). La VCG relève donc de la branche $c_s < 1$ de Wen et al. (2026) pour DESI DR2 ($G_{\rm cosmo}/G_N = 0{,}9920 \pm 0{,}0025$) : c'est un indice qualitatif compatible avec $w = -1$, **pas** une mesure directe de $c_2$.
+- **Selle 0 ($\varphi = 0$) :** une poussière qui joue le rôle de la matière noire froide (cosmos jeune, amas, grandes elliptiques).
+- **Selle 1 ($\varphi = 1$) :** dans les galaxies calmes, la loi fermée $\mu_{2D}(x) = 1 - (1+\sqrt{2x})\,e^{-\sqrt{2x}}$, filtrée sur la longueur de cohérence $\xi$.
 
-### Ce qui reste ouvert (verrou cosmologique)
-- **Catalogue de 23 obstructions (et non un « théorème formel ») :** aucune des 23 pistes testées ne parvient à concilier simultanément SPARC/KiDS, le CMB, les amas/Boulet et la croissance linéaire $(\sigma_8, f\sigma_8)$.
-- **Le verrou central est la croissance des structures sur $10$–$50\text{ Mpc}$ :** même avec la dynamique exacte du khronon sur FLRW (qui coupe MOND aux échelles Gpc), l'amplitude sur la bande $\sigma_8$ dépasse $\Lambda$CDM d'un facteur $\sim 1{,}5$–$2{,}2\times$ (baryons DBI) ou $\sim 5$–$12\times$ ($\nu$HDM $11\text{ eV}$).
+L'état à jour est dans `docs/SYNTHESE_V38.3_FR.md`. Les valeurs sont dans `constants.yaml`.
+
+### Ce qui tient (recalculé par `scripts/07_audit_v38.py`)
+1. **SPARC :** $a_0 = (0{,}77 \pm 0{,}02) \times 10^{-10}\text{ m/s}^2$, dispersion $0{,}0570\text{ dex}$, $\Delta(-2\ln L) = +4{,}2$ face à McGaugh. Presque jeu égal, pas mieux.
+2. **Système solaire :** $Q_2 \simeq GM_\odot\, x_e \mu'(x_e) / (15\,\xi^3)$. Bornes : $5{,}2\text{ kau}$ (Cassini 2026, $2\sigma$) et $8{,}3\text{ kau}$ (densité à Saturne). La Branche A ($\xi = 40\text{ pc}$) passe avec une large marge.
+3. **Grand Nuage de Magellan :** avec la vitesse de recul, il n'éteint pas la phase $\varphi = 1$ de la Voie lactée.
+
+### Ce qui reste ouvert
+- L'action complète de la bascule $\varphi : 0 \to 1$, avec l'expulsion de la poussière (environ 2 milliards d'années).
+- La poussière à un seul flot n'explique pas l'Amas du Boulet. Un champ complexe est proposé, mais rien n'est simulé.
+- Le déclin de 18 % du lentillage prévu entre 250 et 800 kpc, face à des données KiDS à peu près plates.
+- Le choix de $\xi$ : Branche A (40 pc), ou fenêtre $8{,}3$–$14\text{ kau}$, en tension avec Palomar 14.
+- Les obstructions n° 1, 8 et 9 du catalogue V11.1 visaient des mécanismes voisins du Selle 0 : montrer pourquoi la V38.3 y échappe, effet sur $S_8$ compris.
+
+### Archive V11.1
+La V11.1 est une autre construction : branche haute 1D, Forme S, catalogue de 23 obstructions. Elle butait sur la croissance des structures à $10$–$50\text{ Mpc}$. Elle garde ses scripts (01 à 06), ses figures et ses quatre documents. Ne pas mélanger ses valeurs ($a_0 = 1{,}20 \times 10^{-10}$, $c_2$, $c_{14}$) avec celles de la V38.3.
 
 ---
 
 ## 3. Règles strictes d'honnêteté scientifique (À NE JAMAIS ENFREINDRE)
 
-Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecter ces 6 règles issues de l'audit V11.1 :
-1. **Ne jamais réintroduire d'affirmations obsolètes ou sur-vendues :** consulter `docs/REGISTRE_CORRECTIONS_V1_V11.1.md` avant toute rédaction.
+Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecter ces règles.
+
+**Issues de l'audit V11.1 :**
+1. **Ne jamais réintroduire d'affirmations obsolètes ou sur-vendues :** consulter `docs/REGISTRE_CORRECTIONS_V1_V11.1.md` et `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` avant toute rédaction.
 2. **Parler de « Catalogue de 23 obstructions »** (pas de « Théorème de la Grande Dichotomie » comme preuve formelle absolue).
-3. **Maintenir la réserve Lyman-$\alpha$ :** les fermetures reposant sur la forêt Lyman-$\alpha$ (fermions, désintégrations tardives, matière noire floue, $a_0(z)$) utilisent des bornes dérivées en gravité newtonienne et devront être recalculées avec croissance MOND.
+3. **Maintenir la réserve Lyman-$\alpha$ :** les fermetures de la V11.1 reposant sur la forêt Lyman-$\alpha$ (fermions, désintégrations tardives, matière noire floue, $a_0(z)$) utilisent des bornes dérivées en gravité newtonienne et devront être recalculées avec croissance MOND. En V38.3, la croissance en $\varphi = 0$ est newtonienne : ces bornes s'y appliquent.
 4. **Ne pas affirmer que les neutrinos stériles de $11\text{ eV}$ ($\nu$HDM) sont exclus par SPARC :** le calcul Pauli à saturation maximale est trop sévère ; selon Wittenburg et al. (2023), ils s'accumulent peu dans les galaxies, mais échouent sur la croissance cosmique (Russell et al. 2026 et `scripts/03_growth_and_dynamical_khronon.py`).
 5. **RC100 est un indice modeste ($\sim 1{,}2$–$1{,}4\sigma$), pas une confirmation.**
 6. **$\xi \approx 79\,100\text{ UA} = (l_0 R_H^2)^{1/3}$ est une coïncidence dimensionnelle**, pas une dérivation ; garder $\xi$ libre dans $[8\,200\text{ UA},\ 90\text{ pc}]$ (sinon Saturne, $Q_2$ et Gaia deviennent inobservables).
 7. **Signaler explicitement les points analytiques non recoupés indépendamment :** décompte de Dirac-Bergmann, horizon universel, bornes EHT/LIGO, théorème de rigidité (Résultat 43), Verrou A'.
+
+**Issues de l'audit V38.3 :**
+
+8. **Une seule source de constantes :** `constants.yaml` pour les scripts 07 et 08. Ne jamais écrire ces valeurs dans un script. Garder le `+` des grands exposants (`1.1e+12`), sinon PyYAML lit du texte.
+9. **Un chiffre publié = un script :** tout nombre nouveau du README ou de la synthèse doit sortir de `results/summary_v38.3.json`, ou porter la mention « non recalculé ».
+10. **Ne pas réintroduire :** la loi en $\xi^{-7}$, le facteur $1/6$ de $Q_2$, la Branche B à $3{,}1$–$4{,}1\text{ kau}$, $a_0 = 0{,}875$, l'accord à $1{,}4\,\%$ avec $cH_\Lambda/2\pi$, la bascule en 9 millions d'années, les facteurs de Bayes de la V35.2.
+11. **La masse du boson du Selle 0 est indéterminée** ($m \ge 2{,}3 \times 10^{-20}\text{ eV}$). La valeur $1{,}6 \times 10^{-25}\text{ eV}$ est $\hbar c/\xi$, une échelle de filtre.
+12. **Les notes V38.1 et V38.3 ne sont pas dans le dépôt :** ne pas présenter les Résultats 300–302 et 307–310 comme vérifiés.
 
 ---
 
@@ -44,26 +64,28 @@ vcg-theory/
 ├── README.md                                   # Vitrine scientifique internationale (anglais)
 ├── CITATION.cff                                # Métadonnées de citation GitHub/académique
 ├── LICENSE                                     # Licence MIT (Valentin Richaud, 2026)
-├── requirements.txt                            # numpy, scipy, matplotlib
-├── run_all.py                                  # Exécute les 5 scripts + tests + export JSON
+├── constants.yaml                              # Source unique des constantes V38.3
+├── requirements.txt                            # numpy, scipy, matplotlib, pyyaml
+├── run_all.py                                  # Suite V11.1, suite V38.3, tests, export JSON
 ├── .github/workflows/ci.yml                    # Intégration continue GitHub Actions
 ├── docs/
-│   ├── SYNTHESE_SCIENTIFIQUE_V11.1_FR.md       # Synthèse consolidée V1.0 -> V11.1 (français)
-│   ├── LETTER_GREAT_DICHOTOMY_EN.md            # Preprint court révisé V11.1 (anglais)
-│   ├── REGISTRE_CORRECTIONS_V1_V11.1.md        # Journal complet des errata V1 -> V11.1
-│   └── CATALOGUE_OBSTRUCTIONS_23.md            # Tableau exhaustif des 23 mécanismes testés
+│   ├── SYNTHESE_V38.3_FR.md                    # Synthèse actuelle (français)
+│   ├── REGISTRE_CORRECTIONS_V30_V38.3.md       # Errata V30.0 -> V38.3
+│   ├── notes/                                  # Archive des notes V36.1 -> V38.2 (PDF) et leur statut
+│   ├── SYNTHESE_SCIENTIFIQUE_V11.1_FR.md       # Archive V11.1
+│   ├── LETTER_GREAT_DICHOTOMY_EN.md            # Archive V11.1 (anglais)
+│   ├── REGISTRE_CORRECTIONS_V1_V11.1.md        # Errata V1 -> V11.1
+│   └── CATALOGUE_OBSTRUCTIONS_23.md            # Archive V11.1
 ├── scripts/
-│   ├── vcg_constants.py                        # Constantes physiques & Planck 2018
-│   ├── 01_high_branch_and_dark_energy.py       # Spectre 1D, M_1=61.19, RC100 -> fig01
-│   ├── 02_form_s_khronon_relativity.py         # Forme S, c_s(k), E_sc/p_sc, 1-loop -> fig02
-│   ├── 03_growth_and_dynamical_khronon.py      # Croissance, z_t, a_0(z), khronon FLRW -> fig03
-│   ├── 04_obstructions_catalog.py              # Vérification chiffrée des obstructions clés
-│   ├── 05_lcdm_euclid_erosita_forecast.py      # LCDM (NFW+2h) vs VCG+eROSITA -> fig04
-│   ├── 06_sparc_fit.py                         # Ajustement SPARC galaxie par galaxie
-│   └── test_suite.py                           # Tests automatisés vérifiant les invariants V11.1
-├── figures/                                    # 4 figures PNG haute résolution générées par run_all.py
+│   ├── 07_audit_v38.py                         # Équation filtrée : Q2, binaires, SPARC, poussière, quench, trou noir
+│   ├── 08_verification_v38_3.py                # Formules fermées, recoupées avec 07
+│   ├── test_suite_v38.py                       # Tests des nombres V38.3
+│   ├── vcg_constants.py, 01 à 05, test_suite.py  # Archive V11.1
+│   └── 06_sparc_fit.py                         # Ajustement SPARC, utilisé aussi par 07
+├── figures/                                    # 4 figures de l'archive V11.1
 └── results/
-    └── summary_v11.1.json                      # Résumé numérique structuré généré automatiquement
+    ├── summary_v38.3.json                      # Résultats des scripts 07 et 08
+    └── summary_v11.1.json                      # Résultats des scripts 01 à 06
 ```
 
 ---
@@ -71,24 +93,21 @@ vcg-theory/
 ## 5. Procédure de vérification et de publication GitHub
 
 ```bash
-# 1. Vérifier l'environnement et régénérer figures + JSON + tests
+# 1. Vérifier : régénère figures et JSON, puis lance les tests (environ 3 minutes)
 pip install -r requirements.txt
 python run_all.py
 
-# 2. Initialiser et pousser sur GitHub (compte azertylm)
-git init
-git add .
-git commit -m "Release V11.1: VCG scientific synthesis, reproducibility suite, and CI"
-git branch -M main
-# Créer le dépôt public vcg-theory si inexistant (via gh CLI ou interface GitHub) :
-gh repo create azertylm/vcg-theory --public --source=. --remote=origin --push
-# OU si le dépôt existe déjà :
-# git remote add origin https://github.com/azertylm/vcg-theory.git
-# git push -u origin main
+# 2. Publier : une branche, une pull request, puis fusion quand la CI est verte
+git checkout -b ma-branche
+git add -A
+git commit -m "Message clair"
+git push -u origin ma-branche
 ```
 
 ## 6. Prochains chantiers scientifiques (si l'utilisateur demande d'aller plus loin)
-1. **Recalcul Boltzmann complet (CLASS / EFTCAMB)** de la branche $c_s < 1$ de la Forme S face à Planck + ACT + SPT + DESI DR2.
-2. **SPARC (fait, `scripts/06_sparc_fit.py`) :** reste à tester un échantillonnage MCMC complet à la place de l'approximation de Laplace.
-3. **Simulation hydrodynamique / Lyman-$\alpha$ sous croissance MOND** pour trancher proprement les 4 familles avec réserve Lyman-$\alpha$.
-4. **Analyse du verrou de croissance sur $10$–$50\text{ Mpc}$** (simulation N-corps AQUAL et exploration d'un couplage non linéaire de freinage du khronon).
+1. **Écrire la bascule complète :** lagrangien du couple $(\varphi, \Phi_0)$, terme d'expulsion, vitesse de la paroi.
+2. **Simuler l'Amas du Boulet** avec le champ complexe, et définir le temps privilégié là où $\Phi_0 = 0$.
+3. **Refaire les fusions de galaxies et les satellites** avec $a_0 = 0{,}77$ et une poussière qui met 1,5 à 2,2 milliards d'années à retomber.
+4. **Chiffrer la tension avec KiDS** sur le déclin de 18 %.
+5. **Tester la fenêtre $8{,}3$–$14\text{ kau}$** sur les données de Gaia DR4, et recalculer Palomar 14.
+6. **Vérifier la croissance des structures** en $\varphi = 0$ avec un code de Boltzmann (CLASS / EFTCAMB), puis une simulation.

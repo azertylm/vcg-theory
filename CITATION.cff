@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or analysis in your research, please cite it as below."
-title: "Gravitational Coherence Vacuum (VCG): Consolidated Scientific Analysis and Reproducibility Suite (V11.1)"
-version: "11.1.0"
-date-released: "2026-12-14"
+title: "Variable Khronometric Gravity (VCG): Audited Synthesis and Reproducibility Suite (V38.3)"
+version: "38.3.0"
+date-released: "2026-12-16"
 license: "MIT"
 authors:
   - family-names: "Richaud"
@@ -16,4 +16,4 @@ keywords:
   - dark energy
   - dark matter
   - weak gravitational lensing
-  - structure formation
+  - wide binaries
