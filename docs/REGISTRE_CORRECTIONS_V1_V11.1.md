@@ -1,5 +1,7 @@
 # Registre Chronologique des Corrections et Errata (V1.0 → V11.1)
 
+> Suite de ce registre : [corrections V30.0 → V38.3](REGISTRE_CORRECTIONS_V30_V38.3.md).
+
 Ce registre documente toutes les erreurs, sur-interprétations et pistes écartées au cours du programme VCG afin d'assurer une traçabilité totale et d'empêcher leur réintroduction.
 
 | Version | Affirmation initiale | Correction actée en V11.1 |

@@ -1,0 +1,209 @@
+{
+  "version": "VCG V38.3",
+  "date": "2026-12-16",
+  "07_audit_v38": {
+    "R297_Q2": {
+      "3.1 kau": {
+        "Q2_s-2": 1.909e-26,
+        "sigma_vs_Park2026": 9.719,
+        "density_over_Saturn_bound": 17.1
+      },
+      "4.1 kau": {
+        "Q2_s-2": 1.01e-26,
+        "sigma_vs_Park2026": 4.722,
+        "density_over_Saturn_bound": 8.095
+      },
+      "5.2 kau": {
+        "Q2_s-2": 5.208e-27,
+        "sigma_vs_Park2026": 2.005,
+        "density_over_Saturn_bound": 4.046
+      },
+      "8.3 kau": {
+        "Q2_s-2": 1.314e-27,
+        "sigma_vs_Park2026": -0.1589,
+        "density_over_Saturn_bound": 1.004
+      }
+    },
+    "R297_check_QUMOND_kernels_vs_grid": [
+      2.033e-26,
+      2.031e-26
+    ],
+    "R297_prefactor_GM_over_N_xi3": 14.05,
+    "R297_Q2_at_40pc": 1.343e-36,
+    "R298_xi_min_kau": {
+      "Cassini_2026_2sigma": 5.203,
+      "Cassini_2014_3e-27": 6.284,
+      "Saturn_density": 8.31
+    },
+    "R303_SPARC": {
+      "mcgaugh_a0": 1.062e-10,
+      "mcgaugh_rms_dex": 0.05682,
+      "mu2d_a0": 7.675e-11,
+      "mu2d_rms_dex": 0.057,
+      "mu2d_delta_m2lnL": 4.214,
+      "mu2d_delta_at_0p875": 23.62,
+      "mu2d_delta_at_cHLambda_over_2pi": 19.77,
+      "mu2d_a0_for_M/L x0.8 and x1.2": [
+        7.993e-11,
+        7.511e-11
+      ],
+      "Sigma_M (Msun/pc2) at own a0 and at 0.875": [
+        87.64,
+        99.91
+      ]
+    },
+    "R303_boost_1.45Msun": {
+      "xi 3.1 kau": {
+        "5 kau": 1.059,
+        "10 kau": 1.187,
+        "20 kau": 1.326,
+        "30 kau": 1.356,
+        "50 kau": 1.362
+      },
+      "xi 8.3 kau": {
+        "5 kau": 1.006,
+        "10 kau": 1.034,
+        "20 kau": 1.128,
+        "30 kau": 1.218,
+        "50 kau": 1.319
+      },
+      "xi 14.0 kau": {
+        "5 kau": 1.002,
+        "10 kau": 1.01,
+        "20 kau": 1.049,
+        "30 kau": 1.106,
+        "50 kau": 1.216
+      }
+    },
+    "R303_mass_splitting_percent_gN1e-11_xi8.3": 12.84,
+    "R303_Proxima_excess_ms_xi_8.3_and_14": [
+      7.886,
+      2.524
+    ],
+    "R304_dust_budget": {
+      "v80_phi1_kms": 176.2,
+      "v80_if_dust_stays_kms": 333.1,
+      "excess_dex": 0.5534,
+      "v20_phi1_kms": 196.1,
+      "v20_baryons_only_kms": 118.2,
+      "dust_mass_inside_msun": 1273000000000.0,
+      "rest_energy_over_Epol": 5497000.0,
+      "work_cold_over_Epol": 1.305,
+      "work_virialised_over_Epol": 0.3288,
+      "evacuation_Gyr": {
+        "no_cost": 1.718,
+        "virialised_halo": 1.96
+      },
+      "kinetic_energy_at_0p0724c_over_Epol": 14410.0,
+      "free_fall_back_Gyr": [
+        1.461,
+        2.178
+      ]
+    },
+    "R304_quench": {
+      "LMC_r_quench_without_recoil_kpc": 238.2,
+      "LMC_r_quench_kpc": 26.9,
+      "LMC_energy_ratio_without_and_with_recoil": [
+        22.7,
+        0.2893
+      ],
+      "M31_approach_r_quench_without_recoil_kpc": 276.8,
+      "M31_approach_r_quench_MilkyWay_kpc": 159.7,
+      "M31_approach_r_quench_Andromeda_kpc": 117.1
+    },
+    "R305_boson_mass": {
+      "mass_for_50_per_Mpc_eV": 2.254e-20,
+      "draft_mass_hbar_c_over_xi_eV": 1.599e-25,
+      "draft_half_mode_per_Mpc": 0.2573,
+      "draft_de_Broglie_kpc_at_200_and_4500_kms": [
+        376.7,
+        16.74
+      ]
+    },
+    "R306_DR4_alpha_vs_xi": {
+      "3.1": 0.4782,
+      "4.1": 0.3788,
+      "5.2": 0.2986,
+      "6.3": 0.2399,
+      "7.3": 0.1994,
+      "8.3": 0.1678,
+      "9.4": 0.1403,
+      "11.0": 0.1103,
+      "13.0": 0.08391,
+      "16.0": 0.05822,
+      "20.0": 0.03815,
+      "27.0": 0.02064,
+      "40.0": 0.008589
+    },
+    "R306_DR4_xi_central_and_1sigma_kau": [
+      9.515,
+      7.076,
+      13.64
+    ],
+    "R306_DR4_rejection_sigma_3.1_and_4.1_kau": [
+      4.861,
+      3.44
+    ],
+    "sensitivity_if_g_MW_is_2.32e-10": {
+      "Cassini_sigma_3.1_and_4.1_kau": [
+        10.2,
+        4.599
+      ],
+      "xi_min_kau": {
+        "Cassini_2026_2sigma": 5.135,
+        "Cassini_2014_3e-27": 6.193,
+        "Saturn_density": 7.749
+      },
+      "boost_1.45Msun_xi_8.3_kau": {
+        "10 kau": 1.027,
+        "20 kau": 1.102
+      },
+      "mass_splitting_percent_xi_8.3_kau": 10.18,
+      "DR4_xi_central_and_1sigma_kau": [
+        8.143,
+        5.889,
+        11.95
+      ],
+      "DR4_rejection_sigma_3.1_and_4.1_kau": [
+        3.481,
+        2.342
+      ]
+    },
+    "R306_black_hole_cs_0.0724": {
+      "r_sonic_over_rs": 3.988,
+      "r_universal_horizon_over_rs": 0.5578
+    },
+    "R306_expansion_lock": {
+      "prefactor_over_c2_if_a0_is_a_dS": 5.922,
+      "z_where_ratio_is_1": 4.243
+    },
+    "R306_a_dS_ratio_entropy": [
+      8.627e-11,
+      0.8926,
+      3.307e+122
+    ],
+    "R306_c_T_drift": 0.0008434
+  },
+  "08_verification_v38_3": {
+    "Q2_first_order_s-2": {
+      "3.1 kau": 2.371e-26,
+      "8.3 kau": 1.236e-27,
+      "40 pc": 1.258e-36
+    },
+    "Q2_over_Cassini_2sigma_limit": {
+      "3.1 kau": 4.56,
+      "8.3 kau": 0.2376,
+      "40 pc": 2.419e-10
+    },
+    "r_quench_LMC_kpc": 26.9,
+    "LMC_distance_kpc": 50.0,
+    "r_quench_M31_approach_MilkyWay_kpc": 159.7,
+    "r_quench_M31_approach_Andromeda_kpc": 117.1,
+    "r_MOND_185kms_kpc": 14.4,
+    "boson_min_eV": 2.3e-20,
+    "de_Broglie_at_boson_min_pc": {
+      "200 km/s": 2.619,
+      "4500 km/s": 0.1164
+    }
+  }
+}

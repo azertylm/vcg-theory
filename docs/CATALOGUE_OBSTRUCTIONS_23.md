@@ -1,5 +1,7 @@
 # Catalogue des 23 Mécanismes Cosmologiques Testés (VCG V1.0 → V11.1)
 
+> **Archive V11.1 (14 décembre 2026).** La version actuelle est la V38.3 : voir la [synthèse V38.3](SYNTHESE_V38.3_FR.md).
+
 > **Note méthodologique :** ce catalogue rassemble 23 obstructions quantitatives ; il ne constitue pas un théorème d'impossibilité formel au sens mathématique. Les quatre mécanismes marqués **[Réserve Ly-$\alpha$]** reposent sur des bornes Lyman-$\alpha$ dérivées en gravité newtonienne et doivent être réévalués en hydrodynamique MOND.
 
 | # | Famille / Mécanisme testé | Statut V11.1 | Obstruction quantitative principale |

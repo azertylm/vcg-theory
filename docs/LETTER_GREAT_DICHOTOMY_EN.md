@@ -1,5 +1,7 @@
 # Chronometric Form S, 1D High-Branch Vacuum, and the Cosmological Growth Bottleneck in Modified Gravity (VCG V11.1)
 
+> **V11.1 archive (December 14, 2026).** The current version is V38.3: see the [README](../README.md).
+
 **Author:** Valentin Richaud (`contact@alphabette.fr`)  
 **Date:** December 14, 2026  
 **Status:** Exploratory preprint draft (not peer-reviewed; AI-assisted symbolic and numerical verification).
