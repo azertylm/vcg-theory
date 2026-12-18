@@ -1,0 +1,150 @@
+{
+  "inventory": {
+    "git_head": "f274593f2bba7ca29709d558ae3df4c460935966",
+    "git_branch": "main",
+    "git_dirty_before": [
+      "?? results/AUDIT_GLOBAL_V1_V40_2.md",
+      "?? results/audit_global_v1_v40_2.json",
+      "?? scripts/audit_all_v1_v40_2.py"
+    ],
+    "required": {
+      "archive/v11.1": true,
+      "archive/v11.1/TAG_LEGACY_COMMIT.md": true,
+      "data/sparc": true,
+      "CORPUS_INTEGRAL_V1_V40_2.md": true,
+      "HISTORY_V1_V40_2.md": true,
+      "constants.yaml": true,
+      "vcg_suite_v40_2.py": true,
+      "scripts/08_sparc_sigma0_sio_v40_2.py": true,
+      "scripts/09_sparc_ml_gradient_v40_3.py": true,
+      "run_all.py": true,
+      "docs/PROTOCOL_INDEPENDENT_V41.md": true,
+      "docs/REGISTRE_CORRECTIONS_V30_V38.3.md": true,
+      "archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md": true,
+      "notes/DEDUPLICATION_LOG.md": true
+    },
+    "pdf_count": 111,
+    "pdf_unique_sha256": 111,
+    "pdf_duplicates": 0,
+    "sparc_rotmod_files": 175,
+    "frozen_sha256_before": {
+      "docs/PROTOCOL_INDEPENDENT_V41.md": "eefacb3737a444982d76cecf3032ece45504834117729ff9bd5349565ef05912",
+      "results/EXCLUSIONS_LOG_V41.csv": "556ac85e70d078a31287e77771f7d616a197f9e3db20fd19f05f7fcb55f7d8e0",
+      "results/ZENODO_21768240_INSPECTION.md": "a7a1de80711775d629060302b35c04506d4a6a1757ad1381f212c79b45428b11",
+      "results/V41_INDEPENDENT_REPORT.md": "bbcc87258e67cbb42201d83a3b2ab2d77c9735c345edbeae240d8bb2671431bc",
+      "results/v41_independent_results.json": "74a8a92b5e7c63be272859cf01a9f85f118067aa1796a4e6172efc5dd3d71737"
+    }
+  },
+  "steps": [
+    {
+      "name": "vcg_suite_v40_2",
+      "cmd": "vcg_suite_v40_2.py",
+      "returncode": 0,
+      "seconds": 1.5,
+      "stdout_sha256": "d4cdfcd8dae929ec17d90c0d8e8bb5561982a8cca220ddd06e0da6158dc66730",
+      "tail": [
+        "  S_io def A       gas_gt_0.70   N= 22 <S_io>=-0.048 std=0.187 pente=+0.031 ± 0.091",
+        "  S_io def Aprime  all_galaxies  N=115 <S_io>=-0.027 std=0.131 pente=+0.036 ± 0.028",
+        "  S_io def Aprime  gas_gt_0.70   N= 23 <S_io>=-0.012 std=0.184 pente=+0.050 ± 0.096",
+        "  S_io def B       all_galaxies  N= 70 <S_io>=-0.011 std=0.143 pente=+0.064 ± 0.056",
+        "  S_io def B       gas_gt_0.70   N=  8 <S_io>=-0.087 std=0.215 pente=+0.211 ± 0.161",
+        "[OK] suite V40.2 terminée. Détail : python scripts/08_sparc_sigma0_sio_v40_2.py"
+      ]
+    },
+    {
+      "name": "audit SPARC Σ₀/S_io (V40.2)",
+      "cmd": "scripts/08_sparc_sigma0_sio_v40_2.py",
+      "returncode": 0,
+      "seconds": 2.4,
+      "stdout_sha256": "d1bb8442f4b2934eed2aaf2df8d69eb87e069ec96f94885e85c0184702a68498",
+      "tail": [
+        "| Échantillon | N | pente dΔ_RAR/dlog₁₀R_d (profond) | err boot |",
+        "|---|--:|--:|--:|",
+        "| all_galaxies | 125 | -0.011 | 0.036 |",
+        "| precise_distance_TRGB_Cepheid | 32 | -0.041 | 0.066 |",
+        "",
+        "Empreinte SHA-256 des résultats : `41a8b73169e5f34c24468b16cf45699fb5017e35648dee8c972f7d9ce3ca5f2f`."
+      ]
+    },
+    {
+      "name": "audit M/L (V40.3)",
+      "cmd": "scripts/09_sparc_ml_gradient_v40_3.py",
+      "returncode": 0,
+      "seconds": 49.8,
+      "stdout_sha256": "b403bb2598d5608f797f3a8a2ecdafa8cafac47ccb95412a8b05f45436c8b350",
+      "tail": [
+        "- S_io : std(A, M1) = 0.135 dont σ_meas = 0.062 et σ_int = 0.120 ; avec M3 et la sélection C : std = 0.140, σ_int = 0.125. Une dispersion intrinsèque encore bien supérieure à 0,047 dex signifie que ni μ₂D ni ΛCDM ne sont départagés par la dispersion.",
+        "- Toutes galaxies (tous points) : M1 +0.031 (+1.2σ vs μ₂D, +4.2σ vs ΛCDM), M2a -0.029 (-1.3σ vs μ₂D, +2.0σ vs ΛCDM), M2b -0.014 (-0.6σ vs μ₂D, +2.6σ vs ΛCDM), M3 +0.039 (+2.3σ vs μ₂D, +6.7σ vs ΛCDM). La pente change de signe selon le M/L supposé (Σ₀ et Υ* sont corrélés) : avec M2a/M2b elle est à au plus ~2,5σ à la fois de μ₂D et de ΛCDM, donc ce test à M/L non ajusté ne tranche pas.",
+        "- Pente S_io, sélection propre C : M1 +0.082 (+2.0σ vs μ₂D), M2a +0.102 (+2.7σ vs μ₂D), M2b +0.111 (+2.8σ vs μ₂D), M3 +0.059 (+1.6σ vs μ₂D) ; elle reste positive dans tous les modèles.",
+        "- Limites : distance et inclinaison non marginalisées, a₀ unique pour toutes les galaxies, Υ*(3,6 µm) seul, pas d'EFE. Ce n'est pas le test à 4,7σ de la note V40.2.",
+        "",
+        "SHA-256 des résultats : `5fe773edfcabf55aba5f3543191b4157aef73963ecf279e1e90c54443516b112`."
+      ]
+    },
+    {
+      "name": "vérif. V38.3",
+      "cmd": "scripts/08_verification_v38_3.py",
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_sha256": "24893de34d5f6de7a15b216324d5191834cee6280a3a55461a6214fe12bd54c8",
+      "tail": [
+        "Grand Nuage de Magellan (50 kpc) : r_quench = 26.9 kpc, seuil non atteint",
+        "Approche d'Andromède : r_quench = 160 kpc (Voie lactée), 117 kpc (Andromède)",
+        "",
+        "=== 3. Échelles de longueur ===",
+        "Rayon de transition MOND (185 km/s) = 14.4 kpc",
+        "Longueur d'onde de de Broglie à m = 2.3e-20 eV : {'200 km/s': 2.619, '4500 km/s': 0.1164} pc"
+      ]
+    },
+    {
+      "name": "vérif. V40.2",
+      "cmd": "scripts/09_verification_v40_2.py",
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_sha256": "7acc9b8b1c0428b09ba8a2ee1ded002fee6cb3de081242941eada2ad9a35ba07",
+      "tail": [
+        "Sigma_M_Msun_pc2                          : 87.9",
+        "Sigma0_ML_bias_dex_per_dex                : {'sparc_36um': -0.0037, 'wallaby_wise_w1': -0.0063, 'gas_dominated': -0.0009}",
+        "Sigma0_ML_bias_fraction_of_LCDM_signal    : {'sparc_36um': 0.047, 'wallaby_wise_w1': 0.08, 'gas_dominated': 0.011}",
+        "nogo10_Q_FLRW_over_Q_gal                  : 217.0"
+      ]
+    },
+    {
+      "name": "run_all",
+      "cmd": "run_all.py",
+      "returncode": 0,
+      "seconds": 168.3,
+      "stdout_sha256": "b0bf4c6122b707691f4b7a75533539699d5437e7c2a73fd3926e90b3259ef5e0",
+      "tail": [
+        "test_12_upsilon_bias_is_small_against_lcdm_signal (__main__.TestVCGV402.test_12_upsilon_bias_is_small_against_lcdm_signal) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 12 tests in 1.025s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "pytest",
+      "cmd": "-m pytest -v --tb=short -p no:cacheprovider",
+      "returncode": 0,
+      "seconds": 46.1,
+      "stdout_sha256": "a82a6a530249ac89d1eccf3ad094a47d6f7f076a293a39842147641e1768ab04",
+      "tail": [
+        "tests/test_vcg_v41.py::test_frozen_parameters_and_control_sample PASSED  [ 92%]",
+        "tests/test_vcg_v41.py::test_run_is_reproducible PASSED                   [ 94%]",
+        "tests/test_vcg_v41.py::test_external_checksums PASSED                    [ 97%]",
+        "tests/test_vcg_v41.py::test_committed_results_match_script PASSED        [100%]",
+        "",
+        "============================= 38 passed in 45.74s =============================="
+      ]
+    }
+  ],
+  "frozen_unchanged": {
+    "docs/PROTOCOL_INDEPENDENT_V41.md": true,
+    "results/EXCLUSIONS_LOG_V41.csv": true,
+    "results/ZENODO_21768240_INSPECTION.md": true,
+    "results/V41_INDEPENDENT_REPORT.md": true,
+    "results/v41_independent_results.json": true
+  }
+}

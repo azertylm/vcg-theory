@@ -80,6 +80,7 @@ vcg-theory/
 ├── vcg_suite_v40_2.py                          # Point d'entrée V40.2 (blocs B1 à B6, evaluate_sparc_directory)
 ├── tests/test_vcg_v40_2.py, test_repo_integrity.py  # pytest : calculs, SPARC réel, doublons, liens
 ├── HISTORY_V1_V40_2.md                         # chronologie, errata, 10 classes fermées
+├── results/AUDIT_GLOBAL_V1_V40_2.md            # Bilan global (lanceur : scripts/audit_all_v1_v40_2.py)
 ├── scripts/
 │   ├── 07_audit_v38.py                         # Équation filtrée : Q2, binaires, SPARC, poussière, quench, trou noir
 │   ├── 08_verification_v38_3.py                # Formules fermées, recoupées avec 07
