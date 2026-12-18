@@ -14,6 +14,17 @@ VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitati
 - **Saddle 0 (φ = 0):** a dust that plays the role of cold dark matter in the early Universe, clusters and giant ellipticals.
 - **Saddle 1 (φ = 1):** a polarised phase in quiet galaxies, with the closed law μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), filtered over a coherence length ξ.
 
+> **Statut : exploratoire. Calculs assistés par IA, non relus par des pairs.**
+
+## Navigation
+
+- [`CORPUS_INTEGRAL_V1_V40_2.md`](CORPUS_INTEGRAL_V1_V40_2.md) : inventaire des 121 PDF, chronologie V1 → V40.2, errata, table des 10 no-go.
+- [`notes/`](notes/) : PDF classés (`v01_v11/` 48, `v12_v29/` 28, `v30_v37/` 23, `v38_v40/` 18, `autres/` 4).
+- [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table `SPARC_Lelli2016c.mrt`).
+- [`archive/v11.1/`](archive/v11.1/) : scripts, figures, résultats et documents V11.1 (tag Git `v11.1-legacy`).
+
+Résultats réels sur `data/sparc/` (145 galaxies, 2 696 points, `results/summary_v38.3.json`) : μ₂D a₀ = 0,7675 × 10⁻¹⁰ m/s², dispersion 0,057 dex, Δ(−2 ln L) = +4,2 face à McGaugh (a₀ = 1,062 × 10⁻¹⁰, 0,0568 dex). Σ₀ et S_io : non recalculés (suite v40.2 absente).
+
 ---
 
 ## Where it stands
@@ -75,8 +86,8 @@ python run_all.py
 
 V11.1 (December 14, 2026) explored a different microscopic origin, a one-dimensional "high branch" of the vacuum, and stopped at the growth of cosmic structures. It is kept for traceability: scripts 01–06, the four figures, and these documents:
 
-- [Synthesis V11.1 (FR)](docs/SYNTHESE_SCIENTIFIQUE_V11.1_FR.md) · [Letter V11.1 (EN)](docs/LETTER_GREAT_DICHOTOMY_EN.md)
-- [Catalogue of 23 obstructions (FR)](docs/CATALOGUE_OBSTRUCTIONS_23.md) · [Corrections V1.0 → V11.1 (FR)](docs/REGISTRE_CORRECTIONS_V1_V11.1.md)
+- [Synthesis V11.1 (FR)](archive/v11.1/docs/SYNTHESE_SCIENTIFIQUE_V11.1_FR.md) · [Letter V11.1 (EN)](archive/v11.1/docs/LETTER_GREAT_DICHOTOMY_EN.md)
+- [Catalogue of 23 obstructions (FR)](archive/v11.1/docs/CATALOGUE_OBSTRUCTIONS_23.md) · [Corrections V1.0 → V11.1 (FR)](archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md)
 
 Its lower bound from Saturn's orbit, ξ ≥ 8,200 au, agrees with the 7,700 to 8,300 au found in V38.3. One caveat from V11.1 still applies to the archive: the ensemble's best-fit a₀ is 0.875 × 10⁻¹⁰ m/s², whereas figure 1 and the vacuum-energy numbers use 1.20 × 10⁻¹⁰.
 

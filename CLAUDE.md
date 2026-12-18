@@ -38,7 +38,7 @@ La V11.1 est une autre construction : branche haute 1D, Forme S, catalogue de 23
 Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecter ces règles.
 
 **Issues de l'audit V11.1 :**
-1. **Ne jamais réintroduire d'affirmations obsolètes ou sur-vendues :** consulter `docs/REGISTRE_CORRECTIONS_V1_V11.1.md` et `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` avant toute rédaction.
+1. **Ne jamais réintroduire d'affirmations obsolètes ou sur-vendues :** consulter `archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md` et `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` avant toute rédaction.
 2. **Parler de « Catalogue de 23 obstructions »** (pas de « Théorème de la Grande Dichotomie » comme preuve formelle absolue).
 3. **Maintenir la réserve Lyman-$\alpha$ :** les fermetures de la V11.1 reposant sur la forêt Lyman-$\alpha$ (fermions, désintégrations tardives, matière noire floue, $a_0(z)$) utilisent des bornes dérivées en gravité newtonienne et devront être recalculées avec croissance MOND. En V38.3, la croissance en φ = 0 est newtonienne : ces bornes s'y appliquent.
 4. **Ne pas affirmer que les neutrinos stériles de $11\text{ eV}$ ($\nu$HDM) sont exclus par SPARC :** le calcul Pauli à saturation maximale est trop sévère ; selon Wittenburg et al. (2023), ils s'accumulent peu dans les galaxies, mais échouent sur la croissance cosmique (Russell et al. 2026 et `scripts/03_growth_and_dynamical_khronon.py`).
