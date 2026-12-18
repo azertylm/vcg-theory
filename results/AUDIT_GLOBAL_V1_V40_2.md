@@ -2,9 +2,9 @@
 
 Calculs assistés par IA, non relus par des pairs. Rapport généré par `scripts/audit_all_v1_v40_2.py` ; données brutes dans `results/audit_global_v1_v40_2.json`.
 
-- Commit audité : `f274593f2bba7ca29709d558ae3df4c460935966` (branche `main`).
-- Étapes exécutées : 7 ; réussies : 7 ; en échec : 0.
-- `pytest` : {'passed': 38}.
+- Commit audité : `aa6d4fc185e2dfe3dae3424a3e5348f0f7fad14b` (branche `main`).
+- Étapes exécutées : 8 ; réussies : 8 ; en échec : 0.
+- `pytest` : {'passed': 43}.
 
 ## 0. Inventaire vérifié
 
@@ -33,13 +33,14 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 
 | Étape | Commande | Code | Durée (s) | SHA-256 de la sortie |
 | :--- | :--- | :-: | -: | :--- |
-| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.5 | `d4cdfcd8dae929ec…` |
-| audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 2.4 | `d1bb8442f4b2934e…` |
-| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 49.8 | `b403bb2598d5608f…` |
+| verify_nogo_bounds | `scripts/verify_nogo_bounds.py` | 0 | 0.1 | `28c39c1f835a2107…` |
+| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.7 | `d4cdfcd8dae929ec…` |
+| audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 2.7 | `d1bb8442f4b2934e…` |
+| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 59.5 | `b403bb2598d5608f…` |
 | vérif. V38.3 | `scripts/08_verification_v38_3.py` | 0 | 0.1 | `24893de34d5f6de7…` |
 | vérif. V40.2 | `scripts/09_verification_v40_2.py` | 0 | 0.1 | `7acc9b8b1c0428b0…` |
-| run_all | `run_all.py` | 0 | 168.3 | `b0bf4c6122b70769…` |
-| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 46.1 | `a82a6a530249ac89…` |
+| run_all | `run_all.py` | 0 | 178.8 | `874abd17cc352357…` |
+| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 52.7 | `03d2039832af02ef…` |
 
 Périmètre numérique (lu dans les JSON régénérés) :
 
@@ -87,20 +88,25 @@ Synthèse factuelle ; les fiches complètes restent dans `docs/REGISTRE_CORRECTI
 
 ## (iii) 10 no-go théoriques
 
-Catalogue d'obstructions (pas une preuve formelle). Seul le ratio du n° 10 est recalculé par le code ; les neuf autres sont rapportés par les notes V38.4 → V40.1, **non recalculés**.
+Catalogue d'obstructions (pas une preuve formelle). Les notes V38.4 → V40.1 ne sont pas dans le dépôt : sauf le n° 10, les nombres sont rapportés, **non recalculés**. Détail et empreintes : `results/nogo_bounds_check.json` (`scripts/verify_nogo_bounds.py`).
 
-| N° | Classe | Obstruction rapportée | Vérification ici |
-| :-: | :--- | :--- | :--- |
-| 1 | VCG expulsion (V38.4) | R_pol = 0,21 | non recalculé |
-| 2 | VCG-SF une métrique (V38.5) | double comptage +0,43 à +0,55 dex | non recalculé |
-| 3 | VCG-SF disforme (V38.7) | GW170817 : |α₂| = 3,35e-6 | non recalculé |
-| 4 | VCG-Uni / AeST-K(Q) (V38.8) | Ly-α : c_s² ≤ 3e-10 | non recalculé |
-| 5 | Dipolaire BLT/BH (V39.0) | fantôme, instabilité UV | non recalculé |
-| 6 | Verlinde / DEW (V39.1) | Saturne 8,4e6 × la borne | non recalculé |
-| 7 | Inertie modifiée (V39.2) | déficit de lentillage 3,8× à 30 kpc | non recalculé |
-| 8 | Couplage baryon–MN (V39.4) | σ/m ≥ 0,126 cm²/g | non recalculé |
-| 9 | Horndeski c_T = c, Palatini (V40.0) | invariance conforme de Maxwell 4D | non recalculé |
-| 10 | f(T), f(Q), bimétrique (V40.1) | |Q_FLRW|/|Q_gal| = 217 | **recalculé** (bloc B4, 217,0) |
+- **Recalculé numériquement** : 1 (n° 10).
+- **Vérifié par borne ou ratio versionné** (`bound_in_repo`) : 3 (n° 3, 6, 8). Contrôle d'arithmétique sur des nombres déjà rapportés ; la physique de la note n'est pas reproduite.
+- **`documentary_only`** : 6 (n° 1, 2, 4, 5, 7, 9). Seule la présence de la fiche est vérifiée.
+- Contrôles réussis : 10/10.
+
+| N° | Classe | Obstruction rapportée | Statut | Détail |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | VCG expulsion (V38.4) | R_pol = 0,21, énergie 5 fois trop faible | `documentary_only` | non recalculé |
+| 2 | VCG-SF une métrique (V38.5) | Double comptage de +0,43 à +0,55 dex | `documentary_only` | non recalculé |
+| 3 | VCG-SF disforme (V38.7) | GW170817 ⇒ |α₂| = 3,35e-6, soit 1 675 fois la borne | borne/ratio versionné | implied_bound_alpha2 = 2e-09 (dérivé) |
+| 4 | VCG-Uni / AeST-K(Q) (V38.8) | Ly-α : c_s² ≤ 3e-10 ⇒ densité statique ≥ 60 000 fois celle de la Voie lactée | `documentary_only` | non recalculé |
+| 5 | Dipolaire BLT/BH (V39.0) | Fantôme, instabilité UV −k²ξ² | `documentary_only` | non recalculé |
+| 6 | Verlinde / non-local DEW (V39.1) | Saturne 8,4e6 fois la borne ; z_eq = 545 < z_CMB | borne/ratio versionné | implied_density_g_cm3 = 9.24e-14 (dérivé) |
+| 7 | Inertie modifiée (V39.2) | Déficit de lentillage 3,8 fois à 30 kpc, 30,3 fois à 300 kpc | `documentary_only` | non recalculé |
+| 8 | Couplage baryon–matière noire (V39.4) | σ/m ≥ 0,126 cm²/g, 126 fois les limites CMB/Ly-α | borne/ratio versionné | implied_limit_cm2_g = 0.001 (dérivé) |
+| 9 | Horndeski c_T = c et Palatini (V40.0) | Invariance conforme de Maxwell 4D ; vide Palatini = RG | `documentary_only` | non recalculé |
+| 10 | f(T), f(Q), bimétrique (V40.1) | |Q_FLRW(0)| / |Q_gal(a₀)| = 217 fois (**recalculé : 217,0**) | **recalculé** | 217.0 (cible 217.0, tol. 1.0) |
 
 Réserve Lyman-α : en φ = 0 la croissance est newtonienne, donc les bornes Ly-α dérivées en gravité newtonienne s'y appliquent. Points analytiques non recoupés : décompte de Dirac-Bergmann, horizon universel, bornes EHT/LIGO, théorème de rigidité, verrou A'.
 
@@ -130,4 +136,4 @@ Intégrité des fichiers gelés (SHA-256 avant / après l'audit) :
 
 - Scripts V41 10, 11, 12 non relancés (ils réécrivent des fichiers gelés).
 - Tag `v11.1-legacy` non poussé.
-- Les prévisions SNR/Euclid/Gaia et les nombres des 9 premiers no-go restent « non recalculés ».
+- Les prévisions SNR/Euclid/Gaia restent « non recalculées » ; pour les no-go, seul le n° 10 est recalculé.

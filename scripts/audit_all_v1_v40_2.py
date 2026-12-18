@@ -162,17 +162,26 @@ def write_report(inv, steps, final):
           "| ln B de V35.2 | Retiré (aucune vraisemblance) | Sans objet |",
           "| Sélection C (V40.3) | `min` → `max` (erratum 18/12/2026) | Corrigé et testé (`tests/test_vcg_v40_3.py`) |",
           "| Notes V38.1 et V38.3 | Absentes du dépôt | Résultats 300–302 et 307–310 **non vérifiés** |", ""]
+    ng = load("results/nogo_bounds_check.json")
+    c = ng["counts"]
     L += ["## (iii) 10 no-go théoriques", "",
-          "Catalogue d'obstructions (pas une preuve formelle). Seul le ratio du n° 10 est recalculé par le code ; les neuf autres sont rapportés par les notes V38.4 → V40.1, **non recalculés**.", "",
-          "| N° | Classe | Obstruction rapportée | Vérification ici |", "| :-: | :--- | :--- | :--- |"]
-    nogo = [("1", "VCG expulsion (V38.4)", "R_pol = 0,21"), ("2", "VCG-SF une métrique (V38.5)", "double comptage +0,43 à +0,55 dex"),
-            ("3", "VCG-SF disforme (V38.7)", "GW170817 : |α₂| = 3,35e-6"), ("4", "VCG-Uni / AeST-K(Q) (V38.8)", "Ly-α : c_s² ≤ 3e-10"),
-            ("5", "Dipolaire BLT/BH (V39.0)", "fantôme, instabilité UV"), ("6", "Verlinde / DEW (V39.1)", "Saturne 8,4e6 × la borne"),
-            ("7", "Inertie modifiée (V39.2)", "déficit de lentillage 3,8× à 30 kpc"), ("8", "Couplage baryon–MN (V39.4)", "σ/m ≥ 0,126 cm²/g"),
-            ("9", "Horndeski c_T = c, Palatini (V40.0)", "invariance conforme de Maxwell 4D"),
-            ("10", "f(T), f(Q), bimétrique (V40.1)", "|Q_FLRW|/|Q_gal| = 217")]
-    for n, c, o in nogo:
-        L.append(f"| {n} | {c} | {o} | {'**recalculé** (bloc B4, 217,0)' if n == '10' else 'non recalculé'} |")
+          "Catalogue d'obstructions (pas une preuve formelle). Les notes V38.4 → V40.1 ne sont pas dans le dépôt : sauf le n° 10, les nombres sont rapportés, **non recalculés**. "
+          "Détail et empreintes : `results/nogo_bounds_check.json` (`scripts/verify_nogo_bounds.py`).", "",
+          f"- **Recalculé numériquement** : {c['recomputed']} (n° 10).",
+          f"- **Vérifié par borne ou ratio versionné** (`bound_in_repo`) : {c['bound_in_repo']} (n° 3, 6, 8). Contrôle d'arithmétique sur des nombres déjà rapportés ; la physique de la note n'est pas reproduite.",
+          f"- **`documentary_only`** : {c['documentary_only']} (n° 1, 2, 4, 5, 7, 9). Seule la présence de la fiche est vérifiée.",
+          f"- Contrôles réussis : {sum(1 for d in ng['items'] if d['passed'])}/{ng['n_nogo']}.", "",
+          "| N° | Classe | Obstruction rapportée | Statut | Détail |", "| :-: | :--- | :--- | :--- | :--- |"]
+    for d in ng["items"]:
+        if d["kind"] == "recomputed":
+            st, det = "**recalculé**", f"{d['recomputed']} (cible {d['target_constants_yaml']}, tol. {d['tolerance']})"
+        elif d["kind"] == "bound_in_repo":
+            st = "borne/ratio versionné"
+            dv = d.get("derived_not_independent", {})
+            det = "; ".join(f"{k} = {v:.3g} (dérivé)" for k, v in dv.items() if v is not None) or "lecture vérifiée"
+        else:
+            st, det = "`documentary_only`", "non recalculé"
+        L.append(f"| {d['n']} | {d['classe']} | {d['obstruction_rapportee']} | {st} | {det} |")
     L += ["", "Réserve Lyman-α : en φ = 0 la croissance est newtonienne, donc les bornes Ly-α dérivées en gravité newtonienne s'y appliquent. Points analytiques non recoupés : décompte de Dirac-Bergmann, horizon universel, bornes EHT/LIGO, théorème de rigidité, verrou A'.", ""]
     L += ["## (iv) Blocage externe V41", "",
           "Verdict mécanique du protocole gelé : **non concluant** pour LITTLE THINGS et THINGS, faute de profils baryoniques admissibles.", "",
@@ -188,7 +197,7 @@ def write_report(inv, steps, final):
     L += ["", "## Exclusions et limites", "",
           "- Scripts V41 10, 11, 12 non relancés (ils réécrivent des fichiers gelés).",
           "- Tag `v11.1-legacy` non poussé.",
-          "- Les prévisions SNR/Euclid/Gaia et les nombres des 9 premiers no-go restent « non recalculés »."]
+          "- Les prévisions SNR/Euclid/Gaia restent « non recalculées » ; pour les no-go, seul le n° 10 est recalculé."]
     if ko:
         L += ["", "### Étapes en échec", ""] + [f"- **{s['name']}** (code {s['returncode']}) : `{s['tail'][-1] if s['tail'] else ''}`" for s in ko]
     with open(os.path.join(RES, "AUDIT_GLOBAL_V1_V40_2.md"), "w", encoding="utf-8") as f:
@@ -201,7 +210,8 @@ def main():
     ap.add_argument("--skip-pytest", action="store_true")
     a = ap.parse_args()
     inv = inventory()
-    steps = [run("vcg_suite_v40_2", [PY, "vcg_suite_v40_2.py"]),
+    steps = [run("verify_nogo_bounds", [PY, "scripts/verify_nogo_bounds.py"]),
+             run("vcg_suite_v40_2", [PY, "vcg_suite_v40_2.py"]),
              run("audit SPARC Σ₀/S_io (V40.2)", [PY, "scripts/08_sparc_sigma0_sio_v40_2.py"]),
              run("audit M/L (V40.3)", [PY, "scripts/09_sparc_ml_gradient_v40_3.py"]),
              run("vérif. V38.3", [PY, "scripts/08_verification_v38_3.py"]),

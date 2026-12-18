@@ -1,11 +1,13 @@
 {
   "inventory": {
-    "git_head": "f274593f2bba7ca29709d558ae3df4c460935966",
+    "git_head": "aa6d4fc185e2dfe3dae3424a3e5348f0f7fad14b",
     "git_branch": "main",
     "git_dirty_before": [
-      "?? results/AUDIT_GLOBAL_V1_V40_2.md",
-      "?? results/audit_global_v1_v40_2.json",
-      "?? scripts/audit_all_v1_v40_2.py"
+      "M CLAUDE.md",
+      " M scripts/audit_all_v1_v40_2.py",
+      "?? results/nogo_bounds_check.json",
+      "?? scripts/verify_nogo_bounds.py",
+      "?? tests/test_nogo_bounds.py"
     ],
     "required": {
       "archive/v11.1": true,
@@ -37,10 +39,25 @@
   },
   "steps": [
     {
+      "name": "verify_nogo_bounds",
+      "cmd": "scripts/verify_nogo_bounds.py",
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_sha256": "28c39c1f835a2107477b34489441c586493c473add06a8f0a16cf897fc4e9c14",
+      "tail": [
+        "no-go  6 : numeric_check     bound_in_repo  OK  Verlinde / non-local DEW (V39.1)",
+        "no-go  7 : documentary_only  -              OK  Inertie modifiée (V39.2)",
+        "no-go  8 : numeric_check     bound_in_repo  OK  Couplage baryon–matière noire (V39.4)",
+        "no-go  9 : documentary_only  -              OK  Horndeski c_T = c et Palatini (V40.0)",
+        "no-go 10 : numeric_check     recomputed     OK  f(T), f(Q), bimétrique (V40.1)",
+        "résumé : {'recomputed': 1, 'bound_in_repo': 3, 'documentary_only': 6, 'numeric_check_total': 4} ; tous OK : True ; sha256 d59fe8bad2442979…"
+      ]
+    },
+    {
       "name": "vcg_suite_v40_2",
       "cmd": "vcg_suite_v40_2.py",
       "returncode": 0,
-      "seconds": 1.5,
+      "seconds": 1.7,
       "stdout_sha256": "d4cdfcd8dae929ec17d90c0d8e8bb5561982a8cca220ddd06e0da6158dc66730",
       "tail": [
         "  S_io def A       gas_gt_0.70   N= 22 <S_io>=-0.048 std=0.187 pente=+0.031 ± 0.091",
@@ -55,7 +72,7 @@
       "name": "audit SPARC Σ₀/S_io (V40.2)",
       "cmd": "scripts/08_sparc_sigma0_sio_v40_2.py",
       "returncode": 0,
-      "seconds": 2.4,
+      "seconds": 2.7,
       "stdout_sha256": "d1bb8442f4b2934eed2aaf2df8d69eb87e069ec96f94885e85c0184702a68498",
       "tail": [
         "| Échantillon | N | pente dΔ_RAR/dlog₁₀R_d (profond) | err boot |",
@@ -70,7 +87,7 @@
       "name": "audit M/L (V40.3)",
       "cmd": "scripts/09_sparc_ml_gradient_v40_3.py",
       "returncode": 0,
-      "seconds": 49.8,
+      "seconds": 59.5,
       "stdout_sha256": "b403bb2598d5608f797f3a8a2ecdafa8cafac47ccb95412a8b05f45436c8b350",
       "tail": [
         "- S_io : std(A, M1) = 0.135 dont σ_meas = 0.062 et σ_int = 0.120 ; avec M3 et la sélection C : std = 0.140, σ_int = 0.125. Une dispersion intrinsèque encore bien supérieure à 0,047 dex signifie que ni μ₂D ni ΛCDM ne sont départagés par la dispersion.",
@@ -113,13 +130,13 @@
       "name": "run_all",
       "cmd": "run_all.py",
       "returncode": 0,
-      "seconds": 168.3,
-      "stdout_sha256": "b0bf4c6122b707691f4b7a75533539699d5437e7c2a73fd3926e90b3259ef5e0",
+      "seconds": 178.8,
+      "stdout_sha256": "874abd17cc352357e21ebc702e47651cb488f3cc35a6dcdcbec808a582a24920",
       "tail": [
         "test_12_upsilon_bias_is_small_against_lcdm_signal (__main__.TestVCGV402.test_12_upsilon_bias_is_small_against_lcdm_signal) ... ok",
         "",
         "----------------------------------------------------------------------",
-        "Ran 12 tests in 1.025s",
+        "Ran 12 tests in 1.045s",
         "",
         "OK"
       ]
@@ -128,15 +145,15 @@
       "name": "pytest",
       "cmd": "-m pytest -v --tb=short -p no:cacheprovider",
       "returncode": 0,
-      "seconds": 46.1,
-      "stdout_sha256": "a82a6a530249ac89d1eccf3ad094a47d6f7f076a293a39842147641e1768ab04",
+      "seconds": 52.7,
+      "stdout_sha256": "03d2039832af02ef7e66f91f24d6403fef0cadd086adcc4ea1aa9a4567e23282",
       "tail": [
-        "tests/test_vcg_v41.py::test_frozen_parameters_and_control_sample PASSED  [ 92%]",
-        "tests/test_vcg_v41.py::test_run_is_reproducible PASSED                   [ 94%]",
+        "tests/test_vcg_v41.py::test_frozen_parameters_and_control_sample PASSED  [ 93%]",
+        "tests/test_vcg_v41.py::test_run_is_reproducible PASSED                   [ 95%]",
         "tests/test_vcg_v41.py::test_external_checksums PASSED                    [ 97%]",
         "tests/test_vcg_v41.py::test_committed_results_match_script PASSED        [100%]",
         "",
-        "============================= 38 passed in 45.74s =============================="
+        "============================= 43 passed in 52.07s =============================="
       ]
     }
   ],

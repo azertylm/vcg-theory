@@ -1,0 +1,219 @@
+{
+  "script": "scripts/verify_nogo_bounds.py",
+  "n_nogo": 10,
+  "counts": {
+    "recomputed": 1,
+    "bound_in_repo": 3,
+    "documentary_only": 6,
+    "numeric_check_total": 4
+  },
+  "all_passed": true,
+  "source_sha256": {
+    "HISTORY_V1_V40_2.md": "9c795f1a3a08b7ee89f8ff84da330dee7a1165125bb137659f65b19f0471fab6",
+    "CORPUS_INTEGRAL_V1_V40_2.md": "82394f674fa46110745a93cdf0c8e0ff06f85adeb56a63213fe099c2e0e5cefa",
+    "constants.yaml": "39aa2c16a32a219de5430275b5b2db5b03b231ef6760cd8959b0270270bcd249",
+    "scripts/09_verification_v40_2.py": "4b1a887af2fc0cf15c63ee1aa0ad9d63923679f7b7a756f6668061fda1c33a64"
+  },
+  "items": [
+    {
+      "n": 1,
+      "classe": "VCG expulsion (V38.4)",
+      "obstruction_rapportee": "R_pol = 0,21, énergie 5 fois trop faible",
+      "status": "documentary_only",
+      "kind": null,
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "tokens_checked": [
+        "R_pol = 0,21"
+      ],
+      "note": "non recalculé ; présence de la fiche seulement"
+    },
+    {
+      "n": 2,
+      "classe": "VCG-SF une métrique (V38.5)",
+      "obstruction_rapportee": "Double comptage de +0,43 à +0,55 dex",
+      "status": "documentary_only",
+      "kind": null,
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "tokens_checked": [
+        "+0,43",
+        "+0,55"
+      ],
+      "note": "non recalculé ; présence de la fiche seulement"
+    },
+    {
+      "n": 3,
+      "classe": "VCG-SF disforme (V38.7)",
+      "obstruction_rapportee": "GW170817 ⇒ |α₂| = 3,35e-6, soit 1 675 fois la borne",
+      "status": "numeric_check",
+      "kind": "bound_in_repo",
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "reported": {
+        "alpha2_abs": 3.35e-06,
+        "factor_over_bound": 1675.0
+      },
+      "derived_not_independent": {
+        "implied_bound_alpha2": 2e-09
+      },
+      "note": "borne implicite dérivée de deux nombres rapportés ; GW170817 non recalculé"
+    },
+    {
+      "n": 4,
+      "classe": "VCG-Uni / AeST-K(Q) (V38.8)",
+      "obstruction_rapportee": "Ly-α : c_s² ≤ 3e-10 ⇒ densité statique ≥ 60 000 fois celle de la Voie lactée",
+      "status": "documentary_only",
+      "kind": null,
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "tokens_checked": [
+        "3e-10",
+        "60 000"
+      ],
+      "note": "non recalculé ; présence de la fiche seulement"
+    },
+    {
+      "n": 5,
+      "classe": "Dipolaire BLT/BH (V39.0)",
+      "obstruction_rapportee": "Fantôme, instabilité UV −k²ξ²",
+      "status": "documentary_only",
+      "kind": null,
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "tokens_checked": [
+        "Fantôme"
+      ],
+      "note": "non recalculé ; présence de la fiche seulement"
+    },
+    {
+      "n": 6,
+      "classe": "Verlinde / non-local DEW (V39.1)",
+      "obstruction_rapportee": "Saturne 8,4e6 fois la borne ; z_eq = 545 < z_CMB",
+      "status": "numeric_check",
+      "kind": "bound_in_repo",
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "reported": {
+        "factor_over_bound": 8400000.0
+      },
+      "bound_in_constants": {
+        "saturn_dark_density_max_g_cm3": 1.1e-20,
+        "file": "constants.yaml"
+      },
+      "derived_not_independent": {
+        "implied_density_g_cm3": 9.239999999999999e-14
+      },
+      "note": "le modèle Verlinde/DEW n'est pas recalculé ; z_eq = 545 non recalculé"
+    },
+    {
+      "n": 7,
+      "classe": "Inertie modifiée (V39.2)",
+      "obstruction_rapportee": "Déficit de lentillage 3,8 fois à 30 kpc, 30,3 fois à 300 kpc",
+      "status": "documentary_only",
+      "kind": null,
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "tokens_checked": [
+        "3,8",
+        "30,3"
+      ],
+      "note": "non recalculé ; présence de la fiche seulement"
+    },
+    {
+      "n": 8,
+      "classe": "Couplage baryon–matière noire (V39.4)",
+      "obstruction_rapportee": "σ/m ≥ 0,126 cm²/g, 126 fois les limites CMB/Ly-α",
+      "status": "numeric_check",
+      "kind": "bound_in_repo",
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "reported": {
+        "sigma_over_m_cm2_g": 0.126,
+        "factor_over_limits": 126.0
+      },
+      "derived_not_independent": {
+        "implied_limit_cm2_g": 0.001
+      },
+      "note": "limite implicite dérivée ; limites CMB/Ly-α non recalculées"
+    },
+    {
+      "n": 9,
+      "classe": "Horndeski c_T = c et Palatini (V40.0)",
+      "obstruction_rapportee": "Invariance conforme de Maxwell 4D ; vide Palatini = RG",
+      "status": "documentary_only",
+      "kind": null,
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "HISTORY_V1_V40_2.md",
+        "CORPUS_INTEGRAL_V1_V40_2.md"
+      ],
+      "passed": true,
+      "tokens_checked": [
+        "Maxwell",
+        "Palatini"
+      ],
+      "note": "non recalculé ; présence de la fiche seulement"
+    },
+    {
+      "n": 10,
+      "classe": "f(T), f(Q), bimétrique (V40.1)",
+      "obstruction_rapportee": "|Q_FLRW(0)| / |Q_gal(a₀)| = 217 fois (**recalculé : 217,0**)",
+      "status": "numeric_check",
+      "kind": "recomputed",
+      "in_history": true,
+      "in_corpus": true,
+      "sources": [
+        "constants.yaml",
+        "scripts/09_verification_v40_2.py"
+      ],
+      "passed": true,
+      "recomputed": 217.0,
+      "target_constants_yaml": 217.0,
+      "tolerance": 1.0,
+      "note": "|Q_FLRW(0)|/|Q_gal(a0)| avec a0 de constants.yaml"
+    }
+  ],
+  "payload_sha256": "d59fe8bad2442979f41652143ccaa4bf7c4a2ec8476b4dc2faf5e2bfb87b05c5"
+}
