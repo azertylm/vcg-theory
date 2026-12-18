@@ -56,13 +56,24 @@ def norm(name):
     return s
 
 
-ALIASES = {"WLM": {"DDO221", "UGCA444"}, "DDO221": {"WLM"}, "UGCA444": {"WLM"},
-           "CVNIDWA": {"UGCA292"}, "UGCA292": {"CVNIDWA"}, "IC10": {"UGC192"}, "UGC192": {"IC10"},
-           "NGC6822": {"DDO209"}, "DDO209": {"NGC6822"}, "DDO210": {"AQUARIUS"}, "HARO29": {"MRK209", "UGCA281"},
-           "MRK209": {"HARO29"}, "UGCA281": {"HARO29"}, "HARO36": {"UGC7950"}, "UGC7950": {"HARO36"},
-           "DDO87": {"UGC5918"}, "UGC5918": {"DDO87"}, "DDO154": {"UGC8024", "NGC4789A"}, "NGC4789A": {"DDO154"},
-           "UGC8024": {"DDO154"}, "DDO168": {"UGC8320"}, "UGC8320": {"DDO168"}, "DDO126": {"UGC7559"},
-           "UGC7559": {"DDO126"}, "DDO133": {"UGC7698"}, "UGC7698": {"DDO133"}, "NGC2366": {"DDO42"}, "DDO42": {"NGC2366"}}
+ALIAS_GROUPS = [  # désignations croisées usuelles (NED) des galaxies de LITTLE THINGS / THINGS
+    {"WLM", "DDO221", "UGCA444"}, {"CVNIDWA", "UGCA292"}, {"IC10", "UGC192"}, {"NGC6822", "DDO209"},
+    {"DDO210", "AQUARIUS"}, {"HARO29", "MRK209", "UGCA281"}, {"HARO36", "UGC7950"}, {"DDO87", "UGC5918"},
+    {"DDO154", "UGC8024", "NGC4789A"}, {"DDO168", "UGC8320"}, {"DDO126", "UGC7559"}, {"DDO133", "UGC7698"},
+    {"NGC2366", "DDO42", "UGC3851"}, {"DDO50", "UGC4305", "HOII", "HOLMBERGII"}, {"HOI", "UGC5139", "DDO63", "HOLMBERGI"},
+    {"DDO43", "UGC3860"}, {"DDO46", "UGC3966"}, {"DDO47", "UGC3974"}, {"DDO52", "UGC4426"}, {"DDO53", "UGC4459"},
+    {"DDO70", "UGC5373", "SEXTANSB"}, {"DDO75", "UGCA205", "SEXTANSA"}, {"DDO101", "UGC6900"}, {"DDO216", "UGC12613"},
+    {"IC1613", "DDO8", "UGC668"}, {"NGC1569", "UGC3056"}, {"NGC3738", "UGC6565"}, {"NGC925", "UGC1913"},
+    {"NGC3031", "UGC5318", "M81"}, {"NGC3627", "UGC6346"}, {"NGC4736", "UGC7996"}, {"NGC4826", "UGC8062"},
+    {"NGC3077", "UGC5398"}, {"NGC4449", "UGC7592"}, {"NGC4214", "UGC7278"}, {"NGC628", "UGC1149"},
+    {"NGC3184", "UGC5557"}, {"NGC3351", "UGC5850"}, {"NGC5194", "UGC8493"}, {"NGC5457", "UGC8981"},
+    {"NGC2403", "UGC3918"}, {"NGC2841", "UGC4966"}, {"NGC2903", "UGC5079"}, {"NGC2976", "UGC5221"},
+    {"NGC3198", "UGC5572"}, {"NGC3521", "UGC6150"}, {"NGC5055", "UGC8334"}, {"NGC6946", "UGC11597"},
+    {"NGC7331", "UGC12113"}, {"IC2574", "UGC5666", "DDO81"}, {"UGC8508"}, {"F564V3"}]
+ALIASES = {}
+for _g in ALIAS_GROUPS:
+    for _n in _g:
+        ALIASES[_n] = set(_g) - {_n}
 
 
 def keys(name):
@@ -128,7 +139,9 @@ def sha256(path):
 
 
 def extract_all(path, dest):
-    """Décompresse récursivement ZIP/TAR dans dest (fichiers non exécutés)."""
+    """Décompresse récursivement ZIP/TAR dans dest (fichiers non exécutés ; .docx/.xlsx laissés entiers)."""
+    if path.lower().endswith((".docx", ".xlsx")):
+        return
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as z:
             z.extractall(dest)
@@ -196,6 +209,63 @@ def galaxy_names_in(path, survey):
     return names
 
 
+SURVEY_NAMES = {"SPARC": "SPARC", "LITTLE_THINGS": "LITTLE THINGS", "LITTLE THINGS": "LITTLE THINGS",
+                "THINGS": "THINGS", "WALLABY": "WALLABY"}
+JSON_FLAGS = {"Vobs": ("Vobs", "Vrot"), "errV": ("errV", "e_Vrot"), "Vgas": ("Vgas",), "Vdisk": ("Vdisk",),
+              "Vbul": ("Vbul",), "SBdisk": ("SBdisk",), "Rdisk": ("Rdisk", "rdisk_kpc", "Rd_kpc"),
+              "D": ("distance_mpc",), "i": ("inc_deg",), "Q": ("Q", "sparc_Q", "quality_flag")}
+
+
+def json_galaxies(root):
+    """Galaxies du corpus (fichiers par galaxie, ou tableau 'galaxies' du JSON maître), dédoublonnées par (relevé, nom)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(root, "**", "*.json"), recursive=True)):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        items = [d["galaxy"]] if isinstance(d, dict) and isinstance(d.get("galaxy"), dict) else \
+            (d.get("galaxies") if isinstance(d, dict) and isinstance(d.get("galaxies"), list) else [])
+        for g in items:
+            if not isinstance(g, dict) or "galaxy" not in g:
+                continue
+            s = SURVEY_NAMES.get(str(g.get("survey", "")).upper().replace("-", "_"), str(g.get("survey")))
+            key = (s, str(g["galaxy"]))
+            if key not in out or len(g.get("data") or []) > len(out[key].get("data") or []):
+                out[key] = g
+    return out
+
+
+def survey_summary(gals):
+    """Par relevé : colonnes par point, champs galaxie, drapeaux, et comptages neutres (sans aucun modèle)."""
+    per = {}
+    for (s, name), g in gals.items():
+        d = per.setdefault(s, dict(files=0, point_columns=set(), galaxy_fields=set(), galaxies=[], with_data=[], neutral={}))
+        d["files"] += 1
+        d["galaxies"].append(name)
+        rows = g.get("data") or []
+        for r in rows[:1]:
+            d["point_columns"] |= set(r)
+        d["galaxy_fields"] |= {k for k, v in g.items() if v is not None and k not in ("data", "columns")}
+        if rows:
+            d["with_data"].append(name)
+            vk = "Vobs" if "Vobs" in rows[0] else "Vrot"
+            ek = "errV" if "errV" in rows[0] else ("e_Vrot" if "e_Vrot" in rows[0] else None)
+            good = [r for r in rows if (r.get("Rad") or 0) > 0 and (r.get(vk) or 0) > 0
+                    and (ek is None or (r.get(ek) is not None and r[ek] < 0.15 * r[vk]))]
+            inc = g.get("inc_deg")
+            d["neutral"][name] = dict(n_points=len(rows), n_good=len(good) if ek else None,
+                                      inc=inc, inc_ok=(inc is not None and 30 <= inc <= 85))
+    for s, d in per.items():
+        allk = d["point_columns"] | d["galaxy_fields"]
+        d["flags"] = {k: any(a in allk for a in al) for k, al in JSON_FLAGS.items()}
+        d["columns"] = sorted(d["point_columns"])
+        d["galaxy_fields"] = sorted(d["galaxy_fields"])
+        d["point_columns"] = sorted(d["point_columns"])
+        d["galaxies"] = sorted(d["galaxies"])
+    return per
+
+
 def inspect_tree(root):
     files, per_survey = [], {}
     for p in sorted(glob.glob(os.path.join(root, "**", "*"), recursive=True)):
@@ -209,6 +279,9 @@ def inspect_tree(root):
         d["files"] += 1
         d["columns"] |= set(cols)
         d["galaxies"] |= galaxy_names_in(p, s)
+    gals = json_galaxies(root)
+    if gals:  # corpus JSON (Flynn v7) : on lit les vrais champs, pas les noms de fichiers
+        return files, survey_summary(gals)
     for s, d in per_survey.items():
         d["flags"] = flags(sorted(d["columns"]))
         d["columns"] = sorted(d["columns"])
@@ -226,7 +299,16 @@ def overlap(per_survey, sparc_names):
         if s in ("SPARC", "autre"):
             continue
         dup = {g: sk[next(k for k in keys(g) if k in sk)] for g in d["galaxies"] if any(k in sk for k in keys(g))}
-        out[s] = dict(total=len(d["galaxies"]), in_sparc=sorted(dup.items()), independent=sorted(set(d["galaxies"]) - set(dup)),
+        indep = sorted(set(d["galaxies"]) - set(dup))
+        neu = d.get("neutral", {})
+        withdata = [g for g in indep if g in neu]
+        def ok(g, nmin):
+            x = neu[g]
+            return x["inc_ok"] and (x["n_good"] if x["n_good"] is not None else x["n_points"]) >= nmin
+        out[s] = dict(total=len(d["galaxies"]), in_sparc=sorted(dup.items()), independent=indep,
+                      independent_with_rc=withdata, independent_no_rc=sorted(set(indep) - set(withdata)),
+                      independent_neutral_npts6=[g for g in withdata if ok(g, 6)],
+                      independent_neutral_npts10=[g for g in withdata if ok(g, 10)],
                       baryonic_columns_present=all(d["flags"][k] for k in ("Vgas", "Vdisk")))
     return out
 
@@ -245,29 +327,48 @@ def write_outputs(status, record, files, per_survey, ov, sparc, note=""):
               open(os.path.join(BASE, "results", "zenodo_v41_inspection.json"), "w", encoding="utf-8"), indent=1, sort_keys=True)
     with open(os.path.join(BASE, "results", "EXCLUSIONS_LOG_V41_DRAFT.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["galaxy", "survey", "reason", "sparc_name"])
+        w.writerow(["galaxy", "survey", "reason", "detail"])
         for s, o in ov.items():
             for g, sp in o["in_sparc"]:
-                w.writerow([g, s, "present_in_SPARC", sp])
+                w.writerow([g, s, "present_in_SPARC", f"SPARC name {sp}"])
+            for g in o.get("independent_no_rc", []):
+                w.writerow([g, s, "no_rotation_curve_in_corpus", "metadata only"])
+            if not o["baryonic_columns_present"]:
+                for g in o.get("independent_with_rc", []):
+                    w.writerow([g, s, "pending_baryonic_decomposition", "no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"])
     L = ["# Inspection du corpus Zenodo V41 (étape 2 du protocole)", "",
          "*Calculs assistés par IA, non relus par des pairs. Aucun résidu ni score μ₂D / McGaugh n'est calculé à cette étape.*", "",
          "Protocole gelé : [`docs/PROTOCOL_INDEPENDENT_V41.md`](../docs/PROTOCOL_INDEPENDENT_V41.md).", "",
          "## 1. Accès au corpus", "", f"- Enregistrement : `10.5281/zenodo.21768240` (API `{API}`)", f"- Statut : **{status}**"] + ([f"- {note}"] if note else []) + [""]
     if record:
-        L += ["| Fichier | Taille (octets) | Somme de contrôle |", "|---|--:|---|"]
+        md = record.get("metadata", {})
+        L += [f"- Titre : {md.get('title')} · version : {md.get('version')} · publié le {md.get('publication_date')}", "",
+              "| Fichier | Taille (octets) | Somme de contrôle |", "|---|--:|---|"]
         L += [f"| `{f.get('key')}` | {f.get('size')} | `{f.get('checksum')}` |" for f in record.get("files", [])]
-        L.append("")
+        L += ["", "Les scripts Python du corpus sont inventoriés mais jamais exécutés.", ""]
     if per_survey:
-        L += ["## 2. Colonnes disponibles par relevé", "", "| Relevé | Fichiers | " + " | ".join(WANTED) + " |", "|---|--:|" + "---|" * len(WANTED)]
-        for s, d in per_survey.items():
-            L.append(f"| {s} | {d['files']} | " + " | ".join("oui" if d["flags"][k] else "non" for k in WANTED) + " |")
-        L += ["", "Noms exacts des colonnes : `results/zenodo_v41_inspection.json`.", "",
-              "## 3. Recouvrement avec `data/sparc/`", "", "| Relevé | Galaxies | Déjà dans SPARC | Hors SPARC | Vgas et Vdisk dans Zenodo |", "|---|--:|--:|--:|---|"]
+        L += ["## 2. Colonnes disponibles par relevé", "", "| Relevé | Galaxies | Colonnes par point | " + " | ".join(WANTED) + " |",
+              "|---|--:|---|" + "---|" * len(WANTED)]
+        for s, d in sorted(per_survey.items()):
+            L.append(f"| {s} | {d['files']} | `{', '.join(d['columns'])}` | " + " | ".join("oui" if d["flags"][k] else "**non**" for k in WANTED) + " |")
+        L += ["", "« oui » pour D et i : champs `distance_mpc` et `inc_deg` au niveau de la galaxie. Le champ `quality_tier` du corpus n'est pas le drapeau Q de SPARC.",
+              "Champs complets : `results/zenodo_v41_inspection.json`.", "",
+              "## 3. Recouvrement avec `data/sparc/` et éligibilité neutre", "",
+              "Éligibilité neutre = critères du protocole qui ne dépendent d'aucun modèle (points r > 0, V > 0, errV/V < 0,15 ; 30° ≤ i ≤ 85°), avant la condition sur les baryons.", "",
+              "| Relevé | Galaxies | Déjà dans SPARC | Hors SPARC | dont avec courbe | éligibles N ≥ 6 | éligibles N ≥ 10 | Vgas + Vdisk dans Zenodo |", "|---|--:|--:|--:|--:|--:|--:|---|"]
         for s, o in ov.items():
-            L.append(f"| {s} | {o['total']} | {len(o['in_sparc'])} | {len(o['independent'])} | {'oui' if o['baryonic_columns_present'] else 'non : complément VizieR requis (Oh+2015 / de Blok+2008)'} |")
+            L.append(f"| {s} | {o['total']} | {len(o['in_sparc'])} | {len(o['independent'])} | {len(o.get('independent_with_rc', []))} | "
+                     f"{len(o.get('independent_neutral_npts6', []))} | {len(o.get('independent_neutral_npts10', []))} | "
+                     f"{'oui' if o['baryonic_columns_present'] else '**non** : complément requis'} |")
         for s, o in ov.items():
-            L += ["", f"**{s}** — dans SPARC : " + (", ".join(f"{g} (= {sp})" for g, sp in o["in_sparc"]) or "aucune"),
-                  f"hors SPARC : " + (", ".join(o["independent"]) or "aucune")]
+            L += ["", f"**{s}**", "", "- Dans SPARC : " + (", ".join(f"{g} (= {sp})" for g, sp in o["in_sparc"]) or "aucune"),
+                  "- Hors SPARC, éligibles (N ≥ 6) : " + (", ".join(o.get("independent_neutral_npts6", [])) or "aucune"),
+                  "- Hors SPARC, sans courbe de rotation : " + (", ".join(o.get("independent_no_rc", [])) or "aucune")]
+        L += ["", "## Conséquence pour le protocole", "",
+              "Le protocole exclut toute galaxie sans décomposition baryonique publiée et vérifiable. Le corpus Zenodo ne fournit "
+              "Vgas/Vdisk/Vbul que pour SPARC : les galaxies LITTLE THINGS et THINGS hors SPARC ne sont utilisables que si leurs "
+              "modèles de masse publiés (Oh et al. 2015 pour LITTLE THINGS ; de Blok et al. 2008 pour THINGS) sont récupérés et "
+              "versionnés. Sans ce complément, elles sont toutes exclues et la validation indépendante V41 n'a pas d'échantillon.", ""]
     else:
         L += ["## 2. Colonnes et recouvrement", "", "Non inspectés : le corpus n'a pas pu être obtenu. Relancer en local :", "",
               "```bash", "python scripts/10_inspect_zenodo_v41.py                      # avec accès réseau à zenodo.org",
@@ -305,7 +406,7 @@ def main(local_dir=None, network=True, note=""):
                     dest = os.path.join(tmp, "dl", f["key"])
                     download(f["links"]["self"], dest)
                     extract_all(dest, os.path.join(tmp, "x", os.path.splitext(f["key"])[0]))
-                    if not zipfile.is_zipfile(dest) and not tarfile.is_tarfile(dest):
+                    if f["key"].lower().endswith((".docx", ".xlsx")) or (not zipfile.is_zipfile(dest) and not tarfile.is_tarfile(dest)):
                         os.makedirs(os.path.join(tmp, "x"), exist_ok=True)
                         shutil.copy(dest, os.path.join(tmp, "x", f["key"]))
                 status = "téléchargé depuis l'API Zenodo"
@@ -322,7 +423,9 @@ def main(local_dir=None, network=True, note=""):
     ov = overlap(per_survey, sparc[0]) if per_survey else {}
     write_outputs(status, record, files, per_survey, ov, sparc, note)
     return dict(status=status, sparc_counts=sparc[2], overlap={s: dict(total=o["total"], in_sparc=len(o["in_sparc"]),
-                independent=len(o["independent"]), baryons=o["baryonic_columns_present"]) for s, o in ov.items()})
+                independent=len(o["independent"]), with_rc=len(o.get("independent_with_rc", [])),
+                neutral_npts6=len(o.get("independent_neutral_npts6", [])), neutral_npts10=len(o.get("independent_neutral_npts10", [])),
+                baryons=o["baryonic_columns_present"]) for s, o in ov.items()})
 
 
 if __name__ == "__main__":

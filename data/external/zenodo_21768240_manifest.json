@@ -1,7 +1,2775 @@
 {
  "record": "21768240",
  "doi": "10.5281/zenodo.21768240",
- "network_status": "bloqu\u00e9 : URLError (Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host))",
- "record_files": [],
- "extracted_files": []
+ "network_status": "t\u00e9l\u00e9charg\u00e9 depuis l'API Zenodo",
+ "record_files": [
+  {
+   "key": "READMEv7.md",
+   "size": 18512,
+   "checksum": "md5:69ccc05399a80dcbd301d69b3a8d3cb1",
+   "url": "https://zenodo.org/api/records/21768240/files/READMEv7.md/content"
+  },
+  {
+   "key": "update_v7_csv_v1.3.py",
+   "size": 12861,
+   "checksum": "md5:deca8cc378a262d2cb57f089d389a7f6",
+   "url": "https://zenodo.org/api/records/21768240/files/update_v7_csv_v1.3.py/content"
+  },
+  {
+   "key": "rotation_curve_corpus_v7.1_flat.csv",
+   "size": 98880,
+   "checksum": "md5:cdbcb82d3f911c16ba2e465882608e2c",
+   "url": "https://zenodo.org/api/records/21768240/files/rotation_curve_corpus_v7.1_flat.csv/content"
+  },
+  {
+   "key": "rotation_curve_corpus_v7.jsonl",
+   "size": 1430088,
+   "checksum": "md5:0fef79e0d6ab04c9d79861738b58c8bb",
+   "url": "https://zenodo.org/api/records/21768240/files/rotation_curve_corpus_v7.jsonl/content"
+  },
+  {
+   "key": "corpus_description_sheet_v7.docx",
+   "size": 19398,
+   "checksum": "md5:3c4960781460126dfc32268e4ec9bcd2",
+   "url": "https://zenodo.org/api/records/21768240/files/corpus_description_sheet_v7.docx/content"
+  },
+  {
+   "key": "make_v7_jsonl_v1.2.py",
+   "size": 19060,
+   "checksum": "md5:169c1fea52bbaed56cc938ab4ff012a6",
+   "url": "https://zenodo.org/api/records/21768240/files/make_v7_jsonl_v1.2.py/content"
+  },
+  {
+   "key": "make_figures_v7.py",
+   "size": 9645,
+   "checksum": "md5:6018593786cd79900a79bcb81ecd1e8a",
+   "url": "https://zenodo.org/api/records/21768240/files/make_figures_v7.py/content"
+  },
+  {
+   "key": "rotation_curve_corpus_v7.json",
+   "size": 2114887,
+   "checksum": "md5:844f70c91e1e0518f3029ce23bf0979f",
+   "url": "https://zenodo.org/api/records/21768240/files/rotation_curve_corpus_v7.json/content"
+  },
+  {
+   "key": "rotation_curve_corpus_v7_by_galaxy.zip",
+   "size": 614962,
+   "checksum": "md5:813b8032a9bd7d7904ee9ff2d750fcae",
+   "url": "https://zenodo.org/api/records/21768240/files/rotation_curve_corpus_v7_by_galaxy.zip/content"
+  },
+  {
+   "key": "rotation_curve_corpus_v7_flat.xlsx",
+   "size": 85645,
+   "checksum": "md5:b928e136967a66e704b96e3c2c82da80",
+   "url": "https://zenodo.org/api/records/21768240/files/rotation_curve_corpus_v7_flat.xlsx/content"
+  },
+  {
+   "key": "wallaby_ingest.py",
+   "size": 11350,
+   "checksum": "md5:84238aea9fa84c18d4f5893b6e887ce8",
+   "url": "https://zenodo.org/api/records/21768240/files/wallaby_ingest.py/content"
+  },
+  {
+   "key": "clean_v7_json_v1.1.py",
+   "size": 12313,
+   "checksum": "md5:ee2fa717561ded78cf852f2de9f0a461",
+   "url": "https://zenodo.org/api/records/21768240/files/clean_v7_json_v1.1.py/content"
+  }
+ ],
+ "extracted_files": [
+  {
+   "path": "READMEv7.md",
+   "survey": "autre",
+   "size": 18512,
+   "sha256": "5f98f88dc82e58f067e995640ac8dcfcc2eef1e30741385e24b432780408cd8e"
+  },
+  {
+   "path": "clean_v7_json_v1.1.py",
+   "survey": "autre",
+   "size": 12313,
+   "sha256": "d9e53286aaf089266f080931885c23625529bb9d44ac3d20f0a4785ff6ba651a"
+  },
+  {
+   "path": "corpus_description_sheet_v7.docx",
+   "survey": "autre",
+   "size": 19398,
+   "sha256": "a8f8fb2a494ffead6a6708a940b6991b8c8bb87feaa687fd3a7ec5aea7aa0c61"
+  },
+  {
+   "path": "make_figures_v7.py",
+   "survey": "autre",
+   "size": 9645,
+   "sha256": "2540ebe20eab0fa1da697d9eb7c1baf8f9be6718cc88a454cf71925014181fbd"
+  },
+  {
+   "path": "make_v7_jsonl_v1.2.py",
+   "survey": "autre",
+   "size": 19060,
+   "sha256": "cfa997c2b122af0476fcd5c90c731fd4031a604841b4c5369c5e1b11c4110eeb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7.1_flat.csv",
+   "survey": "autre",
+   "size": 98880,
+   "sha256": "3e7c86869867bd02ed9630c1cb0590b690cd37c09cc1dd2cf12feb1932f89bd1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7.json",
+   "survey": "autre",
+   "size": 2114887,
+   "sha256": "a9d668ea9649be5473f161157ab20436177ba98abfa2c9fdb9ad1069bee81327"
+  },
+  {
+   "path": "rotation_curve_corpus_v7.jsonl",
+   "survey": "autre",
+   "size": 1430088,
+   "sha256": "bc9d20b8fa680799a244ff511cd1dcdb27d0492a27613d3cebaf6a31cbc5591d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/CVnIdwA.json",
+   "survey": "LITTLE THINGS",
+   "size": 4504,
+   "sha256": "19bb6fbf6f742e2bb3c016990a6f1ff654d576e43b6f8afba0fcc7fc66c8d7f9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_101.json",
+   "survey": "LITTLE THINGS",
+   "size": 3453,
+   "sha256": "a28b42e67fe4e1f1dc93083001ef6e40d173d065f1667354f8880618f7ad7504"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_126.json",
+   "survey": "LITTLE THINGS",
+   "size": 7128,
+   "sha256": "7d9ed89191a1d06972ff0a50fa5b85ab669289761f32ec07cc8078a71e477041"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_133.json",
+   "survey": "LITTLE THINGS",
+   "size": 5205,
+   "sha256": "eab57e8ef069ee820e6fd87386158a3ca54e0bec5b9b5a8ade1f85e3f4f82402"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_154.json",
+   "survey": "LITTLE THINGS",
+   "size": 11171,
+   "sha256": "af7928dcdcd25b1d982ccb25f9b8e6c3068dd2ec1c451238bf61ef190d57a774"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_168.json",
+   "survey": "LITTLE THINGS",
+   "size": 7043,
+   "sha256": "474f2a349328a3d143ea4412f2480ead79604943ca1564a9e81be26d65e758bb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_210.json",
+   "survey": "LITTLE THINGS",
+   "size": 3256,
+   "sha256": "03902c6e9f0b5ac268d940fa399f502081a82e1fa57d51229e4a083e621f1f83"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_216.json",
+   "survey": "LITTLE THINGS",
+   "size": 4154,
+   "sha256": "44526352113593a72300f13887c5495d2b6f4e8eb0fe919ae2ca13544a83f86c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_43.json",
+   "survey": "LITTLE THINGS",
+   "size": 2646,
+   "sha256": "cf6f144454e70ff24f18a3183ba541179ee3d804fdc520fe414037f1db13f7ef"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_46.json",
+   "survey": "LITTLE THINGS",
+   "size": 5562,
+   "sha256": "6197c39b39497d448b4ea2983072901bef05965ef6034d98898f75aadbcc936d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_47.json",
+   "survey": "LITTLE THINGS",
+   "size": 7836,
+   "sha256": "d5f3ec4220fff0d3baf77e35d6e0b1e2a0e920f925fe280ef7e7b547c04d0fbb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_50.json",
+   "survey": "LITTLE THINGS",
+   "size": 16786,
+   "sha256": "e77225a152eed4fdfb246633d56fdd52db2870995c20ce9ce386834ff43e4ac8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_52.json",
+   "survey": "LITTLE THINGS",
+   "size": 4676,
+   "sha256": "0db45ed6537e88fd2c91e022e8f35ef50388a6601c6ba0e18b6c7cd2ba50871a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_53.json",
+   "survey": "LITTLE THINGS",
+   "size": 4239,
+   "sha256": "b954b740a0ef6ccd59cb253eac10b6d55e57d6426c59707feb7cd5179e516f3e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_70.json",
+   "survey": "LITTLE THINGS",
+   "size": 6074,
+   "sha256": "240f827a53516e8bbf6828a74817e4eae24bc9ecd83fef3954e659ea43f44b67"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/DDO_87.json",
+   "survey": "LITTLE THINGS",
+   "size": 7662,
+   "sha256": "3accb95e7c0fe67685a98350509d2e8a85dce10e1c66af42eafdd9e28503d83d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/F564-V3.json",
+   "survey": "LITTLE THINGS",
+   "size": 3802,
+   "sha256": "d5b6582cfb44863e213d61765d26dc7f9e91b9e361efaab14decaf5be1d525a5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/HARO_29.json",
+   "survey": "LITTLE THINGS",
+   "size": 7488,
+   "sha256": "949c866ebfebb97e5dbedbba972c9b9b996461ef99e7569c2a20bee1ec3d1693"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/HARO_36.json",
+   "survey": "LITTLE THINGS",
+   "size": 3632,
+   "sha256": "c295d50a4dd27a8f126a3962bdeaf16fb5bd65caa2e3fbb0f80cac3b09455024"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/IC_10.json",
+   "survey": "LITTLE THINGS",
+   "size": 6253,
+   "sha256": "83d5b546c88a180d7e6bde6b6397455d405ab2ef523821ee4b3068c307eb8a15"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/IC_1613.json",
+   "survey": "LITTLE THINGS",
+   "size": 20924,
+   "sha256": "37c31d4e2bf76af38f5ba979201615b3e5fb3976e0ddb4c0f1c502b1d934bdb0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/NGC_1569.json",
+   "survey": "LITTLE THINGS",
+   "size": 6008,
+   "sha256": "13c857624cf147187360a75fc0ec7b735398b5eb53b5006726458f2f94d54807"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/NGC_2366.json",
+   "survey": "LITTLE THINGS",
+   "size": 14159,
+   "sha256": "5b3c49e4b87a3915e922016695ca21bfb152157a4f3517177eaa92b80be8bc26"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/NGC_3738.json",
+   "survey": "LITTLE THINGS",
+   "size": 4000,
+   "sha256": "6c4258d55e70ff9fa4a7c0c94c15f6af1e7a86236361b9eee6d97ff56a02bb64"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/UGC_8508.json",
+   "survey": "LITTLE THINGS",
+   "size": 6244,
+   "sha256": "a3e6758742d3ea3f1780da4cb36c0b501d99055ee0b941f04f50ddc8cc286880"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/LITTLE_THINGS/WLM.json",
+   "survey": "LITTLE THINGS",
+   "size": 25169,
+   "sha256": "ade43e5d9458f72647dececb646320220ca3c856740e6573e90c76692ed1c3e9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/CamB.json",
+   "survey": "SPARC",
+   "size": 4278,
+   "sha256": "bd9651c1dff249ddf70487f317d5106feb387860c2c4c666a0e8703440e71961"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/D512-2.json",
+   "survey": "SPARC",
+   "size": 3271,
+   "sha256": "7d8cd3e721eac7518a7827df1853779e8a06df662955b2b3de76c3cf19f1c4e3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/D564-8.json",
+   "survey": "SPARC",
+   "size": 3671,
+   "sha256": "7d5f432aefd5829b95521833b2abfe78d000ac413f86c35ce75d658f0dd84887"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/D631-7.json",
+   "survey": "SPARC",
+   "size": 5726,
+   "sha256": "8ac23ca48ef8ace500cd21e04e106ef28670e1c4a13c1ae4159299a5c7724f61"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/DDO064.json",
+   "survey": "SPARC",
+   "size": 5318,
+   "sha256": "bf4e00925902f36cefff093722666b0ee60e349f97cfc9a71085cb3fb59491f7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/DDO154.json",
+   "survey": "SPARC",
+   "size": 4888,
+   "sha256": "b5028204ca1c4944fdddb426a549a8fdb72efdc42e1b05af6c52e43c80495ca6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/DDO161.json",
+   "survey": "SPARC",
+   "size": 8807,
+   "sha256": "aa8e8798c0c3f48dac894b24ec2bbf6ec6ed2ef487506d41a364b5ccab193ce9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/DDO168.json",
+   "survey": "SPARC",
+   "size": 4491,
+   "sha256": "8afdb436e030565b15bd9f50e2cb9e7f061f6405424412f2caed71413eeb1ea2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/DDO170.json",
+   "survey": "SPARC",
+   "size": 4084,
+   "sha256": "efb8abee1b1e8c20a154a3ceed7881fc0e52d52cd4729cb6c9eeb75bc5d3c2a9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/ESO079-G014.json",
+   "survey": "SPARC",
+   "size": 5566,
+   "sha256": "a00a5b1fcaee7675a09772b2ef8ec022a46d4e2bf6a9a4e0edc528a3c39eb48a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/ESO116-G012.json",
+   "survey": "SPARC",
+   "size": 5542,
+   "sha256": "2d66621ab8dca97099584dac793112338e8882a40fd7305c0d86631bc865fd5a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/ESO444-G084.json",
+   "survey": "SPARC",
+   "size": 3890,
+   "sha256": "17c338b6bb3ec01ee69b831086b6941f4e1ce754b01b170ca5ecfccf11d69a37"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/ESO563-G021.json",
+   "survey": "SPARC",
+   "size": 8686,
+   "sha256": "a850d85a7c8ec248e90ae8b52672789c91e648d9e1eb8d1638249fb75ea61b9c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F561-1.json",
+   "survey": "SPARC",
+   "size": 3681,
+   "sha256": "3972b724bb377b16061bae914766bd56b1ab2f198fe229546aa4c67eb55cac02"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F563-1.json",
+   "survey": "SPARC",
+   "size": 5943,
+   "sha256": "70dbcc6079c16a3cdb2c0669958d0202aaa6c2d0904d25bfa16e5bbcceb29dd4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F563-V1.json",
+   "survey": "SPARC",
+   "size": 3679,
+   "sha256": "fd8ec4845fffb2295d63ac4ddc9abf8218d53dafe08dea06c29fa83a412ad87c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F563-V2.json",
+   "survey": "SPARC",
+   "size": 4512,
+   "sha256": "d870b09b3a1729f095e16c74b7f1978a13494e29aae6e146004646736a77e8dc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F565-V2.json",
+   "survey": "SPARC",
+   "size": 3879,
+   "sha256": "24f52023d027a3df7c2a81a67ae88dbb985d2f5156042048e23b9ead23df4247"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F567-2.json",
+   "survey": "SPARC",
+   "size": 3476,
+   "sha256": "d123b2ba827602aa836356be40eafaf8ed5140ba32427e161af993edcfeddeab"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F568-1.json",
+   "survey": "SPARC",
+   "size": 4921,
+   "sha256": "00bdc2e5dae37f20e58a0f9f3e6927b94822f40559ba2ef9aa1364672909637f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F568-3.json",
+   "survey": "SPARC",
+   "size": 6138,
+   "sha256": "47d379fe77b353fad3ee5519783972e92342a9d4ff15afdaa2e270b2b39ea9b2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F568-V1.json",
+   "survey": "SPARC",
+   "size": 5539,
+   "sha256": "3bdda6a0bd906242640cce2610e0bfd22518dcdaaeaaa3ada7e355d8529de6f1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F571-8.json",
+   "survey": "SPARC",
+   "size": 5116,
+   "sha256": "948ae28711b683c623e72e1ba252b6cc3f020aa4027d273e8a1dfb4f80c549c9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F571-V1.json",
+   "survey": "SPARC",
+   "size": 3885,
+   "sha256": "22030fcd0798f69162f084a9f5a45d1db69b811edd888a66cfa20a7d6b1cd55d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F574-1.json",
+   "survey": "SPARC",
+   "size": 5317,
+   "sha256": "2e0a356e6af40bd831741b94313fe17cf1293c0b9fe76c6bcea822d65b1b271d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F574-2.json",
+   "survey": "SPARC",
+   "size": 3477,
+   "sha256": "a1ea806bce82c2a270069b7e16a89111d092914ced5ed4c8b26af64c09928833"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F579-V1.json",
+   "survey": "SPARC",
+   "size": 5337,
+   "sha256": "f8da369052e295fa2116cc5457e57764aa0db9409fe2e17748fc34e2ac16587a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F583-1.json",
+   "survey": "SPARC",
+   "size": 7565,
+   "sha256": "815f3310cc35e24f63f6a8a384ffc06ae19527045b904401a8d1744ef60b6d40"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/F583-4.json",
+   "survey": "SPARC",
+   "size": 4896,
+   "sha256": "c46aa9b0468d00fa88989b9a04a3528b3dd7926559a4ac847d0cbb328e6a23f6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/IC2574.json",
+   "survey": "SPARC",
+   "size": 9367,
+   "sha256": "50b0083422a1d3b3bcd81454c175333240a6ccd38b2404485218cf4456e8157c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/IC4202.json",
+   "survey": "SPARC",
+   "size": 9205,
+   "sha256": "383983e4fa7742642e2923d0732d83793c2c68dfd7719d209ebdda97b5076f20"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/KK98-251.json",
+   "survey": "SPARC",
+   "size": 5498,
+   "sha256": "8c3069beb0bbe210c56cf71cef6faaca9617ae0de4de6e19d26dd55f5878380e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0024.json",
+   "survey": "SPARC",
+   "size": 8429,
+   "sha256": "651a7c387ea4cbc862bc216d17d3ba90eb0f492846737cbedb2b943b68fde3cb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0055.json",
+   "survey": "SPARC",
+   "size": 6744,
+   "sha256": "e993b9aa466470786980f85f5b83a4d21bf8665ce345c0d5ab777233ac4bc0c4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0100.json",
+   "survey": "SPARC",
+   "size": 6748,
+   "sha256": "a4d0f9fa5a84313745b77fda23bc61991f9fc946578f090dd42ba28000e8448f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0247.json",
+   "survey": "SPARC",
+   "size": 7778,
+   "sha256": "e5a38ae2e69c74914289dfbf989405ea72b582cc0e01eb6bd7ed81712d3adc42"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0289.json",
+   "survey": "SPARC",
+   "size": 8250,
+   "sha256": "3758c081c1f23cca3e662429cf5eb8e9fb0f3fd4e209736d8c78fc8e06c953b2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0300.json",
+   "survey": "SPARC",
+   "size": 7550,
+   "sha256": "87d1584662d098b1b48d43fbf47cf548f9fac459fceab1817bb12f923b4497ef"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0801.json",
+   "survey": "SPARC",
+   "size": 5152,
+   "sha256": "e5c41f93fd7b60c55f115243a3b963573d63e76479b64768cbff1a3760b4581d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC0891.json",
+   "survey": "SPARC",
+   "size": 6258,
+   "sha256": "9b505258416c283faae6d714669e0b74f14b01562be906b0e45ddcddcad7bf98"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC1003.json",
+   "survey": "SPARC",
+   "size": 9829,
+   "sha256": "b799ad67121f23527307e2e888807e764fc68aa5880f54dd295b8ca0dd33eb4b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC1090.json",
+   "survey": "SPARC",
+   "size": 7444,
+   "sha256": "a14c84a6374d02e9db4aa9eb9a5cbe2bcc18152c00a9b31be3b5735c6875a576"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC1705.json",
+   "survey": "SPARC",
+   "size": 5317,
+   "sha256": "b9a8c3d0976b692b18dc514a1d9dcbe376edd8cb0f11a70a727d5b0209d3b98e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2366.json",
+   "survey": "SPARC",
+   "size": 7776,
+   "sha256": "e47ce7aad1d1c05352dc59b9c467bb880ffffbdd9eec476b774b94f4f8127d1e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2403.json",
+   "survey": "SPARC",
+   "size": 17512,
+   "sha256": "e917cca07c9694fc310357784855a959419f0b14a7d9496337b186d141a4a7d0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2683.json",
+   "survey": "SPARC",
+   "size": 4755,
+   "sha256": "8f7132d645ce56bbde99e785bf6951179d7e86a4d875ee6e8432f9202a77778e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2841.json",
+   "survey": "SPARC",
+   "size": 12985,
+   "sha256": "0c7bbb4a13c639647006e215fe3b5a8bc2db273819fc95876ff31c49eed4ba74"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2903.json",
+   "survey": "SPARC",
+   "size": 9493,
+   "sha256": "72560f46db2f77d90b36dcaf6017cad9182ef44fed2492097cff27beb227dd1f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2915.json",
+   "survey": "SPARC",
+   "size": 8587,
+   "sha256": "388a3a43b0a98d1be35f207cdfc3dbf204967355394ca464981cacf3a272a64e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2955.json",
+   "survey": "SPARC",
+   "size": 7557,
+   "sha256": "46451b1556d514ff190fbe1f9a568b807754670fb44e028b4728d32f532692ec"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2976.json",
+   "survey": "SPARC",
+   "size": 8001,
+   "sha256": "01c07d90b3d103239d867216e4a33d1347b5712428636d952d595afc4d4cba5b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC2998.json",
+   "survey": "SPARC",
+   "size": 5154,
+   "sha256": "266823fee717b6aaac0431ed49dced3c3fe2d00873a544e0fa0358f6716a4dcf"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3109.json",
+   "survey": "SPARC",
+   "size": 7538,
+   "sha256": "3c62fbe5b3657e1bc17212eacd2ce82b92667e6e798302abf9864edc5a0aa516"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3198.json",
+   "survey": "SPARC",
+   "size": 11338,
+   "sha256": "1d0c5037c176f786aad3e844c83afd132a6aab253afd208901701c35df7db4eb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3521.json",
+   "survey": "SPARC",
+   "size": 11020,
+   "sha256": "d58aa3c8e9bf1e69c3e09b193063faff8d5d9388c2e66ac09f0af0721e197fc6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3726.json",
+   "survey": "SPARC",
+   "size": 4940,
+   "sha256": "89313a6338e09e9525847c66b5d602353e6a172a944db5faae35c6afba43a095"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3741.json",
+   "survey": "SPARC",
+   "size": 6709,
+   "sha256": "dfa420a4d3cac657084237acb87740e9871213a20a2a951348c1398387cd8d17"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3769.json",
+   "survey": "SPARC",
+   "size": 4931,
+   "sha256": "cd4dd5ae0a44f84c49a89bd8d7a45bd38144f56e9414489f861dfaa8005c20c3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3877.json",
+   "survey": "SPARC",
+   "size": 5146,
+   "sha256": "baeba48c80467aaeac72ee40337dda3677598519a773314c766c476a487699bc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3893.json",
+   "survey": "SPARC",
+   "size": 4527,
+   "sha256": "fb8e1443514c048dd3cc32c4fa1f2faa74da012d7b7d0e859a7e37ede2455082"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3917.json",
+   "survey": "SPARC",
+   "size": 5959,
+   "sha256": "72b3f3b9685f34f6f58d6cf82d5fa9833234c54dd9f79578659de7a0533d1023"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3949.json",
+   "survey": "SPARC",
+   "size": 3905,
+   "sha256": "85d4cf1793184436275cc2d0f5f3b472e0aa5467799da813ee17612e3fbc444c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3953.json",
+   "survey": "SPARC",
+   "size": 4111,
+   "sha256": "c06600d2bb1c81b2de86c91d03298827dfe04cb22a8f7abc7c0a50fabb609ca0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3972.json",
+   "survey": "SPARC",
+   "size": 4507,
+   "sha256": "4f1a185d40a0aaec2ca127fb6feb229a0fca3922053482e69464bd2c41476c3c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC3992.json",
+   "survey": "SPARC",
+   "size": 4320,
+   "sha256": "b9eda0444f797bebc3acfb8213ad87674eb6a2ef3ff615e4ac8ad1fa94b736e3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4010.json",
+   "survey": "SPARC",
+   "size": 4920,
+   "sha256": "dee98734671611c3574f49471ce219b23c3e07d629939989e18fb8d706956f31"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4013.json",
+   "survey": "SPARC",
+   "size": 9957,
+   "sha256": "806fd2ff376b07f002473554e8a7fd3b261dd7f005d439ddc0ea71a5458fb7a8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4051.json",
+   "survey": "SPARC",
+   "size": 3902,
+   "sha256": "5e66b2b78d18219745365a565ca71ab68b6a9619f707449308fc95fc3baa4742"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4068.json",
+   "survey": "SPARC",
+   "size": 3682,
+   "sha256": "e6af996b5143ee521a8c9e83e3c265639c13491fe5133f6884e5627ce7b6e7e3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4085.json",
+   "survey": "SPARC",
+   "size": 3899,
+   "sha256": "b1d45d39096b004daac6d90b7577e143f3dcc0dfe69cb8d8dad437f1551081e5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4088.json",
+   "survey": "SPARC",
+   "size": 4940,
+   "sha256": "69bcf41771678935f864f88c38d3cb2576ff10dfca2cec2141cc130b9d80d683"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4100.json",
+   "survey": "SPARC",
+   "size": 7424,
+   "sha256": "a4a484c40c16efe7a18aa2d845e3e0bf9536fc4e1ce77d3a19899e65a40f2d00"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4138.json",
+   "survey": "SPARC",
+   "size": 3919,
+   "sha256": "c9bf690dc1fa46bdfb60479c2f8edc1dfef9e65faab96a9906c5101922b3c6bf"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4157.json",
+   "survey": "SPARC",
+   "size": 6010,
+   "sha256": "7d8da02916919c19cadc060cb66d13d0376d3b24c28ac6914403e7555bda7840"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4183.json",
+   "survey": "SPARC",
+   "size": 7180,
+   "sha256": "3692bbd5da3bf1f004430dfaf25dcc08ef4addb575019a49c63f183e68b258ce"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4214.json",
+   "survey": "SPARC",
+   "size": 5324,
+   "sha256": "09f46d8aaa9e29c37c6ad8e9b2443fa54955ed4f5d108262da85ec4f1c7a0a74"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4217.json",
+   "survey": "SPARC",
+   "size": 6455,
+   "sha256": "1a16dc7f030768a5fc2f1c6b98b7a1edf227beb974f6c7843aa3e250ecd1ea49"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4389.json",
+   "survey": "SPARC",
+   "size": 3690,
+   "sha256": "fbabf9f9f8035d8c80ad7f717b8eb2394967339f75c4db5d133934bfdb50bcb9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC4559.json",
+   "survey": "SPARC",
+   "size": 9079,
+   "sha256": "3072b19f606efea233ad2fc11dad936e745be4b7c4315b19ace100e00b9021e7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC5005.json",
+   "survey": "SPARC",
+   "size": 6273,
+   "sha256": "d390004f8831bb54cc8d28351cfda4f727daf7055c7467fc6270e0b2e8e8f2a8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC5033.json",
+   "survey": "SPARC",
+   "size": 7058,
+   "sha256": "079b7a56ec9dceb747f40f6e6c8e4c5ccc58961228351ed7a1fb94f5f8796c52"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC5055.json",
+   "survey": "SPARC",
+   "size": 8273,
+   "sha256": "633a980b9d8c6ed069cfddbb4f55a5fb41f6d8432dcd283f2fa4d7df62555812"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC5371.json",
+   "survey": "SPARC",
+   "size": 6386,
+   "sha256": "123eef0f3a4961f70e7e900a4b0a77b47d3fdbe65572788d7a29e52735453b1f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC5585.json",
+   "survey": "SPARC",
+   "size": 7357,
+   "sha256": "f7c9633454d9b9a08c58b4f86e94613aa47a1b50c78bd8fcc1ba7ccc134fc47c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC5907.json",
+   "survey": "SPARC",
+   "size": 6381,
+   "sha256": "075f2518b867c783457438414cb3fd222d219f18882ef977801cb57151f02dfc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC5985.json",
+   "survey": "SPARC",
+   "size": 9413,
+   "sha256": "45fec3036f0e467f28f33be4a9e3da1afc619c71e589e3ab88f96d20d3331ad6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC6015.json",
+   "survey": "SPARC",
+   "size": 11536,
+   "sha256": "519ac0f8f35a2edb9e41513f5acb3a6381c19e82b4f0f3c07e1f822af37ebc27"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC6195.json",
+   "survey": "SPARC",
+   "size": 7338,
+   "sha256": "ce54495b562ce9ebeac6dbcd79c70b6c40d6ba91fbdce628974b476a3214ffe1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC6503.json",
+   "survey": "SPARC",
+   "size": 8829,
+   "sha256": "43edfa6752cc3304d6cf156e45052b1ab1a6a046064998b32685218066463412"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC6674.json",
+   "survey": "SPARC",
+   "size": 5584,
+   "sha256": "b0a24b6eb97be6fbb2a9e9e32b82563d01ff151123670cbc90c3d09a766855d3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC6789.json",
+   "survey": "SPARC",
+   "size": 3271,
+   "sha256": "e5ac08496665b92d5a3c011be08dba0daa856cc4870dfb7d0ac7e28dc55ac2ee"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC6946.json",
+   "survey": "SPARC",
+   "size": 14580,
+   "sha256": "6c538d95dc774058ce4f4f03730c8a216cd915f9b8f4aa0760ccd1dc02adf5e0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC7331.json",
+   "survey": "SPARC",
+   "size": 10003,
+   "sha256": "fca18cf83dfdda4d74c8b0dd4fa474f79a6e41bb2ab327eef1db676f9f44f3d7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC7793.json",
+   "survey": "SPARC",
+   "size": 11878,
+   "sha256": "73ae74b47753d3625dce8af677ebf8b17cb4b873ccd2eda98324ef70b113db47"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/NGC7814.json",
+   "survey": "SPARC",
+   "size": 6262,
+   "sha256": "44fcda41ec9466ee0475253f33d9a3455486a4693ccc9416a4298fbfcded6411"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/PGC51017.json",
+   "survey": "SPARC",
+   "size": 3678,
+   "sha256": "751a919a9c6edf56726cd9f8e222ae0d326a3d553a582a75c2eb86c8dbcb55a6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC00128.json",
+   "survey": "SPARC",
+   "size": 6989,
+   "sha256": "8953039b3b3f5e6627cbf2db0da515de65788caa1f15751b14dc364a4b2e49f7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC00191.json",
+   "survey": "SPARC",
+   "size": 4298,
+   "sha256": "f50c1df1ba188ef9c11f9bc68157232ce878c6110fa0cedd13cc618dfcd70700"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC00634.json",
+   "survey": "SPARC",
+   "size": 3282,
+   "sha256": "c157521e2f20ccb454a9a3eddc86838c334d07739d8d2f96c37d281a9c88ef87"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC00731.json",
+   "survey": "SPARC",
+   "size": 4910,
+   "sha256": "988a4d64288fb1981b79425df8b69913d4a822a5fe713f5c85872c6c090804cb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC00891.json",
+   "survey": "SPARC",
+   "size": 3481,
+   "sha256": "2fe5ce6dfb99af61a7a886cd2d185cba112b35220b6d47c3b906595ff357274d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC01230.json",
+   "survey": "SPARC",
+   "size": 4724,
+   "sha256": "51d6c810e25654a40f1d5cf7fd36644983033631fd579c1bab4022c77d487650"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC01281.json",
+   "survey": "SPARC",
+   "size": 7559,
+   "sha256": "c46fcbb2bce6a270532e49292847f15aeb3cafd1e699b1d0f4db426a80d18175"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC02023.json",
+   "survey": "SPARC",
+   "size": 3481,
+   "sha256": "591f6888671b3be26698e85889c6026f349ad537e011388e5cf77ce4dd4c9528"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC02259.json",
+   "survey": "SPARC",
+   "size": 4084,
+   "sha256": "d73177313e831b52ff575b7b37af799d372a3766e9a5ff7d19d574d3ef9bf17c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC02455.json",
+   "survey": "SPARC",
+   "size": 4100,
+   "sha256": "7262b0e2de054d897e7f12746145adf5fda0bed57bdf5f8897bcd69d61a570c3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC02487.json",
+   "survey": "SPARC",
+   "size": 6057,
+   "sha256": "ce5111184b86469e31bca9ccdab9271e826d3ed26d7df52ba110c1f441322ddc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC02885.json",
+   "survey": "SPARC",
+   "size": 6450,
+   "sha256": "8dc5ee858cd009f5e48b628f0a9380feb36816831a370454f4a1bd17e5a5e07c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC02916.json",
+   "survey": "SPARC",
+   "size": 11557,
+   "sha256": "733f55923b8d4ef24dec6ddcf83604887cd3d39e5468b1954b2b04179b422f9e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC02953.json",
+   "survey": "SPARC",
+   "size": 26869,
+   "sha256": "a9efe02c0adabdf327a6833c73728c58dc8376b89d3c5b81bcfe1a3fa7f2972e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC03205.json",
+   "survey": "SPARC",
+   "size": 12594,
+   "sha256": "88a732685695e3b1a6ce27ca3d2d6395c684f27bf1fcbffa71da4e19925f342f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC03546.json",
+   "survey": "SPARC",
+   "size": 8803,
+   "sha256": "ffd5024664ba16de5d5c2e777c99108c14b90090f48ac5da4892b43559ce561d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC03580.json",
+   "survey": "SPARC",
+   "size": 12272,
+   "sha256": "287f1d3fc4f9e0a1069ae304fa429ef42542347a1d0b705911bd64824fbfada7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC04278.json",
+   "survey": "SPARC",
+   "size": 7567,
+   "sha256": "a7e37e6349deeb0c8eb30a7d70c64821128552f90b685f56be28ecc5340e5d42"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC04305.json",
+   "survey": "SPARC",
+   "size": 6960,
+   "sha256": "a56926e1ef20801e28672101f9fa059c6262f7071e55d17ae7dfe7e860c261b5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC04325.json",
+   "survey": "SPARC",
+   "size": 4091,
+   "sha256": "78f43dfb0f0e3539a13163abaf874f2d14c6d1c255c19f272b581e65a64b5d49"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC04483.json",
+   "survey": "SPARC",
+   "size": 4083,
+   "sha256": "4a3476d0d5d3cc9a95c4fd7fd1c206502ce53b70a372c84fe5ac761e97d92243"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC04499.json",
+   "survey": "SPARC",
+   "size": 4300,
+   "sha256": "4888841a0a21c02911fa8551db82dd0c62697263d4454971716ac4f890898652"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05005.json",
+   "survey": "SPARC",
+   "size": 4720,
+   "sha256": "f1c04782ce7925eba4dc17a956f8f249c500ebeb7b200b5271794caa98b47648"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05253.json",
+   "survey": "SPARC",
+   "size": 17977,
+   "sha256": "a234de14cb7b2ab38add8f56a348abe2048d0e8e2c41b399ac6f7737249f30b6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05414.json",
+   "survey": "SPARC",
+   "size": 3687,
+   "sha256": "d87f53019aba21d07d1ff994639de2119be23cfbf7a81e2d4cec4f084b5a7ac5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05716.json",
+   "survey": "SPARC",
+   "size": 4915,
+   "sha256": "011deb580e4a0c5e7bf4aba2df52ed5059ce99058a4f41f2806de41f97128814"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05721.json",
+   "survey": "SPARC",
+   "size": 7173,
+   "sha256": "dc6f88fb73c58aa91b0570eb263fa9e99813017e5d0b6a79246c59e63baff403"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05750.json",
+   "survey": "SPARC",
+   "size": 4705,
+   "sha256": "527d94a13111725a02eafef724e659547247c9b256a67f4e2339c0e79445b57b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05764.json",
+   "survey": "SPARC",
+   "size": 4507,
+   "sha256": "13365cdcd6d615b5fd4d89843be35ff95e20f3ab03f71f5ef19297fa86993e03"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05829.json",
+   "survey": "SPARC",
+   "size": 4709,
+   "sha256": "ef8856192ea95706cb7ee41acdf366ad3ab76ba21f326fea210d30f767a57f8c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05918.json",
+   "survey": "SPARC",
+   "size": 4089,
+   "sha256": "98a27e48118c7db74752a7a279cb0b843b42d65033ad57031b4a4690f4a972cd"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05986.json",
+   "survey": "SPARC",
+   "size": 5537,
+   "sha256": "bc2ead08d95b37bbcd7c97f54ff9f23e909c0ba0346f11abf933f18c57bd1645"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC05999.json",
+   "survey": "SPARC",
+   "size": 3479,
+   "sha256": "61257447e171063f6be70c2d18aa5176a5c3537f75a8102ece3b854f7e2ba042"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06399.json",
+   "survey": "SPARC",
+   "size": 4286,
+   "sha256": "1210e1b46fc8c5b83ccd01870637a509745a6f84520f5f2b2ee058360bac31ef"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06446.json",
+   "survey": "SPARC",
+   "size": 5920,
+   "sha256": "ab216b329926053312ab60d56e2f4a7e3b2818c5be860d8c79d50c30ed3d489f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06614.json",
+   "survey": "SPARC",
+   "size": 5195,
+   "sha256": "1ccf73fbcee8b8ab68e4c3daabe2a7404cf264e3014c7923dd60c57ee1193a54"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06628.json",
+   "survey": "SPARC",
+   "size": 3888,
+   "sha256": "55491c3a00c130977e2ddc22d1901d43dbdd6016c02fe63f1323939b1ea7287e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06667.json",
+   "survey": "SPARC",
+   "size": 4285,
+   "sha256": "d83b28e037fcaf1f7e813f52df2f305d248c5a954eb8c3fa01d6d521bba7a091"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06786.json",
+   "survey": "SPARC",
+   "size": 11956,
+   "sha256": "68f93bea6eb369f0744a2abf355aa96064e8795d8bb9b22f465bc09dae6f1bb3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06787.json",
+   "survey": "SPARC",
+   "size": 17477,
+   "sha256": "d8f5e6ba3b676c6a148ae4450035caa3dbcc34cfb69ab723b571c9f519dc0e3b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06818.json",
+   "survey": "SPARC",
+   "size": 4092,
+   "sha256": "276f30043f4e4d389859ca1e7dded11a27f7bce89dccadd8e411db576809975f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06917.json",
+   "survey": "SPARC",
+   "size": 4706,
+   "sha256": "544826eb0820a9be225560cb9ed8ddab335b83014aa944680988d445d03c1b14"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06923.json",
+   "survey": "SPARC",
+   "size": 3679,
+   "sha256": "bfda23e5b9fb2afb27d4dfd8a8277888f0ccb2c0bf2d2b8ecf0801ea08856def"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06930.json",
+   "survey": "SPARC",
+   "size": 4505,
+   "sha256": "2da2fafca9834f3661809427273688dfdf26af3f0926bf474c9fffab4aa1d92b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06973.json",
+   "survey": "SPARC",
+   "size": 4336,
+   "sha256": "b6fad77285db67df1a1d1a7c97588d801a05797f414e11d71f02b987c4b8addb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC06983.json",
+   "survey": "SPARC",
+   "size": 5933,
+   "sha256": "613282dcd0ed8b87f3a3c67adaaf2aba3bacef4e9f126263c6ef1a6e8152fb1f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07089.json",
+   "survey": "SPARC",
+   "size": 4902,
+   "sha256": "42cf8ae3b6c55771d5f1b71637e4e1ee32d7bc2a7b6de9bba6d21b86ffd06e41"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07125.json",
+   "survey": "SPARC",
+   "size": 5118,
+   "sha256": "3f3825e6828bb0b7b69edf4e407f14545f88ac7713e402203203fde79c3f6941"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07151.json",
+   "survey": "SPARC",
+   "size": 4708,
+   "sha256": "629442be7d1fbfce17904952c1c536a1e5873144993ee7fdd90de25847e80d70"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07232.json",
+   "survey": "SPARC",
+   "size": 3272,
+   "sha256": "4bd4d2eadaae6ec38d1950ca9e65864c0125f2cdf5e41421774a4acb535c89d8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07261.json",
+   "survey": "SPARC",
+   "size": 3886,
+   "sha256": "45a381183d3fdbc0a431dc943a2d0805a2d3119221adb1156b5dcaa25ec931a4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07323.json",
+   "survey": "SPARC",
+   "size": 4509,
+   "sha256": "b12f6d7d3b0eb97f1860d0a18bc52c5aa0e593f3eee174fdc5d4a1203017cfcb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07399.json",
+   "survey": "SPARC",
+   "size": 4506,
+   "sha256": "658e77bfaf49dd32fdc3eaf4dbc40dc5f94001fc81d2acdf3a23240859238a0f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07524.json",
+   "survey": "SPARC",
+   "size": 8814,
+   "sha256": "9b109d91992897030aabcd82e50a007b0f1051179b42cdbf5ca18b4e620ebe5c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07559.json",
+   "survey": "SPARC",
+   "size": 3885,
+   "sha256": "05dbada5abcc4ab594deec27734b5d28f3e8e6dc2f129b674eb9a5c871a17c59"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07577.json",
+   "survey": "SPARC",
+   "size": 4290,
+   "sha256": "f160e07323bafd68f47bd38baccbd7878f64feeec2527360459b5dc8655830a7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07603.json",
+   "survey": "SPARC",
+   "size": 4912,
+   "sha256": "cbdeba58d78f2a7e9b685602361f6d9e4ab9c801851df40a4dc3e51470616472"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07608.json",
+   "survey": "SPARC",
+   "size": 4093,
+   "sha256": "1e12905392bb5dbff564be9f27c1c3c377f760d67ff9be5fc9b9365c7154d3f8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07690.json",
+   "survey": "SPARC",
+   "size": 3891,
+   "sha256": "77350be2c5b17cd101bf51d9c5d7f543f0df8bc81e6ddf75cea9e129f3f5fb4c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC07866.json",
+   "survey": "SPARC",
+   "size": 3886,
+   "sha256": "0d658650d7e0440bcc7faaebeadccb5bb654394181c2908587f51edc58a125b2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC08286.json",
+   "survey": "SPARC",
+   "size": 5932,
+   "sha256": "3196cbb4d5b045d85a037034117b80362df7824d98d5bc91ff6205a78551d56c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC08490.json",
+   "survey": "SPARC",
+   "size": 8596,
+   "sha256": "336b07dc560d92bacbceadc2d0a0eed245a3eac01a5114eb7340ff46f6bb6ce6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC08550.json",
+   "survey": "SPARC",
+   "size": 4701,
+   "sha256": "d0090a6d5b2d36310e5d3563ff3f0554784057a7f06c55042f834ab8683ec7b4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC08699.json",
+   "survey": "SPARC",
+   "size": 11077,
+   "sha256": "3a71a695e474a0c01ce7e6b348f88867cdff096d118ab75f80d161a5530abedb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC08837.json",
+   "survey": "SPARC",
+   "size": 4093,
+   "sha256": "a2e50e4a310c62b11e87ffd4a34eeb811d6e513d90f9750d1b17b694745ddbcf"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC09037.json",
+   "survey": "SPARC",
+   "size": 7033,
+   "sha256": "5de1bf0a5273c71d4ebb099a6d41e11cfef55e90a79137c8d89291cbe5c6ac2f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC09133.json",
+   "survey": "SPARC",
+   "size": 16829,
+   "sha256": "9ada8cc4b6a263360b2dc48a8191cf33e1d5eea89f776b27ce6ee8bc58c8228d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC09992.json",
+   "survey": "SPARC",
+   "size": 3482,
+   "sha256": "4a2e887962f6f2e9be003ed1b813bb0ccb60c02e0fd43e1a4008196a96b6f1a8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC10310.json",
+   "survey": "SPARC",
+   "size": 3885,
+   "sha256": "87ee83bf55f77cb8936659cf4128dc0de3e1d71d961f71444b9beddc3c266299"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC11455.json",
+   "survey": "SPARC",
+   "size": 9943,
+   "sha256": "3aa89883c76c69c13c1c0912cd413ae68d3d407a30fdbc38cc17684834453da6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC11557.json",
+   "survey": "SPARC",
+   "size": 4916,
+   "sha256": "36e63d8990a0de8f1fe1d58f182a068e57b218e476d32f72f8b8c187c7233a63"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC11820.json",
+   "survey": "SPARC",
+   "size": 4514,
+   "sha256": "e2cccf54de5144fb48edecee88da88814082fee7a3326b6c1c3f3ab1fc97178c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC11914.json",
+   "survey": "SPARC",
+   "size": 16321,
+   "sha256": "3251b71b3445577d7ea9485c184a19a6f817af3e9a8e6e212361ee428d68b59a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC12506.json",
+   "survey": "SPARC",
+   "size": 8907,
+   "sha256": "dd3f499f5445352a0f06e0dffaddc72f1801637e54cd983aa4df111a7c532675"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC12632.json",
+   "survey": "SPARC",
+   "size": 5525,
+   "sha256": "d6796e064f872a0198d209c7679e5472584585627efe14d8c0f9ad72c7ed44cc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGC12732.json",
+   "survey": "SPARC",
+   "size": 5717,
+   "sha256": "fa90697fe392b86f228a22a419c06b96120b27ded2c0dc8c4e326863ea214931"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGCA281.json",
+   "survey": "SPARC",
+   "size": 3887,
+   "sha256": "0ac21d30a1283ee004f4a227191a02e15d7f4856a0c846392ef7ff0d00d6a589"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGCA442.json",
+   "survey": "SPARC",
+   "size": 4090,
+   "sha256": "a0f8d69007766fb0c6a8f1aeb70faf7dee272727eb40165ebef54be2443e2410"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/SPARC/UGCA444.json",
+   "survey": "SPARC",
+   "size": 9773,
+   "sha256": "0c16cd3c9bb567520d616adc934456ebba9a3c8f343d5b84bc90a91996d9e36b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/DDO154.json",
+   "survey": "THINGS",
+   "size": 7134,
+   "sha256": "657516e017aec7a6d7e96296bb4d9238baea9409b4646ffc05d62118cb0404b9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/DDO53.json",
+   "survey": "THINGS",
+   "size": 1419,
+   "sha256": "d39b50959d8051cfca2b6d7bc8bcf7c4dd81c481c0cb469b9d79b4a748022b8d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/HoI.json",
+   "survey": "THINGS",
+   "size": 1421,
+   "sha256": "25f076a31f9d92048ebd3b3dd77d5b8dafe4091766084dd85ea35a52ab6d48d4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/HoII.json",
+   "survey": "THINGS",
+   "size": 1419,
+   "sha256": "79670a23f511400ba594a1ac0cf2caf52e30f0f5edc423621801373b5f41ae0e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/IC2574.json",
+   "survey": "THINGS",
+   "size": 10682,
+   "sha256": "6dcf65199dcebe18edc70f9464dca9a4bf01b49f4edfc4b0cecceddf1d8f4389"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/M81DwA.json",
+   "survey": "THINGS",
+   "size": 1471,
+   "sha256": "e1462857011b44d7f9b7106c60943e63a0e114336bb67f29387ffec88751f7f2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/M81DwB.json",
+   "survey": "THINGS",
+   "size": 1469,
+   "sha256": "b0106cc86f97c321a2e759b3db46851501471232379b9b30f7174bfd6874427d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC1569.json",
+   "survey": "THINGS",
+   "size": 1426,
+   "sha256": "561e94d607afacf4ba5f8568c2887e5a5a55e110e2d2e0f9c282e25099d6d07b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC2366.json",
+   "survey": "THINGS",
+   "size": 8404,
+   "sha256": "0389c1e78070c52198e64467d0d3c672ae85e77b062a57e4ca41b40b0eeb184c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC2403.json",
+   "survey": "THINGS",
+   "size": 28083,
+   "sha256": "491dda59c10eb94db1806b11faf8259ad5931521b52d14716ad6e2810ac60903"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC2841.json",
+   "survey": "THINGS",
+   "size": 14662,
+   "sha256": "cea070a813ef6ca8dda679a2692865e60fa46952969c8e5bb31781e9b6832825"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC2903.json",
+   "survey": "THINGS",
+   "size": 10561,
+   "sha256": "b6688876795293b373c05b5c05992e7708a1b8c0b998b29cf77053150a7b03cb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC2976.json",
+   "survey": "THINGS",
+   "size": 5409,
+   "sha256": "afe9e2112da174dce02a2e0f60306dcb465bbaebf2a22e651fbe723e5503bf6d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3031.json",
+   "survey": "THINGS",
+   "size": 12391,
+   "sha256": "c0d7cffd2b20afac89dc10271c7c2cd500f9529176fa02a0218f5e5a4a3aead3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3077.json",
+   "survey": "THINGS",
+   "size": 1424,
+   "sha256": "176b3e572bc7f436a6d8e509e534302aa02c8e528a692e2ece2ad7b31ee1dc0a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3184.json",
+   "survey": "THINGS",
+   "size": 1427,
+   "sha256": "b70cc0ace062868f46cf042c3ad5b3a29582cc402b53e94d54a2dd4a13d93209"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3198.json",
+   "survey": "THINGS",
+   "size": 10291,
+   "sha256": "dd580df8c690c474bd7970cca8ed4edd4458404953f9389ba41392f95f3eb5bb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3351.json",
+   "survey": "THINGS",
+   "size": 1427,
+   "sha256": "8271fb58d24cac2c561c2fca31757dc2cc9a193b3143f54fcd2ef8d8192662ae"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3521.json",
+   "survey": "THINGS",
+   "size": 10820,
+   "sha256": "910cf7afb5929d17a7eed150b3825ef90ffb8895b1693b87c201526fde6114a5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3621.json",
+   "survey": "THINGS",
+   "size": 12960,
+   "sha256": "994e215b5050655f3b4ad7e21fd532533d57575f576884ee8ca6e3445fd9865b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC3627.json",
+   "survey": "THINGS",
+   "size": 3986,
+   "sha256": "cfe96aa4a154323be0278f2b99201da2378decdaacb23e6d1eeaaf8f519501eb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC4214.json",
+   "survey": "THINGS",
+   "size": 1425,
+   "sha256": "52575ac8d43e21d42ab3ea6b64630f35c1870b58e360ccd38b39fa37e58df5fa"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC4449.json",
+   "survey": "THINGS",
+   "size": 1425,
+   "sha256": "0ca55e3dce8fcdb1202de29a7fd1858c41d11000be2d436eae3c8e4d4d5fa6d3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC4736.json",
+   "survey": "THINGS",
+   "size": 9132,
+   "sha256": "5d1b9ce6536e258cabeec7fa8dbfaf23f6d7da3dd382bb5bede66a66846707e4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC4826.json",
+   "survey": "THINGS",
+   "size": 9830,
+   "sha256": "b72095aa9be29379e13cf599a942ef5b096dfd3e79ee16143c2e34586275365a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC5055.json",
+   "survey": "THINGS",
+   "size": 20017,
+   "sha256": "5f9dfb7ccc55f900c44d06da52554c88bc4f604394f88dde6a3be490d3b0e43e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC5194.json",
+   "survey": "THINGS",
+   "size": 1426,
+   "sha256": "c8e37e0e7a3a5a3d394e4619cf0ec686f284d99cf8d9c4a67a66f5232e51804b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC5236.json",
+   "survey": "THINGS",
+   "size": 1426,
+   "sha256": "256efde08f1641efbe6dd20408a6f470a242ee256a435538dcef73acdb58fffa"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC5457.json",
+   "survey": "THINGS",
+   "size": 1423,
+   "sha256": "4668cf2a9d7df58aae5013709648d83fd8442f63d3196206bc5f1773baf3f9b0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC628.json",
+   "survey": "THINGS",
+   "size": 1421,
+   "sha256": "036b2ac50b2ece09f291469b975c5b70fad6123748ee9cf3b3a564d6fb0a8398"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC6946.json",
+   "survey": "THINGS",
+   "size": 20692,
+   "sha256": "68ad893264f0084fd6ad7f2962187609e22ef95e17862132bbde4ee08240dc1d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC7331.json",
+   "survey": "THINGS",
+   "size": 11317,
+   "sha256": "28c076f4e932951b2135188f5181a8ba8e3b6143ab653dc199d30c2179251513"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC7793.json",
+   "survey": "THINGS",
+   "size": 7823,
+   "sha256": "f401e72da97e56b3ce7bbe04028a8d6cdc3eccc45f6a8c234cf1030c4eb2eff6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/THINGS/NGC925.json",
+   "survey": "THINGS",
+   "size": 10361,
+   "sha256": "3b1b70c936a37950fc1ec4f9832c6d9112e36142522123fefb8f78b8f84d44eb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J094524-480828.json",
+   "survey": "WALLABY",
+   "size": 2815,
+   "sha256": "ff234e75b6537616c78c11bce7e39f758a0527ca68a831dc5f47368aec21f783"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J094944-471059.json",
+   "survey": "WALLABY",
+   "size": 2839,
+   "sha256": "cd2d1177b139b6f5fa0eafbdc62470a4ae323ad7f0f2d7fcc503b3b0bc6004a1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100036-465940.json",
+   "survey": "WALLABY",
+   "size": 2553,
+   "sha256": "d89b1fd91392802be894d31421cd97d0faddd917fcdbf3cffc45648388390a96"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100123-434533.json",
+   "survey": "WALLABY",
+   "size": 2647,
+   "sha256": "d100b884e7a901af0678115f88b20f13ae9e30d9fd016e39ec3bceb4ded718da"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100239-452950.json",
+   "survey": "WALLABY",
+   "size": 2653,
+   "sha256": "7ec7f66f1db7863193b3c632311054ad2fbca7fee6c4c3715cec4f30db938019"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100342-270137.json",
+   "survey": "WALLABY",
+   "size": 3825,
+   "sha256": "2f78d1fcad8c13d6fc7a3ee6b68450b313d632d3685b80dd3cec180ae9dae6e5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100351-273417.json",
+   "survey": "WALLABY",
+   "size": 2748,
+   "sha256": "292a62a9d67937174ff14f8c25b62475d014139f0c58424ff07b59eef4a2dc25"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100426-282638.json",
+   "survey": "WALLABY",
+   "size": 3555,
+   "sha256": "d0742d0414bd52b4f398bcbc7c5a3928e5c5a9bb0b9368081208abc178bfc3eb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100539-282633.json",
+   "survey": "WALLABY",
+   "size": 2909,
+   "sha256": "1f153dca26fc7100b523c30b079f4ab4e4e8541a941c539bdd18a17b834184ea"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100656-450242.json",
+   "survey": "WALLABY",
+   "size": 2837,
+   "sha256": "da45eddec190d17a5a70fea1b7a28310a4fde5db0d167fc3585115d4b8993bfa"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100748-430145.json",
+   "survey": "WALLABY",
+   "size": 2375,
+   "sha256": "c3f908f3f0ca5878134886bac908ebbec397550812ace5cfe9b8e8a58143c09e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100916-431959.json",
+   "survey": "WALLABY",
+   "size": 3020,
+   "sha256": "dee243125ffdf12bcad2e5834ea621641a4c230d94c9631eaa2f7a6f35ca0350"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J100938-255850.json",
+   "survey": "WALLABY",
+   "size": 2377,
+   "sha256": "7bd7870d5d265fccc4ca561fd39ba4caa5d7f02e047f627d0069c74b991503ad"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101035-254920.json",
+   "survey": "WALLABY",
+   "size": 2553,
+   "sha256": "fbaef79af6fddb31c8fc91f342fbec2d2ee9ff8aca9dcbb51ebf0940429fec2d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101331-434904.json",
+   "survey": "WALLABY",
+   "size": 2656,
+   "sha256": "bf13f5a74932d83d9d383261a0e6dfa377f3f3aaf7dcc81504872a929e2c03c6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101359-253824.json",
+   "survey": "WALLABY",
+   "size": 2650,
+   "sha256": "00c516fb30e91337ed409495139b33fa0d33167f3698c546d24ece1fd4a892cc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101441-285221.json",
+   "survey": "WALLABY",
+   "size": 2736,
+   "sha256": "9299a41cd45027b7063a07ea03c0e841a5b1ea78a1af56204c4dba72a22ce934"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101442-445108.json",
+   "survey": "WALLABY",
+   "size": 2462,
+   "sha256": "d5737ac19a559087c0d2441c8ea9733390cd8489a30f554c1a9e4aa548220722"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101448-285723.json",
+   "survey": "WALLABY",
+   "size": 2471,
+   "sha256": "01ef4657249af1f4136508e863d1ffdba21a2ce2863d42c29632752ca403080d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101655-485238.json",
+   "survey": "WALLABY",
+   "size": 3660,
+   "sha256": "5b1a1be6b63fd7677c1aa1d7734363378d664d7587fae4e90f964b46cbdc4703"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J101941-254852.json",
+   "survey": "WALLABY",
+   "size": 2654,
+   "sha256": "d22e3a516958c2c3819affb0952eaeda12f5bc8e66356b4b4af538450a7ddff7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J102017-253913.json",
+   "survey": "WALLABY",
+   "size": 2556,
+   "sha256": "f3f99b0a19a30d818bd27179f7eacc73530d8cd47d56a9ddce2004c48689f8ed"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103023-302336.json",
+   "survey": "WALLABY",
+   "size": 2548,
+   "sha256": "184e1c655676860f430c1602a5dec13d38b9baf7021136635a50ae41746acda4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103250-301601.json",
+   "survey": "WALLABY",
+   "size": 2465,
+   "sha256": "94a0dca9464604ff93c9986befc5c0f5fdb54e8d0dfb7f8f9c9e4982e67aaf37"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103522-244506.json",
+   "survey": "WALLABY",
+   "size": 3000,
+   "sha256": "7a3c62a1b77a8897136e73bc77e1bcaf93fe9056e2dc4216f2e95c942028b79d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103523-281855.json",
+   "survey": "WALLABY",
+   "size": 2931,
+   "sha256": "c4e5b66dbbaf3f351da1bc0c9404cefeab8b0667dfafccfcea303b9f2d1c133f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103651-260227.json",
+   "survey": "WALLABY",
+   "size": 2465,
+   "sha256": "607805e7846e39ebb249f03f65b08de8474c4bf96fa6ef9188038bc0a78a5b30"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103653-270311.json",
+   "survey": "WALLABY",
+   "size": 2559,
+   "sha256": "3affe94695e249adb7b709394946b0c10540417456da43dc40fa050f11a6a40b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103655-265412.json",
+   "survey": "WALLABY",
+   "size": 2468,
+   "sha256": "f7ce9d1d389eb17ff55013fdc5152cdb31136ad009d8e4b5cf4b4bef3e82bfa7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103702-273359.json",
+   "survey": "WALLABY",
+   "size": 2656,
+   "sha256": "dfba255313e23c60ed8d07d4ab9540259adddf76ea7705b038fd592d1687fac6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103725-251916.json",
+   "survey": "WALLABY",
+   "size": 3296,
+   "sha256": "5411fd6ba30a6024a4207201764a1b279b825b506fc080915ebc521e84410faa"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103818-285307.json",
+   "survey": "WALLABY",
+   "size": 2561,
+   "sha256": "962dd919edde12876ee4b349d9417c48708e12d7f3e27429d1a1b5293cd2010e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103915-301757.json",
+   "survey": "WALLABY",
+   "size": 3020,
+   "sha256": "cd902b39d2e74d2a135a077a49c6438befab9a459f13c9874163d2fa29de9865"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103918-265030.json",
+   "survey": "WALLABY",
+   "size": 2560,
+   "sha256": "b12fd5e9317c2f0b36a7b29cb520d9956b531a2a40b1d87160df5e0a79f9b521"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J103922-293505.json",
+   "survey": "WALLABY",
+   "size": 2469,
+   "sha256": "b2e804fd627a7e2c3fd28f0e5e9a8fec5fe4ac347e5c127d0f69bf64288c6d20"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J104000-292445.json",
+   "survey": "WALLABY",
+   "size": 2464,
+   "sha256": "8388fb9c7ded375ac9b71dbcf2114ddedff9935df2a3f8b77f706d64a0fef02f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J104004-301606.json",
+   "survey": "WALLABY",
+   "size": 2467,
+   "sha256": "5273f3568ab6784070050aec9c173d669aafbe2e85d4267211e76b6be10759ee"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J104016-274630.json",
+   "survey": "WALLABY",
+   "size": 2835,
+   "sha256": "a81768fb98513d8dd2511b3930a9325ed4fc6abb98beee565ec069c2c2900415"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J104059-270456.json",
+   "survey": "WALLABY",
+   "size": 2566,
+   "sha256": "53c7772365769c1b0df5272bed9984beee00e39f9151cfbc4971d87bbb3b9b04"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J104309-300301.json",
+   "survey": "WALLABY",
+   "size": 2648,
+   "sha256": "d811792f6730352fb45eaeeae7dbf2606b8c9072c8873eaa1139f5318bd8eb38"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J104311-261500.json",
+   "survey": "WALLABY",
+   "size": 2739,
+   "sha256": "f8556a700304355a7af6ed8dd8fd9c7d113242b4801c21b3c632e18f886a1a19"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J104905-292232.json",
+   "survey": "WALLABY",
+   "size": 2461,
+   "sha256": "1aa8ada4c156d7ea20e284c89b5fa850ad41976965d974a63473b22b0edf6399"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J122708+055255.json",
+   "survey": "WALLABY",
+   "size": 2635,
+   "sha256": "e441edfbb9d301c3610a30815b48b7e53deff926b2a7ed2afb450d2db2156ef7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J122710+071549.json",
+   "survey": "WALLABY",
+   "size": 3093,
+   "sha256": "58b0d9f4fc11976eb52016df5b94943e0206220b8e9841110b2bc55e51de9bea"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J122726+061551.json",
+   "survey": "WALLABY",
+   "size": 2459,
+   "sha256": "b9bec487f390f89546c223c54618ef7b1cad3c3a0f15c827ea9f4ded79f194db"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J122733+061359.json",
+   "survey": "WALLABY",
+   "size": 2559,
+   "sha256": "47b8ffad0c18dae1ed1fed4b92591a33c3eae24155ae615b6dd5bfbc2eef450d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123026+041450.json",
+   "survey": "WALLABY",
+   "size": 2651,
+   "sha256": "bee328195f533aed5ff20e4de005ca3d176b3bec54d2ede7d44d036bac2f61da"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123138+035620.json",
+   "survey": "WALLABY",
+   "size": 3553,
+   "sha256": "2b8668c61914976ba93956f5adc38cc83cf5d26f27899576ad42ab00fd88c393"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123228+002315.json",
+   "survey": "WALLABY",
+   "size": 3460,
+   "sha256": "bc6b0e5cbedb37112480e36aa08e1a1ce730824e7777ce3ec90c679542a72c52"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123427+021108.json",
+   "survey": "WALLABY",
+   "size": 4212,
+   "sha256": "c831d50193fdad72385ccd9fd00acc5d7be727606285a68a21b36412a7ddcbe6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123554-015112.json",
+   "survey": "WALLABY",
+   "size": 2468,
+   "sha256": "ce1e41e752edeb4e87a42d702ff117bd410bec73f2e0257aa6ba4245386e4bc9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123555-025405.json",
+   "survey": "WALLABY",
+   "size": 2381,
+   "sha256": "9be6ec92433483e030c33853ab878067b88b6e06384fe9b1d156e2035c9dafa1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123630+001315.json",
+   "survey": "WALLABY",
+   "size": 2550,
+   "sha256": "3ebfb116e39624020c9f194b071eb791abfcba17d8d02cbfdf9883e188772a20"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123703+065533.json",
+   "survey": "WALLABY",
+   "size": 2733,
+   "sha256": "2acfde859f873ee5144954e1a29800b7006cf7c3527cfad3b5739d319f5ce1a9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123803-021549.json",
+   "survey": "WALLABY",
+   "size": 2374,
+   "sha256": "e37e477671b21b5eba6e613033203befb8dd356c0cfdce66271834f93282dd3a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123805-000137.json",
+   "survey": "WALLABY",
+   "size": 2824,
+   "sha256": "d6a5df02c16a92b5628bf7a9a665fae7aa3e257cc5cbde89b6a4bca2ee9058ed"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123911+004305.json",
+   "survey": "WALLABY",
+   "size": 2654,
+   "sha256": "70eab2c3a56c1452f6454fab9479929d408d8c17ba7c55e3b06201490e8313e1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123917-003149.json",
+   "survey": "WALLABY",
+   "size": 6184,
+   "sha256": "fe0078fdbdd6cb31a4a01579279b212a47de9008e5f2cdb73ff14453d88aa508"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123949+014016.json",
+   "survey": "WALLABY",
+   "size": 2458,
+   "sha256": "221da4236f8c5030490668c02a3e34fa2cd46c6996579fa6bb7fc3cb2eee0edf"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123954-004804.json",
+   "survey": "WALLABY",
+   "size": 2374,
+   "sha256": "b0f923750f9607bbc20d3660a4687ba42e16bf5de7a144b78c13c37ba6b3f293"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J123955-000822.json",
+   "survey": "WALLABY",
+   "size": 2462,
+   "sha256": "edebc384c05f8d019ecb3ea75b5a34ef07c302fe2ce3bfcc5ca1f3eaee88013f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124111+012435.json",
+   "survey": "WALLABY",
+   "size": 2733,
+   "sha256": "afe55e22e38a5d5394e9811cde26ce6adfaced11a9ee02a7ad8697522b765833"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124111-013526.json",
+   "survey": "WALLABY",
+   "size": 2559,
+   "sha256": "3e3a000f4584cc189a0755870923c3098b6faed76141a8a2ef296982a8062406"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124231+035729.json",
+   "survey": "WALLABY",
+   "size": 2547,
+   "sha256": "493bd83a6922daf3556dfde73e63702e6f34ca4105ce00b10f638730db016b46"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124232-012111.json",
+   "survey": "WALLABY",
+   "size": 3552,
+   "sha256": "e27c4cd6b4ccde790d04f8c84a50559cc269ef767a033be1469418ca1f9b19be"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124240+012047.json",
+   "survey": "WALLABY",
+   "size": 2651,
+   "sha256": "012de70d9c9a54af8c7949c805db981665771fac3f285966499123475d926e26"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124257-011345.json",
+   "survey": "WALLABY",
+   "size": 3204,
+   "sha256": "a9269eec9bc19b6d1f51d726208319c7f1a546b4153b21ad81422013ec783e3f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124317-003841.json",
+   "survey": "WALLABY",
+   "size": 2557,
+   "sha256": "b3b5358aef09001a193dae93bccc6dce2a5e956a54ec114c54c436c1ab0fef41"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124350-003344.json",
+   "survey": "WALLABY",
+   "size": 3203,
+   "sha256": "c8e541362151895afff201c5438d6bd18fa6fbe2b1f3ea54315ea40d318698eb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124428+002815.json",
+   "survey": "WALLABY",
+   "size": 2823,
+   "sha256": "df35770b8f51681f170501a264c8b2fbbe2910867c080e353d9e3b8b1b9f5073"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124428-030017.json",
+   "survey": "WALLABY",
+   "size": 2474,
+   "sha256": "85f934a3b36cf2395a77fe0fe9876002b28170cee4c39c6823b6cbfec7d5c49d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124433-021916.json",
+   "survey": "WALLABY",
+   "size": 3096,
+   "sha256": "8f48698ad2e65f25a2b2f1b06e7c4af109219381be3c94a76b3f7857b42f3d12"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124508-002747.json",
+   "survey": "WALLABY",
+   "size": 4393,
+   "sha256": "c5aaf865a43bbe09f6c0cf4391e16ad2e9b8512e4898913308e16141daf51163"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124519-004538.json",
+   "survey": "WALLABY",
+   "size": 2462,
+   "sha256": "ca4891da1c6d9a47d2c21fd33f6cc3397f5ec02bab810d3bdf390acb9cc1622a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124645+055723.json",
+   "survey": "WALLABY",
+   "size": 2908,
+   "sha256": "eb97e000a1b30f7ea7806751487fb22e8218b16b575c9f02c216f0365278d9f6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124753-011107.json",
+   "survey": "WALLABY",
+   "size": 2560,
+   "sha256": "c448ebcc863c2cfa5efcb910fd97a300eba79e90945f2d2135000caadce2258b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124947+035042.json",
+   "survey": "WALLABY",
+   "size": 2637,
+   "sha256": "ac14847b8d6e7b98d90e0ac8b7d28ff7d7006527fd59496d57dcdf007389322a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J124950+025100.json",
+   "survey": "WALLABY",
+   "size": 2730,
+   "sha256": "bd38dfc9d8c85a3f8a50fb0f183d64dd8d1782c6650be8d7a12353c6c74b92e0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J125451+023900.json",
+   "survey": "WALLABY",
+   "size": 2638,
+   "sha256": "d6ea7db2e9bd7ae2fd786ad0cc64473ff407ddb30f8537def0a99e31b1fc4dc0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J125548+041805.json",
+   "survey": "WALLABY",
+   "size": 6288,
+   "sha256": "ef2ee3f6876300442461cd5c83402e889c56fcdb7a7648bc8d834c6bf2803ad3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J125549+040049.json",
+   "survey": "WALLABY",
+   "size": 4158,
+   "sha256": "34f1655be221aa3ddbac06715a72bcaa9846c833be1a7989a16bedb773d96bca"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J125604+034843.json",
+   "survey": "WALLABY",
+   "size": 2818,
+   "sha256": "f366e6e1860f05e9185512159ca5a8c67696dcd3f909e90304a3c595e3ad3e88"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J125907-121329.json",
+   "survey": "WALLABY",
+   "size": 2823,
+   "sha256": "2d7cc41324067587beb359c5189581ad1c2dee041aada23559f77487219fb567"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J125939-145813.json",
+   "survey": "WALLABY",
+   "size": 2743,
+   "sha256": "c8becf91e03d8448d5fcf2270610f6556c064df021b1ed692eaf638d3d7cb7ca"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J125956-192430.json",
+   "survey": "WALLABY",
+   "size": 2817,
+   "sha256": "009eb231e9e12e6434b04ef24f12c9b2be15aa4883543c232b3375640c6c79cd"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130017-122041.json",
+   "survey": "WALLABY",
+   "size": 3099,
+   "sha256": "c548561d8de751835ea38334c285e00a03b4d4752147e9e36604dd05b3c92d70"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130053-132655.json",
+   "survey": "WALLABY",
+   "size": 3389,
+   "sha256": "3bf8f2353d58883510852a116218354049ce3c5dbf4fe3a3504fdbed11814957"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130059-143042.json",
+   "survey": "WALLABY",
+   "size": 3019,
+   "sha256": "07409e9aff88a524517322133ffe23cb1add9daf935867956db7a3065cf44d43"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130148-114530.json",
+   "survey": "WALLABY",
+   "size": 2565,
+   "sha256": "356f9a25700e59cb0809b57bde20f16caeb4e7d79ed4e7d778bc2c3e9867de95"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130203-145302.json",
+   "survey": "WALLABY",
+   "size": 3010,
+   "sha256": "ab44e0e7bca5b712314aa16a5ea4241d5bf603570471be13e2f5ebe4e3c622b8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130213-145817.json",
+   "survey": "WALLABY",
+   "size": 3026,
+   "sha256": "cc1338f82d27b626e8e8c6eb489d882439aa425a49f9e266b24dea7b0701b0f1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130213-171416.json",
+   "survey": "WALLABY",
+   "size": 2547,
+   "sha256": "0b859c078917ef463fec339cf6266eedce005925d78673e5397f47ca32811696"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130223-122031.json",
+   "survey": "WALLABY",
+   "size": 2471,
+   "sha256": "2d096483148b5637d73af2c7f95c5348c5f12cdff70719966c678a4a85632ff8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130228-204117.json",
+   "survey": "WALLABY",
+   "size": 2470,
+   "sha256": "6e9f56cd700e2a64db99f6762e6bc94f602805c418acf270f2cdd365722f466b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130235-113803.json",
+   "survey": "WALLABY",
+   "size": 2832,
+   "sha256": "975e4cda91faa369776cb062389be808848027fb88a0cc7a6e60c008bbb16270"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130305+035925.json",
+   "survey": "WALLABY",
+   "size": 3452,
+   "sha256": "6906cc15c57e2de1f8749dac1e45864e3e7b2bef554597428691ecd7abd995a8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130311-172230.json",
+   "survey": "WALLABY",
+   "size": 2640,
+   "sha256": "1cd361da64bb626735ac83e5eaccefa46919cdf14adfbd59b745f5295e2731ab"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130314-172514.json",
+   "survey": "WALLABY",
+   "size": 4540,
+   "sha256": "c036b7254987eb30be6039aeaa0b89ac397266f9a432f9bff5518d9e0c9e73cf"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130315+074816.json",
+   "survey": "WALLABY",
+   "size": 2927,
+   "sha256": "98622954dd9a199e9099fd28052e0857962ec9045d944a5b182c0769e0d8dbea"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130358+054204.json",
+   "survey": "WALLABY",
+   "size": 2382,
+   "sha256": "419af1ef1ea1b4153486418c33b633a57b2b199ce3aa82accc68a7a6a5030369"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130415-102023.json",
+   "survey": "WALLABY",
+   "size": 4121,
+   "sha256": "2674b3b7249a069174955728c8ab97cc4d370dbe0faad9a6759ff991a6ec5fb0"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130515-165316.json",
+   "survey": "WALLABY",
+   "size": 2645,
+   "sha256": "772694d74570ad6d8778730abcde143133dfc4cf355731e97713e323612346d4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130516-172641.json",
+   "survey": "WALLABY",
+   "size": 2659,
+   "sha256": "06e039373855ea40f0884eee036b382b22640fff14f312d69fcb72eaf9be6327"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130558+035723.json",
+   "survey": "WALLABY",
+   "size": 3022,
+   "sha256": "d7e2a1b5ce450380ebd52982fda563adf0acf372a8a2b30f984b004f81cfc358"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130618-173039.json",
+   "survey": "WALLABY",
+   "size": 2733,
+   "sha256": "3f48c4eff9dea5ec94317403a9f63f85de95f88ebe0262d6df494a849244e426"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130618-193547.json",
+   "survey": "WALLABY",
+   "size": 2463,
+   "sha256": "3b3d1075c8d0cd09bd932a3c3cf8f1588120cc6bd14bd5786e1b84c831817366"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130739+062006.json",
+   "survey": "WALLABY",
+   "size": 2653,
+   "sha256": "83d851817bf0f1eea7caaf3d3a46e90464d82dfeb816327abd0ec05bd13dbe54"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130758-121123.json",
+   "survey": "WALLABY",
+   "size": 2472,
+   "sha256": "042a3e26fcba1dadf8a0ab9a3a29f92400bdca3a2162b20e5c0cbb7e730800d2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130802+062900.json",
+   "survey": "WALLABY",
+   "size": 2470,
+   "sha256": "bbbdec0f2a2b8cbdb19d2296b04e3a8325d57c9dc5c034eef56919eb4f855bbb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130806-144640.json",
+   "survey": "WALLABY",
+   "size": 2552,
+   "sha256": "c3764824d3b4d6d7e53b657be7b1ee982f1ad9e89f7cdd2ec7a590b91c625219"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130815-210002.json",
+   "survey": "WALLABY",
+   "size": 2640,
+   "sha256": "cea472d76e1eea4485b18da65f14b4397362e233a60bdad0d182c94cca2361eb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130818-143213.json",
+   "survey": "WALLABY",
+   "size": 2734,
+   "sha256": "06f22fb1059151689840157ebed12d0d9d4abe100ec43cd23b3d7060a74e2a06"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130854-163609.json",
+   "survey": "WALLABY",
+   "size": 2648,
+   "sha256": "5ab79dc0b23ab219110b603009283ea229e750e7665feda806dede32befe0d2e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130906+051433.json",
+   "survey": "WALLABY",
+   "size": 2731,
+   "sha256": "0a9499dbe92669448ce112df8fa61330cdb247ab5f4f40002d9655d90f6755c8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130943-163617.json",
+   "survey": "WALLABY",
+   "size": 3479,
+   "sha256": "7590d50219ba298ef747a7cb5cb259f19f96b9eb6ce444960d8b78b1e019fc12"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J130947-101916.json",
+   "survey": "WALLABY",
+   "size": 2738,
+   "sha256": "c7343f074acc9a96d7c3ed483a67d24917abb5b9a12080339ddf7190e2d87415"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131029-213510.json",
+   "survey": "WALLABY",
+   "size": 2564,
+   "sha256": "10a0393b03b807881c87fea72cd7578ac92b68cfa35d6ee45567da49ea461801"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131035-214450.json",
+   "survey": "WALLABY",
+   "size": 2561,
+   "sha256": "b675f4223b841f57d2afafb705439cf22ee7f38ece4fa62c73b59760b6824c9a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131115-180605.json",
+   "survey": "WALLABY",
+   "size": 2280,
+   "sha256": "91574619b4ac769a2b5f44d5c4e2a1e848fe5ab1f6e0fcf3d0f74906975100ae"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131122+032431.json",
+   "survey": "WALLABY",
+   "size": 2735,
+   "sha256": "fd9ae9aef27880324e1e3bfac53becd2e97d2e57c0d2a152911db4521a5842e4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131206+052832.json",
+   "survey": "WALLABY",
+   "size": 2455,
+   "sha256": "1ac6daf426fcb68e71c4fe2bf12b8e2ad0716c7fee41a75a51d7fc88219d5b03"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131234-173225.json",
+   "survey": "WALLABY",
+   "size": 2655,
+   "sha256": "c4b9d39585107133e45f6250b54bf3893cf0aee5883e57dafb3a557bdb6c73e6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131237-142630.json",
+   "survey": "WALLABY",
+   "size": 2655,
+   "sha256": "75c2def2662f3939b5eda7c9a88c7eddd9fabe55b4743d83c17a1c15c6741b51"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131321-185558.json",
+   "survey": "WALLABY",
+   "size": 2470,
+   "sha256": "d99e4f800c16843af65786a298fba6b72239feb99411e684c7912921b6193917"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131334-152553.json",
+   "survey": "WALLABY",
+   "size": 2828,
+   "sha256": "c82b10dac457cfdaeab043deb21e4419ac548ff7fc96cb3ed8f778d7dfbb6d7a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131400-164707.json",
+   "survey": "WALLABY",
+   "size": 2554,
+   "sha256": "f8d09a9470167bc76073c4fd3b55298b30a822ade41af9aac52b1b4347a42d98"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131430-173154.json",
+   "survey": "WALLABY",
+   "size": 2558,
+   "sha256": "7bb211637b89aa4b7f86aa92c8d3b1c83aae245e32ea433034b3e473efcfda0e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131431-162247.json",
+   "survey": "WALLABY",
+   "size": 2372,
+   "sha256": "bc82682f6f38985dcb4969048a8a309c8a38092e6bec292df2cb6107c480b553"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131658-163757.json",
+   "survey": "WALLABY",
+   "size": 3294,
+   "sha256": "c1e776b6e5ca35a76f9a5a01553542d3d39fd5efe45967b79f3409cc27019241"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131702-104612.json",
+   "survey": "WALLABY",
+   "size": 2650,
+   "sha256": "4a6bf8b6c2ceeed96c5d2cb9ad1b635719420e2ecca03a4fcd25a964e0effba3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131706-161516.json",
+   "survey": "WALLABY",
+   "size": 2741,
+   "sha256": "4269089f0dc4d82477ccfa20a3285ce5fb8cd9f687fd0237f31c4a9f1d781604"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131712-171511.json",
+   "survey": "WALLABY",
+   "size": 2562,
+   "sha256": "16df8138a380442b0aca0b44c733e7b79f60efac7aafc03a10d0fcba7467df2e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131739-213708.json",
+   "survey": "WALLABY",
+   "size": 2556,
+   "sha256": "75f3035d73efbec60a07a29243791e451267fb17ba59e219b6b9db1ee8e618af"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131830-143635.json",
+   "survey": "WALLABY",
+   "size": 2926,
+   "sha256": "07f7a6c0395c916114990d1650b30be6a3734824d684fee6992c92cc4be188b3"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J131840-150339.json",
+   "survey": "WALLABY",
+   "size": 2553,
+   "sha256": "223c0b64eaa7e366aa9605ff332b3bf9edda91e38994e52e74d6ad211fd0af63"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132017-144841.json",
+   "survey": "WALLABY",
+   "size": 2560,
+   "sha256": "08e53b9be7c070b5ffe7037ed38068441e42e9aa515e9ce51155e4b9d00198b2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132043-220256.json",
+   "survey": "WALLABY",
+   "size": 2644,
+   "sha256": "61f2a4aceffbb10ae45f4553c19203d2a6463860a1ec08ef583d1acaf7b8da63"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132050-232904.json",
+   "survey": "WALLABY",
+   "size": 2460,
+   "sha256": "4313d9bdc4cd9cd06d392614768bf9b43e3cc2b66906658f5b90a34b1c71493e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132119-130231.json",
+   "survey": "WALLABY",
+   "size": 2460,
+   "sha256": "688e60ed1381cbd268936d52c9b7925c2b88eb82af6c44bbf7dfb934c83b9f65"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132148-131222.json",
+   "survey": "WALLABY",
+   "size": 2655,
+   "sha256": "2a01ae35278b2060a9f628f0b6a4f35f106d0d483389da0ce8a189bf52aacb88"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132202-201335.json",
+   "survey": "WALLABY",
+   "size": 2463,
+   "sha256": "43e9e4c48fb5a3ac2c4d6b012e1710bbdbe4cd980c78b0fea0e29a0ebbb639f1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132402-243938.json",
+   "survey": "WALLABY",
+   "size": 2736,
+   "sha256": "c82052dcba45ea081e614248ee159c47ebd2ce29322df94ef48f53d887d45f8f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132433-210813.json",
+   "survey": "WALLABY",
+   "size": 3113,
+   "sha256": "b6aa1e6d3d675105fedc64b0f922d9c843cfd93d2d3e8d799db1e20334454f22"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132441-194214.json",
+   "survey": "WALLABY",
+   "size": 3192,
+   "sha256": "fbe47473b50f47be199373761b2ec606327080aa3930ea07a67152854f37e0f7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132500-240035.json",
+   "survey": "WALLABY",
+   "size": 2471,
+   "sha256": "c4e99f1e601c76c2424a67d403d110cfa4b585bfbebd5b28c6de6f4eab66c76c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132519-210812.json",
+   "survey": "WALLABY",
+   "size": 2919,
+   "sha256": "8c5f92a97fa61319c623bc04479a7d3822ba490f8b54052c002a0915bb06c201"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132529-201001.json",
+   "survey": "WALLABY",
+   "size": 2741,
+   "sha256": "f184ef328d44252360d48ff74d6447cf5264e07a7a77a939d7a58387a027d7bc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132608-163111.json",
+   "survey": "WALLABY",
+   "size": 2383,
+   "sha256": "28c034783529aa96eed729603b28516a8d60220abed081d07532b3ae6b751622"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J132635-221419.json",
+   "survey": "WALLABY",
+   "size": 2642,
+   "sha256": "7a03e1f6fc9bf0fdae611b722256abd414fd84fc495c62a0ffa1008cdb0ea925"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133010-240841.json",
+   "survey": "WALLABY",
+   "size": 2642,
+   "sha256": "ae8b10e37bd2308b20b25b9f6b6733d69f42f23b6a9ee685428ec2ca1db476ab"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133017-214446.json",
+   "survey": "WALLABY",
+   "size": 2380,
+   "sha256": "ec0b0b5cb1e1ef446d82f06879b958a225a67ecc64bcb95840c260774ca3d971"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133019-220858.json",
+   "survey": "WALLABY",
+   "size": 2559,
+   "sha256": "f0627ec554ca50ac558a2dd3c291914dbb3b915582a1c122538834cfa640857c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133041-233009.json",
+   "survey": "WALLABY",
+   "size": 2565,
+   "sha256": "caab786d24960b2500ae3f7e9788eae0c0ccb892d8ca07566129d0bfa855a3e1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133058-215044.json",
+   "survey": "WALLABY",
+   "size": 2566,
+   "sha256": "8e656ccfb4d0eeb3d557e1a043436b73a2332bd9d0ec4d835ccb3368b1fed575"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133103-150604.json",
+   "survey": "WALLABY",
+   "size": 2652,
+   "sha256": "12be180b410cdf5dcee31ebdacde45b59efc2e60aff4c8b391880e2b567410be"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133103-160750.json",
+   "survey": "WALLABY",
+   "size": 2656,
+   "sha256": "1b3c4cd19d49fd5b8e690ce29e77f860108e4197555a6a0fd85b47d994c55833"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133115-250859.json",
+   "survey": "WALLABY",
+   "size": 2468,
+   "sha256": "c4d02cebeb91ac022fb7b3e0bb02d975bf5ca867e534fda336712ba5ce6867fb"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133138-232047.json",
+   "survey": "WALLABY",
+   "size": 2473,
+   "sha256": "fc426dd74f9944510f504d24a919b516f9d2be1e70d8a884f7c9d3cd37f1edf7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133208-225710.json",
+   "survey": "WALLABY",
+   "size": 2472,
+   "sha256": "1d2d06e01b74c9e9a4aea662ed3b02f92caa3992cfa61301279bf155a682c939"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133214-210542.json",
+   "survey": "WALLABY",
+   "size": 2644,
+   "sha256": "9b160ea10b44c5f45f6dcb653b7dd77c057572d688a633cd0fd3f92827046446"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133314-160715.json",
+   "survey": "WALLABY",
+   "size": 2928,
+   "sha256": "56f39275c79b2728c1430f30d976845f085c25786184577b382e4fb0c63881c5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133329-211151.json",
+   "survey": "WALLABY",
+   "size": 2468,
+   "sha256": "3e780440fc393803c7da7ef705b40c48b4c18456f6674cd00fe765ba4ad17bc6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133348-244525.json",
+   "survey": "WALLABY",
+   "size": 2559,
+   "sha256": "9f52361b3cf79e2b6fea82c7d362425d2ee960562172f392c810c85ebb0d2d2b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133439-234044.json",
+   "survey": "WALLABY",
+   "size": 2375,
+   "sha256": "808dd9a0fd7b8946b6129a100a6bfc1d3c1383f6be2306f33df7ec444053e12c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133440-234722.json",
+   "survey": "WALLABY",
+   "size": 2473,
+   "sha256": "a3759a687f8c82db7f583cc61dd9ef05eda08474b5b6e92ea1b7cd206ae41dc9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133610-234710.json",
+   "survey": "WALLABY",
+   "size": 2477,
+   "sha256": "a5de5a0f2889af02f5cd378e09430d9c5951e92b12970265639c22b8d3bb9689"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133741-150605.json",
+   "survey": "WALLABY",
+   "size": 2650,
+   "sha256": "9fa994a9d011629b6a142ce99dc07d9a5741ec2f4f7f75a4016d4b40ee4dc33f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133756-240727.json",
+   "survey": "WALLABY",
+   "size": 2470,
+   "sha256": "1e99232533eedddb730f5d38640923ec1a320e4983aca861c1177a13193d674c"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133801-225524.json",
+   "survey": "WALLABY",
+   "size": 2560,
+   "sha256": "1d28868e97a60d17db94e5a58a929c9b3d49165f949413457f6d6cea351ed71d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133802-175254.json",
+   "survey": "WALLABY",
+   "size": 3470,
+   "sha256": "89bda2d023a0cad65a23aad8e06469c5be314950a9f39cb189ae6e396ac4cf03"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133811-204047.json",
+   "survey": "WALLABY",
+   "size": 2469,
+   "sha256": "96f2ac2238cc72cf479abd04551d84426afc7b234cd4ea2dc63ad5e64a04c0b8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J133949-220132.json",
+   "survey": "WALLABY",
+   "size": 2379,
+   "sha256": "f1a50104f53010a224952a77a4c6d8e03f977c41c945c1c6b2644f879438dfa1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J134019-235122.json",
+   "survey": "WALLABY",
+   "size": 2564,
+   "sha256": "0a4a41935780db98d127d6254870454d354de0a3d86cd5f551d8304c0949c27b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J134501-155202.json",
+   "survey": "WALLABY",
+   "size": 2469,
+   "sha256": "fe0fa87444e09bf002ad637b6c31b9d4c915b05ce8a4fb1c262b4ec1edd181ae"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J163512-580438.json",
+   "survey": "WALLABY",
+   "size": 2747,
+   "sha256": "d94365a038afd538bb111efcc542cac07bef1e0e386d637c5f1439c02b0236b5"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J163518-581311.json",
+   "survey": "WALLABY",
+   "size": 3020,
+   "sha256": "14c1fa1d15f9e5e699da741f711d1aea624cdc8990dd3972113b03e694f9e92d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J163650-601632.json",
+   "survey": "WALLABY",
+   "size": 2930,
+   "sha256": "6f025b9f0615d8577f694611d709716322f874145b3dc0fb9ddecadd89751cc8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J163916-601108.json",
+   "survey": "WALLABY",
+   "size": 2464,
+   "sha256": "effba998e68a65e294d5f4e5b93657e218d323847120b463511f3f9baa03c18e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J163924-565221.json",
+   "survey": "WALLABY",
+   "size": 3099,
+   "sha256": "617f8a8fed483489cfa9821c8d6a4b4ea90b72e303b790e1afe0df84d7475dc6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164052-602341.json",
+   "survey": "WALLABY",
+   "size": 3024,
+   "sha256": "0a596d06729339477d761fd095a9064a0f5f7f654c2ac4231747a8841d8d87db"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164107-605902.json",
+   "survey": "WALLABY",
+   "size": 2464,
+   "sha256": "2ebac3b5b5a0398cb4e774843ae55b2b62dfca13dd2245aca8c3767399593ee6"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164157-622910.json",
+   "survey": "WALLABY",
+   "size": 2468,
+   "sha256": "85e20183fba7485b4ad035df58891aa929f2377f8c1dae82ef808aac0dcd2d9d"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164219-595904.json",
+   "survey": "WALLABY",
+   "size": 2464,
+   "sha256": "049bafdd0416532b0a85bbb616da2f068ea37e35968a314ff98f1c3fdca1eb88"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164249-610527.json",
+   "survey": "WALLABY",
+   "size": 2564,
+   "sha256": "d740e2631a06439c0e740c106768499e9d12270e0f1abd7fc1935e874026cdc4"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164508-611614.json",
+   "survey": "WALLABY",
+   "size": 2465,
+   "sha256": "ae330364bb40e4320e7e9e9771891cdc8d43c0a01931b14b7215e0408d719e04"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164739-570817.json",
+   "survey": "WALLABY",
+   "size": 2459,
+   "sha256": "c5d0effa5a876eb8b09438e082e6ec491959ee5afdabcf62a10ef854bcc320c7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164740-600851.json",
+   "survey": "WALLABY",
+   "size": 2747,
+   "sha256": "dabc38f8c3be47eff6ff6439eaa4ab5127ddfb712053734525cbcd3632c908ba"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J164749-613936.json",
+   "survey": "WALLABY",
+   "size": 2467,
+   "sha256": "9c3af9848f5122711d0b1d3212a76912121141e5f521bbcccb9373d5328db6c7"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165103-600109.json",
+   "survey": "WALLABY",
+   "size": 2561,
+   "sha256": "c2073fb22cb39dae9faeb0e3ae9627662ae0ae34486c3d570f7264095ca64481"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165348-590530.json",
+   "survey": "WALLABY",
+   "size": 2463,
+   "sha256": "7726ea33702bfe1d3bfcb5915244ed4ac9f6b363af913d3326c9981c421f6af8"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165419-615311.json",
+   "survey": "WALLABY",
+   "size": 2471,
+   "sha256": "e55c91c89aaa9fa3f6109e78f3bcbbef3579c2cd93469bc14c82b25fc4ed1f34"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165644-622413.json",
+   "survey": "WALLABY",
+   "size": 2653,
+   "sha256": "cc100ef9e8f6abd34abf89543e22339cfb47e4da06be95cbe0fd4ef39474621f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165724-595238.json",
+   "survey": "WALLABY",
+   "size": 2739,
+   "sha256": "88f79d5b64de1c57dc1d0ef2e8d61a2f8a6411188041a0fc1810e67f4d547a7b"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165804-605308.json",
+   "survey": "WALLABY",
+   "size": 3095,
+   "sha256": "560a2c7c33b1563c5a17e31244a15a4adbc7942d1b04cc8d0c2d28ae3ebc396a"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165901-601241.json",
+   "survey": "WALLABY",
+   "size": 5402,
+   "sha256": "57e202736d7fd04f0c6a095517beea79717fb676d583acd64a8d058208f051d2"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J165949-584125.json",
+   "survey": "WALLABY",
+   "size": 2561,
+   "sha256": "1c7123fc2334515173191b169ab6c98b0d0f839e6e068ec38c293bf9c0b94aa1"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J170303-614604.json",
+   "survey": "WALLABY",
+   "size": 3110,
+   "sha256": "f5f402b1e40be2ea8e7fcca83cb08eaef61e0c16906c1ae661edbdaccfa60532"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J170915-613637.json",
+   "survey": "WALLABY",
+   "size": 2835,
+   "sha256": "7a74f3e07ca88e16f13e423b37e13e599c5e4eff7cf0230f9712d9d9d6c97ba9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J171015-615505.json",
+   "survey": "WALLABY",
+   "size": 2553,
+   "sha256": "010d9f688342ffae490e2dd2a2787874ee3704359547be17365802f521e3fb33"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J171338-590621.json",
+   "survey": "WALLABY",
+   "size": 3110,
+   "sha256": "3c16d658a3c689bdc85c63a2d47e38bb923eb3126766f6c705f8600cdf3bce8f"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J171804-575135.json",
+   "survey": "WALLABY",
+   "size": 3911,
+   "sha256": "36433bcbe1d27da4c98be67fe464a7b4011d67c0cb7e6c59297ed6d47f9f6fdc"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J171829-602453.json",
+   "survey": "WALLABY",
+   "size": 2471,
+   "sha256": "4218eba39580040514db426d5a921fa827627e3b6e83e0b4cb8cd2898cb5f9f9"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_by_galaxy/WALLABY/WALLABY_J172007-600928.json",
+   "survey": "WALLABY",
+   "size": 2836,
+   "sha256": "4acd52211150f22b4566f4c17265ff361263d80754cdb7e8673a0e5cc3a0d28e"
+  },
+  {
+   "path": "rotation_curve_corpus_v7_flat.xlsx",
+   "survey": "autre",
+   "size": 85645,
+   "sha256": "96a7c9c6cf50d952a6143aec6bfd000ad18c2e0814e6a95dab1b971822939d4b"
+  },
+  {
+   "path": "update_v7_csv_v1.3.py",
+   "survey": "autre",
+   "size": 12861,
+   "sha256": "62ec65cecd0cf01c0c939fbecc696ba2236ae2e00ab59591212476b122f08c39"
+  },
+  {
+   "path": "wallaby_ingest.py",
+   "survey": "WALLABY",
+   "size": 11350,
+   "sha256": "fbb6a5be044d8e1996e63d4d3889df1c5f6ce793aadaea17bbe5052a76278ee8"
+  }
+ ]
 }

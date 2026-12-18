@@ -174,7 +174,7 @@ Reading: the excess drops below 2σ (1.2σ and 1.6σ) with the gradient models M
 
 ## V41: pre-registered independent validation (in progress)
 
-The protocol [`docs/PROTOCOL_INDEPENDENT_V41.md`](docs/PROTOCOL_INDEPENDENT_V41.md) was committed before any look at the independent data (Zenodo 10.5281/zenodo.21768240: LITTLE THINGS, THINGS). It freezes a₀ (0.77 for μ₂D, 1.062 for McGaugh, 1.20 for simple MOND), the M/L rule (M1, with M2a as a pre-registered variant), neutral inclusion cuts and the pass/fail criteria. Step 2 (inspection and overlap with SPARC, no residuals): [`results/ZENODO_INSPECTION_V41.md`](results/ZENODO_INSPECTION_V41.md). The Zenodo archive could not be reached from the build environment; `scripts/10_inspect_zenodo_v41.py --local-dir` inspects a manually downloaded copy.
+The protocol [`docs/PROTOCOL_INDEPENDENT_V41.md`](docs/PROTOCOL_INDEPENDENT_V41.md) was committed before any look at the independent data (Zenodo 10.5281/zenodo.21768240: LITTLE THINGS, THINGS). It freezes a₀ (0.77 for μ₂D, 1.062 for McGaugh, 1.20 for simple MOND), the M/L rule (M1, with M2a as a pre-registered variant), neutral inclusion cuts and the pass/fail criteria. Step 2 (inspection and overlap with SPARC, no residuals): [`results/ZENODO_INSPECTION_V41.md`](results/ZENODO_INSPECTION_V41.md). Finding: the Zenodo corpus (Flynn v7) gives baryonic components (Vgas, Vdisk, Vbul) for SPARC only; LITTLE THINGS (Rad, Vobs, errV) and THINGS (Rad, Vrot, e_Vrot) have none. After removing SPARC duplicates, 11 LITTLE THINGS and 6 THINGS galaxies pass the neutral cuts, but under the frozen protocol they can enter the test only once their published mass models (Oh et al. 2015; de Blok et al. 2008) are added.
 
 ## V11.1 archive
 
