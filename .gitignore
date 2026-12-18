@@ -7,3 +7,6 @@ venv/
 data/*
 !data/sparc/
 !data/sparc/**
+!data/external/
+data/external/*
+!data/external/*_manifest.json
