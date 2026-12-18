@@ -67,3 +67,26 @@ Résidu par point : Δ = log₁₀(g_obs / g_pred), g_obs = V_obs² / r, g_pred 
 - Le verdict est publié intégralement dans le dépôt, **y compris en cas d'échec**.
 - Le recouvrement avec SPARC et toutes les exclusions sont listés nommément.
 - Les étapes sont séparées : (1) ce protocole ; (2) inspection du corpus et mesure du recouvrement, **sans aucun calcul de résidu** ; (3) calcul des métriques une fois les étapes 1 et 2 versionnées.
+
+---
+
+## Amendement A (18 décembre 2026, 12 h) — rédigé APRÈS l'inspection de structure, AVANT tout score
+
+**Statut de transparence.** Cet amendement est postérieur au commit `027ca1e` (inspection de la structure du corpus Zenodo et recouvrement avec SPARC). À ce moment, **aucun résidu ni score μ₂D / McGaugh / MOND n'avait été calculé** sur LITTLE THINGS, THINGS ou WALLABY ; en revanche, la liste des colonnes et le nombre de points par galaxie étaient connus. Le texte gelé ci-dessus (commit `5ce2c44`, antérieur à toute inspection) **reste l'analyse principale**. Les points de l'amendement qui diffèrent sont calculés **en plus** et rapportés comme analyses secondaires, jamais à la place.
+
+Ajouts et précisions (compatibles avec le texte gelé) :
+
+- **A1. Périmètre V41.1 :** contrôle SPARC, LITTLE THINGS hors SPARC, THINGS hors SPARC. Hors périmètre : WALLABY DR2 (sans décomposition baryonique homogène certifiée), CMB, Cassini.
+- **A2. Δ(−2 ln L)** est aussi rapporté face à MOND standard (a₀ = 1,20, ν simple), en plus de McGaugh.
+- **A3. Déduplication :** noms normalisés et alias NGC/UGC/DDO/IC, plus coordonnées (séparation < 1 arcmin) quand les deux sources en donnent.
+- **A4. std(S_io)** n'est pas un critère de verdict (déclassé par la V40.3 : dispersion intrinsèque de 0,09 à 0,15 dex quel que soit le M/L).
+- **A5. Profils baryoniques admis :** Vgas, Vdisk, Vbul publiés, ou profils de densité surfacique publiés (Oh et al. 2015 ; de Blok et al. 2008) convertis par la formule standard d'un disque fin, sans paramètre libre ; la conversion est versionnée dans un script.
+
+Variantes secondaires (calculées en plus de l'analyse principale) :
+
+- **S1. Nombre de points :** N ≥ 10 pour tous les jeux (l'analyse principale garde N ≥ 6 pour LITTLE THINGS, N ≥ 10 pour THINGS).
+- **S2. Pente Σ₀ en régime profond** (g_bar < 3 × 10⁻¹¹ m/s²) seulement (l'analyse principale utilise tous les points).
+- **S3. Naines riches en gaz :** f_gas > 0,70 (l'analyse principale garde f_gas > 0,5).
+- **S4. Verdict :** si M1 et M2a donnent des verdicts différents, le résultat global est « non concluant ».
+
+Rien dans cet amendement ne modifie les a₀ gelés, la règle M/L, le filtre errV/V < 0,15, la graine ni le nombre de tirages.

@@ -23,7 +23,7 @@ points, ou régime profond g_bar < 3e-11 m/s^2, >= 3 points). Bootstrap par gala
 
 S_io (D^0, sin(i)^0) = log10[ (V_out/V_in)^2 (r_in/r_out) / (g_RAR(out)/g_RAR(in)) ].
   Def. A : r_in = point au 1er quartile radial, r_out = dernier point, r_out >= 2 r_in.
-  Def. C : Q == 1, r_in = point le plus interne avec R >= min(1,0 R_d ; 2 kpc), r_out = dernier point, r_out >= 2 r_in,
+  Def. C : Q == 1, r_in = point le plus interne avec R >= max(1,0 R_d ; 2 kpc)  [erratum 18/12/2026 : min -> max], r_out = dernier point, r_out >= 2 r_in,
            errV/V < 0,10 aux deux points ; séparée en sans bulbe (Vbul == 0 partout) et avec bulbe.
   Bruit propagé : sigma_meas = (2/ln10) sqrt((eV_in/V_in)^2 + (eV_out/V_out)^2) avec les vrais errV (moyenne quadratique
   sur l'échantillon) ; sigma_int = sqrt(max(0, std^2 - sigma_meas^2)).
@@ -265,7 +265,7 @@ def pick(g, definition):
     else:
         if g["t"]["Q"] != 1:
             return None
-        thr = min(1.0 * g["t"]["Rd"], 2.0)
+        thr = max(1.0 * g["t"]["Rd"], 2.0)  # erratum 18/12/2026 : min -> max (exclut les cœurs internes)
         idx = np.where(R >= thr)[0]
         if len(idx) == 0:
             return None
@@ -399,7 +399,13 @@ def report_md(p):
                 continue
             sl = v["slope"] or {}
             L.append(f"| {m} | {lab} | {v['N']} | {f(v['mean'])} | {v['std']:.3f} ± {v['std_err']:.3f} | {v['sigma_meas']:.3f} | {v['sigma_int']:.3f} ± {v['sigma_int_err']:.3f} | {f(sl.get('slope'))} ± {sl.get('se_boot', float('nan')):.3f} | {f(sl.get('sigma_vs_mu2d'),1)} | {f(sl.get('sigma_vs_lcdm'),1)} |")
-    L += ["", "## 5. Conclusion", ""] + conclusion(r) + ["", f"SHA-256 des résultats : `{p['results_sha256']}`."]
+    L += ["", "## 5. Notes de méthode", "",
+          "- **Erratum (18 décembre 2026)** : la sélection C imposait r_in ≥ min(1,0 R_d ; 2 kpc), ce qui laissait passer des points internes "
+          "dans les petites galaxies. Elle impose désormais r_in ≥ max(1,0 R_d ; 2 kpc). Les tableaux S_io « C » ci-dessus utilisent la version corrigée.",
+          "- **Plancher d'erreur de M3** : l'ajustement par galaxie ajoute 5 % de V_obs en quadrature à errV (σ² = errV² + (0,05 V_obs)²). "
+          "Ce plancher représente les erreurs systématiques non modélisées (distance, inclinaison, mouvements non circulaires) ; "
+          "sans lui, les points à très petite errV dominent le χ² et poussent Υ vers les bornes. Il est conservé tel quel.", "",
+          "## 6. Conclusion", ""] + conclusion(r) + ["", f"SHA-256 des résultats : `{p['results_sha256']}`."]
     return "\n".join(L) + "\n"
 
 
