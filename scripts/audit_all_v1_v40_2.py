@@ -36,7 +36,8 @@ REQUIRED = [
     "HISTORY_V1_V40_2.md", "constants.yaml", "vcg_suite_v40_2.py", "scripts/08_sparc_sigma0_sio_v40_2.py",
     "scripts/09_sparc_ml_gradient_v40_3.py", "run_all.py", "docs/PROTOCOL_INDEPENDENT_V41.md",
     "docs/REGISTRE_CORRECTIONS_V30_V38.3.md", "archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md",
-    "notes/DEDUPLICATION_LOG.md",
+    "notes/DEDUPLICATION_LOG.md", "notes/reflexions_v41/README.md", "notes/reflexions_v41/note_vcg_khronon_mecanisme.pdf",
+    "notes/reflexions_v41/note_vcg_caustiques_pression_quantique.pdf", "notes/reflexions_v41/note_vcg_origine_a0_horizon.pdf",
 ]
 
 
@@ -68,7 +69,11 @@ def inventory():
         inv["required"][r] = os.path.exists(os.path.join(BASE, r))
     pdfs = sorted(glob.glob(os.path.join(BASE, "notes", "**", "*.pdf"), recursive=True))
     hashes = [sha(p) for p in pdfs]
+    refl = os.path.join(BASE, "notes", "reflexions_v41")
+    n_refl = sum(1 for p in pdfs if os.path.dirname(p) == refl)
     inv["pdf_count"] = len(pdfs)
+    inv["pdf_historic_v1_v40_2"] = len(pdfs) - n_refl
+    inv["pdf_reflexions_v41"] = n_refl
     inv["pdf_unique_sha256"] = len(set(hashes))
     inv["pdf_duplicates"] = len(hashes) - len(set(hashes))
     inv["sparc_rotmod_files"] = len(glob.glob(os.path.join(BASE, "data", "sparc", "*_rotmod.dat")))
@@ -142,7 +147,7 @@ def write_report(inv, steps, final):
     L += ["## 0. Inventaire vérifié", "", "| Élément | Présent |", "| :--- | :--- |"]
     for k, v in inv["required"].items():
         L.append(f"| `{k}` | {'oui' if v else '**NON**'} |")
-    L += ["", f"- PDF dans `notes/` : {inv['pdf_count']}, empreintes SHA-256 distinctes : {inv['pdf_unique_sha256']}, doublons : {inv['pdf_duplicates']}.",
+    L += ["", f"- PDF dans `notes/` : {inv['pdf_count']} = {inv['pdf_historic_v1_v40_2']} historiques V1–V40.2 + {inv['pdf_reflexions_v41']} notes de réflexion post-V41 (`notes/reflexions_v41/`) ; empreintes SHA-256 distinctes : {inv['pdf_unique_sha256']}, doublons : {inv['pdf_duplicates']}.",
           f"- Fichiers `*_rotmod.dat` dans `data/sparc/` : {inv['sparc_rotmod_files']} (SPARC complet : 175 galaxies ; 145 retenues après coupes, 2 696 points).",
           "- Tag `v11.1-legacy` : **absent de GitHub** (proxy HTTP 403) ; hash cible conservé dans `archive/v11.1/TAG_LEGACY_COMMIT.md`. Non tenté ici.", ""]
     L += ["## (i) Contrôles numériques exécutés", "", "| Étape | Commande | Code | Durée (s) | SHA-256 de la sortie |", "| :--- | :--- | :-: | -: | :--- |"]
@@ -228,7 +233,7 @@ def main():
     bad = [s["name"] for s in steps if s["returncode"] != 0] + [f for f, ok in final["frozen_compare"].items() if not ok]
     missing = [k for k, v in inv["required"].items() if not v]
     print(f"étapes : {len(steps)}, échecs : {bad or 'aucun'}, manquants : {missing or 'aucun'}")
-    sys.exit(1 if (bad or missing or inv["pdf_duplicates"]) else 0)
+    sys.exit(1 if (bad or missing or inv["pdf_duplicates"] or inv["pdf_historic_v1_v40_2"] != 111 or inv["pdf_reflexions_v41"] != 3) else 0)
 
 
 if __name__ == "__main__":

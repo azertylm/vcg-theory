@@ -19,7 +19,7 @@ VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitati
 ## Navigation
 
 - [`CORPUS_INTEGRAL_V1_V40_2.md`](CORPUS_INTEGRAL_V1_V40_2.md) : inventaire cliquable des PDF, chronologie V1 → V40.2 (362 résultats), errata, 10 no-go, mesures SPARC.
-- [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`notes/`](notes/README.md) (PDF uniques par cycle, [journal de dédoublonnage](notes/DEDUPLICATION_LOG.md)) · [`docs/`](docs/SYNTHESE_V38.3_FR.md)
+- [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`notes/`](notes/README.md) (PDF uniques par cycle, [journal de dédoublonnage](notes/DEDUPLICATION_LOG.md)) · [`docs/`](docs/SYNTHESE_V38.3_FR.md) · [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) (3 notes de réflexion théorique exploratoires post-V41, non relues par des pairs)
 - [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table 1).
 - [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md) : rapport des mesures réelles.
 - [`archive/v11.1/`](archive/v11.1/) : V11.1 (tag `v11.1-legacy`, voir [`TAG_LEGACY_COMMIT.md`](archive/v11.1/TAG_LEGACY_COMMIT.md)).
