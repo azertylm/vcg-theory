@@ -8,9 +8,10 @@ import json
 import os
 import unittest
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARCHIVE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(ARCHIVE_DIR))
 SUMMARY_PATH = os.path.join(BASE_DIR, "results", "summary_v11.1.json")
-FIGURES_DIR = os.path.join(BASE_DIR, "figures")
+FIGURES_DIR = os.path.join(ARCHIVE_DIR, "figures")
 
 class TestVCGV111(unittest.TestCase):
     @classmethod

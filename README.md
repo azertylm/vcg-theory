@@ -1,12 +1,12 @@
-# Variable Khronometric Gravity (VCG) — V38.3
+# Variable Khronometric Gravity (VCG) — V40.2
 
 [![VCG Reproducibility CI](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-V38.3-1f4e79.svg)]()
+[![Version](https://img.shields.io/badge/version-V40.2-1f4e79.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)]()
 
 **Author:** Valentin Richaud (`contact@alphabette.fr` · GitHub: `@azertylm`)  
-**Date:** December 16, 2026  
+**Date:** December 18, 2026 (V38.3 core of December 16, 2026 + V40.2 extension)  
 **Status:** exploratory research, not peer-reviewed; analytical and numerical work assisted by AI.
 
 VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitationnelle*) asks whether one time field, the khronon, can act as cold dark matter on cosmic scales and as modified gravity inside quiet galaxies. An order field φ selects the phase:
@@ -58,25 +58,52 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` takes about three minutes. It downloads the SPARC data and checks their fingerprints, runs both suites, writes the JSON summaries in `results/` and runs the tests. The tests check calculations, not the physical validity of the theory.
+`run_all.py` takes about three minutes. It uses the local SPARC copy when present, otherwise downloads it and checks their fingerprints, runs both suites, writes the JSON summaries in `results/` and runs the tests. The tests check calculations, not the physical validity of the theory.
+
+```bash
+python scripts/mu2d_sparc.py      # SPARC fit and Sigma_0 slope on data/sparc/ (no network needed)
+python scripts/09_verification_v40_2.py
+python scripts/vcg_checks.py      # V40.2 checks (Q2 with prefactor 1/15)
+pytest -v                          # tests/test_vcg_v40_2.py
+```
+
+Do not run Python with `-I`: the scripts import their neighbours.
 
 | Path | Content |
 | :--- | :--- |
-| [`constants.yaml`](constants.yaml) | Single source of the V38.3 constants |
-| `scripts/07_audit_v38.py` | Field equation solver: quadrupole, wide binaries, SPARC, dust budget, quench, black holes |
-| `scripts/08_verification_v38_3.py` | Closed formulas, cross-checked against script 07 |
-| `scripts/test_suite_v38.py` | Tests of the V38.3 numbers |
-| `results/summary_v38.3.json` | Output of scripts 07 and 08 |
+| [`constants.yaml`](constants.yaml) | Single source of constants (V38.3 core, section `v40_2` for the extension) |
+| `scripts/07_audit_v38.py`, `08_verification_v38_3.py` | V38.3 field-equation audit and closed formulas |
+| `scripts/09_verification_v40_2.py`, `scripts/vcg_checks.py` | V40.2 checks (Results 357, 359, 362): Upsilon_* bias, 10th obstruction ratio, Cassini law |
+| `scripts/mu2d_sparc.py` | Direct mu_2D fit and Sigma_0 slope on the local SPARC copy |
+| `scripts/06_sparc_fit.py` | Hierarchical SPARC fit (used by script 07) |
+| `data/sparc/` | Verified SPARC copy (Rotmod_LTG, Table 1), 175 `*_rotmod.dat` files |
+| `tests/`, `scripts/test_suite_v38.py` | Tests of the calculations (not of the theory) |
+| `results/summary_v38.3.json`, `summary_v40.2.json`, `summary_v11.1.json` | Script outputs |
+| [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) | Chronology V1 → V40.2, corrections register, table of the ten closed classes |
+| [`notes/`](notes/README.md) | Notes by cycle (`v01_v11` … `v38_v40`) |
 | [`docs/SYNTHESE_V38.3_FR.md`](docs/SYNTHESE_V38.3_FR.md) | Current synthesis (French) |
-| [`docs/REGISTRE_CORRECTIONS_V30_V38.3.md`](docs/REGISTRE_CORRECTIONS_V30_V38.3.md) | Corrections, V30.0 to V38.3 (French) |
-| [`docs/notes/`](docs/notes/README.md) | Archive of the working notes, with their status (French) |
+| [`archive/v11.1/`](archive/v11.1) | V11.1 scripts, documents and figures; Git tag `v11.1-legacy` |
+
+## V40.2 extension: verified figures
+
+| Check | Result | Source |
+| :--- | :--- | :--- |
+| Upsilon_* bias on the Sigma_0 slope | −0.0037 (SPARC), −0.0063 (WALLABY), −0.0009 dex/dex (gas-dominated) | `09_verification_v40_2.py`; LCDM −0.079 not recomputed |
+| 10th obstruction, \|Q_FLRW(0)\| / \|Q_gal(a0)\| | 217.0 | `09_verification_v40_2.py` |
+| Q2 at ξ = 8.3 kau, with prefactor 1/15 | below the 3e-27 s⁻² bound | `vcg_checks.py` |
+| SPARC sample | 145 galaxies, 2,696 points | `mu2d_sparc.py` |
+| Rough RMS, fixed Upsilon_* = 0.5/0.7, no nuisance fit | 0.133 dex (the 0.0570 dex of the hierarchical fit is not comparable) | `mu2d_sparc.py` |
+| Sigma_0 slope, all galaxies | +0.017 ± 0.026 dex/dex (135 galaxies) | `mu2d_sparc.py` |
+| Sigma_0 slope, f_gas > 0.7 | +0.10 ± 0.06 dex/dex (30 galaxies) | `mu2d_sparc.py` |
+
+The Sigma_0 slopes are a first, crude estimate: Upsilon_*, distances and inclinations are fixed, the bulge is ignored, and the S_io estimator is not implemented. They are not the 4.7σ forecast of the V40.2 note; the gas-dominated value sits 1.7σ above zero. Not recomputed: lensing velocities (Euclid/KiDS), Gaia DR4 predictions, signal-to-noise forecasts, the nine other obstructions.
 
 ## V11.1 archive
 
-V11.1 (December 14, 2026) explored a different microscopic origin, a one-dimensional "high branch" of the vacuum, and stopped at the growth of cosmic structures. It is kept for traceability: scripts 01–06, the four figures, and these documents:
+V11.1 (December 14, 2026) explored a different microscopic origin, a one-dimensional "high branch" of the vacuum, and stopped at the growth of cosmic structures. It is kept for traceability in `archive/v11.1/` (scripts 01–05, `vcg_constants.py`, its tests, the four figures) and at Git tag `v11.1-legacy`. Script 06 stays in `scripts/` because script 07 uses it. Documents:
 
-- [Synthesis V11.1 (FR)](docs/SYNTHESE_SCIENTIFIQUE_V11.1_FR.md) · [Letter V11.1 (EN)](docs/LETTER_GREAT_DICHOTOMY_EN.md)
-- [Catalogue of 23 obstructions (FR)](docs/CATALOGUE_OBSTRUCTIONS_23.md) · [Corrections V1.0 → V11.1 (FR)](docs/REGISTRE_CORRECTIONS_V1_V11.1.md)
+- [Synthesis V11.1 (FR)](archive/v11.1/docs/SYNTHESE_SCIENTIFIQUE_V11.1_FR.md) · [Letter V11.1 (EN)](archive/v11.1/docs/LETTER_GREAT_DICHOTOMY_EN.md)
+- [Catalogue of 23 obstructions (FR)](archive/v11.1/docs/CATALOGUE_OBSTRUCTIONS_23.md) · [Corrections V1.0 → V11.1 (FR)](archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md)
 
 Its lower bound from Saturn's orbit, ξ ≥ 8,200 au, agrees with the 7,700 to 8,300 au found in V38.3. One caveat from V11.1 still applies to the archive: the ensemble's best-fit a₀ is 0.875 × 10⁻¹⁰ m/s², whereas figure 1 and the vacuum-energy numbers use 1.20 × 10⁻¹⁰.
 

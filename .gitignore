@@ -4,4 +4,6 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
-data/
+# data/ is ignored except the verified SPARC copy
+data/*
+!data/sparc/

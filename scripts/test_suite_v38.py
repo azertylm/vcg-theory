@@ -103,5 +103,28 @@ class TestVCGV383(unittest.TestCase):
         self.assertGreater(self.audit["R306_c_T_drift"], 1e-15)
 
 
+class TestVCGV402(unittest.TestCase):
+    """V40.2 extension: closed-form checks only (Sigma_0 slopes on samples are not recomputed)."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(BASE_DIR, "results", "summary_v40.2.json"), encoding="utf-8") as f:
+            cls.res = json.load(f)["09_verification_v40_2"]
+        with open(os.path.join(BASE_DIR, "constants.yaml"), encoding="utf-8") as f:
+            cls.constants = yaml.safe_load(f)
+
+    def test_11_sigma_m_and_nogo10_match_the_note(self):
+        v = self.constants["v40_2"]
+        self.assertAlmostEqual(self.res["Sigma_M_Msun_pc2"], v["sigma_m_msun_pc2"], delta=1.0)
+        self.assertAlmostEqual(self.res["nogo10_Q_FLRW_over_Q_gal"], v["nogo10_target_ratio"], delta=1.0)
+
+    def test_12_upsilon_bias_is_small_against_lcdm_signal(self):
+        b = self.res["Sigma0_ML_bias_dex_per_dex"]
+        self.assertAlmostEqual(b["sparc_36um"], -0.0037, delta=0.0002)
+        self.assertAlmostEqual(b["wallaby_wise_w1"], -0.0063, delta=0.0002)
+        self.assertLess(abs(b["gas_dominated"]), 0.002)
+        self.assertLess(abs(b["wallaby_wise_w1"]), 0.1 * abs(self.constants["v40_2"]["sigma0_slope_lcdm_dex_per_dex"]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

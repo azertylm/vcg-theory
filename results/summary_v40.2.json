@@ -1,0 +1,18 @@
+{
+  "version": "VCG V40.2 (extension)",
+  "date": "2026-12-17",
+  "09_verification_v40_2": {
+    "Sigma_M_Msun_pc2": 87.9,
+    "Sigma0_ML_bias_dex_per_dex": {
+      "sparc_36um": -0.0037,
+      "wallaby_wise_w1": -0.0063,
+      "gas_dominated": -0.0009
+    },
+    "Sigma0_ML_bias_fraction_of_LCDM_signal": {
+      "sparc_36um": 0.047,
+      "wallaby_wise_w1": 0.08,
+      "gas_dominated": 0.011
+    },
+    "nogo10_Q_FLRW_over_Q_gal": 217.0
+  }
+}

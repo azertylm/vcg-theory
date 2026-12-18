@@ -49,3 +49,18 @@ reference_systems:
     cassini_q2_2026_sigma_s2: 1.8e-27      # Park et al. 2026, 1 sigma
     dark_density_max_g_cm3: 1.1e-20        # Pitjev & Pitjeva 2013
   h_lambda_s1: 1.808e-18
+
+# V40.2 extension (Results 311..362, note of 17 December 2026). Numbers only. Read by scripts/09_verification_v40_2.py.
+# Not recomputed here: the per-galaxy SPARC/WALLABY samples, the Euclid/KiDS lensing velocities, the SNR forecasts.
+v40_2:
+  h0_km_s_mpc: 67.4
+  sigma0_slope_lcdm_dex_per_dex: -0.079     # Gnedin+04 AC + feedback cores, V40.1 (not recomputed)
+  sigma0_slope_sigma_dex: 0.685             # spread of log Sigma_0 used in the Upsilon_* bias (note V40.2, eq. 1)
+  gas_dominated_fgas_cut: 0.70
+  ml_bias_cases:                            # sigma_ML in dex, mean f_*^2
+    sparc_36um:      {sigma_ml: 0.10, mean_f_star_sq: 0.35}
+    wallaby_wise_w1: {sigma_ml: 0.13, mean_f_star_sq: 0.35}
+    gas_dominated:   {sigma_ml: 0.13, mean_f_star_sq: 0.05}
+  nogo10_target_ratio: 217.0                # |Q_FLRW(0)| / |Q_gal(a0)|, 10th obstruction
+  sparc_rms_dex: 0.0570
+  sigma_m_msun_pc2: 87.6
