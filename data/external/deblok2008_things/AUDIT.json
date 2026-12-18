@@ -1,0 +1,46 @@
+{
+ "catalogue": "J/AJ/136/2648",
+ "found_on_vizier": false,
+ "walter2008_tables": {
+  "table1.dat": [
+   "Name",
+   "AName",
+   "RAh",
+   "RAm",
+   "RAs",
+   "DE-",
+   "DEd",
+   "DEm",
+   "DEs",
+   "s",
+   "Dist",
+   "r_Dist",
+   "logD25",
+   "n_logD25",
+   "Bmag",
+   "BMAG",
+   "i",
+   "PA",
+   "r_PA",
+   "Metal",
+   "r_Metal",
+   "SFR",
+   "r_SFR",
+   "TT",
+   "Note"
+  ],
+  "refs.dat": [
+   "Ref",
+   "BibCode",
+   "Aut",
+   "Com"
+  ],
+  "table4.dat": [
+   "Name",
+   "Vel",
+   "SHI"
+  ]
+ },
+ "available": false,
+ "reason": "de Blok et al. 2008 (J/AJ/136/2648) absent de VizieR ; seul Walter et al. 2008 (J/AJ/136/2563 : propriétés, spectres HI) y figure, sans courbe de rotation ni profil baryonique. Aucune décomposition baryonique publiée et lisible par machine : exclu par le protocole."
+}

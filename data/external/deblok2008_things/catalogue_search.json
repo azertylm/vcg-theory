@@ -1,0 +1,326 @@
+{
+ "J_AJ_136_2648": {
+  "took": 0,
+  "timed_out": false,
+  "_shards": {
+   "total": 1,
+   "successful": 1,
+   "skipped": 0,
+   "failed": 0
+  },
+  "hits": {
+   "total": {
+    "value": 0,
+    "relation": "eq"
+   },
+   "max_score": null,
+   "hits": []
+  }
+ },
+ "J_AJ_136_2563": {
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+   "total": 1,
+   "successful": 1,
+   "skipped": 0,
+   "failed": 0
+  },
+  "hits": {
+   "total": {
+    "value": 1,
+    "relation": "eq"
+   },
+   "max_score": 1.0,
+   "hits": [
+    {
+     "_index": "readme_2026-10-19_01h00m25.368245",
+     "_type": "_doc",
+     "_id": "J_AJ_136_2563",
+     "_score": 1.0,
+     "_source": {
+      "id": "J/AJ/136/2563",
+      "title_cds": "HI Nearby Galaxy Survey, THINGS",
+      "title_create": "Walter+, 2008",
+      "year": "2008",
+      "author": "Walter F., Brinks E., De Blok W.J.G., Bigiel F., Kennicutt R.C.,Thornley M.D., Leroy A.",
+      "title_pub": " THINGS: the H I Nearby Galaxy Survey.",
+      "first_author": "Walter F.",
+      "bibcode": [
+       "2008AJ....136.2563W"
+      ],
+      "ref_biblio": [
+       "<Astron. J., 136, 2563-2647 (2008)>"
+      ],
+      "keyword_cds": [
+       "Galaxies, nearby",
+       "H I data",
+       "Radio lines"
+      ],
+      "keyword_pub": "galaxies: ISM - galaxies: structure - ISM: atoms - ISM: general - radio lines: galaxies - surveys",
+      "abstract": [
+       "We present \"The HI Nearby Galaxy Survey (THINGS),\" a high spectral",
+       "(<=5.2km/s) and spatial (~6\") resolution survey of HI emission in 34",
+       "nearby galaxies obtained using the NRAO Very Large Array (VLA). The",
+       "overarching scientific goal of THINGS is to investigate fundamental",
+       "characteristics of the interstellar medium (ISM) related to galaxy",
+       "morphology, star formation, and mass distribution across the Hubble",
+       "sequence. Unique characteristics of the THINGS database are the",
+       "homogeneous sensitivity as well as spatial and velocity resolution of",
+       "the HI data, which is at the limit of what can be achieved with the",
+       "VLA for a significant number of galaxies. A sample of 34 objects at",
+       "distances 2<~D>~15Mpc (resulting in linear resolutions of ~100 to",
+       "500pc) are targeted in THINGS, covering a wide range of star formation",
+       "rates (~10^-3^ to 6M_{sun}_/yr), total HI masses MHI (0.01 to",
+       "14x10^9^M_{sun}_), absolute luminosities MB (-11.5 to -21.7mag), and",
+       "metallicities (7.5 to 9.2 in units of 12+log[O/H]). We describe the",
+       "setup of the VLA observations, the data reduction procedures, and the",
+       "creation of the final THINGS data products. We present an atlas of the",
+       "integrated HI maps, the velocity fields, the second moment (velocity",
+       "dispersion) maps and individual channel maps of each THINGS galaxy.",
+       "The THINGS data products are made publicly available through a",
+       "dedicated webpage (http://www.mpia.de/THINGS). Accompanying THINGS",
+       "papers (in this issue of the Astronomical Journal) address issues such",
+       "as the small-scale structure of the ISM, the (dark) matter",
+       "distribution in THINGS galaxies, and the processes leading to star",
+       "formation."
+      ],
+      "curator": "Patricia Vannier [CDS]",
+      "history": [
+       "From electronic version of the journal"
+      ],
+      "see_also": [
+       "http://www.mpia.de/THINGS : THINGS Home Page"
+      ],
+      "tables": [
+       {
+        "name": "table1.dat",
+        "desc": "Properties of THINGS sample galaxies",
+        "columns": [
+         {
+          "name": "Name",
+          "desc": "Galaxy name"
+         },
+         {
+          "name": "AName",
+          "desc": "Alternative names"
+         },
+         {
+          "name": "RAh",
+          "desc": "Right ascension (J2000)"
+         },
+         {
+          "name": "RAm",
+          "desc": "Right ascension (J2000)"
+         },
+         {
+          "name": "RAs",
+          "desc": "Right ascension (J2000)"
+         },
+         {
+          "name": "DE-",
+          "desc": "Declination sign (J2000)"
+         },
+         {
+          "name": "DEd",
+          "desc": "Declination (J2000)"
+         },
+         {
+          "name": "DEm",
+          "desc": "Declination (J2000)"
+         },
+         {
+          "name": "DEs",
+          "desc": "Declination (J2000)"
+         },
+         {
+          "name": "s",
+          "desc": "Source for position, in refs.dat file"
+         },
+         {
+          "name": "Dist",
+          "desc": "Distance"
+         },
+         {
+          "name": "r_Dist",
+          "desc": "Reference for Dist, in refs.dat file"
+         },
+         {
+          "name": "logD25",
+          "desc": "Optical size (1)"
+         },
+         {
+          "name": "n_logD25",
+          "desc": "[*] Holmberg diameter for M81 dwA"
+         },
+         {
+          "name": "Bmag",
+          "desc": "Apparent blue magnitude (3)"
+         },
+         {
+          "name": "BMAG",
+          "desc": "Absolute B magnitude derived from Bmag and Dist"
+         },
+         {
+          "name": "i",
+          "desc": "Inclination"
+         },
+         {
+          "name": "PA",
+          "desc": "Position angle"
+         },
+         {
+          "name": "r_PA",
+          "desc": "Reference for PA and Incl, in refs.dat file"
+         },
+         {
+          "name": "Metal",
+          "desc": "=- Metallicity, 12+log(O/H)"
+         },
+         {
+          "name": "r_Metal",
+          "desc": "Reference for metallicity, in refs.dat file"
+         },
+         {
+          "name": "SFR",
+          "desc": "=- Star formation rate (4)"
+         },
+         {
+          "name": "r_SFR",
+          "desc": "Reference for SFR, in refs.dat file"
+         },
+         {
+          "name": "TT",
+          "desc": "Morphological type from LEDA"
+         },
+         {
+          "name": "Note",
+          "desc": "[WB] WHISP or Braun target (5)"
+         }
+        ]
+       },
+       {
+        "name": "refs.dat",
+        "desc": "References",
+        "columns": [
+         {
+          "name": "Ref",
+          "desc": "Reference code"
+         },
+         {
+          "name": "BibCode",
+          "desc": "BibCode"
+         },
+         {
+          "name": "Aut",
+          "desc": "Atuhor's name"
+         },
+         {
+          "name": "Com",
+          "desc": "Comments"
+         }
+        ]
+       },
+       {
+        "name": "table4.dat",
+        "desc": "HI spectra based on the blanked natural weighted cubes",
+        "columns": [
+         {
+          "name": "Name",
+          "desc": "Galaxy name"
+         },
+         {
+          "name": "Vel",
+          "desc": "Velocity"
+         },
+         {
+          "name": "SHI",
+          "desc": "=0 HI flux density"
+         }
+        ]
+       }
+      ],
+      "authors_details": [
+       {
+        "name": "Walter, Fabian",
+        "orcid": "0000-0003-4793-7880",
+        "affiliations": [
+         "Max-Planck-Institut f\u00fcr Astronomie, K\u00f6nigstuhl 17, D-69117 Heidelberg, Germany"
+        ]
+       },
+       {
+        "name": "Brinks, Elias",
+        "affiliations": [
+         "Centre for Astrophysics Research, University of Hertfordshire, Hatfield AL10 9AB, UK"
+        ]
+       },
+       {
+        "name": "de Blok, W. J. G.",
+        "orcid": "0000-0001-8957-4518",
+        "affiliations": [
+         "Department of Astronomy, University of Cape Town, Rondebosch 7700, South Africa"
+        ]
+       },
+       {
+        "name": "Bigiel, Frank",
+        "affiliations": [
+         "Max-Planck-Institut f\u00fcr Astronomie, K\u00f6nigstuhl 17, D-69117 Heidelberg, Germany"
+        ]
+       },
+       {
+        "name": "Kennicutt, Robert C., Jr.",
+        "affiliations": [
+         "Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, UK"
+        ]
+       },
+       {
+        "name": "Thornley, Michele D.",
+        "affiliations": [
+         "Department of Physics and Astronomy, Bucknell University, Lewisburg, PA 17837, USA"
+        ]
+       },
+       {
+        "name": "Leroy, Adam",
+        "orcid": "0000-0002-2545-1700",
+        "affiliations": [
+         "Max-Planck-Institut f\u00fcr Astronomie, K\u00f6nigstuhl 17, D-69117 Heidelberg, Germany"
+        ]
+       }
+      ],
+      "catid": 51362563,
+      "vizier_date_update": "06-Jul-2017",
+      "doi_pub": [
+       "10.1088/0004-6256/136/6/2563"
+      ],
+      "doi_cds": "10.26093/cds/vizier.51362563",
+      "alias": "THINGS",
+      "type": [
+       "OC"
+      ],
+      "archive_date_update": "18-Oct-2022",
+      "uat": [
+       "Galaxies",
+       "H I line emission",
+       "Radio astronomy"
+      ],
+      "data_access": "v-f",
+      "title": [
+       " THINGS: the H I Nearby Galaxy Survey.",
+       "HI Nearby Galaxy Survey, THINGS"
+      ],
+      "doi": [
+       "10.1088/0004-6256/136/6/2563",
+       "10.26093/cds/vizier.51362563"
+      ],
+      "keyword": [
+       "galaxies: ISM - galaxies: structure - ISM: atoms - ISM: general - radio lines: galaxies - surveys",
+       "Galaxies, nearby",
+       "H I data",
+       "Radio lines"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

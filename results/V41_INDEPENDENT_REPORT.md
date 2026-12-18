@@ -8,10 +8,10 @@ Protocole : [`docs/PROTOCOL_INDEPENDENT_V41.md`](../docs/PROTOCOL_INDEPENDENT_V4
 
 | Jeu | Statut |
 |---|---|
-| LITTLE THINGS hors SPARC | **non exécuté** : tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié |
-| THINGS hors SPARC | **non exécuté** : tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/136/2648 non vérifié |
+| LITTLE THINGS hors SPARC | **non exécuté** : aucun profil Vgas(r) ni V*(r) publié dans J/AJ/149/180 : seulement les courbes totales (rotdmbar) et « matière noire seule » (rotdm) en unités normalisées R/R0.3, V/V0.3, et les masses intégrées Mgas, MstarK (galaxies = tables 1 et 2). Reconstruire V_bar^2 = V_tot^2 - V_DM^2 imposerait le M/L propre à Oh+2015 (non séparable gaz/étoiles, donc incompatible avec la règle M1/M2a gelée) : exclu par le protocole. |
+| THINGS hors SPARC | **non exécuté** : de Blok et al. 2008 (J/AJ/136/2648) absent de VizieR ; seul Walter et al. 2008 (J/AJ/136/2563 : propriétés, spectres HI) y figure, sans courbe de rotation ni profil baryonique. Aucune décomposition baryonique publiée et lisible par machine : exclu par le protocole. |
 
-Conséquence mécanique (protocole §4) : moins de 8 galaxies retenues par jeu, donc **non concluant** pour LITTLE THINGS et THINGS. Ce n'est pas un résultat scientifique : c'est l'absence de données baryoniques vérifiables dans cette session.
+Conséquence mécanique (protocole §4) : moins de 8 galaxies retenues par jeu, donc **non concluant** pour LITTLE THINGS et THINGS. Ce n'est pas un résultat sur μ₂D : c'est l'absence, dans les sources publiques, de profils baryoniques compatibles avec la règle M/L gelée.
 
 ## 2. Jeu 0 — contrôle interne SPARC haute qualité
 
@@ -43,6 +43,6 @@ Conséquence mécanique (protocole §4) : moins de 8 galaxies retenues par jeu, 
 - Meilleure vraisemblance sur le contrôle : M1 → MOND_simple_1.20, M2a → McGaugh_1.062. À M/L fixe et sans nuisances, μ₂D(0,77) n'est pas le meilleur modèle du contrôle : les a₀ gelés viennent d'ajustements avec nuisances (M/L, distance, inclinaison par galaxie).
 - Pente Σ₀ (tous points) de μ₂D : M1 -0.021 (-0.8σ), M2a -0.085 (-3.1σ) : la pente du contrôle dépend du M/L supposé, comme en V40.3.
 - Le contrôle SPARC n'est pas un test indépendant : a₀ = 0,77 et 1,062 ont été ajustés sur SPARC (avec nuisances). Il sert à calibrer σ_int et le RMS de référence.
-- **Verdict V41 : non concluant, faute de données indépendantes exploitables** (aucune table baryonique vérifiée pour LITTLE THINGS et THINGS).
+- **Verdict V41 : non concluant, faute de données indépendantes exploitables.** Oh+2015 ne publie pas de profils Vgas(r)/V*(r) (seulement courbes totales et matière noire seule, normalisées) ; de Blok+2008 n'est pas sur VizieR. Sous le protocole gelé, aucune galaxie LITTLE THINGS ou THINGS hors SPARC n'est admissible.
 
-SHA-256 des résultats : `5bb4f0787adc48018cecd91878cf6ed2d7fee01a4de1e8e1693039704b586a48`.
+SHA-256 des résultats : `8b83c5448702b9b9693a08e4f361f6388b14da2cdb366ce240f4db1745a8e3f0`.

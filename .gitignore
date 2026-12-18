@@ -12,3 +12,7 @@ data/external/*
 !data/external/*_manifest.json
 !data/external/flynn_zenodo_21768240/
 !data/external/flynn_zenodo_21768240/**
+!data/external/oh2015_little_things/
+!data/external/oh2015_little_things/**
+!data/external/deblok2008_things/
+!data/external/deblok2008_things/**

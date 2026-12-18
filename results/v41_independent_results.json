@@ -3872,11 +3872,13 @@
  "independent": {
   "LITTLE THINGS": {
    "available": false,
-   "reason": "tables baryoniques non r\u00e9cup\u00e9r\u00e9es : cdsarc.cds.unistra.fr refus\u00e9 par le proxy (HTTP 403) et vizier.cds.unistra.fr derri\u00e8re une page anti-robot ; contenu de J/AJ/149/180 non v\u00e9rifi\u00e9"
+   "reason": "aucun profil Vgas(r) ni V*(r) publi\u00e9 dans J/AJ/149/180 : seulement les courbes totales (rotdmbar) et \u00ab mati\u00e8re noire seule \u00bb (rotdm) en unit\u00e9s normalis\u00e9es R/R0.3, V/V0.3, et les masses int\u00e9gr\u00e9es Mgas, MstarK (galaxies = tables 1 et 2). Reconstruire V_bar^2 = V_tot^2 - V_DM^2 imposerait le M/L propre \u00e0 Oh+2015 (non s\u00e9parable gaz/\u00e9toiles, donc incompatible avec la r\u00e8gle M1/M2a gel\u00e9e) : exclu par le protocole.",
+   "source": "data/external/oh2015_little_things/AUDIT.json"
   },
   "THINGS": {
    "available": false,
-   "reason": "tables baryoniques non r\u00e9cup\u00e9r\u00e9es : cdsarc.cds.unistra.fr refus\u00e9 par le proxy (HTTP 403) et vizier.cds.unistra.fr derri\u00e8re une page anti-robot ; contenu de J/AJ/136/2648 non v\u00e9rifi\u00e9"
+   "reason": "de Blok et al. 2008 (J/AJ/136/2648) absent de VizieR ; seul Walter et al. 2008 (J/AJ/136/2563 : propri\u00e9t\u00e9s, spectres HI) y figure, sans courbe de rotation ni profil baryonique. Aucune d\u00e9composition baryonique publi\u00e9e et lisible par machine : exclu par le protocole.",
+   "source": "data/external/deblok2008_things/AUDIT.json"
   }
  },
  "n_boot": 2000,
@@ -3889,13 +3891,13 @@
   "- Meilleure vraisemblance sur le contr\u00f4le : M1 \u2192 MOND_simple_1.20, M2a \u2192 McGaugh_1.062. \u00c0 M/L fixe et sans nuisances, \u03bc\u2082D(0,77) n'est pas le meilleur mod\u00e8le du contr\u00f4le : les a\u2080 gel\u00e9s viennent d'ajustements avec nuisances (M/L, distance, inclinaison par galaxie).",
   "- Pente \u03a3\u2080 (tous points) de \u03bc\u2082D : M1 -0.021 (-0.8\u03c3), M2a -0.085 (-3.1\u03c3) : la pente du contr\u00f4le d\u00e9pend du M/L suppos\u00e9, comme en V40.3.",
   "- Le contr\u00f4le SPARC n'est pas un test ind\u00e9pendant : a\u2080 = 0,77 et 1,062 ont \u00e9t\u00e9 ajust\u00e9s sur SPARC (avec nuisances). Il sert \u00e0 calibrer \u03c3_int et le RMS de r\u00e9f\u00e9rence.",
-  "- **Verdict V41 : non concluant, faute de donn\u00e9es ind\u00e9pendantes exploitables** (aucune table baryonique v\u00e9rifi\u00e9e pour LITTLE THINGS et THINGS)."
+  "- **Verdict V41 : non concluant, faute de donn\u00e9es ind\u00e9pendantes exploitables.** Oh+2015 ne publie pas de profils Vgas(r)/V*(r) (seulement courbes totales et mati\u00e8re noire seule, normalis\u00e9es) ; de Blok+2008 n'est pas sur VizieR. Sous le protocole gel\u00e9, aucune galaxie LITTLE THINGS ou THINGS hors SPARC n'est admissible."
  ],
- "results_sha256": "5bb4f0787adc48018cecd91878cf6ed2d7fee01a4de1e8e1693039704b586a48",
+ "results_sha256": "8b83c5448702b9b9693a08e4f361f6388b14da2cdb366ce240f4db1745a8e3f0",
  "script": "scripts/11_run_v41_independent.py",
  "seed": 20261218,
  "verdict": {
-  "LITTLE THINGS": "non concluant (0 galaxie retenue : tables baryoniques indisponibles)",
-  "THINGS": "non concluant (0 galaxie retenue : tables baryoniques indisponibles)"
+  "LITTLE THINGS": "non concluant (0 galaxie retenue : aucun profil Vgas(r)/V*(r) publi\u00e9 dans Oh+2015)",
+  "THINGS": "non concluant (0 galaxie retenue : de Blok+2008 absent de VizieR)"
  }
 }

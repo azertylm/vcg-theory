@@ -178,7 +178,7 @@ The protocol [`docs/PROTOCOL_INDEPENDENT_V41.md`](docs/PROTOCOL_INDEPENDENT_V41.
 
 ### V41.1 run (18 Dec 2026)
 
-`scripts/11_run_v41_independent.py` applies the frozen protocol. The independent sets could **not** be run: the published mass models (Oh et al. 2015, VizieR J/AJ/149/180; de Blok et al. 2008, J/AJ/136/2648) were not reachable from the build environment, so their content (Vgas, V★, M/L normalisation, helium) is unverified and, by the protocol, all LITTLE THINGS and THINGS galaxies stay excluded. Mechanical verdict: **inconclusive (no independent data)**. The SPARC control (62 galaxies) is reported in [`results/V41_INDEPENDENT_REPORT.md`](results/V41_INDEPENDENT_REPORT.md); at fixed M/L without nuisance parameters, μ₂D(0.77) is not the best of the four frozen laws there.
+`scripts/11_run_v41_independent.py` applies the frozen protocol; `scripts/12_fetch_vizier_v41.py` audits the public baryonic tables. Oh et al. 2015 (VizieR J/AJ/149/180) publishes total and dark-matter-only rotation curves in scaled units, plus integrated gas and stellar masses, but **no Vgas(r) or V★(r) profiles**; de Blok et al. 2008 (J/AJ/136/2648) is **not on VizieR**. Under the frozen protocol (no reconstructed baryons, frozen M/L), no LITTLE THINGS or THINGS galaxy outside SPARC is admissible. Mechanical verdict: **inconclusive (no admissible independent data)**. The SPARC control (62 galaxies) is reported in [`results/V41_INDEPENDENT_REPORT.md`](results/V41_INDEPENDENT_REPORT.md); at fixed M/L without nuisance parameters, μ₂D(0.77) is not the best of the four frozen laws there.
 
 ## V11.1 archive
 

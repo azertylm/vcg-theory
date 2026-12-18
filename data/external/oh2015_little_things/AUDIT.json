@@ -1,0 +1,119 @@
+{
+ "catalogue": "J/AJ/149/180",
+ "tables": {
+  "table1.dat": [
+   "Name",
+   "RAh",
+   "RAm",
+   "RAs",
+   "DE-",
+   "DEd",
+   "DEm",
+   "DEs",
+   "Dist",
+   "Vsys",
+   "e_Vsys",
+   "PA",
+   "e_PA",
+   "i",
+   "e_i",
+   "VMag",
+   "Ab(O/H)",
+   "e_Ab(O/H)",
+   "log(SFR)Ha",
+   "e_log(SFR)Ha",
+   "log(SFR)FUV",
+   "e_log(SFR)FUV"
+  ],
+  "table2.dat": [
+   "Name",
+   "Rmax",
+   "R0.3",
+   "V(Rmax)",
+   "Viso(Rmax)",
+   "Rmax/HI",
+   "z0",
+   "c",
+   "e_c",
+   "cM07",
+   "V200",
+   "e_V200",
+   "V200M07",
+   "e_V200M07",
+   "Rc",
+   "e_Rc",
+   "rho0",
+   "e_rho0",
+   "alphamin",
+   "e_alphamin",
+   "f_alphamin",
+   "alpha3.6",
+   "e_alpha3.6",
+   "f_alpha3.6",
+   "Mgas",
+   "MstarK",
+   "MstarSED",
+   "log(Mdyn)",
+   "log(M200)"
+  ],
+  "rotdmbar.dat": [
+   "Name",
+   "Type",
+   "R0.3",
+   "V0.3",
+   "R",
+   "V",
+   "e_V"
+  ],
+  "dendmbar.dat": [
+   "Name",
+   "Type",
+   "R",
+   "rho",
+   "e_rho"
+  ],
+  "rotdm.dat": [
+   "Name",
+   "Type",
+   "R0.3",
+   "V0.3",
+   "R",
+   "V",
+   "e_V"
+  ],
+  "dendm.dat": [
+   "Name",
+   "Type",
+   "R",
+   "rho",
+   "e_rho"
+  ],
+  "nfwac.dat": [
+   "c",
+   "V200",
+   "R",
+   "V",
+   "e_V"
+  ],
+  "nfwbd.dat": [
+   "c",
+   "V200",
+   "R",
+   "rho",
+   "e_rho"
+  ]
+ },
+ "baryon_profile_tables": [],
+ "types": {
+  "rotdmbar": [
+   "Data",
+   "Model"
+  ],
+  "rotdm": [
+   "Data",
+   "Model"
+  ]
+ },
+ "available": false,
+ "reason": "aucun profil Vgas(r) ni V*(r) publié dans J/AJ/149/180 : seulement les courbes totales (rotdmbar) et « matière noire seule » (rotdm) en unités normalisées R/R0.3, V/V0.3, et les masses intégrées Mgas, MstarK (galaxies = tables 1 et 2). Reconstruire V_bar^2 = V_tot^2 - V_DM^2 imposerait le M/L propre à Oh+2015 (non séparable gaz/étoiles, donc incompatible avec la règle M1/M2a gelée) : exclu par le protocole."
+}

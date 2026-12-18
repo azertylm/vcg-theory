@@ -213,14 +213,18 @@ def verdict(res, control_rms):
 
 # ------------------------------------------------------------------ jeux indépendants
 def independent_status():
+    """Lit data/external/*/AUDIT.json (écrit par scripts/12_fetch_vizier_v41.py) ; sans audit, jeu non disponible."""
     st = {}
     for s, d in EXT.items():
-        if not os.path.isfile(os.path.join(d, "CHECKSUMS.sha256")):
-            st[s] = dict(available=False, reason="tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy "
-                         "(HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de "
-                         + ("J/AJ/149/180" if s == "LITTLE THINGS" else "J/AJ/136/2648") + " non vérifié")
+        a = os.path.join(d, "AUDIT.json")
+        if os.path.isfile(a):
+            au = json.load(open(a, encoding="utf-8"))
+            st[s] = dict(available=bool(au.get("available")), reason=au["reason"], source=os.path.relpath(a, BASE))
         else:
-            st[s] = dict(available=False, reason="tables présentes mais lecteur non encore écrit : lire le ReadMe (M/L, hélium) avant tout calcul")
+            st[s] = dict(available=False, reason="tables baryoniques non récupérées (lancer scripts/12_fetch_vizier_v41.py)")
+        if st[s]["available"]:
+            st[s]["reason"] += " ; lecteur des profils à écrire après lecture du ReadMe (M/L, hélium) : jeu non exécuté"
+            st[s]["available"] = False
     return st
 
 
@@ -248,7 +252,7 @@ def report(p):
     for s, v in p["independent"].items():
         L.append(f"| {s} hors SPARC | **non exécuté** : {v['reason']} |")
     L += ["", "Conséquence mécanique (protocole §4) : moins de 8 galaxies retenues par jeu, donc **non concluant** pour LITTLE THINGS et THINGS. "
-          "Ce n'est pas un résultat scientifique : c'est l'absence de données baryoniques vérifiables dans cette session.", "",
+          "Ce n'est pas un résultat sur μ₂D : c'est l'absence, dans les sources publiques, de profils baryoniques compatibles avec la règle M/L gelée.", "",
           "## 2. Jeu 0 — contrôle interne SPARC haute qualité", "",
           f"{p['control']['n_gal']} galaxies (Q = 1, ≥ 10 points avec errV/V < 0,15, 30° ≤ i ≤ 85°), {p['control']['n_pts']} points. "
           "σ_int est calibré ici (χ² réduit = 1 par construction) puis gelé pour les jeux indépendants.", ""]
@@ -288,11 +292,11 @@ def run(n_boot):
         f"- Pente Σ₀ (tous points) de μ₂D : M1 {fmt(m1['mu2D_0.77']['slope_sigma0_all']['slope'])} ({fmt(m1['mu2D_0.77']['slope_sigma0_all']['n_sigma_from_zero'],1)}σ), "
         f"M2a {fmt(ctrl['M2a']['mu2D_0.77']['slope_sigma0_all']['slope'])} ({fmt(ctrl['M2a']['mu2D_0.77']['slope_sigma0_all']['n_sigma_from_zero'],1)}σ) : la pente du contrôle dépend du M/L supposé, comme en V40.3.",
         "- Le contrôle SPARC n'est pas un test indépendant : a₀ = 0,77 et 1,062 ont été ajustés sur SPARC (avec nuisances). Il sert à calibrer σ_int et le RMS de référence.",
-        "- **Verdict V41 : non concluant, faute de données indépendantes exploitables** (aucune table baryonique vérifiée pour LITTLE THINGS et THINGS)."]
+        "- **Verdict V41 : non concluant, faute de données indépendantes exploitables.** Oh+2015 ne publie pas de profils Vgas(r)/V*(r) (seulement courbes totales et matière noire seule, normalisées) ; de Blok+2008 n'est pas sur VizieR. Sous le protocole gelé, aucune galaxie LITTLE THINGS ou THINGS hors SPARC n'est admissible."]
     payload = dict(script="scripts/11_run_v41_independent.py", protocol_commits=["5ce2c44", "0201182"], n_boot=n_boot, seed=SEED,
                    frozen={m: a for m, (_, a) in MODELS.items()}, control=ctrl, independent=st,
-                   verdict={"LITTLE THINGS": "non concluant (0 galaxie retenue : tables baryoniques indisponibles)",
-                            "THINGS": "non concluant (0 galaxie retenue : tables baryoniques indisponibles)"},
+                   verdict={"LITTLE THINGS": "non concluant (0 galaxie retenue : aucun profil Vgas(r)/V*(r) publié dans Oh+2015)",
+                            "THINGS": "non concluant (0 galaxie retenue : de Blok+2008 absent de VizieR)"},
                    control_reference_rms={r: ctrl[r]["mu2D_0.77"]["rms"] for r in ("M1", "M2a")}, reading=reading)
     payload["results_sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
     return payload
