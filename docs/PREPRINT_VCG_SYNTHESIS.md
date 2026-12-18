@@ -1,53 +1,73 @@
-# VCG : synthèse du programme, état des tests et limites (ébauche de préprint)
+# VCG : un champ de temps contre la matière noire ? Synthèse, échecs et tests (ébauche de préprint)
 
-**Auteur :** Valentin Richaud (`contact@alphabette.fr`). **Date :** 18 décembre 2026. **Statut :** ébauche, travail exploratoire assisté par IA, non relu par des pairs. Cible : 10 à 15 pages.
+**Auteur :** Valentin Richaud (`contact@alphabette.fr`). **Date :** 18 décembre 2026. **Statut :** ébauche, travail amateur exploratoire assisté par IA, non relu par des pairs. Cible : 12 pages (fenêtre 10–15). Plan : les six sections de la Note n° 8 (`notes/reflexions_v41/`).
 
-> **Plan provisoire.** Les Notes n° 4 à 8 du lot « VCG_Reflexions_V41 » n'étaient pas disponibles lors de la rédaction de cette ébauche, et le plan en six sections de la Note n° 8 n'a pas pu être consulté. Les six sections ci-dessous sont construites **uniquement** sur ce que le dépôt contient (README, registres, résultats JSON, Notes 1 à 3). Elles sont à aligner sur la Note n° 8 avant toute rédaction définitive. Aucun chiffre n'est introduit ici : chaque nombre renvoie à un fichier du dépôt, ou porte la mention « non recalculé ».
+> **Règle de ce document.** Chaque nombre renvoie à un script ou à un fichier du dépôt, ou porte la mention « non recalculé ». Aucune affirmation de supériorité sur MOND. Rien n'est présenté comme prouvé.
 
-## 1. Introduction et statut des résultats
+## 1. Statut et périmètre (≈ 1 page)
 
-À écrire (≈ 1 page) : question posée (un champ de temps, le khronon, peut-il jouer le rôle de matière noire froide à grande échelle et de gravité modifiée dans les galaxies calmes ?) ; statut exploratoire ; convention « un chiffre publié = un script ».
+VCG est un **modèle empirique en recherche d'une action relativiste**. Il teste si un champ de temps (le khronon) peut jouer le rôle de matière noire froide à grande échelle et de gravité modifiée dans les galaxies calmes. L'audit V38.4 a fait tomber le mécanisme d'ouverture de la phase galactique (voir §3) : la loi galactique reste, à ce jour, une loi empirique.
 
-- Ce qui est recalculé : `results/AUDIT_GLOBAL_V1_V40_2.md`.
-- Ce qui est retiré : `docs/REGISTRE_CORRECTIONS_V30_V38.3.md`, `archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md`.
-- Ce qui n'est pas vérifié : résultats 300–302 et 307–310 (notes V38.1, V38.3 absentes).
+- **Testé et reproductible :** ajustement μ₂D sur SPARC, pentes Σ₀ et S_io, gradients de M/L, Système solaire (Q₂ en ξ⁻³), ratio du no-go n° 10, 33 chiffres des Notes 5 à 7.
+- **Non testé ou non recalculé :** les neuf autres no-go, les prévisions Euclid/KiDS/Gaia/SNR, la bascule φ : 0 → 1, l'Amas du Boulet (aucune simulation), les résultats 300–302 et 307–310.
+- **Bloqué :** test indépendant V41, faute de données (§6).
 
-## 2. Cadre théorique : le khronon et la loi galactique
+## 2. Formulation théorique exacte (≈ 2,5 pages)
 
-À écrire (≈ 2 pages) : deux phases (selle 0 : poussière ; selle 1 : régime galactique), séparation temps/espace par un vecteur unitaire de type temps (Note 1).
+**Définition unique de a₀.** a₀ désigne la constante de la loi μ₂D (version 2D) ajustée sur SPARC : (0,77 ± 0,02) × 10⁻¹⁰ m/s² (`constants.yaml`, ajustement libre 0,7675). Les autres valeurs ne sont pas des synonymes : 1,062 (McGaugh) et 1,20 (MOND simple, archive V11.1) sont des constantes d'autres lois ; 0,875 est retirée. L'échelle cH₀/6 (≈ 1,09 × 10⁻¹⁰ pour H₀ = 67,4 ; ≈ 1,13 × 10⁻¹⁰ pour H₀ = 70) citée par la Note 7 n'est **pas** la valeur utilisée : elle vaut 1,42 fois a₀ (`scripts/verify_notes_v41.py`). La coïncidence avec cH_Λ/(2π) est un ordre de grandeur (écart de 11 %), pas une dérivation.
 
-- La loi μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)) est une **fonction d'interpolation ajustée**, pas une quantité dérivée d'une action. L'action ne la produit pas encore.
-- Argument de la Note 1 : un seul invariant cinétique soude φ̇² et (∇φ)² ; le khronon sépare Q (temps) et Y (espace). Démonstration en trois actes (cT = c, poussière froide au CMB, régime quasi statique) : **non recalculée**.
-- Quatre murs ouverts : caustiques, origine de a₀, stabilité non linéaire, contraintes PPN.
+**Convention de signe de σ, verrouillée.**
+- Δ_RAR = log g_obs − log g_pred ; positif si l'accélération observée dépasse la prédiction.
+- σ = (pente mesurée − valeur attendue) / erreur bootstrap ; positif si la pente est **au-dessus** du modèle.
+- Exposants : en champ fort (g ≫ a₀), g ∝ g_bar¹ (exposant +1, retour à Newton) ; en champ faible (g ≪ a₀), g ∝ g_bar^(+1/2) (exposant +1/2, g → √(g_bar a₀)). Un signe contraire de l'exposant inverse le comportement entre Système solaire et périphérie des galaxies.
+- Verrou : `tests/test_conventions_v41.py`.
 
-## 3. Test galactique : SPARC et pentes immunisées
+**Frontière entre action dérivée et loi empirique.**
+- μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)) est une loi **fermée ajustée**. Elle n'est pas dérivée d'une action : l'action ne la produit pas encore.
+- Architecture envisagée (Notes 1 et 5) : vecteur unitaire de type temps u^μ, invariants Q = u^μ∂_μφ (temps) et Y (espace), type AeST. La séparation évite le verrou de l'invariant unique ; la démonstration en trois actes n'est **pas recalculée**.
+- Limite cuscuton (α → 0⁺) : seule branche qui survit aux bornes de la Note 6, au prix de ne pas porter la poussière froide du CMB à elle seule.
 
-À écrire (≈ 3 pages), à partir de `results/SPARC_V40_2_REPORT.md`, `results/SPARC_V40_3_REPORT.md` et de la section « a₀ et tailles d'échantillon » du README.
+## 3. Journal des échecs et retraits (≈ 1,5 page)
 
-- Ajustement μ₂D : à égalité approximative avec McGaugh, pas meilleur (`scripts/07_audit_v38.py`).
-- Pentes Σ₀ et S_io : estimateurs grossiers à Υ★ fixes (V40.2), puis gradients de M/L (V40.3). L'excès à distances précises dépend du modèle de M/L.
-- Test indépendant V41 : protocole gelé avant les données (`docs/PROTOCOL_INDEPENDENT_V41.md`, empreintes dans `V41_SHA256SUMS.txt`). Verdict mécanique : **non concluant**, faute de profils baryoniques séparés pour LITTLE THINGS et THINGS (`results/V41_INDEPENDENT_REPORT.md`).
+Les corrections détaillées sont dans `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` et `archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md`.
 
-## 4. Contraintes locales, cosmologiques et catalogue d'obstructions
+| Élément | Statut |
+| :--- | :--- |
+| Audit V38.4 : mécanisme d'expulsion | Tombé. Le dépôt rapporte R_pol = 0,21 et une énergie 5 fois trop faible (`HISTORY_V1_V40_2.md`, non recalculé). La Note 5 évoque « 0/145 galaxies » : ce décompte **n'est pas** dans le dépôt. |
+| Loi Q₂ en ξ⁻⁷, facteur 1/6, Branche B (3,1–4,1 kau) | Retirés (ξ⁻³, facteur 1/15). |
+| a₀ = 0,875 et accord à 1,4 % avec l'horizon | Retirés. |
+| Bascule en 9 millions d'années | Retirée (environ 2 milliards d'années). |
+| Facteurs de Bayes de la V35.2 | Retirés : aucune vraisemblance fournie. |
+| « Retrait V39 », « retrait P10 » (Note 8) | **Source à fournir** : ces deux retraits ne sont documentés nulle part dans le dépôt. |
+| Sélection C de V40.3 | Erratum `min` → `max` (18/12/2026), testé. |
+| Énoncés de la Note 7 (μ = x/(1+x) « dérivée d'une action », a₀ = cH₀/6, 139 galaxies, 13 prédictions) | Absents du README du dépôt (recherche textuelle). Ils ne sont pas repris. |
 
-À écrire (≈ 2 pages).
+## 4. Résultats empiriques reproductibles (≈ 2,5 pages)
 
-- Système solaire : Q₂ ∝ ξ⁻³ avec le facteur 1/15 ; bornes de Cassini et de Saturne (`constants.yaml`, `scripts/08_verification_v38_3.py`).
-- Catalogue de dix classes d'obstructions : un seul ratio recalculé (n° 10), trois bornes ou ratios versionnés, six fiches documentaires (`results/nogo_bounds_check.json`). Ce n'est pas une preuve formelle.
-- Réserve Lyman-α : en φ = 0 la croissance est newtonienne, les bornes dérivées en gravité newtonienne s'appliquent.
-- Points analytiques non recoupés : décompte de Dirac-Bergmann, horizon universel, bornes EHT/LIGO, théorème de rigidité, verrou A'.
+Commande unique : `python scripts/audit_all_v1_v40_2.py` (rapport : `results/AUDIT_GLOBAL_V1_V40_2.md`).
 
-## 5. Deux murs de la théorie : caustiques et origine de a₀
+- **SPARC.** 175 galaxies ; 145 passent les coupes (2 696 points). μ₂D est à égalité approximative avec McGaugh (Δ(−2 ln L) = +4,2), sans le dépasser (`scripts/07_audit_v38.py`).
+- **139 contre 145 galaxies, expliqué.** Le nombre 145 est celui des mesures V40.2/V40.3. L'estimateur grossier de `scripts/mu2d_sparc.py` en garde 135 (au moins 3 points sous a₀, R_d > 0). **Aucun décompte à 139** n'a été retrouvé : coupes testées sur le nombre de points (≥ 2, 3, 5, 8, 10) et sur le nombre de points profonds (≥ 1, 2, 3, 5), avec a₀ = 0,77, 1,0, 1,13 et 1,2 × 10⁻¹⁰. L'écart de dispersion cité par la Note 7 (0,182 contre 0,237 dex) n'a pas de source dans le dépôt et n'est pas repris.
+- **Pentes Σ₀ et S_io.** Estimateurs grossiers à Υ★ fixes (V40.2), puis gradients de M/L (V40.3). À distances précises (TRGB/Céphéides) la pente est au-dessus de μ₂D à +2,5σ avec Υ★ fixes ; elle dépend du modèle de M/L (`results/SPARC_V40_3_REPORT.md`). Ce n'est pas le test à 4,7σ de la note V40.2.
+- **Système solaire.** Q₂ ∝ ξ⁻³ : ξ ≥ 5,2 kau (Cassini 2026, 2σ) et ≥ 8,3 kau (Saturne) ; la Branche A (40 pc) passe.
+- **Notes 5 à 7.** 33/33 chiffres imprimés reproduits (`results/notes_v41_checks.json`).
+- **Pas de victoire non vérifiée :** aucune prédiction publiée n'est présentée comme confirmée.
 
-À écrire (≈ 3 pages), à partir des Notes 2 et 3 (`notes/reflexions_v41/`).
+## 5. Les quatre murs ouverts (≈ 3 pages)
 
-- Caustiques (Amas du Boulet) : la voie proposée est un champ complexe quasi libre. Contraintes rappelées par la note : absence de choc, singularités de phase aux vortex, borne Lyman-α sur la masse. Rien n'est simulé ; la masse du boson reste indéterminée (`constants.yaml`).
-- Origine de a₀ : trois hypothèses (horizon de Sitter, émergence dans un condensat, sélection dans ΛCDM). La coïncidence avec cH_Λ/(2π) est un ordre de grandeur (11 % d'écart avec 0,77 × 10⁻¹⁰ m/s²), non une dérivation. Le discriminant proposé est a₀(z) à z ≈ 1–2.
+Synthèse des Notes 1 à 6.
 
-## 6. Limites, tests décisifs et reproductibilité
+1. **Caustiques dans les amas (Note 2).** Un champ réel donne un flux monovalué ; deux flux ne peuvent pas se croiser (Amas du Boulet). Voie proposée : champ complexe quasi libre (potentiel quantique de Bohm). Contraintes : pas de choc, vortex, masse ≳ 10⁻²¹–10⁻²⁰ eV (Lyman-α). Rien n'est simulé ; la masse reste indéterminée (`constants.yaml`).
+2. **Origine de a₀ (Note 3).** Trois hypothèses : horizon de Sitter (A), condensat (B), sélection dans ΛCDM (C). Le discriminant est a₀(z) à z ≈ 1–2 et le lentillage à grand rayon (Note 4 : platitude jusqu'à ≈ 1 Mpc, effet de champ externe, écart ETG/LTG, quadrupôle). Les prédictions numériques d'Euclid sont **non recalculées**.
+3. **Dilemme de la vitesse du son : vides et trous noirs (Note 5).** À β = 0 (GW170817), la fenêtre de Tcherenkov et de BBN est un petit triangle : α ≲ 0,05, λ ≲ 0,074 (seuil BBN 10 %), recalculé. Pour imiter la poussière froide du CMB, un fluide K(Q) doit avoir une vitesse du son adiabatique ≲ 10⁻⁶ c, ce qui déstabilise les vides cosmiques (potentiel 10⁵ à 10⁸ fois le coussin δQ₀/Q₀) et fait croître M87* en 75 000 ans à 22 millions d'années. Un khronon à c_s ≥ c ou la limite cuscuton évite le problème, sans porter la poussière du CMB.
+4. **Contraintes locales PPN, Système solaire (Note 6).** γ = 1 en khronométrique pur ; les bornes de pulsars (α₁, α₂) ne laissent que la limite cuscuton. La loi simple μ = x/(1+x) sans écran serait exposée au quadrupôle de Cassini (valeur de la note, **non recalculée**) ; ce n'est pas μ₂D. Branche B exclue, Branche B′ en tension avec Palomar 14, Branche A non auditée faute d'action.
 
-À écrire (≈ 2 pages).
+**Bilan honnête :** un seul champ khronon ne peut pas jouer les deux rôles (poussière lente au CMB, rapide partout ailleurs) sans mécanisme non linéaire spécifique. La Note 3 conclut plus largement que les mécanismes locaux à champ réel unique sont « morts » : le dépôt ne le démontre pas, seul le no-go n° 10 est recalculé.
 
-- Questions ouvertes : action complète de la bascule φ : 0 → 1 et expulsion de la poussière ; tension avec KiDS sur le déclin du lentillage ; choix de ξ ; réglage fin de cT = c.
-- Tests à venir : pentes sur WALLABY/SKA, a₀(z), lentillage à grand rayon, Gaia DR4 : chiffres de prévision **non recalculés**.
-- Reproductibilité : `python run_all.py`, `python scripts/audit_all_v1_v40_2.py`, `pytest -v` ; empreintes des fichiers gelés dans `V41_SHA256SUMS.txt`.
+## 6. Protocole V41 horodaté (≈ 1,5 page)
+
+- **Protocole gelé avant les données :** `docs/PROTOCOL_INDEPENDENT_V41.md` (commit `5ce2c44`), amendement A (`0201182`). Empreintes SHA-256 dans [`V41_SHA256SUMS.txt`](../V41_SHA256SUMS.txt) pour les trois fichiers gelés (protocole, `scripts/11_run_v41_independent.py`, `tests/test_v41_protocol.py`).
+- **Horodatage externe :** DOI Zenodo ou OSF **à renseigner** ([`docs/DOI_V41_A_RENSEIGNER.md`](DOI_V41_A_RENSEIGNER.md)). Aucun DOI n'existe à ce jour.
+- **Verdict mécanique actuel : non concluant.** Les catalogues publiés de LITTLE THINGS (Oh+2015) et de THINGS (de Blok+2008) ne donnent pas de profils Vgas(r) et V★(r) séparés ; le corpus Zenodo n'en a que pour SPARC. 24 galaxies exclues (`results/EXCLUSIONS_LOG_V41.csv`). Le contrôle SPARC (62 galaxies) a été exécuté ; aucun score sur données indépendantes.
+- **Critères de falsification (Note 4, à instruire avant tout test) :** CDM en difficulté si v_c reste plate jusqu'à 1–2 Mpc pour des galaxies ultra-isolées, sans écart ETG/LTG et avec un effet de champ externe négatif ; MOND pur en difficulté si une coupure universelle de v_c apparaît en milieu ultra-isolé, avec un écart ETG/LTG robuste et sans effet de champ externe.
+- **Suite :** un test indépendant réel exige une autre source de profils baryoniques séparés et un amendement B écrit avant tout calcul.

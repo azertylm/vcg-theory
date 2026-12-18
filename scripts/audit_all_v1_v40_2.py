@@ -40,6 +40,9 @@ REQUIRED = [
     "docs/REGISTRE_CORRECTIONS_V30_V38.3.md", "archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md",
     "archive/notes_historiques/DEDUPLICATION_LOG.md", "archive/notes_historiques/README.md", "V41_SHA256SUMS.txt", "docs/PREPRINT_VCG_SYNTHESIS.md", "notes/reflexions_v41/README.md", "notes/reflexions_v41/note_vcg_khronon_mecanisme.pdf",
     "notes/reflexions_v41/note_vcg_caustiques_pression_quantique.pdf", "notes/reflexions_v41/note_vcg_origine_a0_horizon.pdf",
+    "notes/reflexions_v41/note_vcg_04_lentillage_faible.pdf", "notes/reflexions_v41/note_vcg_05_stabilite_trous_noirs.pdf",
+    "notes/reflexions_v41/note_vcg_06_contraintes_locales_ppn.pdf", "notes/reflexions_v41/note_vcg_07_audit_interne_action_sigma_mu.pdf",
+    "notes/reflexions_v41/note_vcg_08_preprint_unique_nettoyage.pdf", "scripts/verify_notes_v41.py",
 ]
 
 
@@ -126,6 +129,11 @@ def numeric_section():
             out.append(line + ".")
     except Exception as e:  # noqa
         out.append(f"- V40.3 : lecture impossible ({e!r}).")
+    try:
+        nv = load("results/notes_v41_checks.json")
+        out.append(f"- **Notes 5, 6, 7 (réflexions V41)** : {nv['n_match']}/{nv['n_checks']} chiffres imprimés dans les notes reproduits par `scripts/verify_notes_v41.py` ; cH₀/6 = {nv['cH0_over_6_vs_a0_repo']:.2f} × a₀(dépôt). Les Notes 1–4 et 8 n'ont aucun calcul recalculé.")
+    except Exception as e:  # noqa
+        out.append(f"- Notes V41 : lecture impossible ({e!r}).")
     try:
         c = load("results/v41_independent_results.json")["control"]
         for mname in ("M1", "M2a"):
@@ -219,6 +227,7 @@ def main():
     a = ap.parse_args()
     inv = inventory()
     steps = [run("verify_nogo_bounds", [PY, "scripts/verify_nogo_bounds.py"]),
+             run("verify_notes_v41", [PY, "scripts/verify_notes_v41.py"]),
              run("vcg_suite_v40_2", [PY, "vcg_suite_v40_2.py"]),
              run("audit SPARC Σ₀/S_io (V40.2)", [PY, "scripts/08_sparc_sigma0_sio_v40_2.py"]),
              run("audit M/L (V40.3)", [PY, "scripts/09_sparc_ml_gradient_v40_3.py"]),
@@ -236,7 +245,7 @@ def main():
     bad = [s["name"] for s in steps if s["returncode"] != 0] + [f for f, ok in final["frozen_compare"].items() if not ok]
     missing = [k for k, v in inv["required"].items() if not v]
     print(f"étapes : {len(steps)}, échecs : {bad or 'aucun'}, manquants : {missing or 'aucun'}")
-    sys.exit(1 if (bad or missing or inv["pdf_duplicates"] or inv["pdf_historic_v1_v40_2"] != 111 or inv["pdf_reflexions_v41"] != 3) else 0)
+    sys.exit(1 if (bad or missing or inv["pdf_duplicates"] or inv["pdf_historic_v1_v40_2"] != 111 or inv["pdf_reflexions_v41"] != 8) else 0)
 
 
 if __name__ == "__main__":

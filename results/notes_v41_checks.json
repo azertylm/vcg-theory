@@ -1,0 +1,275 @@
+{
+  "script": "scripts/verify_notes_v41.py",
+  "n_checks": 33,
+  "n_match": 33,
+  "a0_repo_si": 7.7e-11,
+  "cH0_over_6_vs_a0_repo": 1.4173858041177958,
+  "scope": "annexes Python des Notes 5, 6 et 7 ; la Note 4 n'a aucun calcul ; aucun chiffre des Notes 1-3 ni 8",
+  "checks": [
+    {
+      "note": 5,
+      "label": "BBN 5% alpha_max",
+      "computed": 0.025000000000000022,
+      "printed_in_note": 0.025,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 5% lambda au sommet",
+      "computed": 0.026315789473684237,
+      "printed_in_note": 0.02632,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 5% lambda_max",
+      "computed": 0.03508771929824562,
+      "printed_in_note": 0.03509,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 10% alpha_max",
+      "computed": 0.04999999999999993,
+      "printed_in_note": 0.05,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 10% lambda au sommet",
+      "computed": 0.055555555555555476,
+      "printed_in_note": 0.05556,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 10% lambda_max",
+      "computed": 0.07407407407407407,
+      "printed_in_note": 0.07407,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 13% alpha_max",
+      "computed": 0.06500000000000006,
+      "printed_in_note": 0.065,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 13% lambda au sommet",
+      "computed": 0.074712643678161,
+      "printed_in_note": 0.07471,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "BBN 13% lambda_max",
+      "computed": 0.0996168582375479,
+      "printed_in_note": 0.09962,
+      "rtol": 0.002,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=1100 w<=0.01 dQ0/Q0",
+      "computed": 1.5136757180330693e-11,
+      "printed_in_note": 1.51e-11,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=1100 w<=0.01 c_ad(0)/c",
+      "computed": 3.890598563216407e-06,
+      "printed_in_note": 3.89e-06,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=1100 w<=0.001 dQ0/Q0",
+      "computed": 1.500038999852591e-12,
+      "printed_in_note": 1.5e-12,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=1100 w<=0.001 c_ad(0)/c",
+      "computed": 1.2247607929103302e-06,
+      "printed_in_note": 1.22e-06,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=3400 w<=0.01 dQ0/Q0",
+      "computed": 5.135407431919699e-13,
+      "printed_in_note": 5.14e-13,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=3400 w<=0.01 c_ad(0)/c",
+      "computed": 7.166175710877498e-07,
+      "printed_in_note": 7.17e-07,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=3400 w<=0.001 dQ0/Q0",
+      "computed": 5.089142500100602e-14,
+      "printed_in_note": 5.09e-14,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "CMB z=3400 w<=0.001 c_ad(0)/c",
+      "computed": 2.255912786457035e-07,
+      "printed_in_note": 2.26e-07,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "vide R=10 Mpc Phi/c^2",
+      "computed": 8.358882961385317e-07,
+      "printed_in_note": 8.36e-07,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "vide R=10 Mpc |c_ad| (km/s)",
+      "computed": 274.0910314110989,
+      "printed_in_note": 274.0,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "vide R=20 Mpc Phi/c^2",
+      "computed": 3.821203639490431e-06,
+      "printed_in_note": 3.82e-06,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "vide R=20 Mpc |c_ad| (km/s)",
+      "computed": 586.031275615901,
+      "printed_in_note": 586.0,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "vide R=40 Mpc Phi/c^2",
+      "computed": 1.5284814557961725e-05,
+      "printed_in_note": 1.53e-05,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "vide R=40 Mpc |c_ad| (km/s)",
+      "computed": 1172.062551231802,
+      "printed_in_note": 1172.0,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "Mdot Michel Sgr A* CMB doux (Msun/an)",
+      "computed": 0.00012719778218391964,
+      "printed_in_note": 0.000127,
+      "rtol": 0.03,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "Mdot Michel Sgr A* CMB strict (Msun/an)",
+      "computed": 0.037872723055608806,
+      "printed_in_note": 0.0379,
+      "rtol": 0.03,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "Mdot Michel M87* rho_DM,sol CMB doux (Msun/an)",
+      "computed": 290.6493400362685,
+      "printed_in_note": 291.0,
+      "rtol": 0.03,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "Mdot Michel M87* rho_DM,sol CMB strict (Msun/an)",
+      "computed": 86539.88908055554,
+      "printed_in_note": 86500.0,
+      "rtol": 0.03,
+      "match": true
+    },
+    {
+      "note": 5,
+      "label": "Mdot Michel M87* rho_CDM,0 CMB strict (Msun/an)",
+      "computed": 0.36452254406979406,
+      "printed_in_note": 0.365,
+      "rtol": 0.03,
+      "match": true
+    },
+    {
+      "note": 6,
+      "label": "g_N(Saturne) (m/s^2)",
+      "computed": 6.515941751649819e-05,
+      "printed_in_note": 6.5e-05,
+      "rtol": 0.02,
+      "match": true
+    },
+    {
+      "note": 6,
+      "label": "Branche A 40 pc en UA",
+      "computed": 8250592.248570019,
+      "printed_in_note": 8250000.0,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 6,
+      "label": "alpha < alpha_1_max/4 (pulsar)",
+      "computed": 1e-05,
+      "printed_in_note": 1e-05,
+      "rtol": 1e-09,
+      "match": true
+    },
+    {
+      "note": 7,
+      "label": "cH0/6, H0 = 67,4 (m/s^2)",
+      "computed": 1.0913870691707028e-10,
+      "printed_in_note": 1.09e-10,
+      "rtol": 0.01,
+      "match": true
+    },
+    {
+      "note": 7,
+      "label": "cH0/6, H0 = 70 (m/s^2)",
+      "computed": 1.1334880540348543e-10,
+      "printed_in_note": 1.13e-10,
+      "rtol": 0.01,
+      "match": true
+    }
+  ],
+  "payload_sha256": "b54b9e0c1116f6017bc2a1868f74c12e7e3c536371487bc219e85b856c36419d"
+}

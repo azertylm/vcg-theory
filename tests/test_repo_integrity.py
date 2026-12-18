@@ -14,7 +14,7 @@ DOCS = ["README.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "note
 def test_no_duplicate_pdf_in_notes():
     pdfs = glob.glob(os.path.join(BASE, "notes", "**", "*.pdf"), recursive=True) + \
         glob.glob(os.path.join(BASE, "archive", "notes_historiques", "**", "*.pdf"), recursive=True)
-    assert len(pdfs) == 114  # 111 historiques V1-V40.2 (archive) + 3 réflexions V41 (notes)
+    assert len(pdfs) == 119  # 111 historiques V1-V40.2 (archive) + 8 réflexions V41 (notes)
     c = Counter(hashlib.sha256(open(p, "rb").read()).hexdigest() for p in pdfs)
     assert [h for h, n in c.items() if n > 1] == []
 

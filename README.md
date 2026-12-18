@@ -19,7 +19,7 @@ VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitati
 ## Navigation
 
 - [`CORPUS_INTEGRAL_V1_V40_2.md`](CORPUS_INTEGRAL_V1_V40_2.md) : inventaire cliquable des PDF, chronologie V1 → V40.2 (362 résultats), errata, 10 no-go, mesures SPARC.
-- [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`docs/`](docs/SYNTHESE_V38.3_FR.md) · [`archive/notes_historiques/`](archive/notes_historiques/README.md) (111 PDF historiques, **à ne pas lire en entrée** ; [journal de dédoublonnage](archive/notes_historiques/DEDUPLICATION_LOG.md)) · [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) (3 notes de réflexion théorique exploratoires, non relues par des pairs)
+- [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`docs/`](docs/SYNTHESE_V38.3_FR.md) · [`archive/notes_historiques/`](archive/notes_historiques/README.md) (111 PDF historiques, **à ne pas lire en entrée** ; [journal de dédoublonnage](archive/notes_historiques/DEDUPLICATION_LOG.md)) · [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) (8 notes de réflexion théorique exploratoires, non relues par des pairs)
 - [`docs/PREPRINT_VCG_SYNTHESIS.md`](docs/PREPRINT_VCG_SYNTHESIS.md) : ébauche du préprint unique (plan provisoire) · [`V41_SHA256SUMS.txt`](V41_SHA256SUMS.txt) : empreintes des fichiers gelés V41.
 - [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table 1).
 - [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md) : rapport des mesures réelles.

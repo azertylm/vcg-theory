@@ -2,8 +2,8 @@
 
 Calculs assistés par IA, non relus par des pairs. Rapport généré par `scripts/audit_all_v1_v40_2.py` ; données brutes dans `results/audit_global_v1_v40_2.json`.
 
-- Commit audité : `720c00a8514d86dbdca124973bf8d1495b8623d4` (branche `main`).
-- Étapes exécutées : 8 ; réussies : 8 ; en échec : 0.
+- Commit audité : `3aa91f4eb4c7fd981b20b69bd1ceb716add519a8` (branche `main`).
+- Étapes exécutées : 9 ; réussies : 9 ; en échec : 0.
 - `pytest` : {'passed': 53}.
 
 ## 0. Inventaire vérifié
@@ -31,8 +31,14 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 | `notes/reflexions_v41/note_vcg_khronon_mecanisme.pdf` | oui |
 | `notes/reflexions_v41/note_vcg_caustiques_pression_quantique.pdf` | oui |
 | `notes/reflexions_v41/note_vcg_origine_a0_horizon.pdf` | oui |
+| `notes/reflexions_v41/note_vcg_04_lentillage_faible.pdf` | oui |
+| `notes/reflexions_v41/note_vcg_05_stabilite_trous_noirs.pdf` | oui |
+| `notes/reflexions_v41/note_vcg_06_contraintes_locales_ppn.pdf` | oui |
+| `notes/reflexions_v41/note_vcg_07_audit_interne_action_sigma_mu.pdf` | oui |
+| `notes/reflexions_v41/note_vcg_08_preprint_unique_nettoyage.pdf` | oui |
+| `scripts/verify_notes_v41.py` | oui |
 
-- PDF du dépôt : 114 = 111 historiques V1–V40.2 (`archive/notes_historiques/`) + 3 notes de réflexion post-V41 (`notes/reflexions_v41/`) ; empreintes SHA-256 distinctes : 114, doublons : 0.
+- PDF du dépôt : 119 = 111 historiques V1–V40.2 (`archive/notes_historiques/`) + 8 notes de réflexion post-V41 (`notes/reflexions_v41/`) ; empreintes SHA-256 distinctes : 119, doublons : 0.
 - Fichiers `*_rotmod.dat` dans `data/sparc/` : 175 (SPARC complet : 175 galaxies ; 145 retenues après coupes, 2 696 points).
 - Tag `v11.1-legacy` : **absent de GitHub** (proxy HTTP 403) ; hash cible conservé dans `archive/v11.1/TAG_LEGACY_COMMIT.md`. Non tenté ici.
 
@@ -41,13 +47,14 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 | Étape | Commande | Code | Durée (s) | SHA-256 de la sortie |
 | :--- | :--- | :-: | -: | :--- |
 | verify_nogo_bounds | `scripts/verify_nogo_bounds.py` | 0 | 0.1 | `5b75fbff66367aaf…` |
+| verify_notes_v41 | `scripts/verify_notes_v41.py` | 0 | 0.2 | `3b63b88334e24c57…` |
 | vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.5 | `d4cdfcd8dae929ec…` |
 | audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 2.6 | `d1bb8442f4b2934e…` |
-| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 51.3 | `b403bb2598d5608f…` |
+| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 51.6 | `b403bb2598d5608f…` |
 | vérif. V38.3 | `scripts/08_verification_v38_3.py` | 0 | 0.1 | `24893de34d5f6de7…` |
 | vérif. V40.2 | `scripts/09_verification_v40_2.py` | 0 | 0.1 | `7acc9b8b1c0428b0…` |
-| run_all | `run_all.py` | 0 | 170.8 | `7ce8e14ff95e349a…` |
-| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 47.7 | `7a5804fe2421bf56…` |
+| run_all | `run_all.py` | 0 | 170.6 | `5db4684ab2698940…` |
+| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 45.9 | `94b769204b5c044b…` |
 
 Périmètre numérique (lu dans les JSON régénérés) :
 
@@ -65,6 +72,7 @@ Périmètre numérique (lu dans les JSON régénérés) :
   - M2a : RMS 0.1343 dex ; pente Σ₀ globale -0.029 ± 0.023 ; TRGB/Cépheides +0.047 ± 0.040 (N = 37).
   - M2b : RMS 0.1355 dex ; pente Σ₀ globale -0.014 ± 0.024 ; TRGB/Cépheides +0.069 ± 0.041 (N = 37).
   - M3 : RMS 0.0852 dex ; pente Σ₀ globale +0.039 ± 0.017 ; TRGB/Cépheides +0.089 ± 0.028 (N = 37).
+- **Notes 5, 6, 7 (réflexions V41)** : 33/33 chiffres imprimés dans les notes reproduits par `scripts/verify_notes_v41.py` ; cH₀/6 = 1.42 × a₀(dépôt). Les Notes 1–4 et 8 n'ont aucun calcul recalculé.
 - Contrôle V41 M1 / MOND_MLS_1.20 : 62 galaxies, 1543 points, biais +0.009 ± 0.013, RMS 0.128.
 - Contrôle V41 M1 / MOND_simple_1.20 : 62 galaxies, 1543 points, biais +0.004 ± 0.014, RMS 0.127.
 - Contrôle V41 M1 / McGaugh_1.062 : 62 galaxies, 1543 points, biais +0.028 ± 0.014, RMS 0.131.
