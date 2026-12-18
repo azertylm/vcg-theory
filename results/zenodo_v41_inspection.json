@@ -904,7 +904,7 @@
   "UGC12632",
   "UGC12732"
  ],
- "status": "t\u00e9l\u00e9charg\u00e9 depuis l'API Zenodo",
+ "status": "t\u00e9l\u00e9charg\u00e9 depuis l'API Zenodo et versionn\u00e9 dans data/external/flynn_zenodo_21768240/",
  "surveys": {
   "LITTLE THINGS": {
    "columns": [

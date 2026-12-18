@@ -10,3 +10,5 @@ data/*
 !data/external/
 data/external/*
 !data/external/*_manifest.json
+!data/external/flynn_zenodo_21768240/
+!data/external/flynn_zenodo_21768240/**

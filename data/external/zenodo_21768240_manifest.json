@@ -1,7 +1,7 @@
 {
  "record": "21768240",
  "doi": "10.5281/zenodo.21768240",
- "network_status": "t\u00e9l\u00e9charg\u00e9 depuis l'API Zenodo",
+ "network_status": "t\u00e9l\u00e9charg\u00e9 depuis l'API Zenodo et versionn\u00e9 dans data/external/flynn_zenodo_21768240/",
  "record_files": [
   {
    "key": "READMEv7.md",

@@ -7,7 +7,7 @@ Protocole gelé : [`docs/PROTOCOL_INDEPENDENT_V41.md`](../docs/PROTOCOL_INDEPEND
 ## 1. Accès au corpus
 
 - Enregistrement : `10.5281/zenodo.21768240` (API `https://zenodo.org/api/records/21768240`)
-- Statut : **téléchargé depuis l'API Zenodo**
+- Statut : **téléchargé depuis l'API Zenodo et versionné dans data/external/flynn_zenodo_21768240/**
 
 - Titre : Unified Galaxy Rotation Curve Corpus (v7.1): SPARC + THINGS + LITTLE THINGS + WALLABY DR2 · version : None · publié le 2026-08-03
 

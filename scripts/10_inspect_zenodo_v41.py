@@ -12,7 +12,7 @@ Ce que fait le script :
      Vbul, SBdisk, Rdisk, D, i, Q ;
   4. audit neutre de data/sparc/ : galaxies Q == 1, N_pts >= 10, 30 <= i <= 85, points r > 0, V > 0, errV/V < 0,15 ;
   5. recouvrement nominal (noms normalisés + alias) entre chaque relevé et data/sparc/.
-Sorties : data/external/zenodo_21768240_manifest.json, results/ZENODO_INSPECTION_V41.md,
+Sorties : data/external/zenodo_21768240_manifest.json, results/ZENODO_21768240_INSPECTION.md,
           results/EXCLUSIONS_LOG_V41_DRAFT.csv (doublons SPARC), results/zenodo_v41_inspection.json.
 
 Usage : python scripts/10_inspect_zenodo_v41.py [--local-dir CHEMIN] [--no-network]
@@ -36,6 +36,9 @@ import numpy as np
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = "21768240"
+STORE = os.path.join(BASE, "data", "external", "flynn_zenodo_21768240")  # copie versionnée (CC-BY 4.0, < 25 Mo)
+REPORT = os.path.join(BASE, "results", "ZENODO_21768240_INSPECTION.md")
+EXCL = os.path.join(BASE, "results", "EXCLUSIONS_LOG_V41.csv")
 API = f"https://zenodo.org/api/records/{RECORD}"
 SURVEYS = {"SPARC": ("sparc",), "LITTLE THINGS": ("little", "lt_", "littlethings", "oh2015", "oh15"),
            "THINGS": ("things", "deblok", "db08"), "WALLABY": ("wallaby",)}
@@ -325,7 +328,7 @@ def write_outputs(status, record, files, per_survey, ov, sparc, note=""):
     json.dump(dict(status=status, sparc_counts=counts, sparc_hq=hq,
                    surveys={s: {k: v for k, v in d.items()} for s, d in per_survey.items()}, overlap=ov),
               open(os.path.join(BASE, "results", "zenodo_v41_inspection.json"), "w", encoding="utf-8"), indent=1, sort_keys=True)
-    with open(os.path.join(BASE, "results", "EXCLUSIONS_LOG_V41_DRAFT.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(EXCL, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["galaxy", "survey", "reason", "detail"])
         for s, o in ov.items():
@@ -383,7 +386,7 @@ def write_outputs(status, record, files, per_survey, ov, sparc, note=""):
           f"Comparaison : 99 galaxies Q = 1 annoncées pour SPARC ; 84 retenues par Flynn (avec ses exclusions propres à ω, non appliquées ici). "
           f"Écart avec Flynn : {counts['Q1_npts10_inc'] - 84:+d} galaxie(s).", "",
           "Liste du contrôle haute qualité : `results/zenodo_v41_inspection.json` (clé `sparc_hq`)."]
-    open(os.path.join(BASE, "results", "ZENODO_INSPECTION_V41.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
 def main(local_dir=None, network=True, note=""):
@@ -401,15 +404,32 @@ def main(local_dir=None, network=True, note=""):
         elif network:
             try:
                 record = fetch_json(API)
-                os.makedirs(os.path.join(tmp, "dl"))
+                total = sum(f.get("size", 0) for f in record.get("files", []))
+                keep = total < 25e6
+                dl = STORE if keep else os.path.join(tmp, "dl")
+                os.makedirs(dl, exist_ok=True)
                 for f in record.get("files", []):
-                    dest = os.path.join(tmp, "dl", f["key"])
-                    download(f["links"]["self"], dest)
+                    dest = os.path.join(dl, f["key"])
+                    want = (f.get("checksum") or "").split(":")[-1]
+                    if not (os.path.exists(dest) and hashlib.md5(open(dest, "rb").read()).hexdigest() == want):
+                        download(f["links"]["self"], dest)
+                    if want and hashlib.md5(open(dest, "rb").read()).hexdigest() != want:
+                        raise OSError(f"somme MD5 incorrecte pour {f['key']}")
                     extract_all(dest, os.path.join(tmp, "x", os.path.splitext(f["key"])[0]))
                     if f["key"].lower().endswith((".docx", ".xlsx")) or (not zipfile.is_zipfile(dest) and not tarfile.is_tarfile(dest)):
                         os.makedirs(os.path.join(tmp, "x"), exist_ok=True)
                         shutil.copy(dest, os.path.join(tmp, "x", f["key"]))
-                status = "téléchargé depuis l'API Zenodo"
+                if keep:
+                    with open(os.path.join(STORE, "CHECKSUMS.sha256"), "w", encoding="utf-8") as fh:
+                        for f in sorted(record.get("files", []), key=lambda x: x["key"]):
+                            fh.write(f"{sha256(os.path.join(STORE, f['key']))}  {f['key']}\n")
+                    md = record.get("metadata", {})
+                    open(os.path.join(STORE, "SOURCE.md"), "w", encoding="utf-8").write(
+                        f"# Source\n\n{md.get('title')}\n\nAuteur : D. C. Flynn (EPS Research). DOI : 10.5281/zenodo.{RECORD}. "
+                        f"Publié le {md.get('publication_date')}. Licence : {(md.get('license') or {}).get('id')}.\n\n"
+                        "Copie non modifiée, versionnée pour la reproductibilité (empreintes : CHECKSUMS.sha256). "
+                        "Les scripts Python du corpus ne sont jamais exécutés par ce dépôt.\n")
+                status = "téléchargé depuis l'API Zenodo" + (" et versionné dans data/external/flynn_zenodo_21768240/" if keep else " (fichiers > 25 Mo non versionnés)")
             except urllib.error.HTTPError as e:
                 status = f"bloqué : HTTP {e.code} ({e.reason})"
             except (urllib.error.URLError, OSError) as e:
