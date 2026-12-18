@@ -3,7 +3,7 @@
 ## 1. Autorisations et rôle de Claude Code
 - **Permissions d'écriture autorisées :** tu es explicitement autorisé à créer, modifier, éditer et réorganiser tous les fichiers de ce dépôt, exécuter les scripts Python de vérification (`run_all.py`, `scripts/test_suite.py`), initialiser Git, créer des commits propres et pousser le dépôt sur GitHub (`https://github.com/azertylm/vcg-theory.git`).
 - **Auteur du projet :** Valentin Richaud (`contact@alphabette.fr` · GitHub : `azertylm`).
-- **Version actuelle du programme :** **VCG V38.3** (16 décembre 2026). La V11.1 (14 décembre 2026) est conservée comme archive.
+- **Version actuelle du programme :** **VCG V40.2** (18 décembre 2026), extension de la base V38.3 (16 décembre 2026). La V11.1 (14 décembre 2026) est conservée comme archive (`archive/v11.1/`, tag `v11.1-legacy`). Historique : `HISTORY_V1_V40_2.md`. Ne pas utiliser `python -I`.
 
 ---
 
@@ -54,6 +54,8 @@ Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecte
 11. **La masse du boson du Selle 0 est indéterminée** (au moins 2,3 × 10⁻²⁰ eV). La valeur 1,6 × 10⁻²⁵ eV est ħc/ξ, une échelle de filtre.
 12. **Les notes V38.1 et V38.3 ne sont pas dans le dépôt :** ne pas présenter les Résultats 300–302 et 307–310 comme vérifiés.
 
+13. **V40.2 :** les nombres des 10 classes fermées (hors ratio 217) et les prévisions SNR/Euclid/Gaia sont « non recalculés ». La pente Σ₀ de `mu2d_sparc.py` est un estimateur grossier (Υ\* fixes) : ne pas la présenter comme le test à 4,7σ.
+
 ---
 
 ## 4. Architecture du dépôt
@@ -72,17 +74,18 @@ vcg-theory/
 │   ├── SYNTHESE_V38.3_FR.md                    # Synthèse actuelle (français)
 │   ├── REGISTRE_CORRECTIONS_V30_V38.3.md       # Errata V30.0 -> V38.3
 │   ├── notes/                                  # Archive des notes V36.1 -> V38.2 (PDF) et leur statut
-│   ├── SYNTHESE_SCIENTIFIQUE_V11.1_FR.md       # Archive V11.1
-│   ├── LETTER_GREAT_DICHOTOMY_EN.md            # Archive V11.1 (anglais)
-│   ├── REGISTRE_CORRECTIONS_V1_V11.1.md        # Errata V1 -> V11.1
-│   └── CATALOGUE_OBSTRUCTIONS_23.md            # Archive V11.1
+├── archive/v11.1/                              # scripts 01-05, vcg_constants, test_suite, docs V11.1, figures
+├── data/sparc/                                 # copie vérifiée de SPARC (rotmod + table 1)
+├── notes/                                      # notes par cycle v01_v11 ... v38_v40
+├── tests/test_vcg_v40_2.py                     # pytest de l'extension V40.2
+├── HISTORY_V1_V40_2.md                         # chronologie, errata, 10 classes fermées
 ├── scripts/
 │   ├── 07_audit_v38.py                         # Équation filtrée : Q2, binaires, SPARC, poussière, quench, trou noir
 │   ├── 08_verification_v38_3.py                # Formules fermées, recoupées avec 07
+│   ├── 09_verification_v40_2.py, vcg_checks.py # Extension V40.2 (Q2 avec le facteur 1/15)
+│   ├── mu2d_sparc.py                           # Ajustement mu_2D et pente Sigma_0 sur data/sparc/
 │   ├── test_suite_v38.py                       # Tests des nombres V38.3
-│   ├── vcg_constants.py, 01 à 05, test_suite.py  # Archive V11.1
 │   └── 06_sparc_fit.py                         # Ajustement SPARC, utilisé aussi par 07
-├── figures/                                    # 4 figures de l'archive V11.1
 └── results/
     ├── summary_v38.3.json                      # Résultats des scripts 07 et 08
     └── summary_v11.1.json                      # Résultats des scripts 01 à 06

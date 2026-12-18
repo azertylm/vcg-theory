@@ -4,7 +4,8 @@ run_all.py
 Reproducibility runner for VCG:
   1. V11.1 archive suite (scripts 01-06): 4 figures and results/summary_v11.1.json
   2. V38.3 suite (scripts 07-08, constants.yaml): results/summary_v38.3.json
-  3. Automated tests of both suites
+  3. V40.2 extension (script 09): results/summary_v40.2.json
+  4. Automated tests
 """
 import importlib.util
 import json
@@ -14,10 +15,12 @@ import sys
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS_DIR = os.path.join(BASE_DIR, "scripts")
+ARCHIVE_SCRIPTS_DIR = os.path.join(BASE_DIR, "archive", "v11.1", "scripts")
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 
-if SCRIPTS_DIR not in sys.path:
-    sys.path.insert(0, SCRIPTS_DIR)
+for _d in (SCRIPTS_DIR, ARCHIVE_SCRIPTS_DIR):
+    if _d not in sys.path:
+        sys.path.insert(0, _d)
 
 # (module, takes make_plot)
 SUITES = [
@@ -33,12 +36,17 @@ SUITES = [
         ("07_audit_v38", False),
         ("08_verification_v38_3", False),
     ]),
+    ("summary_v40.2.json", {"version": "VCG V40.2 (extension)", "date": "2026-12-17"}, [
+        ("09_verification_v40_2", False),
+    ]),
 ]
-TESTS = ["test_suite.py", "test_suite_v38.py"]
+TESTS = [os.path.join(ARCHIVE_SCRIPTS_DIR, "test_suite.py"), os.path.join(SCRIPTS_DIR, "test_suite_v38.py")]
 
 
 def load_module(name):
     path = os.path.join(SCRIPTS_DIR, f"{name}.py")
+    if not os.path.exists(path):
+        path = os.path.join(ARCHIVE_SCRIPTS_DIR, f"{name}.py")
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -46,7 +54,7 @@ def load_module(name):
 
 
 def main():
-    os.makedirs(os.path.join(BASE_DIR, "figures"), exist_ok=True)
+    os.makedirs(os.path.join(BASE_DIR, "archive", "v11.1", "figures"), exist_ok=True)
     os.makedirs(RESULTS_DIR, exist_ok=True)
 
     for filename, summary, modules in SUITES:
@@ -64,8 +72,8 @@ def main():
         print(f"\n>>> Saved machine-readable summary: {path}")
 
     for test in TESTS:
-        print(f"\n>>> Running automated tests (scripts/{test}) ...")
-        subprocess.run([sys.executable, os.path.join(SCRIPTS_DIR, test)], check=True)
+        print(f"\n>>> Running automated tests ({os.path.basename(test)}) ...")
+        subprocess.run([sys.executable, test], check=True)
 
     print("\n" + "=" * 72)
     print("VCG: V11.1 ARCHIVE SUITE AND V38.3 SUITE PASSED.")
