@@ -32,6 +32,11 @@ FROZEN = [
     "results/ZENODO_21768240_INSPECTION.md",
     "results/V41_INDEPENDENT_REPORT.md",
     "results/v41_independent_results.json",
+    "docs/PROTOCOL_V41_AMENDMENT_B.md",
+    "scripts/14_run_v41b.py",
+    "tests/test_v41b_protocol.py",
+    "results/v41b_control.json",
+    "results/V41B_CONTROL_REPORT.md",
 ]
 REQUIRED = [
     "archive/v11.1", "archive/v11.1/TAG_LEGACY_COMMIT.md", "data/sparc", "CORPUS_INTEGRAL_V1_V40_2.md",
@@ -44,6 +49,7 @@ REQUIRED = [
     "notes/reflexions_v41/note_vcg_06_contraintes_locales_ppn.pdf", "notes/reflexions_v41/note_vcg_07_audit_interne_action_sigma_mu.pdf",
     "notes/reflexions_v41/note_vcg_08_preprint_unique_nettoyage.pdf", "scripts/verify_notes_v41.py",
     "docs/NOTE_V42_ACTION_SELLE1.md", "scripts/13_action_selle1_v42.py", "tests/test_action_selle1_v42.py",
+    "V41B_SHA256SUMS.txt", "results/V41B_SOURCES_LOG.csv",
 ]
 
 
@@ -146,6 +152,14 @@ def numeric_section():
     except Exception as e:  # noqa
         out.append(f"- Note V42 : lecture impossible ({e!r}).")
     try:
+        b = load("results/v41b_control.json")
+        h1, h2 = b["M1"]["H_B"], b["M2a"]["H_B"]
+        out.append(f"- **Amendement B (V41), contrôle SPARC de H_B** (gelé, `V41B_SHA256SUMS.txt`) : σ_int {h1['sigma_int']:.4f} (M1) et "
+                   f"{h2['sigma_int']:.4f} (M2a) ; μ₂D − H_B = {-h1['delta_m2lnL_vs_mu2D_0.77']:+.1f} (M1) et {-h2['delta_m2lnL_vs_mu2D_0.77']:+.1f} (M2a) : "
+                   "le classement s'inverse avec le M/L. Aucun jeu indépendant scoré.")
+    except Exception as e:  # noqa
+        out.append(f"- Amendement B : lecture impossible ({e!r}).")
+    try:
         c = load("results/v41_independent_results.json")["control"]
         for mname in ("M1", "M2a"):
             for mod, d in c.get(mname, {}).items():
@@ -222,7 +236,7 @@ def write_report(inv, steps, final):
     for f, h in final["frozen_compare"].items():
         L.append(f"| `{f}` | {'oui' if h else '**NON**'} |")
     L += ["", "## Exclusions et limites", "",
-          "- Scripts V41 10, 11, 12 non relancés (ils réécrivent des fichiers gelés).",
+          "- Scripts V41 10, 11, 12 non relancés (ils réécrivent des fichiers gelés). Le script 14 (amendement B) n'est relancé qu'en mode comparaison : il refuse d'écraser son contrôle gelé.",
           "- Tag `v11.1-legacy` non poussé.",
           "- Les prévisions SNR/Euclid/Gaia restent « non recalculées » ; pour les no-go, seul le n° 10 est recalculé."]
     if ko:
@@ -240,6 +254,7 @@ def main():
     steps = [run("verify_nogo_bounds", [PY, "scripts/verify_nogo_bounds.py"]),
              run("verify_notes_v41", [PY, "scripts/verify_notes_v41.py"]),
              run("action du Selle 1 (V42)", [PY, "scripts/13_action_selle1_v42.py"]),
+             run("amendement B : contrôle (comparaison, sans écriture)", [PY, "scripts/14_run_v41b.py", "--control"]),
              run("vcg_suite_v40_2", [PY, "vcg_suite_v40_2.py"]),
              run("audit SPARC Σ₀/S_io (V40.2)", [PY, "scripts/08_sparc_sigma0_sio_v40_2.py"]),
              run("audit M/L (V40.3)", [PY, "scripts/09_sparc_ml_gradient_v40_3.py"]),

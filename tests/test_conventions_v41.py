@@ -65,3 +65,11 @@ def test_v41_frozen_sha256sums():
     assert {p for _, p in lines} == {"docs/PROTOCOL_INDEPENDENT_V41.md", "scripts/11_run_v41_independent.py", "tests/test_v41_protocol.py"}
     for h, p in lines:
         assert hashlib.sha256(open(os.path.join(BASE, p), "rb").read()).hexdigest() == h, p
+
+
+def test_v41b_frozen_sha256sums():
+    lines = [l.split() for l in open(os.path.join(BASE, "V41B_SHA256SUMS.txt"), encoding="utf-8") if l.strip()]
+    assert {p for _, p in lines} == {"docs/PROTOCOL_V41_AMENDMENT_B.md", "scripts/14_run_v41b.py", "tests/test_v41b_protocol.py",
+                                     "results/v41b_control.json", "results/V41B_CONTROL_REPORT.md"}
+    for h, p in lines:
+        assert hashlib.sha256(open(os.path.join(BASE, p), "rb").read()).hexdigest() == h, p

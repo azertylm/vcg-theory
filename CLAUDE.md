@@ -56,7 +56,7 @@ Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecte
 12. **Les notes V38.1 et V38.3 ne sont pas dans le dépôt :** ne pas présenter les Résultats 300–302 et 307–310 comme vérifiés.
 
 13. **V40.2 :** les nombres des 10 classes fermées (hors ratio 217) et les prévisions SNR/Euclid/Gaia sont « non recalculés ». La pente Σ₀ de `mu2d_sparc.py` est un estimateur grossier (Υ\* fixes) : ne pas la présenter comme le test à 4,7σ.
-14. **V42 :** μ₂D a une action explicite (Note V42), mais ce n'est pas une dérivation. Ne pas présenter μ₂D comme stable dans un plongement khronométrique au-delà de x = 2 + √3. Une loi choisie sur SPARC n'est pas un test indépendant. Ne plus réutiliser c_s = 0,0724 c (formule hors BPS, a₀ retiré) ni le dictionnaire α = φ(μ⁻¹ − 1)K_ξ² du Résultat 279. Citer Blanchet et Marsat (2011), Flanagan (2023) et Blanchet et Skordis (2024) comme antécédents.
+14. **V42 :** μ₂D a une action explicite (Note V42), mais ce n'est pas une dérivation. Ne pas présenter μ₂D comme stable dans un plongement khronométrique au-delà de x = 2 + √3. Une loi choisie sur SPARC n'est pas un test indépendant. Ne plus réutiliser c_s = 0,0724 c (formule hors BPS, a₀ retiré) ni le dictionnaire α = φ(μ⁻¹ − 1)K_ξ² du Résultat 279. Citer Blanchet et Marsat (2011), Flanagan (2023) et Blanchet et Skordis (2024) comme antécédents. **Amendement B :** ne jamais modifier les fichiers listés dans `V41B_SHA256SUMS.txt` ; ne jamais lire de profils indépendants avant d'avoir consigné la source dans `results/V41B_SOURCES_LOG.csv` ; un convertisseur n'importe aucune loi ; un jeu n'est scoré qu'une fois.
 
 ---
 
@@ -83,6 +83,8 @@ vcg-theory/
 ├── tests/test_vcg_v40_2.py, test_repo_integrity.py  # pytest : calculs, SPARC réel, doublons, liens
 ├── HISTORY_V1_V40_2.md                         # chronologie, errata, 10 classes fermées
 ├── V41_SHA256SUMS.txt                          # Empreintes SHA-256 des fichiers gelés V41 (protocole, script 11, test)
+├── V41B_SHA256SUMS.txt                         # Empreintes de l'amendement B (texte, script 14, test, contrôle gelé)
+├── docs/PROTOCOL_V41_AMENDMENT_B.md            # Amendement B : loi stable H_B gelée, sources élargies, règle de décision
 ├── docs/PREPRINT_VCG_SYNTHESIS.md              # Ébauche du préprint unique (6 sections de la Note 8)
 ├── docs/NOTE_V42_ACTION_SELLE1.md              # Note V42 : action du Selle 1, dictionnaire khronométrique, stabilité, lois stables
 ├── archive/notes_historiques/                  # 111 PDF historiques V1-V40.2 (ne pas lire en entrée)
@@ -93,6 +95,7 @@ vcg-theory/
 │   ├── 09_verification_v40_2.py, vcg_checks.py # Extension V40.2 (Q2 avec le facteur 1/15)
 │   ├── verify_notes_v41.py                     # Recalcule les 33 chiffres des Notes 5-7 -> results/notes_v41_checks.json
 │   ├── 13_action_selle1_v42.py                 # Note V42 (≈ 1 min) -> results/action_selle1_v42.json ; tests/test_action_selle1_v42.py
+│   ├── 14_run_v41b.py                          # Amendement B (gelé) : --control (n'écrase jamais), --status, --independent DIR --label NOM
 │   ├── verify_nogo_bounds.py                   # 10 no-go : recalculé / borne versionnée / documentary_only -> results/nogo_bounds_check.json
 │   ├── 08_sparc_sigma0_sio_v40_2.py            # Mesure réelle Sigma_0, S_io, R_d (bootstrap) -> results/sparc_v40_2_real_audit.json
 │   ├── 09_sparc_ml_gradient_v40_3.py           # Test V40.3 : gradient de M/L (M1, M2a, M2b, M3) -> results/sparc_v40_3_ml_audit.json
@@ -121,7 +124,7 @@ git push -u origin ma-branche
 ```
 
 ## 6. Prochains chantiers scientifiques (si l'utilisateur demande d'aller plus loin)
-0. **Trancher la loi du Selle 1 (Note V42) :** loi stable (type McGaugh) ou sauvetage de μ₂D par la dynamique de φ ; puis amendement B du protocole V41 avant toute donnée indépendante, et nouveau calcul des chiffres V38.3 qui dépendent de a₀ et de c_s.
+0. **Trancher la loi du Selle 1 (Note V42) :** l'amendement B (gelé) fixe la règle. Prochaine étape : chercher une source de profils baryoniques séparés hors SPARC (procédure du §6 de l'amendement B), la consigner dans `results/V41B_SOURCES_LOG.csv`, écrire un convertisseur sans calcul de résidu, puis scorer une seule fois. Ensuite seulement, recalculer les chiffres V38.3 qui dépendent de a₀ et de c_s.
 1. **Écrire la bascule complète :** lagrangien du couple (φ, Φ₀), terme d'expulsion, vitesse de la paroi.
 2. **Simuler l'Amas du Boulet** avec le champ complexe, et définir le temps privilégié là où Φ₀ = 0.
 3. **Refaire les fusions de galaxies et les satellites** avec a₀ = 0,77 × 10⁻¹⁰ m/s² et une poussière qui met 1,5 à 2,2 milliards d'années à retomber.

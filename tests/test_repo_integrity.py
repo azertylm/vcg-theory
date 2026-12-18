@@ -7,7 +7,7 @@ import urllib.parse
 from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = ["README.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md", "notes/reflexions_v41/README.md", "archive/notes_historiques/README.md", "docs/PREPRINT_VCG_SYNTHESIS.md", "docs/NOTE_V42_ACTION_SELLE1.md"] + \
+DOCS = ["README.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md", "notes/reflexions_v41/README.md", "archive/notes_historiques/README.md", "docs/PREPRINT_VCG_SYNTHESIS.md", "docs/NOTE_V42_ACTION_SELLE1.md", "docs/PROTOCOL_V41_AMENDMENT_B.md", "results/V41B_CONTROL_REPORT.md"] + \
        [os.path.relpath(p, BASE) for p in glob.glob(os.path.join(BASE, "docs", "versions", "*.md"))]
 
 

@@ -462,7 +462,7 @@ def run(fast=False):
         "Flanagan 2023, arXiv:2302.14846",
         "Blanchet & Skordis 2024, arXiv:2404.06584",
     ]
-    out["seconds"] = time.time() - t0
+    print(f"durée : {time.time() - t0:.0f} s", file=sys.stderr)   # hors JSON, pour que le fichier reste déterministe
     return r4(out)
 
 

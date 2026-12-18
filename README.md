@@ -160,6 +160,7 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) | Chronology V1 → V40.2, corrections register, table of the ten closed classes |
 | [`archive/notes_historiques/`](archive/notes_historiques/README.md) | 111 historical PDF notes V1–V40.2 (not a reading entry point) |
 | [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) | 8 exploratory post-V41 theory notes |
+| [`docs/PROTOCOL_V41_AMENDMENT_B.md`](docs/PROTOCOL_V41_AMENDMENT_B.md), `scripts/14_run_v41b.py` | V41 amendment B: frozen stable law H_B, SPARC control, decision rule (`V41B_SHA256SUMS.txt`) |
 | [`docs/NOTE_V42_ACTION_SELLE1.md`](docs/NOTE_V42_ACTION_SELLE1.md), `scripts/13_action_selle1_v42.py` | Saddle 1 action, khronometric dictionary, stability, stable laws (`results/action_selle1_v42.json`) |
 | [`docs/SYNTHESE_V38.3_FR.md`](docs/SYNTHESE_V38.3_FR.md) | Current synthesis (French) |
 | [`archive/v11.1/`](archive/v11.1) | V11.1 scripts, documents and figures; Git tag `v11.1-legacy` |
@@ -195,6 +196,10 @@ The protocol [`docs/PROTOCOL_INDEPENDENT_V41.md`](docs/PROTOCOL_INDEPENDENT_V41.
 ### V41.1 run (18 Dec 2026)
 
 `scripts/11_run_v41_independent.py` applies the frozen protocol; `scripts/12_fetch_vizier_v41.py` audits the public baryonic tables. Oh et al. 2015 (VizieR J/AJ/149/180) publishes total and dark-matter-only rotation curves in scaled units, plus integrated gas and stellar masses, but **no Vgas(r) or V★(r) profiles**; de Blok et al. 2008 (J/AJ/136/2648) is **not on VizieR**. Under the frozen protocol (no reconstructed baryons, frozen M/L), no LITTLE THINGS or THINGS galaxy outside SPARC is admissible. Mechanical verdict: **inconclusive (no admissible independent data)**. The SPARC control (62 galaxies) is reported in [`results/V41_INDEPENDENT_REPORT.md`](results/V41_INDEPENDENT_REPORT.md); at fixed M/L without nuisance parameters, μ₂D(0.77) is not the best of the four frozen laws there.
+
+### V41 amendment B (18 Dec 2026): the stable Saddle 1 law
+
+[`docs/PROTOCOL_V41_AMENDMENT_B.md`](docs/PROTOCOL_V41_AMENDMENT_B.md) adds, before any independent data, the hypothesis H_B of [Note V42](docs/NOTE_V42_ACTION_SELLE1.md): McGaugh's law made stable, with a₀ = 1.071 × 10⁻¹⁰ m/s² frozen from SPARC. It keeps every frozen rule of V41, widens the admissible data sources, and fixes a decision rule between μ₂D and H_B. The frozen files are listed in [`V41B_SHA256SUMS.txt`](V41B_SHA256SUMS.txt); the runner `scripts/14_run_v41b.py` reuses the frozen V41 engine unchanged. SPARC control ([report](results/V41B_CONTROL_REPORT.md)): at fixed M/L the ranking of μ₂D and H_B flips with the M/L rule (μ₂D better by 9.8 in M1, H_B better by 6.9 in M2a), so a robust decision must hold under both rules. No independent galaxy has been scored.
 
 ## V11.1 archive
 

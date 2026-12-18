@@ -2,9 +2,9 @@
 
 Calculs assistés par IA, non relus par des pairs. Rapport généré par `scripts/audit_all_v1_v40_2.py` ; données brutes dans `results/audit_global_v1_v40_2.json`.
 
-- Commit audité : `fa8f3d357262ad253d18f7f1c846f029ba42e459` (branche `main`).
-- Étapes exécutées : 10 ; réussies : 10 ; en échec : 0.
-- `pytest` : {'passed': 65}.
+- Commit audité : `28f3d435488255a92ec22d2d008e4950f4a069cc` (branche `main`).
+- Étapes exécutées : 11 ; réussies : 11 ; en échec : 0.
+- `pytest` : {'passed': 73}.
 
 ## 0. Inventaire vérifié
 
@@ -40,6 +40,8 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 | `docs/NOTE_V42_ACTION_SELLE1.md` | oui |
 | `scripts/13_action_selle1_v42.py` | oui |
 | `tests/test_action_selle1_v42.py` | oui |
+| `V41B_SHA256SUMS.txt` | oui |
+| `results/V41B_SOURCES_LOG.csv` | oui |
 
 - PDF du dépôt : 119 = 111 historiques V1–V40.2 (`archive/notes_historiques/`) + 8 notes de réflexion post-V41 (`notes/reflexions_v41/`) ; empreintes SHA-256 distinctes : 119, doublons : 0.
 - Fichiers `*_rotmod.dat` dans `data/sparc/` : 175 (SPARC complet : 175 galaxies ; 145 retenues après coupes, 2 696 points).
@@ -51,14 +53,15 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 | :--- | :--- | :-: | -: | :--- |
 | verify_nogo_bounds | `scripts/verify_nogo_bounds.py` | 0 | 0.1 | `643ca694b52ff996…` |
 | verify_notes_v41 | `scripts/verify_notes_v41.py` | 0 | 0.1 | `3b63b88334e24c57…` |
-| action du Selle 1 (V42) | `scripts/13_action_selle1_v42.py` | 0 | 43.1 | `5d1b95244e1e00be…` |
-| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.6 | `d4cdfcd8dae929ec…` |
-| audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 3.7 | `d1bb8442f4b2934e…` |
-| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 60.3 | `b403bb2598d5608f…` |
+| action du Selle 1 (V42) | `scripts/13_action_selle1_v42.py` | 0 | 42.5 | `0bf19d2ceaf08d54…` |
+| amendement B : contrôle (comparaison, sans écriture) | `scripts/14_run_v41b.py --control` | 0 | 2.7 | `ec09ffac8eb06d48…` |
+| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 2.0 | `d4cdfcd8dae929ec…` |
+| audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 2.8 | `d1bb8442f4b2934e…` |
+| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 61.0 | `b403bb2598d5608f…` |
 | vérif. V38.3 | `scripts/08_verification_v38_3.py` | 0 | 0.1 | `24893de34d5f6de7…` |
 | vérif. V40.2 | `scripts/09_verification_v40_2.py` | 0 | 0.1 | `7acc9b8b1c0428b0…` |
-| run_all | `run_all.py` | 0 | 199.0 | `5d256c17a6932037…` |
-| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 52.4 | `437ca661a56979b5…` |
+| run_all | `run_all.py` | 0 | 201.7 | `9cca90daeeabc292…` |
+| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 61.4 | `22f18c28ef1ca921…` |
 
 Périmètre numérique (lu dans les JSON régénérés) :
 
@@ -78,6 +81,7 @@ Périmètre numérique (lu dans les JSON régénérés) :
   - M3 : RMS 0.0852 dex ; pente Σ₀ globale +0.039 ± 0.017 ; TRGB/Cépheides +0.089 ± 0.028 (N = 37).
 - **Notes 5, 6, 7 (réflexions V41)** : 33/33 chiffres imprimés dans les notes reproduits par `scripts/verify_notes_v41.py` ; cH₀/6 = 1.42 × a₀(dépôt). Les Notes 1–4 et 8 n'ont aucun calcul recalculé.
 - **Note V42 (action du Selle 1)** : seuil d'instabilité de μ₂D (plongement khronométrique) x = 2 + √3, g = 2.87e-10 m/s² ; 458 points SPARC sur 2696 au-delà. Loi stable retenue `mcgaugh_stabilisee_stricte` : Δ(−2 ln L) = +0.16 face à McGaugh (μ₂D : +4.21) ; ξ min 5.10 kau (Cassini) et 8.24 kau (Saturne). Choix fait sur SPARC : pas un test.
+- **Amendement B (V41), contrôle SPARC de H_B** (gelé, `V41B_SHA256SUMS.txt`) : σ_int 0.1211 (M1) et 0.1225 (M2a) ; μ₂D − H_B = -9.8 (M1) et +6.9 (M2a) : le classement s'inverse avec le M/L. Aucun jeu indépendant scoré.
 - Contrôle V41 M1 / MOND_MLS_1.20 : 62 galaxies, 1543 points, biais +0.009 ± 0.013, RMS 0.128.
 - Contrôle V41 M1 / MOND_simple_1.20 : 62 galaxies, 1543 points, biais +0.004 ± 0.014, RMS 0.127.
 - Contrôle V41 M1 / McGaugh_1.062 : 62 galaxies, 1543 points, biais +0.028 ± 0.014, RMS 0.131.
@@ -153,9 +157,14 @@ Intégrité des fichiers gelés (SHA-256 avant / après l'audit) :
 | `results/ZENODO_21768240_INSPECTION.md` | oui |
 | `results/V41_INDEPENDENT_REPORT.md` | oui |
 | `results/v41_independent_results.json` | oui |
+| `docs/PROTOCOL_V41_AMENDMENT_B.md` | oui |
+| `scripts/14_run_v41b.py` | oui |
+| `tests/test_v41b_protocol.py` | oui |
+| `results/v41b_control.json` | oui |
+| `results/V41B_CONTROL_REPORT.md` | oui |
 
 ## Exclusions et limites
 
-- Scripts V41 10, 11, 12 non relancés (ils réécrivent des fichiers gelés).
+- Scripts V41 10, 11, 12 non relancés (ils réécrivent des fichiers gelés). Le script 14 (amendement B) n'est relancé qu'en mode comparaison : il refuse d'écraser son contrôle gelé.
 - Tag `v11.1-legacy` non poussé.
 - Les prévisions SNR/Euclid/Gaia restent « non recalculées » ; pour les no-go, seul le n° 10 est recalculé.
