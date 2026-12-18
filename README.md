@@ -172,6 +172,10 @@ The V40.2 estimators used fixed Upsilon_* (0.5 / 0.7), which left two open limit
 
 Reading: the excess drops below 2σ (1.2σ and 1.6σ) with the gradient models M2a/M2b but persists with the fixed M1 (2.7σ) and the per-galaxy fit M3 (3.3σ). The all-galaxy slope changes sign with the M/L assumption, so with M2a/M2b it sits within about 2.5σ of both μ₂D and ΛCDM: this test does not settle the question without fitted M/L, distances and inclinations. The intrinsic scatter of S_io stays far above 0.047 dex in every model, and the S_io slope on the clean selection stays positive (2–3σ above μ₂D). Numbers come from `results/sparc_v40_3_ml_audit.json`.
 
+## V41: pre-registered independent validation (in progress)
+
+The protocol [`docs/PROTOCOL_INDEPENDENT_V41.md`](docs/PROTOCOL_INDEPENDENT_V41.md) was committed before any look at the independent data (Zenodo 10.5281/zenodo.21768240: LITTLE THINGS, THINGS). It freezes a₀ (0.77 for μ₂D, 1.062 for McGaugh, 1.20 for simple MOND), the M/L rule (M1, with M2a as a pre-registered variant), neutral inclusion cuts and the pass/fail criteria. Step 2 (inspection and overlap with SPARC, no residuals): [`results/ZENODO_INSPECTION_V41.md`](results/ZENODO_INSPECTION_V41.md). The Zenodo archive could not be reached from the build environment; `scripts/10_inspect_zenodo_v41.py --local-dir` inspects a manually downloaded copy.
+
 ## V11.1 archive
 
 V11.1 (December 14, 2026) explored a different microscopic origin, a one-dimensional "high branch" of the vacuum, and stopped at the growth of cosmic structures. It is kept for traceability in `archive/v11.1/` (scripts 01–05, `vcg_constants.py`, its tests, the four figures) and at Git tag `v11.1-legacy`. Script 06 stays in `scripts/` because script 07 uses it. Documents:
