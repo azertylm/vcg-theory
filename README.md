@@ -14,16 +14,63 @@ VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitati
 - **Saddle 0 (φ = 0):** a dust that plays the role of cold dark matter in the early Universe, clusters and giant ellipticals.
 - **Saddle 1 (φ = 1):** a polarised phase in quiet galaxies, with the closed law μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), filtered over a coherence length ξ.
 
-> **Statut : exploratoire. Calculs assistés par IA, non relus par des pairs.**
+> **Document exploratoire : calculs assistés par IA, non relus par des pairs.**
 
 ## Navigation
 
-- [`CORPUS_INTEGRAL_V1_V40_2.md`](CORPUS_INTEGRAL_V1_V40_2.md) : inventaire des 121 PDF, chronologie V1 → V40.2, errata, table des 10 no-go.
-- [`notes/`](notes/) : PDF classés (`v01_v11/` 48, `v12_v29/` 28, `v30_v37/` 23, `v38_v40/` 18, `autres/` 4).
-- [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table `SPARC_Lelli2016c.mrt`).
-- [`archive/v11.1/`](archive/v11.1/) : scripts, figures, résultats et documents V11.1 (tag Git `v11.1-legacy`).
+- [`CORPUS_INTEGRAL_V1_V40_2.md`](CORPUS_INTEGRAL_V1_V40_2.md) : inventaire cliquable des PDF, chronologie V1 → V40.2 (362 résultats), errata, 10 no-go, mesures SPARC.
+- [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`notes/`](notes/README.md) (PDF uniques par cycle, [journal de dédoublonnage](notes/DEDUPLICATION_LOG.md)) · [`docs/`](docs/SYNTHESE_V38.3_FR.md)
+- [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table 1).
+- [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md) : rapport des mesures réelles.
+- [`archive/v11.1/`](archive/v11.1/) : V11.1 (tag `v11.1-legacy`, voir [`TAG_LEGACY_COMMIT.md`](archive/v11.1/TAG_LEGACY_COMMIT.md)).
 
-Résultats réels sur `data/sparc/` (145 galaxies, 2 696 points, `results/summary_v38.3.json`) : μ₂D a₀ = 0,7675 × 10⁻¹⁰ m/s², dispersion 0,057 dex, Δ(−2 ln L) = +4,2 face à McGaugh (a₀ = 1,062 × 10⁻¹⁰, 0,0568 dex). Σ₀ et S_io : non recalculés (suite v40.2 absente).
+## Real SPARC results (V40.2)
+
+<!-- SPARC-REAL:BEGIN (généré par scripts/make_docs_v40_2.py) -->
+
+Mesure réelle sur `data/sparc/` (145 galaxies, 2696 points). Ajustement μ₂D : a₀ = 0,7675 × 10⁻¹⁰ m/s², dispersion 0,057 dex, Δ(−2 ln L) = +4,2 face à McGaugh (`scripts/07_audit_v38.py`).
+
+| Pente Σ₀ (dex/dex), a₀ = 0,77 | N | pente ± err boot | σ vs μ₂D | σ vs ΛCDM AC+FB | a₀ = 0,7675 |
+|---|--:|--:|--:|--:|--:|
+| Toutes galaxies, tous points | 145 | +0.031 ± 0.026 | +1.1 | +4.2 | +0.031 |
+| Toutes galaxies, profond g_bar < 3e-11 | 125 | +0.026 ± 0.028 | +0.8 | +3.7 | +0.026 |
+| Gaz f_gas > 0,70, tous points | 30 | +0.103 ± 0.062 | +1.6 | +3.7 | +0.103 |
+| Gaz f_gas > 0,70, profond g_bar < 3e-11 | 30 | +0.107 ± 0.062 | +1.7 | +3.7 | +0.107 |
+| Gaz f_gas > 0,75, tous points | 26 | +0.021 ± 0.078 | +0.2 | +1.9 | +0.021 |
+| Gaz f_gas > 0,75, profond g_bar < 3e-11 | 26 | +0.021 ± 0.077 | +0.2 | +1.9 | +0.021 |
+| Distances TRGB / Céphéides, tous points | 37 | +0.109 ± 0.042 | +2.5 | +4.4 | +0.109 |
+| Distances TRGB / Céphéides, profond g_bar < 3e-11 | 32 | +0.089 ± 0.037 | +2.3 | +4.5 | +0.089 |
+
+| S_io | Échantillon | N | ⟨S_io⟩ | std(S_io) | pente Σ₀ ± boot | σ vs μ₂D (+0,003) | σ vs ΛCDM (−0,094) |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Déf. A | all_galaxies | 125 | -0.027 ± 0.012 | 0.135 ± 0.012 | +0.039 ± 0.026 | +1.4 | +5.2 |
+| Déf. A | gas_gt_0.70 | 22 | -0.048 ± 0.039 | 0.187 ± 0.021 | +0.031 ± 0.091 | +0.3 | +1.4 |
+| Déf. B | all_galaxies | 70 | -0.011 ± 0.017 | 0.143 ± 0.018 | +0.064 ± 0.056 | +1.1 | +2.8 |
+| Déf. B | gas_gt_0.70 | 8 | -0.087 ± 0.074 | 0.215 ± 0.034 | +0.211 ± 0.161 | +1.3 | +1.9 |
+
+- Pente naïve dΔ_RAR/dlog R_d (régime profond) : -0.011 ± 0.036 (toutes, N=125) ; -0.041 ± 0.066 (distances TRGB/Céphéides, N=32).
+
+Lecture honnête :
+- Les pentes Σ₀ sont positives (+0,03 global, +0,10 en HI pur, +0,09 à +0,11 avec distances précises) : elles excluent la pente ΛCDM AC+FB à 3,7–4,5σ, mais celles à distances précises sont aussi à 2,3–2,5σ **au-dessus** de μ₂D (+0,003).
+- La dispersion de S_io (0,13–0,21 dex) dépasse nettement les 0,047 dex attendus pour μ₂D et les 0,107 dex de ΛCDM : avec des rapports M/L fixes et sans ajustement des nuisances, cette dispersion ne départage pas les modèles.
+- Les pentes S_io (+0,04 à +0,06) sont compatibles avec μ₂D à 1,1–1,4σ et écartées de ΛCDM à 2,8–5,2σ (échantillon complet).
+- Estimateurs grossiers (Υ\* fixes 0,5/0,7, distances et inclinaisons non ajustées) : ce n'est pas le test à 4,7σ de la note V40.2.
+
+Rapport complet : [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md). Méthodes et définitions : en-tête de `scripts/08_sparc_sigma0_sio_v40_2.py`.
+
+<!-- SPARC-REAL:END -->
+
+## Méta-théorème des 3 axiomes et 10 no-go
+
+Le dépôt parle d'un **catalogue** de classes d'actions fermées, pas d'une preuve formelle absolue. Seul le ratio du 10e no-go est recalculé ici : |Q_FLRW(0)| / |Q_gal(a₀)| = 217,0 (`scripts/09_verification_v40_2.py`). Les autres chiffres (par exemple |α₂| = 3,35e-6, soit 1 675 fois la borne GW170817, pour la classe VCG-SF disforme) viennent des notes et sont **non recalculés** ; table complète dans [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md#3-les-10-classes-dactions-fermées-méta-théorème-des-axiomes-a-b-c).
+
+## Tests observationnels 2027–2029 (état)
+
+| Test | Prédiction | État |
+| :--- | :--- | :--- |
+| Pentes immunisées Σ₀ et S_io (SPARC / WALLABY / SKA) | μ₂D ≈ 0 ; ΛCDM AC+FB −0,076 (Σ₀), −0,094 (S_io) | Estimateurs grossiers sur SPARC (ci-dessus) ; WALLABY / SKA non disponibles |
+| Isolation Euclid à 500 kpc | v_WL de 189,1 à 127,6 km/s quand b_eff → 0 | Non recalculé |
+| Gaia DR4 purgé par `nss_acceleration` | Fenêtre 8,3–14 kau, pic +11–12 % à log g_N = −11 ; Branche A Newtonienne | Non recalculé ; données DR4 requises |
 
 ---
 
@@ -72,6 +119,9 @@ python run_all.py
 `run_all.py` takes about three minutes. It uses the local SPARC copy when present, otherwise downloads it and checks their fingerprints, runs both suites, writes the JSON summaries in `results/` and runs the tests. The tests check calculations, not the physical validity of the theory.
 
 ```bash
+python vcg_suite_v40_2.py --sparc-dir data/sparc   # blocks B1-B6 (full V40.2 audit)
+python scripts/08_sparc_sigma0_sio_v40_2.py        # Sigma_0, S_io, R_d on real SPARC; writes results/sparc_v40_2_real_audit.json
+python scripts/make_docs_v40_2.py  # regenerate corpus and README tables
 python scripts/mu2d_sparc.py      # SPARC fit and Sigma_0 slope on data/sparc/ (no network needed)
 python scripts/09_verification_v40_2.py
 python scripts/vcg_checks.py      # V40.2 checks (Q2 with prefactor 1/15)
@@ -85,6 +135,8 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | [`constants.yaml`](constants.yaml) | Single source of constants (V38.3 core, section `v40_2` for the extension) |
 | `scripts/07_audit_v38.py`, `08_verification_v38_3.py` | V38.3 field-equation audit and closed formulas |
 | `scripts/09_verification_v40_2.py`, `scripts/vcg_checks.py` | V40.2 checks (Results 357, 359, 362): Upsilon_* bias, 10th obstruction ratio, Cassini law |
+| `vcg_suite_v40_2.py` | V40.2 entry point: blocks B1–B6, `evaluate_sparc_directory()` |
+| `scripts/08_sparc_sigma0_sio_v40_2.py` | Real SPARC audit: Σ₀ slopes, S_io (definitions A, A′, B), R_d control, bootstrap |
 | `scripts/mu2d_sparc.py` | Direct mu_2D fit and Sigma_0 slope on the local SPARC copy |
 | `scripts/06_sparc_fit.py` | Hierarchical SPARC fit (used by script 07) |
 | `data/sparc/` | Verified SPARC copy (Rotmod_LTG, Table 1), 175 `*_rotmod.dat` files |
@@ -104,10 +156,10 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | Q2 at ξ = 8.3 kau, with prefactor 1/15 | below the 3e-27 s⁻² bound | `vcg_checks.py` |
 | SPARC sample | 145 galaxies, 2,696 points | `mu2d_sparc.py` |
 | Rough RMS, fixed Upsilon_* = 0.5/0.7, no nuisance fit | 0.133 dex (the 0.0570 dex of the hierarchical fit is not comparable) | `mu2d_sparc.py` |
-| Sigma_0 slope, all galaxies | +0.017 ± 0.026 dex/dex (135 galaxies) | `mu2d_sparc.py` |
+| Sigma_0 slope, all galaxies (rough, per-galaxy mean over g_bar < a0) | +0.017 ± 0.026 dex/dex (135 galaxies) | `mu2d_sparc.py` |
 | Sigma_0 slope, f_gas > 0.7 | +0.10 ± 0.06 dex/dex (30 galaxies) | `mu2d_sparc.py` |
 
-The Sigma_0 slopes are a first, crude estimate: Upsilon_*, distances and inclinations are fixed, the bulge is ignored, and the S_io estimator is not implemented. They are not the 4.7σ forecast of the V40.2 note; the gas-dominated value sits 1.7σ above zero. Not recomputed: lensing velocities (Euclid/KiDS), Gaia DR4 predictions, signal-to-noise forecasts, the nine other obstructions.
+The Sigma_0 slopes are a first, crude estimate: Upsilon_*, distances and inclinations are fixed, the bulge is ignored, and S_io is implemented in `scripts/08_sparc_sigma0_sio_v40_2.py`. They are not the 4.7σ forecast of the V40.2 note; the gas-dominated value sits 1.7σ above zero. Not recomputed: lensing velocities (Euclid/KiDS), Gaia DR4 predictions, signal-to-noise forecasts, the nine other obstructions.
 
 ## V11.1 archive
 

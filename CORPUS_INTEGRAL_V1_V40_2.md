@@ -2,11 +2,11 @@
 
 *Calculs assistés par IA, non relus par des pairs. Programme exploratoire.*
 
-Auteur : Valentin Richaud · Dernière note : V40.2 (17 décembre 2026), qui documente 362 résultats au total (Résultats 359 à 362 pour cette note).
+Auteur : Valentin Richaud · Dernière note : V40.2 (17 décembre 2026), 362 résultats documentés au total.
 
-## 1. Inventaire des PDF (121 fichiers classés)
+## 1. Inventaire des PDF (111 fichiers uniques)
 
-Classement automatique par numéro de version lu dans le nom du fichier. Les PDF sans numéro explicite sont dans `notes/autres/`, rien n'a été supprimé. Les doublons de nom (ex. « (1) ») sont conservés.
+Classement par numéro de version lu dans le nom. Doublons binaires (SHA-256) supprimés : voir [`notes/DEDUPLICATION_LOG.md`](notes/DEDUPLICATION_LOG.md). Les PDF sans numéro sont dans `notes/autres/`.
 
 ### `notes/v01_v11/` — V1 → V11 (48 PDF)
 
@@ -59,13 +59,12 @@ Classement automatique par numéro de version lu dans le nom du fichier. Les PDF
 - [Vide-à-Cohérence-Gravitationnelle-VCG-Note-de-recherche-V1.3.pdf](notes/v01_v11/Vide-%C3%A0-Coh%C3%A9rence-Gravitationnelle-VCG-Note-de-recherche-V1.3.pdf)
 - [Vide-à-Cohérence-Gravitationnelle-VCG-Synthèse-générale-V3.0.pdf](notes/v01_v11/Vide-%C3%A0-Coh%C3%A9rence-Gravitationnelle-VCG-Synth%C3%A8se-g%C3%A9n%C3%A9rale-V3.0.pdf)
 
-### `notes/v12_v29/` — V12 → V29 (28 PDF)
+### `notes/v12_v29/` — V12 → V29 (27 PDF)
 
 - [VCG_Note_Scientifique_V12.0 (1).pdf](notes/v12_v29/VCG_Note_Scientifique_V12.0%20%281%29.pdf)
 - [VCG_Note_Scientifique_V13.0 (1).pdf](notes/v12_v29/VCG_Note_Scientifique_V13.0%20%281%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V13.1 — UFD, Crater II, Amas globulaires et Modèle du Sandwich) (1).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V13.1%20%E2%80%94%20UFD%2C%20Crater%20II%2C%20Amas%20globulaires%20et%20Mod%C3%A8le%20du%20Sandwich%29%20%281%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V14.0 — Gravité à Deux Selles et Dynamique TDGL) (1).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V14.0%20%E2%80%94%20Gravit%C3%A9%20%C3%A0%20Deux%20Selles%20et%20Dynamique%20TDGL%29%20%281%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V15.0 — Géométrie de Cohérence d'Horizon et Validation Hors Échantillon) (1).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V15.0%20%E2%80%94%20G%C3%A9om%C3%A9trie%20de%20Coh%C3%A9rence%20d%27Horizon%20et%20Validation%20Hors%20%C3%89chantillon%29%20%281%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V15.0 — Géométrie de Cohérence d'Horizon et Validation Hors Échantillon).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V15.0%20%E2%80%94%20G%C3%A9om%C3%A9trie%20de%20Coh%C3%A9rence%20d%27Horizon%20et%20Validation%20Hors%20%C3%89chantillon%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V15.1 — Dérivation Dimensionnelle 3+1D et Action de Schwinger-Keldysh).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V15.1%20%E2%80%94%20D%C3%A9rivation%20Dimensionnelle%203%2B1D%20et%20Action%20de%20Schwinger-Keldysh%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V16.0 — Transition de Phase Cosmique, RC100_JWST et Loi de Donato).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V16.0%20%E2%80%94%20Transition%20de%20Phase%20Cosmique%2C%20RC100_JWST%20et%20Loi%20de%20Donato%29.pdf)
@@ -90,7 +89,7 @@ Classement automatique par numéro de version lu dans le nom du fichier. Les PDF
 - [Vide à Cohérence Gravitationnelle (VCG V28 bis — Audit Croisé 2026 _ SDM, Kerr 500PN, White Paper MOND et Rigidité RG).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V28%20bis%20%E2%80%94%20Audit%20Crois%C3%A9%202026%20_%20SDM%2C%20Kerr%20500PN%2C%20White%20Paper%20MOND%20et%20Rigidit%C3%A9%20RG%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V28.2 bis — NGC 1052-DF2 et TDGs, Paires de Galaxies AQUAL 2D et Transition Groupes-Amas).pdf](notes/v12_v29/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V28.2%20bis%20%E2%80%94%20NGC%201052-DF2%20et%20TDGs%2C%20Paires%20de%20Galaxies%20AQUAL%202D%20et%20Transition%20Groupes-Amas%29.pdf)
 
-### `notes/v30_v37/` — V30 → V37 (23 PDF)
+### `notes/v30_v37/` — V30 → V37 (17 PDF)
 
 - [VCG V37.0 — Audit Cassini, SPARC, Gaia DR4 et bilan de la poussière.pdf](notes/v30_v37/VCG%20V37.0%20%E2%80%94%20Audit%20Cassini%2C%20SPARC%2C%20Gaia%20DR4%20et%20bilan%20de%20la%20poussi%C3%A8re.pdf)
 - [VCG_Note_V30.0_FR.pdf](notes/v30_v37/VCG_Note_V30.0_FR.pdf)
@@ -108,17 +107,10 @@ Classement automatique par numéro de version lu dans le nom du fichier. Les PDF
 - [Vide à Cohérence Gravitationnelle (VCG V35.1 — Feuille de Route Expérimentale 2026–2035 et Matrice de Falsification).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V35.1%20%E2%80%94%20Feuille%20de%20Route%20Exp%C3%A9rimentale%202026%E2%80%932035%20et%20Matrice%20de%20Falsification%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V35.2 Révisée — Inférence Bayésienne, Pénalité d'Occam et Matrice de Fisher).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V35.2%20R%C3%A9vis%C3%A9e%20%E2%80%94%20Inf%C3%A9rence%20Bay%C3%A9sienne%2C%20P%C3%A9nalit%C3%A9%20d%27Occam%20et%20Matrice%20de%20Fisher%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V36.0 — Architecture Numérique AMR, Solveur Multigrille Biphasique et Coût de Calcul).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V36.0%20%E2%80%94%20Architecture%20Num%C3%A9rique%20AMR%2C%20Solveur%20Multigrille%20Biphasique%20et%20Co%C3%BBt%20de%20Calcul%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V36.1 — Complétion UV de Hořava–Lifshitz, Échelle de Couplage Fort et Flux RG).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V36.1%20%E2%80%94%20Compl%C3%A9tion%20UV%20de%20Ho%C5%99ava%E2%80%93Lifshitz%2C%20%C3%89chelle%20de%20Couplage%20Fort%20et%20Flux%20RG%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V36.2 — Horizon de de Sitter, Origine de a0(2D) et Énergie Noire).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V36.2%20%E2%80%94%20Horizon%20de%20de%20Sitter%2C%20Origine%20de%20a0%282D%29%20et%20%C3%89nergie%20Noire%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V36.3 — Bilan des Tensions Cosmologiques H0 et S8).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V36.3%20%E2%80%94%20Bilan%20des%20Tensions%20Cosmologiques%20H0%20et%20S8%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V37.0 — Trous Noirs Supermassifs Précoces, Accrétion de Bondi et Objets Compacts).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V37.0%20%E2%80%94%20Trous%20Noirs%20Supermassifs%20Pr%C3%A9coces%2C%20Accr%C3%A9tion%20de%20Bondi%20et%20Objets%20Compacts%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V37.1 — Manuscrit Maître Consolidé V1–V37.0, 290 Résultats).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V37.1%20%E2%80%94%20Manuscrit%20Ma%C3%AEtre%20Consolid%C3%A9%20V1%E2%80%93V37.0%2C%20290%20R%C3%A9sultats%29.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V37.2 — Guide de Réponse aux Rapporteurs _ Referee Response Playbook).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V37.2%20%E2%80%94%20Guide%20de%20R%C3%A9ponse%20aux%20Rapporteurs%20_%20Referee%20Response%20Playbook%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V37.3 — Dépôt Logiciel Reproductible, Suite de Benchmarks Publics et Protocole Aveugle).pdf](notes/v30_v37/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V37.3%20%E2%80%94%20D%C3%A9p%C3%B4t%20Logiciel%20Reproductible%2C%20Suite%20de%20Benchmarks%20Publics%20et%20Protocole%20Aveugle%29.pdf)
 
-### `notes/v38_v40/` — V38 → V40.2 (18 PDF)
+### `notes/v38_v40/` — V38 → V40.2 (15 PDF)
 
-- [VCG V38.4 — Pourquoi la phase φ = 1 ne s'ouvre pas dans les galaxies (1).pdf](notes/v38_v40/VCG%20V38.4%20%E2%80%94%20Pourquoi%20la%20phase%20%CF%86%20%3D%201%20ne%20s%27ouvre%20pas%20dans%20les%20galaxies%20%281%29.pdf)
 - [VCG V38.4 — Pourquoi la phase φ = 1 ne s'ouvre pas dans les galaxies.pdf](notes/v38_v40/VCG%20V38.4%20%E2%80%94%20Pourquoi%20la%20phase%20%CF%86%20%3D%201%20ne%20s%27ouvre%20pas%20dans%20les%20galaxies.pdf)
 - [VCG_Note_V38.0_FR.pdf](notes/v38_v40/VCG_Note_V38.0_FR.pdf)
 - [VCG_Note_V38.2_FR.pdf](notes/v38_v40/VCG_Note_V38.2_FR.pdf)
@@ -132,10 +124,8 @@ Classement automatique par numéro de version lu dans le nom du fichier. Les PDF
 - [VCG_Note_V39.4_FR.pdf](notes/v38_v40/VCG_Note_V39.4_FR.pdf)
 - [VCG_Note_V40.0_FR.pdf](notes/v38_v40/VCG_Note_V40.0_FR.pdf)
 - [VCG_Note_V40.1_FR.pdf](notes/v38_v40/VCG_Note_V40.1_FR.pdf)
-- [VCG_V38.0_erratum_quadrupole.pdf](notes/v38_v40/VCG_V38.0_erratum_quadrupole.pdf)
-- [VCG_V38.2_refonte_et_rectifications.pdf](notes/v38_v40/VCG_V38.2_refonte_et_rectifications.pdf)
+- [VCG_V40.2_audit_Sigma0_z2_issues_paradoxe.pdf](notes/v38_v40/VCG_V40.2_audit_Sigma0_z2_issues_paradoxe.pdf)
 - [Vide à Cohérence Gravitationnelle (VCG V38.6 — Équilibre Deux-Fluides, Saturation Causale CMB et Cœur des Amas).pdf](notes/v38_v40/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V38.6%20%E2%80%94%20%C3%89quilibre%20Deux-Fluides%2C%20Saturation%20Causale%20CMB%20et%20C%C5%93ur%20des%20Amas%29.pdf)
-- [Vide à Cohérence Gravitationnelle (VCG V40.2 — Audit Systématique de Sigma0, Régime z=2 JWST et Issues au Paradoxe).pdf](notes/v38_v40/Vide%20%C3%A0%20Coh%C3%A9rence%20Gravitationnelle%20%28VCG%20V40.2%20%E2%80%94%20Audit%20Syst%C3%A9matique%20de%20Sigma0%2C%20R%C3%A9gime%20z%3D2%20JWST%20et%20Issues%20au%20Paradoxe%29.pdf)
 
 ### `notes/autres/` — Sans numéro de version (4 PDF)
 
@@ -144,53 +134,91 @@ Classement automatique par numéro de version lu dans le nom du fichier. Les PDF
 - [Scientific Letter — Chronometric Form S, UV-IR Unification, and the Great Dichotomy Theorem (1) (2).pdf](notes/autres/Scientific%20Letter%20%E2%80%94%20Chronometric%20Form%20S%2C%20UV-IR%20Unification%2C%20and%20the%20Great%20Dichotomy%20Theorem%20%281%29%20%282%29.pdf)
 - [VCG — Version globale toute la réflexion du 13 décembre 2026.pdf](notes/autres/VCG%20%E2%80%94%20Version%20globale%20toute%20la%20r%C3%A9flexion%20du%2013%20d%C3%A9cembre%202026.pdf)
 
-## 2. Chronologie
+## 2. Chronologie, errata, 10 classes closes, socle et tests
 
-| Période | Dossier | Contenu |
+Détail complet dans [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md). Registres : [V30 → V38.3](docs/REGISTRE_CORRECTIONS_V30_V38.3.md), [V1 → V11.1](archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md).
+
+## 1. Chronologie par cycle
+
+| Cycle | Contenu | Statut |
 | :--- | :--- | :--- |
-| V1 → V11.1 | `notes/v01_v11/`, `archive/v11.1/` | Branche haute 1D, Forme S, catalogue de 23 obstructions. Archive figée par le tag Git `v11.1-legacy`. |
-| V12 → V29 | `notes/v12_v29/` | Notes intermédiaires. |
-| V30 → V37 | `notes/v30_v37/` | Reprise de l'équation filtrée, audits Cassini, SPARC, Gaia, dépôt reproductible (V37.3). |
-| V38 → V40.2 | `notes/v38_v40/` | Corrections V38, no-go, estimateur immunisé Σ₀, V40.2 (Résultats 359 à 362). |
+| V1 – V11.1 | Base historique : branche haute 1D, Forme S, catalogue de 23 obstructions, borne Cassini ξ ≥ 8 200 UA. Figée au tag `v11.1-legacy` et dans `archive/v11.1/`. | Archive ; ne pas mélanger ses valeurs (a₀ = 1,20e-10, c₂, c₁₄) avec V38+ |
+| V12 – V29 | Extensions galactiques, loi fermée μ₂D, filtre O_ξ. | Notes non versées |
+| V30 – V37 | Cycle cosmologique, AMR, Hořava, mimétique, trous noirs précoces. | Audité ; errata au registre (§2) |
+| V38.0 – V38.4 | Erratum ξ⁻³ (la loi ξ⁻⁷ est retirée), exclusion de la Branche B (3,1–4,1 kau), recalibration SPARC a₀ = 0,77e-10 m/s², mécanisme d'expulsion (R_pol = 0,21) et tension avec les TDGs. | V38.0 et V38.2 dans le dépôt ; V38.1, V38.3, V38.4 non versées |
+| V38.5 – V40.1 | Les 10 classes d'actions fermées et le méta-théorème des 3 axiomes A, B, C ; piège de l'erreur de distance sur R_d. | Notes non versées ; non recalculé, sauf le ratio du 10e no-go (script 09) |
+| V40.1 – V40.2 | Estimateurs Σ₀ (∝ D⁰) et S_io, systématiques Υ\*, RAR à z = 2, protocoles Gaia DR4 et Euclid. | Note V40.2 dans `notes/v38_v40/` ; Rés. 359 et 362 en partie recalculés (script 09) |
 
-Le détail des 362 résultats est dans les notes elles-mêmes. Ce fichier ne les recopie pas un par un.
+## 2. Registre des rétractations et corrections
 
-## 3. Errata et rétractations
+| Élément | Correction | Source |
+| :--- | :--- | :--- |
+| V30.0 | Loi ξ⁻⁷ → ξ⁻³ pour Q₂ ; le facteur 1/6 devient 1/15 | `docs/notes`, V38.0 ; `scripts/08_verification_v38_3.py` |
+| Branche B | 3,1–4,1 kau exclue par Cassini | `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` |
+| a₀ | 0,875e-10 → 0,77e-10 m/s² ; l'accord à 1,4 % avec cH_Λ/(2π) est retiré | idem |
+| Quench 9 Myr, expulsion V25–V38.3 | Suspendus | idem |
+| TDGs en φ = 1 | Réfutées par Lelli et al. 2015 (d'après le brief) | non recalculé |
+| ln B de V35.2 | Retiré : aucune vraisemblance n'était fournie | idem |
+| Dérive c_T = c (V36.1) | Corrigée | idem |
+| Préfacteur 3π²/5 (V36.2) | Corrigé | idem |
 
-- **Cassini** : la loi en ξ⁻³ (préfacteur 15) remplace la loi en ξ⁻⁷.
-- **Branche B** : la plage 3,1–4,1 kau est exclue (voir `results/summary_v38.3.json`, σ vs Park 2026 = 9,7 et 4,7).
-- **SPARC** : recalibration à a₀ = 0,77 × 10⁻¹⁰ m/s² (valeur 0,875 abandonnée).
-- **V38.4** : l'expulsion avec R_pol = 0,21 et la tension sur les TDG sont réfutées.
-- **V35.2** : les facteurs de Bayes (ln B) sont retirés.
+## 3. Les 10 classes d'actions fermées (méta-théorème des axiomes A, B, C)
 
-Registres détaillés : `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` et `archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md`.
+Le dépôt parle d'un **catalogue** d'obstructions, pas d'une preuve formelle absolue. Les nombres ci-dessous sont ceux des notes V38.4 → V40.1, **non recalculés** ici, sauf le n° 10 (ratio 217, script 09).
 
-## 4. Méta-Théorème des 3 Axiomes et table des 10 no-go
+| N° | Classe | Obstruction rapportée |
+| :--- | :--- | :--- |
+| 1 | VCG expulsion (V38.4) | R_pol = 0,21, énergie 5 fois trop faible |
+| 2 | VCG-SF une métrique (V38.5) | Double comptage de +0,43 à +0,55 dex |
+| 3 | VCG-SF disforme (V38.7) | GW170817 ⇒ \|α₂\| = 3,35e-6, soit 1 675 fois la borne |
+| 4 | VCG-Uni / AeST-K(Q) (V38.8) | Ly-α : c_s² ≤ 3e-10 ⇒ densité statique ≥ 60 000 fois celle de la Voie lactée |
+| 5 | Dipolaire BLT/BH (V39.0) | Fantôme, instabilité UV −k²ξ² |
+| 6 | Verlinde / non-local DEW (V39.1) | Saturne 8,4e6 fois la borne ; z_eq = 545 < z_CMB |
+| 7 | Inertie modifiée (V39.2) | Déficit de lentillage 3,8 fois à 30 kpc, 30,3 fois à 300 kpc |
+| 8 | Couplage baryon–matière noire (V39.4) | σ/m ≥ 0,126 cm²/g, 126 fois les limites CMB/Ly-α |
+| 9 | Horndeski c_T = c et Palatini (V40.0) | Invariance conforme de Maxwell 4D ; vide Palatini = RG |
+| 10 | f(T), f(Q), bimétrique (V40.1) | \|Q_FLRW(0)\| / \|Q_gal(a₀)\| = 217 fois (**recalculé : 217,0**) |
 
-La table ci-dessous reprend les intitulés tels que listés par l'auteur. Les démonstrations sont dans les notes V38 → V40.2 ; elles n'ont pas été recalculées par un script du dépôt.
+## 4. Socle phénoménologique et tests 2027–2029
 
-| № | No-go |
-| :-: | :--- |
-| 1 | Expulsion |
-| 2 | VCG-SF à 1 métrique |
-| 3 | VCG-SF disforme (α₂ ≈ 1675×) |
-| 4 | AeST-K(Q) |
-| 5 | Dipolaire BLT / BH |
-| 6 | Verlinde / DEW |
-| 7 | Inertie modifiée |
-| 8 | Couplage baryon-matière noire |
-| 9 | Horndeski c_T = c / Palatini |
-| 10 | f(T) / f(Q) / bimétrique |
+| Élément | Valeur | Statut |
+| :--- | :--- | :--- |
+| Loi galactique | μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), a₀ = (0,77 ± 0,02)e-10 m/s² | Ajustement hiérarchique de `06_sparc_fit.py` ; dispersion 0,0570 dex |
+| Cassini / Saturne | ξ ≥ 5,2 kau (2σ) ; ξ ≥ 8,3 kau ; Branche A 40 pc ; fenêtre 8,3–14 kau (tension avec Palomar 14) | `08`, `09`, `vcg_checks.py` (facteur 1/15) |
+| Test n° 1 : pente Σ₀ | ΛCDM −0,079 dex/dex ; μ₂D 0,000 ; biais Υ\* −0,0037 (SPARC), −0,0063 (WALLABY), −0,0009 (gaz-dominé) | Biais recalculés (script 09) ; pente ΛCDM et SNR (4,7, 13,3, 29,2 σ) non recalculés |
+| Pente Σ₀ sur SPARC local | +0,017 ± 0,026 (145 galaxies) ; +0,10 ± 0,06 (gaz-dominé, 30 galaxies) | `scripts/mu2d_sparc.py`, estimateur grossier (voir README) |
+| Test n° 2 : lentillage Euclid | v_WL(500 kpc) de 189,1 à 127,6 km/s quand b_eff → 0 | Non recalculé |
+| Test n° 3 : binaires Gaia DR4 | Fenêtre 8,3–14 kau, pic +11–12 % à log g_N = −11 ; Branche A γ_g = 1,0000 | Non recalculé ; filtre `nss_acceleration` requis |
 
-## 5. Socle phénoménologique et tests 2027–2029
+Estimateur S_io (D⁰, sin(i)⁰) : décrit dans les notes, **non implémenté ici**.
 
-Socle : μ₂D à a₀ = 0,77 × 10⁻¹⁰ m/s² (recalculé par `scripts/07_audit_v38.py`) avec O_ξ sur la Branche A (ξ = 40 pc) ou la fenêtre B′ (8,3–14 kau).
+## 3. Mesures réelles SPARC (v40.2)
 
-Trois tests empiriques :
-1. Pentes immunisées Σ₀ et S_io sur SPARC / WALLABY / SKA.
-2. Isolation Euclid à 500 kpc.
-3. Gaia DR4 purgé par `nss_acceleration`.
+Source : `scripts/08_sparc_sigma0_sio_v40_2.py` → [`results/sparc_v40_2_real_audit.json`](results/sparc_v40_2_real_audit.json) et [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md). 145 galaxies, 2696 points ; bootstrap par galaxie, 2000 tirages, graine 20261218. Empreinte SHA-256 des données : `ed3c8a9811a248c3c95d2a5b9b3250c131b20d2a7e8f78a40e1f54f8836c4164`.
 
-## 6. État du dépôt
+| Pente Σ₀ (dex/dex), a₀ = 0,77 | N | pente ± err boot | σ vs μ₂D | σ vs ΛCDM AC+FB | a₀ = 0,7675 |
+|---|--:|--:|--:|--:|--:|
+| Toutes galaxies, tous points | 145 | +0.031 ± 0.026 | +1.1 | +4.2 | +0.031 |
+| Toutes galaxies, profond g_bar < 3e-11 | 125 | +0.026 ± 0.028 | +0.8 | +3.7 | +0.026 |
+| Gaz f_gas > 0,70, tous points | 30 | +0.103 ± 0.062 | +1.6 | +3.7 | +0.103 |
+| Gaz f_gas > 0,70, profond g_bar < 3e-11 | 30 | +0.107 ± 0.062 | +1.7 | +3.7 | +0.107 |
+| Gaz f_gas > 0,75, tous points | 26 | +0.021 ± 0.078 | +0.2 | +1.9 | +0.021 |
+| Gaz f_gas > 0,75, profond g_bar < 3e-11 | 26 | +0.021 ± 0.077 | +0.2 | +1.9 | +0.021 |
+| Distances TRGB / Céphéides, tous points | 37 | +0.109 ± 0.042 | +2.5 | +4.4 | +0.109 |
+| Distances TRGB / Céphéides, profond g_bar < 3e-11 | 32 | +0.089 ± 0.037 | +2.3 | +4.5 | +0.089 |
 
-La suite v40.2 (`vcg_suite_v40_2.py`, `mu2d_sparc.py`, `cassini_xi3_gaia.py`, `ten_nogo_audit.py`, `vcg_checks.py`, tests) n'était ni dans le dépôt ni dans `notes_vcg.zip` : elle n'est pas installée. Les nombres publiés viennent de la suite V38.3 (`run_all.py`).
+| S_io | Échantillon | N | ⟨S_io⟩ | std(S_io) | pente Σ₀ ± boot | σ vs μ₂D (+0,003) | σ vs ΛCDM (−0,094) |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Déf. A | all_galaxies | 125 | -0.027 ± 0.012 | 0.135 ± 0.012 | +0.039 ± 0.026 | +1.4 | +5.2 |
+| Déf. A | gas_gt_0.70 | 22 | -0.048 ± 0.039 | 0.187 ± 0.021 | +0.031 ± 0.091 | +0.3 | +1.4 |
+| Déf. B | all_galaxies | 70 | -0.011 ± 0.017 | 0.143 ± 0.018 | +0.064 ± 0.056 | +1.1 | +2.8 |
+| Déf. B | gas_gt_0.70 | 8 | -0.087 ± 0.074 | 0.215 ± 0.034 | +0.211 ± 0.161 | +1.3 | +1.9 |
+
+- Pente naïve dΔ_RAR/dlog R_d (régime profond) : -0.011 ± 0.036 (toutes, N=125) ; -0.041 ± 0.066 (distances TRGB/Céphéides, N=32).
+
+Lecture honnête :
+- Les pentes Σ₀ sont positives (+0,03 global, +0,10 en HI pur, +0,09 à +0,11 avec distances précises) : elles excluent la pente ΛCDM AC+FB à 3,7–4,5σ, mais celles à distances précises sont aussi à 2,3–2,5σ **au-dessus** de μ₂D (+0,003).
+- La dispersion de S_io (0,13–0,21 dex) dépasse nettement les 0,047 dex attendus pour μ₂D et les 0,107 dex de ΛCDM : avec des rapports M/L fixes et sans ajustement des nuisances, cette dispersion ne départage pas les modèles.
+- Les pentes S_io (+0,04 à +0,06) sont compatibles avec μ₂D à 1,1–1,4σ et écartées de ΛCDM à 2,8–5,2σ (échantillon complet).
+- Estimateurs grossiers (Υ\* fixes 0,5/0,7, distances et inclinaisons non ajustées) : ce n'est pas le test à 4,7σ de la note V40.2.
+

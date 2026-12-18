@@ -1,0 +1,37 @@
+"""Intégrité du dépôt : doublons de PDF dans notes/ et liens Markdown internes."""
+import glob
+import hashlib
+import os
+import re
+import urllib.parse
+from collections import Counter
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = ["README.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md"] + \
+       [os.path.relpath(p, BASE) for p in glob.glob(os.path.join(BASE, "docs", "versions", "*.md"))]
+
+
+def test_no_duplicate_pdf_in_notes():
+    pdfs = glob.glob(os.path.join(BASE, "notes", "**", "*.pdf"), recursive=True)
+    assert len(pdfs) > 100
+    c = Counter(hashlib.sha256(open(p, "rb").read()).hexdigest() for p in pdfs)
+    assert [h for h, n in c.items() if n > 1] == []
+
+
+def _links(path):
+    text = open(os.path.join(BASE, path), encoding="utf-8").read()
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    for target in re.findall(r"\]\(([^)\s]+)\)", text):
+        if re.match(r"^(https?:|mailto:|#)", target):
+            continue
+        yield target.split("#")[0]
+
+
+def test_no_broken_internal_links():
+    broken = []
+    for doc in DOCS:
+        base = os.path.dirname(os.path.join(BASE, doc))
+        for t in _links(doc):
+            if t and not os.path.exists(os.path.normpath(os.path.join(base, urllib.parse.unquote(t)))):
+                broken.append((doc, t))
+    assert broken == []

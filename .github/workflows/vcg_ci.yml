@@ -1,0 +1,22 @@
+name: VCG V40.2 CI
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+jobs:
+  vcg-v40-2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install numpy scipy pytest pyyaml
+      - name: V40.2 suite on data/sparc
+        run: python vcg_suite_v40_2.py --sparc-dir data/sparc
+      - name: Real SPARC audit (Sigma_0, S_io, R_d)
+        run: python scripts/08_sparc_sigma0_sio_v40_2.py
+      - name: Tests
+        run: pytest -v

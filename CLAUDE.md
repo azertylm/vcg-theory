@@ -77,12 +77,14 @@ vcg-theory/
 ├── archive/v11.1/                              # scripts 01-05, vcg_constants, test_suite, docs V11.1, figures
 ├── data/sparc/                                 # copie vérifiée de SPARC (rotmod + table 1)
 ├── notes/                                      # notes par cycle v01_v11 ... v38_v40
-├── tests/test_vcg_v40_2.py                     # pytest de l'extension V40.2
+├── vcg_suite_v40_2.py                          # Point d'entrée V40.2 (blocs B1 à B6, evaluate_sparc_directory)
+├── tests/test_vcg_v40_2.py, test_repo_integrity.py  # pytest : calculs, SPARC réel, doublons, liens
 ├── HISTORY_V1_V40_2.md                         # chronologie, errata, 10 classes fermées
 ├── scripts/
 │   ├── 07_audit_v38.py                         # Équation filtrée : Q2, binaires, SPARC, poussière, quench, trou noir
 │   ├── 08_verification_v38_3.py                # Formules fermées, recoupées avec 07
 │   ├── 09_verification_v40_2.py, vcg_checks.py # Extension V40.2 (Q2 avec le facteur 1/15)
+│   ├── 08_sparc_sigma0_sio_v40_2.py            # Mesure réelle Sigma_0, S_io, R_d (bootstrap) -> results/sparc_v40_2_real_audit.json
 │   ├── mu2d_sparc.py                           # Ajustement mu_2D et pente Sigma_0 sur data/sparc/
 │   ├── test_suite_v38.py                       # Tests des nombres V38.3
 │   └── 06_sparc_fit.py                         # Ajustement SPARC, utilisé aussi par 07
