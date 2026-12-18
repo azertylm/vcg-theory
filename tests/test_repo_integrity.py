@@ -7,13 +7,14 @@ import urllib.parse
 from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = ["README.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md", "notes/reflexions_v41/README.md"] + \
+DOCS = ["README.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md", "notes/reflexions_v41/README.md", "archive/notes_historiques/README.md", "docs/PREPRINT_VCG_SYNTHESIS.md"] + \
        [os.path.relpath(p, BASE) for p in glob.glob(os.path.join(BASE, "docs", "versions", "*.md"))]
 
 
 def test_no_duplicate_pdf_in_notes():
-    pdfs = glob.glob(os.path.join(BASE, "notes", "**", "*.pdf"), recursive=True)
-    assert len(pdfs) == 114  # 111 historiques V1-V40.2 + 3 réflexions V41
+    pdfs = glob.glob(os.path.join(BASE, "notes", "**", "*.pdf"), recursive=True) + \
+        glob.glob(os.path.join(BASE, "archive", "notes_historiques", "**", "*.pdf"), recursive=True)
+    assert len(pdfs) == 114  # 111 historiques V1-V40.2 (archive) + 3 réflexions V41 (notes)
     c = Counter(hashlib.sha256(open(p, "rb").read()).hexdigest() for p in pdfs)
     assert [h for h, n in c.items() if n > 1] == []
 

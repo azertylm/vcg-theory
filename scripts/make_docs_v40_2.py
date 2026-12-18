@@ -55,7 +55,7 @@ READING = [
 
 
 def inventory():
-    dirs = [("notes/v01_v11", "V1 → V11"), ("notes/v12_v29", "V12 → V29"), ("notes/v30_v37", "V30 → V37"), ("notes/v38_v40", "V38 → V40.2"), ("notes/autres", "Sans numéro de version")]
+    dirs = [("archive/notes_historiques/v01_v11", "V1 → V11"), ("archive/notes_historiques/v12_v29", "V12 → V29"), ("archive/notes_historiques/v30_v37", "V30 → V37"), ("archive/notes_historiques/v38_v40", "V38 → V40.2"), ("archive/notes_historiques/autres", "Sans numéro de version")]
     out, tot = [], 0
     for d, t in dirs:
         fs = sorted((p for p in os.listdir(d) if p.endswith(".pdf")), key=str.lower)
@@ -78,7 +78,7 @@ def corpus():
          "*Calculs assistés par IA, non relus par des pairs. Programme exploratoire.*", "",
          "Auteur : Valentin Richaud · Dernière note : V40.2 (17 décembre 2026), 362 résultats documentés au total.", "",
          f"## 1. Inventaire des PDF ({tot} fichiers uniques)", "",
-         "Classement par numéro de version lu dans le nom. Doublons binaires (SHA-256) supprimés : voir [`notes/DEDUPLICATION_LOG.md`](notes/DEDUPLICATION_LOG.md). Les PDF sans numéro sont dans `notes/autres/`.", ""] + inv
+         "Classement par numéro de version lu dans le nom. Doublons binaires (SHA-256) supprimés : voir [`archive/notes_historiques/DEDUPLICATION_LOG.md`](archive/notes_historiques/DEDUPLICATION_LOG.md). Les PDF sans numéro sont dans `archive/notes_historiques/autres/`.", ""] + inv
     L += ["## 2. Chronologie, errata, 10 classes closes, socle et tests", "",
           "Détail complet dans [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md). Registres : [V30 → V38.3](docs/REGISTRE_CORRECTIONS_V30_V38.3.md), [V1 → V11.1](archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md).", "",
           history_section(1), "", history_section(2), "", history_section(3), "", history_section(4), ""]

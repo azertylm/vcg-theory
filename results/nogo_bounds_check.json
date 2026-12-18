@@ -9,8 +9,8 @@
   },
   "all_passed": true,
   "source_sha256": {
-    "HISTORY_V1_V40_2.md": "9c795f1a3a08b7ee89f8ff84da330dee7a1165125bb137659f65b19f0471fab6",
-    "CORPUS_INTEGRAL_V1_V40_2.md": "82394f674fa46110745a93cdf0c8e0ff06f85adeb56a63213fe099c2e0e5cefa",
+    "HISTORY_V1_V40_2.md": "41977d6344a0ccc6967a5a1b20c504b650e4c61ba58dd64d2248d64d21b50b60",
+    "CORPUS_INTEGRAL_V1_V40_2.md": "1adf0f7c8d380db5d4c5b7a382ec9c2909346598f45bcf7d3ae6e39f91637b26",
     "constants.yaml": "39aa2c16a32a219de5430275b5b2db5b03b231ef6760cd8959b0270270bcd249",
     "scripts/09_verification_v40_2.py": "4b1a887af2fc0cf15c63ee1aa0ad9d63923679f7b7a756f6668061fda1c33a64"
   },
@@ -215,5 +215,5 @@
       "note": "|Q_FLRW(0)|/|Q_gal(a0)| avec a0 de constants.yaml"
     }
   ],
-  "payload_sha256": "d59fe8bad2442979f41652143ccaa4bf7c4a2ec8476b4dc2faf5e2bfb87b05c5"
+  "payload_sha256": "ffc22dd99ebe0195a2a1da620f795cc6676ab4b2113592a0f9e29533d2989c4c"
 }

@@ -1,17 +1,11 @@
-# Notes par cycle
+# Notes
 
-Aucune note n'est à citer seule : l'état actuel est dans `docs/SYNTHESE_V38.3_FR.md`, `HISTORY_V1_V40_2.md` et les registres de corrections.
+Les **111 PDF historiques V1–V40.2** ont été déplacés dans [`archive/notes_historiques/`](../archive/notes_historiques/README.md) (à ne pas lire en entrée : elles contiennent des affirmations corrigées). Liste cliquable : [CORPUS_INTEGRAL_V1_V40_2.md](../CORPUS_INTEGRAL_V1_V40_2.md).
 
-| Dossier | PDF uniques |
-| :--- | --: |
-| `v01_v11/` | 48 |
-| `v12_v29/` | 27 |
-| `v30_v37/` | 17 |
-| `v38_v40/` | 15 |
-| `autres/` | 4 |
+Ce dossier garde les notes de réflexion actives :
 
-Total historique V1–V40.2 : 111 PDF uniques (SHA-256 distincts), journal dans [DEDUPLICATION_LOG.md](DEDUPLICATION_LOG.md). Liste cliquable : [CORPUS_INTEGRAL_V1_V40_2.md](../CORPUS_INTEGRAL_V1_V40_2.md).
+- [`reflexions_v41/`](reflexions_v41/README.md) : 3 notes théoriques exploratoires post-V41, assistées par IA, non relues par des pairs.
 
-**Réflexions post-V41** : 3 notes théoriques exploratoires dans [`reflexions_v41/`](reflexions_v41/README.md) (hors archive V1–V40.2, non relues par des pairs). Total avec elles : 114 PDF uniques, 0 doublon SHA-256.
+Total des PDF du dépôt : 114 (111 archivés + 3 réflexions), 0 doublon SHA-256.
 
 Les notes V38.1, V38.3 et V38.4 → V40.1 manquent peut-être encore : ne pas présenter les Résultats 300–302 et 307–310 comme vérifiés.

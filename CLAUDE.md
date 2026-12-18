@@ -76,10 +76,13 @@ vcg-theory/
 │   ├── notes/                                  # Archive des notes V36.1 -> V38.2 (PDF) et leur statut
 ├── archive/v11.1/                              # scripts 01-05, vcg_constants, test_suite, docs V11.1, figures
 ├── data/sparc/                                 # copie vérifiée de SPARC (rotmod + table 1)
-├── notes/                                      # notes par cycle v01_v11 ... v38_v40
+├── notes/reflexions_v41/                       # 3 notes de réflexion théorique post-V41 (exploratoires)
 ├── vcg_suite_v40_2.py                          # Point d'entrée V40.2 (blocs B1 à B6, evaluate_sparc_directory)
 ├── tests/test_vcg_v40_2.py, test_repo_integrity.py  # pytest : calculs, SPARC réel, doublons, liens
 ├── HISTORY_V1_V40_2.md                         # chronologie, errata, 10 classes fermées
+├── V41_SHA256SUMS.txt                          # Empreintes SHA-256 des fichiers gelés V41 (protocole, script 11, test)
+├── docs/PREPRINT_VCG_SYNTHESIS.md              # Ébauche du préprint unique (plan provisoire, Note 8 non reçue)
+├── archive/notes_historiques/                  # 111 PDF historiques V1-V40.2 (ne pas lire en entrée)
 ├── results/AUDIT_GLOBAL_V1_V40_2.md            # Bilan global (lanceur : scripts/audit_all_v1_v40_2.py)
 ├── scripts/
 │   ├── 07_audit_v38.py                         # Équation filtrée : Q2, binaires, SPARC, poussière, quench, trou noir

@@ -16,7 +16,7 @@
 | V30 – V37 | Cycle cosmologique, AMR, Hořava, mimétique, trous noirs précoces. | Audité ; errata au registre (§2) |
 | V38.0 – V38.4 | Erratum ξ⁻³ (la loi ξ⁻⁷ est retirée), exclusion de la Branche B (3,1–4,1 kau), recalibration SPARC a₀ = 0,77e-10 m/s², mécanisme d'expulsion (R_pol = 0,21) et tension avec les TDGs. | V38.0 et V38.2 dans le dépôt ; V38.1, V38.3, V38.4 non versées |
 | V38.5 – V40.1 | Les 10 classes d'actions fermées et le méta-théorème des 3 axiomes A, B, C ; piège de l'erreur de distance sur R_d. | Notes non versées ; non recalculé, sauf le ratio du 10e no-go (script 09) |
-| V40.1 – V40.2 | Estimateurs Σ₀ (∝ D⁰) et S_io, systématiques Υ\*, RAR à z = 2, protocoles Gaia DR4 et Euclid. | Note V40.2 dans `notes/v38_v40/` ; Rés. 359 et 362 en partie recalculés (script 09) |
+| V40.1 – V40.2 | Estimateurs Σ₀ (∝ D⁰) et S_io, systématiques Υ\*, RAR à z = 2, protocoles Gaia DR4 et Euclid. | Note V40.2 dans `archive/notes_historiques/v38_v40/` ; Rés. 359 et 362 en partie recalculés (script 09) |
 
 ## 2. Registre des rétractations et corrections
 
@@ -55,7 +55,7 @@ Le dépôt parle d'un **catalogue** d'obstructions, pas d'une preuve formelle ab
 | Loi galactique | μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), a₀ = (0,77 ± 0,02)e-10 m/s² | Ajustement hiérarchique de `06_sparc_fit.py` ; dispersion 0,0570 dex |
 | Cassini / Saturne | ξ ≥ 5,2 kau (2σ) ; ξ ≥ 8,3 kau ; Branche A 40 pc ; fenêtre 8,3–14 kau (tension avec Palomar 14) | `08`, `09`, `vcg_checks.py` (facteur 1/15) |
 | Test n° 1 : pente Σ₀ | ΛCDM −0,079 dex/dex ; μ₂D 0,000 ; biais Υ\* −0,0037 (SPARC), −0,0063 (WALLABY), −0,0009 (gaz-dominé) | Biais recalculés (script 09) ; pente ΛCDM et SNR (4,7, 13,3, 29,2 σ) non recalculés |
-| Pente Σ₀ sur SPARC local | +0,017 ± 0,026 (145 galaxies) ; +0,10 ± 0,06 (gaz-dominé, 30 galaxies) | `scripts/mu2d_sparc.py`, estimateur grossier (voir README) |
+| Pente Σ₀ sur SPARC local | +0,017 ± 0,026 (135 galaxies, voir README) ; +0,10 ± 0,06 (gaz-dominé, 30 galaxies) | `scripts/mu2d_sparc.py`, estimateur grossier (voir README) |
 | Test n° 2 : lentillage Euclid | v_WL(500 kpc) de 189,1 à 127,6 km/s quand b_eff → 0 | Non recalculé |
 | Test n° 3 : binaires Gaia DR4 | Fenêtre 8,3–14 kau, pic +11–12 % à log g_N = −11 ; Branche A γ_g = 1,0000 | Non recalculé ; filtre `nss_acceleration` requis |
 

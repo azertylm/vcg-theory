@@ -2,9 +2,9 @@
 
 Calculs assistés par IA, non relus par des pairs. Rapport généré par `scripts/audit_all_v1_v40_2.py` ; données brutes dans `results/audit_global_v1_v40_2.json`.
 
-- Commit audité : `1a028419e00c0a28266a4746a45617dd544a200c` (branche `main`).
+- Commit audité : `720c00a8514d86dbdca124973bf8d1495b8623d4` (branche `main`).
 - Étapes exécutées : 8 ; réussies : 8 ; en échec : 0.
-- `pytest` : {'passed': 48}.
+- `pytest` : {'passed': 53}.
 
 ## 0. Inventaire vérifié
 
@@ -23,13 +23,16 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 | `docs/PROTOCOL_INDEPENDENT_V41.md` | oui |
 | `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` | oui |
 | `archive/v11.1/docs/REGISTRE_CORRECTIONS_V1_V11.1.md` | oui |
-| `notes/DEDUPLICATION_LOG.md` | oui |
+| `archive/notes_historiques/DEDUPLICATION_LOG.md` | oui |
+| `archive/notes_historiques/README.md` | oui |
+| `V41_SHA256SUMS.txt` | oui |
+| `docs/PREPRINT_VCG_SYNTHESIS.md` | oui |
 | `notes/reflexions_v41/README.md` | oui |
 | `notes/reflexions_v41/note_vcg_khronon_mecanisme.pdf` | oui |
 | `notes/reflexions_v41/note_vcg_caustiques_pression_quantique.pdf` | oui |
 | `notes/reflexions_v41/note_vcg_origine_a0_horizon.pdf` | oui |
 
-- PDF dans `notes/` : 114 = 111 historiques V1–V40.2 + 3 notes de réflexion post-V41 (`notes/reflexions_v41/`) ; empreintes SHA-256 distinctes : 114, doublons : 0.
+- PDF du dépôt : 114 = 111 historiques V1–V40.2 (`archive/notes_historiques/`) + 3 notes de réflexion post-V41 (`notes/reflexions_v41/`) ; empreintes SHA-256 distinctes : 114, doublons : 0.
 - Fichiers `*_rotmod.dat` dans `data/sparc/` : 175 (SPARC complet : 175 galaxies ; 145 retenues après coupes, 2 696 points).
 - Tag `v11.1-legacy` : **absent de GitHub** (proxy HTTP 403) ; hash cible conservé dans `archive/v11.1/TAG_LEGACY_COMMIT.md`. Non tenté ici.
 
@@ -37,14 +40,14 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 
 | Étape | Commande | Code | Durée (s) | SHA-256 de la sortie |
 | :--- | :--- | :-: | -: | :--- |
-| verify_nogo_bounds | `scripts/verify_nogo_bounds.py` | 0 | 0.1 | `28c39c1f835a2107…` |
-| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.7 | `d4cdfcd8dae929ec…` |
+| verify_nogo_bounds | `scripts/verify_nogo_bounds.py` | 0 | 0.1 | `5b75fbff66367aaf…` |
+| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.5 | `d4cdfcd8dae929ec…` |
 | audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 2.6 | `d1bb8442f4b2934e…` |
-| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 54.3 | `b403bb2598d5608f…` |
+| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 51.3 | `b403bb2598d5608f…` |
 | vérif. V38.3 | `scripts/08_verification_v38_3.py` | 0 | 0.1 | `24893de34d5f6de7…` |
 | vérif. V40.2 | `scripts/09_verification_v40_2.py` | 0 | 0.1 | `7acc9b8b1c0428b0…` |
-| run_all | `run_all.py` | 0 | 181.6 | `982c80f7138caed8…` |
-| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 47.0 | `1cd65783c6856803…` |
+| run_all | `run_all.py` | 0 | 170.8 | `7ce8e14ff95e349a…` |
+| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 47.7 | `7a5804fe2421bf56…` |
 
 Périmètre numérique (lu dans les JSON régénérés) :
 
@@ -131,6 +134,8 @@ Intégrité des fichiers gelés (SHA-256 avant / après l'audit) :
 | Fichier | Inchangé |
 | :--- | :-: |
 | `docs/PROTOCOL_INDEPENDENT_V41.md` | oui |
+| `scripts/11_run_v41_independent.py` | oui |
+| `tests/test_v41_protocol.py` | oui |
 | `results/EXCLUSIONS_LOG_V41.csv` | oui |
 | `results/ZENODO_21768240_INSPECTION.md` | oui |
 | `results/V41_INDEPENDENT_REPORT.md` | oui |

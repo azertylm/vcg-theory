@@ -12,14 +12,15 @@
 VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitationnelle*) asks whether one time field, the khronon, can act as cold dark matter on cosmic scales and as modified gravity inside quiet galaxies. An order field φ selects the phase:
 
 - **Saddle 0 (φ = 0):** a dust that plays the role of cold dark matter in the early Universe, clusters and giant ellipticals.
-- **Saddle 1 (φ = 1):** a polarised phase in quiet galaxies, with the closed law μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), filtered over a coherence length ξ.
+- **Saddle 1 (φ = 1):** a polarised phase in quiet galaxies, with the closed law μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), filtered over a coherence length ξ. This law is a closed-form interpolating function fitted to SPARC; it is **not derived from an action** (the action does not yet produce it).
 
 > **Document exploratoire : calculs assistés par IA, non relus par des pairs.**
 
 ## Navigation
 
 - [`CORPUS_INTEGRAL_V1_V40_2.md`](CORPUS_INTEGRAL_V1_V40_2.md) : inventaire cliquable des PDF, chronologie V1 → V40.2 (362 résultats), errata, 10 no-go, mesures SPARC.
-- [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`notes/`](notes/README.md) (PDF uniques par cycle, [journal de dédoublonnage](notes/DEDUPLICATION_LOG.md)) · [`docs/`](docs/SYNTHESE_V38.3_FR.md) · [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) (3 notes de réflexion théorique exploratoires post-V41, non relues par des pairs)
+- [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`docs/`](docs/SYNTHESE_V38.3_FR.md) · [`archive/notes_historiques/`](archive/notes_historiques/README.md) (111 PDF historiques, **à ne pas lire en entrée** ; [journal de dédoublonnage](archive/notes_historiques/DEDUPLICATION_LOG.md)) · [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) (3 notes de réflexion théorique exploratoires, non relues par des pairs)
+- [`docs/PREPRINT_VCG_SYNTHESIS.md`](docs/PREPRINT_VCG_SYNTHESIS.md) : ébauche du préprint unique (plan provisoire) · [`V41_SHA256SUMS.txt`](V41_SHA256SUMS.txt) : empreintes des fichiers gelés V41.
 - [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table 1).
 - [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md) : rapport des mesures réelles.
 - [`archive/v11.1/`](archive/v11.1/) : V11.1 (tag `v11.1-legacy`, voir [`TAG_LEGACY_COMMIT.md`](archive/v11.1/TAG_LEGACY_COMMIT.md)).
@@ -66,8 +67,22 @@ Le dépôt parle d'un **catalogue** de classes d'actions fermées, pas d'une pre
 
 ## Tests observationnels 2027–2029 (état)
 
-| Test | Prédiction | État |
+Aucune valeur de prédiction n'est affichée ici : les chiffres de prévision (ΛCDM, Euclid, Gaia DR4, SNR) viennent de notes non versées ou ne sont pas recalculés. Seules les mesures réelles ci-dessus sont reproduites par un script.
+
+| Test | Ce qu'il discrimine | État |
 | :--- | :--- | :--- |
+| Pentes immunisées Σ₀ et S_io (SPARC, puis WALLABY / SKA) | μ₂D contre ΛCDM avec rétroaction | SPARC mesuré (estimateurs grossiers) ; WALLABY / SKA non disponibles |
+| Lentillage faible à grand rayon (Euclid, KiDS) | déclin attendu ou non entre 250 et 800 kpc | Non recalculé ; tension avec KiDS à chiffrer |
+| Binaires larges, Gaia DR4 purgé par `nss_acceleration` | Branche A (newtonienne) contre fenêtre 8,3–14 kau | Non recalculé ; données DR4 requises |
+| a₀(z) à z ≈ 1–2 (JWST, ERIS) | a₀ constant contre a₀ lié à H(z) | Hors dépôt ; voir `notes/reflexions_v41/` |
+
+## a₀ et tailles d'échantillon
+
+- **a₀ = 0,77 × 10⁻¹⁰ m/s²** est la valeur de la loi μ₂D (2D) ajustée sur SPARC (ajustement libre : 0,7675). Les autres valeurs ne sont pas interchangeables : 1,062 (McGaugh), 1,20 (MOND simple, aussi celle de l'archive V11.1). 0,875 est retirée.
+- Son voisinage avec cH_Λ/(2π) (≈ 0,86 × 10⁻¹⁰, soit un écart de 11 %) est une coïncidence d'ordre de grandeur, pas une dérivation (`tests/test_conventions_v41.py`).
+- **175 → 145 → 135 galaxies :** SPARC en compte 175 ; 145 passent les coupes (Q < 3, i ≥ 30°, erreur ≤ 10 %, ≥ 2 points ; 2 696 points). L'estimateur grossier de `mu2d_sparc.py` n'en garde que **135**, celles qui ont au moins 3 points avec g_bar < a₀ et un R_d > 0. Les mesures de `08_sparc_sigma0_sio_v40_2.py` utilisent les 145. Le chiffre « 139 » d'une note de travail ne correspond à aucun décompte du dépôt.
+
+--- | :--- | :--- |
 | Pentes immunisées Σ₀ et S_io (SPARC / WALLABY / SKA) | μ₂D ≈ 0 ; ΛCDM AC+FB −0,076 (Σ₀), −0,094 (S_io) | Estimateurs grossiers sur SPARC (ci-dessus) ; WALLABY / SKA non disponibles |
 | Isolation Euclid à 500 kpc | v_WL de 189,1 à 127,6 km/s quand b_eff → 0 | Non recalculé |
 | Gaia DR4 purgé par `nss_acceleration` | Fenêtre 8,3–14 kau, pic +11–12 % à log g_N = −11 ; Branche A Newtonienne | Non recalculé ; données DR4 requises |
@@ -144,7 +159,8 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | `tests/`, `scripts/test_suite_v38.py` | Tests of the calculations (not of the theory) |
 | `results/summary_v38.3.json`, `summary_v40.2.json`, `summary_v11.1.json` | Script outputs |
 | [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) | Chronology V1 → V40.2, corrections register, table of the ten closed classes |
-| [`notes/`](notes/README.md) | Notes by cycle (`v01_v11` … `v38_v40`) |
+| [`archive/notes_historiques/`](archive/notes_historiques/README.md) | 111 historical PDF notes V1–V40.2 (not a reading entry point) |
+| [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) | 3 exploratory post-V41 theory notes |
 | [`docs/SYNTHESE_V38.3_FR.md`](docs/SYNTHESE_V38.3_FR.md) | Current synthesis (French) |
 | [`archive/v11.1/`](archive/v11.1) | V11.1 scripts, documents and figures; Git tag `v11.1-legacy` |
 

@@ -30,9 +30,11 @@ def test_readme_states_exploratory_status():
 
 
 def test_counts_historic_vs_reflections_and_no_duplicate():
-    allp = glob.glob(os.path.join(BASE, "notes", "**", "*.pdf"), recursive=True)
-    refl = [p for p in allp if os.path.dirname(p) == REFL]
-    assert len(allp) - len(refl) == 111 and len(refl) == 3 and len(allp) == 114
+    hist = glob.glob(os.path.join(BASE, "archive", "notes_historiques", "**", "*.pdf"), recursive=True)
+    refl = glob.glob(os.path.join(REFL, "*.pdf"))
+    allp = hist + refl
+    assert len(hist) == 111 and len(refl) == 3 and len(allp) == 114
+    assert not glob.glob(os.path.join(BASE, "notes", "v*", "*.pdf"))   # plus de PDF historique hors archive
     assert len({_sha(p) for p in allp}) == 114
 
 
