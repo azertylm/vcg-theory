@@ -97,4 +97,6 @@ Les valeurs de ce tableau supposent un champ galactique local de 1,917 × 10⁻�
 
 Les démonstrations de stabilité et de causalité (Résultats 252, 255, 279, 280), les notes V12 à V29, les plans de satellites, les réseaux de pulsars, l'aube cosmique et le coût des simulations n'ont pas été recalculés. Les notes V38.1 et V38.3 n'ont pas été versées au dépôt.
 
+**Mise à jour du 18 décembre 2026 ([Note V42](NOTE_V42_ACTION_SELLE1.md)).** Le terme φ L_pol est maintenant écrit en forme fermée ; son équation est celle de `scripts/07_audit_v38.py`. Le Résultat 279 (dictionnaire de Hořava-Lifshitz) et le Résultat 255B (dispersion réelle à tout k) sont corrigés : dans un plongement khronométrique, μ₂D est instable au-delà de (2 + √3) a₀. La vitesse c_s = 0,0724 c n'est pas celle du mode scalaire de Blas, Pujolàs et Sibiryakov.
+
 Voir aussi le [registre des corrections](REGISTRE_CORRECTIONS_V30_V38.3.md) et l'[archive des notes](notes/README.md).

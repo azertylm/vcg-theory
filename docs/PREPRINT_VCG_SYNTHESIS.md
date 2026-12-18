@@ -23,7 +23,9 @@ VCG est un **modèle empirique en recherche d'une action relativiste**. Il teste
 - Verrou : `tests/test_conventions_v41.py`.
 
 **Frontière entre action dérivée et loi empirique.**
-- μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)) est une loi **fermée ajustée**. Elle n'est pas dérivée d'une action : l'action ne la produit pas encore.
+- μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)) est une loi **fermée ajustée**, non dérivée d'un principe. Une action explicite la **réalise** ([Note V42](NOTE_V42_ACTION_SELLE1.md)) : φ L_pol = φ (M_Pl²/2)(2a₀²/c⁴) H(c⁴|O_ξ a|²/a₀²), avec H = 30 − e^(−s)(s⁴ + 5s³ + 15s² + 30s + 30), s = √(2x). Son équation d'Euler-Lagrange est l'équation doublement filtrée de `scripts/07_audit_v38.py` (contrôle numérique : jacobien symétrique à 2 × 10⁻¹¹ ; 2,4 × 10⁻² avec un seul filtre).
+- **Dictionnaire khronométrique** (Blas, Pujolàs et Sibiryakov 2011) : α est un tenseur, α_⊥ = 2φ(1 − μ)K_ξ², α_∥ = 2φ(1 − (xμ)′)K_ξ² (0,694 et 0,159 au voisinage solaire). Il remplace celui du Résultat 279.
+- **Stabilité** : le mode scalaire exige (xμ)′ ≤ 1 (condition de Flanagan 2023). μ₂D la viole pour x > 2 + √3, soit g > 2,87 × 10⁻¹⁰ m/s² ; le filtre ne change pas le signe (Note V42, `scripts/13_action_selle1_v42.py`).
 - Architecture envisagée (Notes 1 et 5) : vecteur unitaire de type temps u^μ, invariants Q = u^μ∂_μφ (temps) et Y (espace), type AeST. La séparation évite le verrou de l'invariant unique ; la démonstration en trois actes n'est **pas recalculée**.
 - Limite cuscuton (α → 0⁺) : seule branche qui survit aux bornes de la Note 6, au prix de ne pas porter la poussière froide du CMB à elle seule.
 
@@ -41,6 +43,9 @@ Les corrections détaillées sont dans `docs/REGISTRE_CORRECTIONS_V30_V38.3.md` 
 | « Retrait V39 », « retrait P10 » (Note 8) | **Source à fournir** : ces deux retraits ne sont documentés nulle part dans le dépôt. |
 | Sélection C de V40.3 | Erratum `min` → `max` (18/12/2026), testé. |
 | Énoncés de la Note 7 (μ = x/(1+x) « dérivée d'une action », a₀ = cH₀/6, 139 galaxies, 13 prédictions) | Absents du README du dépôt (recherche textuelle). Ils ne sont pas repris. |
+| Dictionnaire du Résultat 279, α = φ(μ⁻¹ − 1)K_ξ² | Corrigé : tensoriel (Note V42). |
+| c_s = 0,0724 c (R304, R306) | Formule hors BPS et a₀ = 0,875 retiré : 0,043 c (⊥) et 0,107 c (∥) pour c₂ = 2 × 10⁻³ ; R304 et R306 à refaire. |
+| Résultat 255B : dispersion réelle à tout k dans la phase φ = 1 | Faux pour μ₂D au-delà de x = 2 + √3 : instabilité de gradient le long du champ (Note V42). |
 
 ## 4. Résultats empiriques reproductibles (≈ 2,5 pages)
 
@@ -51,16 +56,19 @@ Commande unique : `python scripts/audit_all_v1_v40_2.py` (rapport : `results/AUD
 - **Pentes Σ₀ et S_io.** Estimateurs grossiers à Υ★ fixes (V40.2), puis gradients de M/L (V40.3). À distances précises (TRGB/Céphéides) la pente est au-dessus de μ₂D à +2,5σ avec Υ★ fixes ; elle dépend du modèle de M/L (`results/SPARC_V40_3_REPORT.md`). Ce n'est pas le test à 4,7σ de la note V40.2.
 - **Système solaire.** Q₂ ∝ ξ⁻³ : ξ ≥ 5,2 kau (Cassini 2026, 2σ) et ≥ 8,3 kau (Saturne) ; la Branche A (40 pc) passe.
 - **Notes 5 à 7.** 33/33 chiffres imprimés reproduits (`results/notes_v41_checks.json`).
+- **Lois stables (Note V42).** Sur la même vraisemblance SPARC, Δ(−2 ln L) face à McGaugh : μ₂D +4,21 (instable au-delà de 2 + √3) ; μ₂D stabilisée +9,69 ; McGaugh stabilisée stricte +0,16 (a₀ = 1,071 × 10⁻¹⁰) ; famille lisse stable +10,79 ; simple +14,03. Système solaire avec la loi stable retenue : ξ ≥ 5,10 kau (Cassini 2026, 2σ), ξ ≥ 8,24 kau (Saturne). Le choix est fait sur SPARC : ce n'est pas un test (`results/action_selle1_v42.json`).
 - **Pas de victoire non vérifiée :** aucune prédiction publiée n'est présentée comme confirmée.
 
-## 5. Les quatre murs ouverts (≈ 3 pages)
+## 5. Les murs ouverts (≈ 3 pages)
 
-Synthèse des Notes 1 à 6.
+Synthèse des Notes 1 à 6, puis de la Note V42.
 
 1. **Caustiques dans les amas (Note 2).** Un champ réel donne un flux monovalué ; deux flux ne peuvent pas se croiser (Amas du Boulet). Voie proposée : champ complexe quasi libre (potentiel quantique de Bohm). Contraintes : pas de choc, vortex, masse ≳ 10⁻²¹–10⁻²⁰ eV (Lyman-α). Rien n'est simulé ; la masse reste indéterminée (`constants.yaml`).
 2. **Origine de a₀ (Note 3).** Trois hypothèses : horizon de Sitter (A), condensat (B), sélection dans ΛCDM (C). Le discriminant est a₀(z) à z ≈ 1–2 et le lentillage à grand rayon (Note 4 : platitude jusqu'à ≈ 1 Mpc, effet de champ externe, écart ETG/LTG, quadrupôle). Les prédictions numériques d'Euclid sont **non recalculées**.
 3. **Dilemme de la vitesse du son : vides et trous noirs (Note 5).** À β = 0 (GW170817), la fenêtre de Tcherenkov et de BBN est un petit triangle : α ≲ 0,05, λ ≲ 0,074 (seuil BBN 10 %), recalculé. Pour imiter la poussière froide du CMB, un fluide K(Q) doit avoir une vitesse du son adiabatique ≲ 10⁻⁶ c, ce qui déstabilise les vides cosmiques (potentiel 10⁵ à 10⁸ fois le coussin δQ₀/Q₀) et fait croître M87* en 75 000 ans à 22 millions d'années. Un khronon à c_s ≥ c ou la limite cuscuton évite le problème, sans porter la poussière du CMB.
 4. **Contraintes locales PPN, Système solaire (Note 6).** γ = 1 en khronométrique pur ; les bornes de pulsars (α₁, α₂) ne laissent que la limite cuscuton. La loi simple μ = x/(1+x) sans écran serait exposée au quadrupôle de Cassini (valeur de la note, **non recalculée**) ; ce n'est pas μ₂D. Branche B exclue, Branche B′ en tension avec Palomar 14, Branche A non auditée faute d'action.
+
+5. **Stabilité du Selle 1 (Note V42).** Dans le plongement khronométrique, la loi galactique doit vérifier (xμ)′ ≤ 1. μ₂D la viole dans 17 % des points SPARC (38 galaxies). Le filtre ξ lève toutefois l'obstruction de Flanagan : le Système solaire ne voit pas la queue de la loi, si bien qu'une loi stable reste compatible avec Cassini et Saturne. Le filtre rend aussi automatique, à petite échelle, la limite cuscuton exigée par la Note 6.
 
 **Bilan honnête :** un seul champ khronon ne peut pas jouer les deux rôles (poussière lente au CMB, rapide partout ailleurs) sans mécanisme non linéaire spécifique. La Note 3 conclut plus largement que les mécanismes locaux à champ réel unique sont « morts » : le dépôt ne le démontre pas, seul le no-go n° 10 est recalculé.
 

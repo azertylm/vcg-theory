@@ -12,7 +12,7 @@
 VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitationnelle*) asks whether one time field, the khronon, can act as cold dark matter on cosmic scales and as modified gravity inside quiet galaxies. An order field φ selects the phase:
 
 - **Saddle 0 (φ = 0):** a dust that plays the role of cold dark matter in the early Universe, clusters and giant ellipticals.
-- **Saddle 1 (φ = 1):** a polarised phase in quiet galaxies, with the closed law μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), filtered over a coherence length ξ. This law is a closed-form interpolating function fitted to SPARC; it is **not derived from an action** (the action does not yet produce it).
+- **Saddle 1 (φ = 1):** a polarised phase in quiet galaxies, with the closed law μ₂D(x) = 1 − (1 + √(2x)) e^(−√(2x)), filtered over a coherence length ξ. This law is a closed-form interpolating function fitted to SPARC, not derived from first principles. An explicit action reproduces it and the repository's filtered field equation, but in a khronometric embedding μ₂D is **unstable where the filtered acceleration exceeds (2 + √3) a₀ ≈ 2.9 × 10⁻¹⁰ m/s²** ([Note V42](docs/NOTE_V42_ACTION_SELLE1.md)).
 
 > **Document exploratoire : calculs assistés par IA, non relus par des pairs.**
 
@@ -20,7 +20,8 @@ VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitati
 
 - [`CORPUS_INTEGRAL_V1_V40_2.md`](CORPUS_INTEGRAL_V1_V40_2.md) : inventaire cliquable des PDF, chronologie V1 → V40.2 (362 résultats), errata, 10 no-go, mesures SPARC.
 - [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`docs/`](docs/SYNTHESE_V38.3_FR.md) · [`archive/notes_historiques/`](archive/notes_historiques/README.md) (111 PDF historiques, **à ne pas lire en entrée** ; [journal de dédoublonnage](archive/notes_historiques/DEDUPLICATION_LOG.md)) · [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) (8 notes de réflexion théorique exploratoires, non relues par des pairs)
-- [`docs/PREPRINT_VCG_SYNTHESIS.md`](docs/PREPRINT_VCG_SYNTHESIS.md) : ébauche du préprint unique (plan provisoire) · [`V41_SHA256SUMS.txt`](V41_SHA256SUMS.txt) : empreintes des fichiers gelés V41.
+- [`docs/PREPRINT_VCG_SYNTHESIS.md`](docs/PREPRINT_VCG_SYNTHESIS.md) : ébauche du préprint unique (6 sections de la Note 8) · [`V41_SHA256SUMS.txt`](V41_SHA256SUMS.txt) : empreintes des fichiers gelés V41.
+- [`docs/NOTE_V42_ACTION_SELLE1.md`](docs/NOTE_V42_ACTION_SELLE1.md) : action explicite du Selle 1, dictionnaire khronométrique corrigé, instabilité de μ₂D au-delà de (2 + √3) a₀, loi stable candidate (`scripts/13_action_selle1_v42.py`).
 - [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table 1).
 - [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md) : rapport des mesures réelles.
 - [`archive/v11.1/`](archive/v11.1/) : V11.1 (tag `v11.1-legacy`, voir [`TAG_LEGACY_COMMIT.md`](archive/v11.1/TAG_LEGACY_COMMIT.md)).
@@ -82,11 +83,6 @@ Aucune valeur de prédiction n'est affichée ici : les chiffres de prévision (�
 - Son voisinage avec cH_Λ/(2π) (≈ 0,86 × 10⁻¹⁰, soit un écart de 11 %) est une coïncidence d'ordre de grandeur, pas une dérivation (`tests/test_conventions_v41.py`).
 - **175 → 145 → 135 galaxies :** SPARC en compte 175 ; 145 passent les coupes (Q < 3, i ≥ 30°, erreur ≤ 10 %, ≥ 2 points ; 2 696 points). L'estimateur grossier de `mu2d_sparc.py` n'en garde que **135**, celles qui ont au moins 3 points avec g_bar < a₀ et un R_d > 0. Les mesures de `08_sparc_sigma0_sio_v40_2.py` utilisent les 145. Le chiffre « 139 » d'une note de travail ne correspond à aucun décompte du dépôt.
 
---- | :--- | :--- |
-| Pentes immunisées Σ₀ et S_io (SPARC / WALLABY / SKA) | μ₂D ≈ 0 ; ΛCDM AC+FB −0,076 (Σ₀), −0,094 (S_io) | Estimateurs grossiers sur SPARC (ci-dessus) ; WALLABY / SKA non disponibles |
-| Isolation Euclid à 500 kpc | v_WL de 189,1 à 127,6 km/s quand b_eff → 0 | Non recalculé |
-| Gaia DR4 purgé par `nss_acceleration` | Fenêtre 8,3–14 kau, pic +11–12 % à log g_N = −11 ; Branche A Newtonienne | Non recalculé ; données DR4 requises |
-
 ---
 
 ## Where it stands
@@ -97,8 +93,9 @@ Aucune valeur de prédiction n'est affichée ici : les chiffres de prévision (�
 | Solar System | Q₂ ∝ ξ⁻³; ξ ≥ 5.2 kau (Cassini 2026, 2σ), ξ ≥ 8.3 kau (dark density at Saturn) | Branch A (ξ = 40 pc) passes |
 | Wide binaries | Branch A: Newtonian. At ξ = 8.3 kau: +3% at 10 kau, +10 to +13% at 20 kau | Open test with Gaia DR4 |
 | Phase flip φ: 0 → 1 | The dust has to leave the galaxy, which takes about 2 Gyr | No complete equation yet |
+| Saddle 1 action ([Note V42](docs/NOTE_V42_ACTION_SELLE1.md)) | Explicit action, whose field equation is the one solved by script 07. In a khronometric embedding μ₂D is unstable above (2 + √3) a₀ (17% of SPARC points). A stable McGaugh-type law: Δ(−2 ln L) = +0.16 against McGaugh, ξ ≥ 5.1 kau (Cassini), ξ ≥ 8.2 kau (Saturn) | Law chosen on SPARC itself: not a test |
 
-1 kau = 1,000 au. These numbers are recomputed by `scripts/07_audit_v38.py`.
+1 kau = 1,000 au. These numbers are recomputed by `scripts/07_audit_v38.py` (last row: `scripts/13_action_selle1_v42.py`).
 
 ## Retracted claims
 
@@ -119,6 +116,7 @@ The full list is in the [corrections register](docs/REGISTRE_CORRECTIONS_V30_V38
 4. The window ξ = 8.3–14 kau follows a mild excess in an early, unrefereed Gaia DR4 analysis (2.3σ), but conflicts with Palomar 14 at more than 4σ.
 5. Keeping gravitational waves at the speed of light needs a fine-tuning of about 10⁻¹².
 6. The V11.1 catalogue had closed neighbouring mechanisms (obstructions 1, 8 and 9). Why V38.3 would escape them remains to be shown, including the effect on S₈.
+7. In a khronometric embedding, μ₂D is unstable where the filtered acceleration exceeds (2 + √3) a₀ (criterion of Flanagan 2023). The choice of a stable Saddle 1 law is open; it needs an independent test (V41 protocol, amendment B written beforehand). The khronon speed 0.0724 c used in R304/R306 does not follow from the Blas–Pujolàs–Sibiryakov formula.
 
 ---
 
@@ -138,6 +136,7 @@ python vcg_suite_v40_2.py --sparc-dir data/sparc   # blocks B1-B6 (full V40.2 au
 python scripts/08_sparc_sigma0_sio_v40_2.py        # Sigma_0, S_io, R_d on real SPARC; writes results/sparc_v40_2_real_audit.json
 python scripts/09_sparc_ml_gradient_v40_3.py       # V40.3: M/L gradient test, writes results/sparc_v40_3_ml_audit.json
 python scripts/make_docs_v40_2.py  # regenerate corpus and README tables
+python scripts/13_action_selle1_v42.py  # Note V42: Saddle 1 action, stability, stable laws on SPARC (about 1 min)
 python scripts/mu2d_sparc.py      # SPARC fit and Sigma_0 slope on data/sparc/ (no network needed)
 python scripts/09_verification_v40_2.py
 python scripts/vcg_checks.py      # V40.2 checks (Q2 with prefactor 1/15)
@@ -160,7 +159,8 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | `results/summary_v38.3.json`, `summary_v40.2.json`, `summary_v11.1.json` | Script outputs |
 | [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) | Chronology V1 → V40.2, corrections register, table of the ten closed classes |
 | [`archive/notes_historiques/`](archive/notes_historiques/README.md) | 111 historical PDF notes V1–V40.2 (not a reading entry point) |
-| [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) | 3 exploratory post-V41 theory notes |
+| [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) | 8 exploratory post-V41 theory notes |
+| [`docs/NOTE_V42_ACTION_SELLE1.md`](docs/NOTE_V42_ACTION_SELLE1.md), `scripts/13_action_selle1_v42.py` | Saddle 1 action, khronometric dictionary, stability, stable laws (`results/action_selle1_v42.json`) |
 | [`docs/SYNTHESE_V38.3_FR.md`](docs/SYNTHESE_V38.3_FR.md) | Current synthesis (French) |
 | [`archive/v11.1/`](archive/v11.1) | V11.1 scripts, documents and figures; Git tag `v11.1-legacy` |
 

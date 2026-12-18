@@ -30,6 +30,9 @@
 | ln B de V35.2 | Retiré : aucune vraisemblance n'était fournie | idem |
 | Dérive c_T = c (V36.1) | Corrigée | idem |
 | Préfacteur 3π²/5 (V36.2) | Corrigé | idem |
+| Rés. 279 (V36.1), dictionnaire Hořava | Corrigé : tensoriel, α_⊥ = 2φ(1 − μ)K², α_∥ = 2φ(1 − (xμ)′)K² | `docs/NOTE_V42_ACTION_SELLE1.md` |
+| c_s = 0,0724 c (V28 bis → V36.1) | Formule hors BPS et a₀ retiré ; R304 et R306 à refaire | idem |
+| Rés. 255B (V30.1), dispersion réelle à tout k | Fausse pour μ₂D au-delà de x = 2 + √3 (instabilité le long du champ) | idem, `scripts/13_action_selle1_v42.py` |
 
 ## 3. Les 10 classes d'actions fermées (méta-théorème des axiomes A, B, C)
 

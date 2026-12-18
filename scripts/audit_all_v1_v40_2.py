@@ -43,6 +43,7 @@ REQUIRED = [
     "notes/reflexions_v41/note_vcg_04_lentillage_faible.pdf", "notes/reflexions_v41/note_vcg_05_stabilite_trous_noirs.pdf",
     "notes/reflexions_v41/note_vcg_06_contraintes_locales_ppn.pdf", "notes/reflexions_v41/note_vcg_07_audit_interne_action_sigma_mu.pdf",
     "notes/reflexions_v41/note_vcg_08_preprint_unique_nettoyage.pdf", "scripts/verify_notes_v41.py",
+    "docs/NOTE_V42_ACTION_SELLE1.md", "scripts/13_action_selle1_v42.py", "tests/test_action_selle1_v42.py",
 ]
 
 
@@ -134,6 +135,16 @@ def numeric_section():
         out.append(f"- **Notes 5, 6, 7 (réflexions V41)** : {nv['n_match']}/{nv['n_checks']} chiffres imprimés dans les notes reproduits par `scripts/verify_notes_v41.py` ; cH₀/6 = {nv['cH0_over_6_vs_a0_repo']:.2f} × a₀(dépôt). Les Notes 1–4 et 8 n'ont aucun calcul recalculé.")
     except Exception as e:  # noqa
         out.append(f"- Notes V41 : lecture impossible ({e!r}).")
+    try:
+        v = load("results/action_selle1_v42.json")
+        d, e, f = v["D_stabilite"], v["E_sparc"], v["F_systeme_solaire"]["loi_stable_retenue"]
+        out.append(f"- **Note V42 (action du Selle 1)** : seuil d'instabilité de μ₂D (plongement khronométrique) x = 2 + √3, "
+                   f"g = {d['g_c_m_s2']:.3g} m/s² ; {d['sparc_points_above_g_c']} points SPARC sur {d['sparc_points_total']} au-delà. "
+                   f"Loi stable retenue `{f['law']}` : Δ(−2 ln L) = {e[f['law']]['delta_m2lnL_vs_mcgaugh']:+.2f} face à McGaugh "
+                   f"(μ₂D : {e['mu2d']['delta_m2lnL_vs_mcgaugh']:+.2f}) ; ξ min {f['xi_min_cassini_2026_2sigma_kau']:.2f} kau (Cassini) "
+                   f"et {f['xi_min_saturn_density_kau']:.2f} kau (Saturne). Choix fait sur SPARC : pas un test.")
+    except Exception as e:  # noqa
+        out.append(f"- Note V42 : lecture impossible ({e!r}).")
     try:
         c = load("results/v41_independent_results.json")["control"]
         for mname in ("M1", "M2a"):
@@ -228,6 +239,7 @@ def main():
     inv = inventory()
     steps = [run("verify_nogo_bounds", [PY, "scripts/verify_nogo_bounds.py"]),
              run("verify_notes_v41", [PY, "scripts/verify_notes_v41.py"]),
+             run("action du Selle 1 (V42)", [PY, "scripts/13_action_selle1_v42.py"]),
              run("vcg_suite_v40_2", [PY, "vcg_suite_v40_2.py"]),
              run("audit SPARC Σ₀/S_io (V40.2)", [PY, "scripts/08_sparc_sigma0_sio_v40_2.py"]),
              run("audit M/L (V40.3)", [PY, "scripts/09_sparc_ml_gradient_v40_3.py"]),

@@ -27,6 +27,7 @@ L'état à jour est dans `docs/SYNTHESE_V38.3_FR.md`. Les valeurs sont dans `con
 - Le déclin de 18 % du lentillage prévu entre 250 et 800 kpc, face à des données KiDS à peu près plates.
 - Le choix de ξ : Branche A (40 pc), ou fenêtre 8,3–14 kau, en tension avec Palomar 14.
 - Les obstructions n° 1, 8 et 9 du catalogue V11.1 visaient des mécanismes voisins du Selle 0 : montrer pourquoi la V38.3 y échappe, effet sur S₈ compris.
+- **Stabilité du Selle 1 (Note V42) :** dans un plongement khronométrique, μ₂D est instable là où l'accélération filtrée dépasse (2 + √3) a₀ (critère (xμ)′ ≤ 1 de Flanagan 2023 ; 17 % des points SPARC). Une loi stable de type McGaugh fait jeu égal sur SPARC (Δ = +0,16) et garde les bornes locales. Le choix de la loi revient à l'auteur et demande un test indépendant.
 
 ### Archive V11.1
 La V11.1 est une autre construction : branche haute 1D, Forme S, catalogue de 23 obstructions. Elle butait sur la croissance des structures à 10–50 Mpc. Elle garde ses scripts (01 à 06), ses figures et ses quatre documents. Ne pas mélanger ses valeurs (a₀ = 1,20 × 10⁻¹⁰, c₂, c₁₄) avec celles de la V38.3.
@@ -55,6 +56,7 @@ Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecte
 12. **Les notes V38.1 et V38.3 ne sont pas dans le dépôt :** ne pas présenter les Résultats 300–302 et 307–310 comme vérifiés.
 
 13. **V40.2 :** les nombres des 10 classes fermées (hors ratio 217) et les prévisions SNR/Euclid/Gaia sont « non recalculés ». La pente Σ₀ de `mu2d_sparc.py` est un estimateur grossier (Υ\* fixes) : ne pas la présenter comme le test à 4,7σ.
+14. **V42 :** μ₂D a une action explicite (Note V42), mais ce n'est pas une dérivation. Ne pas présenter μ₂D comme stable dans un plongement khronométrique au-delà de x = 2 + √3. Une loi choisie sur SPARC n'est pas un test indépendant. Ne plus réutiliser c_s = 0,0724 c (formule hors BPS, a₀ retiré) ni le dictionnaire α = φ(μ⁻¹ − 1)K_ξ² du Résultat 279. Citer Blanchet et Marsat (2011), Flanagan (2023) et Blanchet et Skordis (2024) comme antécédents.
 
 ---
 
@@ -82,6 +84,7 @@ vcg-theory/
 ├── HISTORY_V1_V40_2.md                         # chronologie, errata, 10 classes fermées
 ├── V41_SHA256SUMS.txt                          # Empreintes SHA-256 des fichiers gelés V41 (protocole, script 11, test)
 ├── docs/PREPRINT_VCG_SYNTHESIS.md              # Ébauche du préprint unique (6 sections de la Note 8)
+├── docs/NOTE_V42_ACTION_SELLE1.md              # Note V42 : action du Selle 1, dictionnaire khronométrique, stabilité, lois stables
 ├── archive/notes_historiques/                  # 111 PDF historiques V1-V40.2 (ne pas lire en entrée)
 ├── results/AUDIT_GLOBAL_V1_V40_2.md            # Bilan global (lanceur : scripts/audit_all_v1_v40_2.py)
 ├── scripts/
@@ -89,6 +92,7 @@ vcg-theory/
 │   ├── 08_verification_v38_3.py                # Formules fermées, recoupées avec 07
 │   ├── 09_verification_v40_2.py, vcg_checks.py # Extension V40.2 (Q2 avec le facteur 1/15)
 │   ├── verify_notes_v41.py                     # Recalcule les 33 chiffres des Notes 5-7 -> results/notes_v41_checks.json
+│   ├── 13_action_selle1_v42.py                 # Note V42 (≈ 1 min) -> results/action_selle1_v42.json ; tests/test_action_selle1_v42.py
 │   ├── verify_nogo_bounds.py                   # 10 no-go : recalculé / borne versionnée / documentary_only -> results/nogo_bounds_check.json
 │   ├── 08_sparc_sigma0_sio_v40_2.py            # Mesure réelle Sigma_0, S_io, R_d (bootstrap) -> results/sparc_v40_2_real_audit.json
 │   ├── 09_sparc_ml_gradient_v40_3.py           # Test V40.3 : gradient de M/L (M1, M2a, M2b, M3) -> results/sparc_v40_3_ml_audit.json
@@ -117,6 +121,7 @@ git push -u origin ma-branche
 ```
 
 ## 6. Prochains chantiers scientifiques (si l'utilisateur demande d'aller plus loin)
+0. **Trancher la loi du Selle 1 (Note V42) :** loi stable (type McGaugh) ou sauvetage de μ₂D par la dynamique de φ ; puis amendement B du protocole V41 avant toute donnée indépendante, et nouveau calcul des chiffres V38.3 qui dépendent de a₀ et de c_s.
 1. **Écrire la bascule complète :** lagrangien du couple (φ, Φ₀), terme d'expulsion, vitesse de la paroi.
 2. **Simuler l'Amas du Boulet** avec le champ complexe, et définir le temps privilégié là où Φ₀ = 0.
 3. **Refaire les fusions de galaxies et les satellites** avec a₀ = 0,77 × 10⁻¹⁰ m/s² et une poussière qui met 1,5 à 2,2 milliards d'années à retomber.
