@@ -27,12 +27,12 @@ NGC5194,THINGS,no_rotation_curve_in_corpus,metadata only
 NGC5236,THINGS,no_rotation_curve_in_corpus,metadata only
 NGC5457,THINGS,no_rotation_curve_in_corpus,metadata only
 NGC628,THINGS,no_rotation_curve_in_corpus,metadata only
-NGC3031,THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-NGC3621,THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-NGC3627,THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-NGC4736,THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-NGC4826,THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-NGC925,THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
+NGC3031,THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/136/2648 non vérifié
+NGC3621,THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/136/2648 non vérifié
+NGC3627,THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/136/2648 non vérifié
+NGC4736,THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/136/2648 non vérifié
+NGC4826,THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/136/2648 non vérifié
+NGC925,THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/136/2648 non vérifié
 DDO_126,LITTLE THINGS,present_in_SPARC,SPARC name UGC07559
 DDO_154,LITTLE THINGS,present_in_SPARC,SPARC name DDO154
 DDO_168,LITTLE THINGS,present_in_SPARC,SPARC name DDO168
@@ -41,24 +41,24 @@ DDO_87,LITTLE THINGS,present_in_SPARC,SPARC name UGC05918
 HARO_29,LITTLE THINGS,present_in_SPARC,SPARC name UGCA281
 NGC_2366,LITTLE THINGS,present_in_SPARC,SPARC name NGC2366
 WLM,LITTLE THINGS,present_in_SPARC,SPARC name UGCA444
-CVnIdwA,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_101,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_133,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_210,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_216,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_43,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_46,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_47,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_52,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_53,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-DDO_70,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-F564-V3,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-HARO_36,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-IC_10,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-IC_1613,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-NGC_1569,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-NGC_3738,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
-UGC_8508,LITTLE THINGS,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
+CVnIdwA,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_101,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_133,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_210,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_216,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_43,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_46,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_47,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_52,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_53,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+DDO_70,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+F564-V3,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+HARO_36,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+IC_10,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+IC_1613,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+NGC_1569,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+NGC_3738,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
+UGC_8508,LITTLE THINGS,baryonic_tables_unavailable,tables baryoniques non récupérées : cdsarc.cds.unistra.fr refusé par le proxy (HTTP 403) et vizier.cds.unistra.fr derrière une page anti-robot ; contenu de J/AJ/149/180 non vérifié
 WALLABY_J094524-480828,WALLABY,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
 WALLABY_J094944-471059,WALLABY,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
 WALLABY_J100036-465940,WALLABY,pending_baryonic_decomposition,"no Vgas/Vdisk in Zenodo; VizieR/literature complement required, else excluded"
