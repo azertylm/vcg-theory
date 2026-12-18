@@ -85,6 +85,7 @@ vcg-theory/
 │   ├── 08_verification_v38_3.py                # Formules fermées, recoupées avec 07
 │   ├── 09_verification_v40_2.py, vcg_checks.py # Extension V40.2 (Q2 avec le facteur 1/15)
 │   ├── 08_sparc_sigma0_sio_v40_2.py            # Mesure réelle Sigma_0, S_io, R_d (bootstrap) -> results/sparc_v40_2_real_audit.json
+│   ├── 09_sparc_ml_gradient_v40_3.py           # Test V40.3 : gradient de M/L (M1, M2a, M2b, M3) -> results/sparc_v40_3_ml_audit.json
 │   ├── mu2d_sparc.py                           # Ajustement mu_2D et pente Sigma_0 sur data/sparc/
 │   ├── test_suite_v38.py                       # Tests des nombres V38.3
 │   └── 06_sparc_fit.py                         # Ajustement SPARC, utilisé aussi par 07

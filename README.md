@@ -121,6 +121,7 @@ python run_all.py
 ```bash
 python vcg_suite_v40_2.py --sparc-dir data/sparc   # blocks B1-B6 (full V40.2 audit)
 python scripts/08_sparc_sigma0_sio_v40_2.py        # Sigma_0, S_io, R_d on real SPARC; writes results/sparc_v40_2_real_audit.json
+python scripts/09_sparc_ml_gradient_v40_3.py       # V40.3: M/L gradient test, writes results/sparc_v40_3_ml_audit.json
 python scripts/make_docs_v40_2.py  # regenerate corpus and README tables
 python scripts/mu2d_sparc.py      # SPARC fit and Sigma_0 slope on data/sparc/ (no network needed)
 python scripts/09_verification_v40_2.py
@@ -160,6 +161,16 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | Sigma_0 slope, f_gas > 0.7 | +0.10 ± 0.06 dex/dex (30 galaxies) | `mu2d_sparc.py` |
 
 The Sigma_0 slopes are a first, crude estimate: Upsilon_*, distances and inclinations are fixed, the bulge is ignored, and S_io is implemented in `scripts/08_sparc_sigma0_sio_v40_2.py`. They are not the 4.7σ forecast of the V40.2 note; the gas-dominated value sits 1.7σ above zero. Not recomputed: lensing velocities (Euclid/KiDS), Gaia DR4 predictions, signal-to-noise forecasts, the nine other obstructions.
+
+## V40.3 test: does a physical M/L gradient remove the V40.2 excess?
+
+The V40.2 estimators used fixed Upsilon_* (0.5 / 0.7), which left two open limits: a +2.3σ to +2.5σ excess of the Sigma_0 slope for the 32–37 galaxies with TRGB/Cepheid distances, and a large scatter of S_io (0.135–0.215 dex). `scripts/09_sparc_ml_gradient_v40_3.py` repeats the measurement with M1 (fixed), M2a (Upsilon_d linear in log Sigma_0), M2b (linear in Hubble type) and M3 (per-galaxy fit with SPARC priors). Full tables: [`results/SPARC_V40_3_REPORT.md`](results/SPARC_V40_3_REPORT.md).
+
+| TRGB/Cepheid slope (all points, N = 37) | M1 | M2a | M2b | M3 |
+| :--- | :--- | :--- | :--- | :--- |
+| dΔ_RAR/dlog Sigma_0 ± bootstrap (σ vs μ₂D) | +0.109 ± 0.041 (+2.7σ) | +0.047 ± 0.040 (+1.2σ) | +0.069 ± 0.042 (+1.6σ) | +0.089 ± 0.027 (+3.3σ) |
+
+Reading: the excess drops below 2σ (1.2σ and 1.6σ) with the gradient models M2a/M2b but persists with the fixed M1 (2.7σ) and the per-galaxy fit M3 (3.3σ). The all-galaxy slope changes sign with the M/L assumption, so with M2a/M2b it sits within about 2.5σ of both μ₂D and ΛCDM: this test does not settle the question without fitted M/L, distances and inclinations. The intrinsic scatter of S_io stays far above 0.047 dex in every model, and the S_io slope on the clean selection stays positive (2–3σ above μ₂D). Numbers come from `results/sparc_v40_3_ml_audit.json`.
 
 ## V11.1 archive
 
