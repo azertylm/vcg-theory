@@ -277,6 +277,8 @@ def test_round4():
     assert v["T8_nested"] == (all(x["relative_difference"] < 0.02 for x in n["sums"].values()) and n["same_sign_coreNFW_vs_mu2D"] >= 9)
     assert not any(x["hit_maxcall"] for g in n["galaxies"].values() for x in g.values())
     assert [k for k, x in v.items() if x is False] == ["T3_steps"]
+    five = sum(x["delta_after_efe"] for x in d["extreme_galaxies"].values())
+    assert abs(five + 211.4) < 0.05 and abs(c["DC14_vs_mu2D"]["delta"] - five + 107.2) < 0.05
     assert d["update_mine"] == "no change (78 / 12)" and d["gemini"]["rule"] == "no change (an interval crosses 0)"
     with open(os.path.join(BASE, "results", "tour4_premier_passage_a0_non_converge.json"), encoding="utf-8") as f:
         first = json.load(f)                       # first run, a0 after the 3 alternating passes only (section 9)
@@ -289,5 +291,5 @@ def test_note_quotes_round4():
         t = f.read()
     for s in ("c259186", "−318,7", "[−592 ; −72]", "−307,6", "−22,2", "[−305 ; +194]", "+11,0", "−11,1", "+296,5",
               "−293,3", "−618,8", "+11,5", "+5,5", "−4,7", "0,89", "1,22", "1,71", "0,09 %", "0,14 %",
-              "16 prédictions justes sur 25", "30,9", "−23,1"):
+              "16 prédictions justes sur 25", "30,9", "−23,1", "−211,4", "−107,2"):
         assert s in t, s

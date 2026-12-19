@@ -509,7 +509,8 @@ Le τ plus bas de DC14 n'explique pas son avance : au τ de μ₂D, DC14 reste d
 
 - Gemini a raison pour F571-8 : elle est vue par la tranche (i = 85°, à la limite de la sélection).
 - Il se trompe pour NGC 5371 : dans SPARC, elle n'a pas de bulbe. Sa courbe descend bien, de 242 à 213 km/s. L'EFE l'aide (+3,2), avec un champ externe fort : log₁₀(g_ext / 1,2 × 10⁻¹⁰ m/s²) = −0,23.
-- Aucune des 5 ne rend à μ₂D la moitié de l'avance de DC14. Avec le bruit corrélé, elles pèsent déjà bien moins qu'en bruit blanc.
+- Aucune des 5 ne rend à μ₂D la moitié de l'avance de DC14 : ni le bulbe ni l'EFE ne changent leur cas.
+- Mais l'avance se concentre. Ces 5 galaxies portent −211,4 des −318,7, soit les deux tiers (la moitié en bruit blanc). Sans elles, il reste −107,2, sans intervalle calculé. Trois sont des galaxies de faible masse sans bulbe (F571-8, D631-7, UGC 731) : c'est là que DC14 creuse un cœur.
 
 **E. Échantillonnage emboîté** sur les 10 galaxies du tour 3.
 
