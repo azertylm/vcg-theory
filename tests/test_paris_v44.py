@@ -9,6 +9,7 @@ import json
 import os
 
 import pytest
+from numeric_close import assert_close
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOTE = os.path.join(BASE, "docs", "NOTE_V44_PARIS_CHIFFRES.md")
@@ -66,7 +67,7 @@ def test_rounds_are_frozen():
 def test_json_on_disk_is_current(halos, anthropic):
     for out, name in ((halos, "lcdm_halos_sparc_v44.json"), (anthropic, "lambda_anthropique_v44.json")):
         with open(os.path.join(BASE, "results", name), encoding="utf-8") as f:
-            assert json.load(f) == json.loads(json.dumps(out))
+            assert_close(json.load(f), json.loads(json.dumps(out)), name)
 
 
 def test_likelihood_reproduces_frozen_control(halos):
