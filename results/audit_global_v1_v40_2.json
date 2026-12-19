@@ -1,24 +1,20 @@
 {
   "inventory": {
-    "git_head": "9a2feb38c9802b8a79e5ade6bdc7eb1d888aa219",
+    "git_head": "e412c4c24176520f5396d978f45ac56ca6d0667c",
     "git_branch": "main",
     "git_dirty_before": [
-      "M .gitignore",
-      " M CLAUDE.md",
-      " M CORPUS_INTEGRAL_V1_V40_2.md",
-      " M HISTORY_V1_V40_2.md",
+      "M CLAUDE.md",
       " M README.md",
-      " M docs/PREPRINT_VCG_SYNTHESIS.md",
-      " M docs/REGISTRE_CORRECTIONS_V30_V38.3.md",
-      " M docs/SYNTHESE_V38.3_FR.md",
-      " M results/V41B_SOURCES_LOG.csv",
+      " M docs/NOTE_V44_PARIS_CHIFFRES.md",
+      " M requirements.txt",
       " M scripts/audit_all_v1_v40_2.py",
       " M tests/test_repo_integrity.py",
-      "?? data/literature/",
-      "?? docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md",
-      "?? results/dark_sector_v43.json",
-      "?? scripts/15_dark_sector_v43.py",
-      "?? tests/test_dark_sector_v43.py"
+      "?? data/literature/paris_v44.yaml",
+      "?? results/lambda_anthropique_v44.json",
+      "?? results/lcdm_halos_sparc_v44.json",
+      "?? scripts/16_lcdm_halos_sparc_v44.py",
+      "?? scripts/17_lambda_anthropique_v44.py",
+      "?? tests/test_paris_v44.py"
     ],
     "required": {
       "archive/v11.1": true,
@@ -56,7 +52,12 @@
       "docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md": true,
       "scripts/15_dark_sector_v43.py": true,
       "tests/test_dark_sector_v43.py": true,
-      "data/literature/dark_sector_2026.yaml": true
+      "data/literature/dark_sector_2026.yaml": true,
+      "docs/NOTE_V44_PARIS_CHIFFRES.md": true,
+      "scripts/16_lcdm_halos_sparc_v44.py": true,
+      "scripts/17_lambda_anthropique_v44.py": true,
+      "tests/test_paris_v44.py": true,
+      "data/literature/paris_v44.yaml": true
     },
     "pdf_count": 119,
     "pdf_historic_v1_v40_2": 111,
@@ -99,7 +100,7 @@
       "name": "verify_notes_v41",
       "cmd": "scripts/verify_notes_v41.py",
       "returncode": 0,
-      "seconds": 0.1,
+      "seconds": 0.2,
       "stdout_sha256": "3b63b88334e24c578271ca876c4542117a36bc07c10165a967927e31aea5fd84",
       "tail": [
         "33/33 chiffres des notes reproduits ; cH0/6 / a0(repo) = 1.42"
@@ -109,22 +110,22 @@
       "name": "action du Selle 1 (V42)",
       "cmd": "scripts/13_action_selle1_v42.py",
       "returncode": 0,
-      "seconds": 28.1,
-      "stdout_sha256": "7d2005991865a78a0ea14e4e7cfc46818e4fc15850f5f15fb5f88ad9214828dd",
+      "seconds": 53.5,
+      "stdout_sha256": "75cc0c3492f3a16b2f5bfc421622d59664d4b20f074944b0741d98839bfd48e7",
       "tail": [
         "  \"Bonetti & Barausse 2015, Phys. Rev. D 91, 084053 (arXiv:1502.05554)\",",
         "  \"Flanagan 2023, arXiv:2302.14846\",",
         "  \"Blanchet & Skordis 2024, arXiv:2404.06584\"",
         " ]",
         "}",
-        "durée : 27 s"
+        "durée : 53 s"
       ]
     },
     {
       "name": "secteur sombre et couloir de c2 (V43)",
       "cmd": "scripts/15_dark_sector_v43.py",
       "returncode": 0,
-      "seconds": 0.4,
+      "seconds": 0.7,
       "stdout_sha256": "5e04d6923559847280528c38cfa1a144b56a22ec0747cdc30ae4a6eaa869c1f9",
       "tail": [
         "c2 canonique 0.002 : |dG/G| = 0.0030, dN_eff = -0.0223",
@@ -136,10 +137,40 @@
       ]
     },
     {
+      "name": "halos LCDM sur SPARC (V44)",
+      "cmd": "scripts/16_lcdm_halos_sparc_v44.py",
+      "returncode": 0,
+      "seconds": 11.2,
+      "stdout_sha256": "88bb2af48a22018a4f653bde78c25a117501eeb7ada0d865314c1354b6be9838",
+      "tail": [
+        "  Mf_mu2D_0.77_free_Yd               rms 0.0782  sigma_int 0.0599  -2lnL   -3791.5  (avec prior -3791.5)",
+        "  Mp_McGaugh_1.062_Yd_prior_0.1dex   rms 0.0813  sigma_int 0.0634  -2lnL   -3655.5  (avec prior -3544.6)",
+        "  Mp_mu2D_0.77_Yd_prior_0.1dex       rms 0.0812  sigma_int 0.0632  -2lnL   -3663.5  (avec prior -3547.8)",
+        "  comparaison equitable : {'free_no_prior_L1_minus_McGaugh_free_Yd': 560.855, 'free_no_prior_L1_minus_mu2D_free_Yd': 570.366, 'with_prior_L2_minus_McGaugh_prior': 808.0, 'with_prior_L2_minus_mu2D_prior': 811.241, 'sign': 'negative = LambdaCDM halo better'}",
+        "verdicts : {'P1_L0_worse_than_McGaugh_by_100_both_rules': True, 'P2_L0_rms_at_least_0.16_M1': True, 'P3_inner_low_mass_residual_below_minus_0.1_M1': False, 'P4_L1_raw_worse_than_McGaugh_M1': False, 'P5_L1_with_BIC_worse_than_McGaugh_M1': False}",
+        "ecrit : results/lcdm_halos_sparc_v44.json"
+      ]
+    },
+    {
+      "name": "Lambda anthropique (V44)",
+      "cmd": "scripts/17_lambda_anthropique_v44.py",
+      "returncode": 0,
+      "seconds": 1.4,
+      "stdout_sha256": "c36ad4033ccc9cc5aac25840e974282dbc3ef8fcabfce9167b4b71c8b744fecb",
+      "tail": [
+        "M = 1e+11 Msun : sigma0 3.027  P(rho<=obs) = 0.030 (dc 1.63 : 0.027)  mediane x = 39.1  x90 = 191",
+        "M = 1e+12 Msun : sigma0 2.238  P(rho<=obs) = 0.066 (dc 1.63 : 0.061)  mediane x = 15.8  x90 = 77",
+        "M = 1e+13 Msun : sigma0 1.563  P(rho<=obs) = 0.160 (dc 1.63 : 0.148)  mediane x = 5.4  x90 = 26",
+        "P6 : False [0.0297726, 0.160444]",
+        "DESI : {'if_real_final_bao_cmb_sigma': 4.00208, 'if_fluctuation_median_sigma_2dof': 0.67449, 'assumption': 'fixed signal, errors scaling as 1/sqrt(years of data); no new systematics'}",
+        "ecrit : results/lambda_anthropique_v44.json"
+      ]
+    },
+    {
       "name": "amendement B : contrôle (comparaison, sans écriture)",
       "cmd": "scripts/14_run_v41b.py --control",
       "returncode": 0,
-      "seconds": 1.5,
+      "seconds": 3.1,
       "stdout_sha256": "ec09ffac8eb06d4899ae74f886e6f5752f5afe8075fb259a341e806b50264d4a",
       "tail": [
         "Contrôle déjà gelé ; recalcul identique (rien n'est écrit)."
@@ -149,7 +180,7 @@
       "name": "vcg_suite_v40_2",
       "cmd": "vcg_suite_v40_2.py",
       "returncode": 0,
-      "seconds": 1.1,
+      "seconds": 2.6,
       "stdout_sha256": "d4cdfcd8dae929ec17d90c0d8e8bb5561982a8cca220ddd06e0da6158dc66730",
       "tail": [
         "  S_io def A       gas_gt_0.70   N= 22 <S_io>=-0.048 std=0.187 pente=+0.031 ± 0.091",
@@ -164,7 +195,7 @@
       "name": "audit SPARC Σ₀/S_io (V40.2)",
       "cmd": "scripts/08_sparc_sigma0_sio_v40_2.py",
       "returncode": 0,
-      "seconds": 1.8,
+      "seconds": 4.3,
       "stdout_sha256": "d1bb8442f4b2934eed2aaf2df8d69eb87e069ec96f94885e85c0184702a68498",
       "tail": [
         "| Échantillon | N | pente dΔ_RAR/dlog₁₀R_d (profond) | err boot |",
@@ -179,7 +210,7 @@
       "name": "audit M/L (V40.3)",
       "cmd": "scripts/09_sparc_ml_gradient_v40_3.py",
       "returncode": 0,
-      "seconds": 34.6,
+      "seconds": 67.0,
       "stdout_sha256": "b403bb2598d5608f797f3a8a2ecdafa8cafac47ccb95412a8b05f45436c8b350",
       "tail": [
         "- S_io : std(A, M1) = 0.135 dont σ_meas = 0.062 et σ_int = 0.120 ; avec M3 et la sélection C : std = 0.140, σ_int = 0.125. Une dispersion intrinsèque encore bien supérieure à 0,047 dex signifie que ni μ₂D ni ΛCDM ne sont départagés par la dispersion.",
@@ -209,7 +240,7 @@
       "name": "vérif. V40.2",
       "cmd": "scripts/09_verification_v40_2.py",
       "returncode": 0,
-      "seconds": 0.0,
+      "seconds": 0.1,
       "stdout_sha256": "7acc9b8b1c0428b09ba8a2ee1ded002fee6cb3de081242941eada2ad9a35ba07",
       "tail": [
         "Sigma_M_Msun_pc2                          : 87.9",
@@ -222,13 +253,13 @@
       "name": "run_all",
       "cmd": "run_all.py",
       "returncode": 0,
-      "seconds": 152.6,
-      "stdout_sha256": "dd1f07f0487e665b392500116d810cce416b33b8aad846b67077a08a0927c8fb",
+      "seconds": 224.3,
+      "stdout_sha256": "6c54349c397ebf7cb33d1cfcbede71cc56d60fe7b86e8cc7319008a848ed103b",
       "tail": [
         "test_12_upsilon_bias_is_small_against_lcdm_signal (__main__.TestVCGV402.test_12_upsilon_bias_is_small_against_lcdm_signal) ... ok",
         "",
         "----------------------------------------------------------------------",
-        "Ran 12 tests in 0.935s",
+        "Ran 12 tests in 1.709s",
         "",
         "OK"
       ]
@@ -237,15 +268,15 @@
       "name": "pytest",
       "cmd": "-m pytest -v --tb=short -p no:cacheprovider",
       "returncode": 0,
-      "seconds": 36.4,
-      "stdout_sha256": "accd46b458198d2a1cc4aa5cecbaadbd7dc7c476adfd6c96171d205157114fd9",
+      "seconds": 86.8,
+      "stdout_sha256": "0fe4c0f9f5f8b5adab1dd9a5c55e60f45be511ccdd507fd3e484991736dde8a3",
       "tail": [
         "tests/test_vcg_v41.py::test_frozen_parameters_and_control_sample PASSED  [ 96%]",
         "tests/test_vcg_v41.py::test_run_is_reproducible PASSED                   [ 97%]",
         "tests/test_vcg_v41.py::test_external_checksums PASSED                    [ 98%]",
         "tests/test_vcg_v41.py::test_committed_results_match_script PASSED        [100%]",
         "",
-        "============================= 82 passed in 35.92s =============================="
+        "======================== 91 passed in 86.14s (0:01:26) ========================="
       ]
     }
   ],

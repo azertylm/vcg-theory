@@ -1,0 +1,111 @@
+{
+  "script": "scripts/17_lambda_anthropique_v44.py",
+  "predictions_commit": "e412c4c",
+  "cosmology": {
+    "H0": 67.4,
+    "Omega_m": 0.314862,
+    "Omega_Lambda": 0.685138,
+    "Omega_b": 0.0492432,
+    "sigma8_input": 0.8111,
+    "sigma8_check": 0.811469,
+    "n_s": 0.9649
+  },
+  "growth": {
+    "D0_over_a": 0.787733,
+    "D_inf": 1.10915,
+    "D_inf_over_D0": 1.40803,
+    "D_inf_analytic": 1.10915
+  },
+  "by_mass_msun": {
+    "1e+10": {
+      "sigma_z0": 3.91593,
+      "sigma_inf_obs": 5.51373,
+      "delta_c_1.686": {
+        "k": 0.21622,
+        "p_rho_le_obs": 0.0146722,
+        "x_median": 84.6244,
+        "x_90": 413.617,
+        "collapsed_fraction_obs": 0.759771,
+        "check_norm": 1.0
+      },
+      "delta_c_1.63": {
+        "k": 0.209039,
+        "p_rho_le_obs": 0.0133537,
+        "x_median": 93.6495,
+        "x_90": 457.728,
+        "collapsed_fraction_obs": 0.767516,
+        "check_norm": 1.0
+      }
+    },
+    "1e+11": {
+      "sigma_z0": 3.02673,
+      "sigma_inf_obs": 4.26172,
+      "delta_c_1.686": {
+        "k": 0.279742,
+        "p_rho_le_obs": 0.0297726,
+        "x_median": 39.0762,
+        "x_90": 190.991,
+        "collapsed_fraction_obs": 0.692389,
+        "check_norm": 1.0
+      },
+      "delta_c_1.63": {
+        "k": 0.270451,
+        "p_rho_le_obs": 0.0271655,
+        "x_median": 43.2436,
+        "x_90": 211.361,
+        "collapsed_fraction_obs": 0.702109,
+        "check_norm": 1.0
+      }
+    },
+    "1e+12": {
+      "sigma_z0": 2.23773,
+      "sigma_inf_obs": 3.15078,
+      "delta_c_1.686": {
+        "k": 0.378376,
+        "p_rho_le_obs": 0.0662183,
+        "x_median": 15.7912,
+        "x_90": 77.1821,
+        "collapsed_fraction_obs": 0.592577,
+        "check_norm": 1.0
+      },
+      "delta_c_1.63": {
+        "k": 0.365809,
+        "p_rho_le_obs": 0.0606786,
+        "x_median": 17.4753,
+        "x_90": 85.4135,
+        "collapsed_fraction_obs": 0.604925,
+        "check_norm": 1.0
+      }
+    },
+    "1e+13": {
+      "sigma_z0": 1.56319,
+      "sigma_inf_obs": 2.20102,
+      "delta_c_1.686": {
+        "k": 0.541651,
+        "p_rho_le_obs": 0.160444,
+        "x_median": 5.38304,
+        "x_90": 26.3105,
+        "collapsed_fraction_obs": 0.44367,
+        "check_norm": 1.0
+      },
+      "delta_c_1.63": {
+        "k": 0.52366,
+        "p_rho_le_obs": 0.148197,
+        "x_median": 5.95713,
+        "x_90": 29.1165,
+        "collapsed_fraction_obs": 0.458956,
+        "check_norm": 1.0
+      }
+    }
+  },
+  "P6_between_3_and_25_percent_1e11_to_1e13": false,
+  "P6_range": [
+    0.0297726,
+    0.160444
+  ],
+  "desi_scaling": {
+    "if_real_final_bao_cmb_sigma": 4.00208,
+    "if_fluctuation_median_sigma_2dof": 0.67449,
+    "assumption": "fixed signal, errors scaling as 1/sqrt(years of data); no new systematics"
+  }
+}

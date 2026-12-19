@@ -1,0 +1,42 @@
+# Published values used by Note V44 (scripts 16 and 17). Copied with their source, not recomputed.
+# Floats carry a point and a signed exponent (1.0e+12), otherwise PyYAML reads text.
+
+metadata:
+  compiled: "2026-12-19"
+  note: "docs/NOTE_V44_PARIS_CHIFFRES.md"
+
+# Stellar-to-halo mass relation, z = 0: m/M = 2N [(M/M1)^-beta + (M/M1)^gamma]^-1 (eq. 2), with
+# masses relative to 200 times the critical density; intrinsic scatter 0.15 dex in log m.
+moster2013:
+  log10_M1: 11.590
+  N: 0.0351
+  beta: 1.376
+  gamma: 0.608
+  scatter_dex: 0.15
+  source: "Moster, Naab and White 2013, MNRAS 428, 3121 (arXiv:1205.5807), table 1 and eq. (2)"
+
+# NFW concentration-mass relation, Planck cosmology, z = 0: log10 c200 = a + b log10(M200 / 1e12 h^-1 Msun).
+duttonmaccio2014:
+  a: 0.905
+  b: -0.101
+  scatter_dex: 0.11
+  source: "Dutton and Maccio 2014, MNRAS 441, 3359 (arXiv:1402.7073), NFW 200c fit at z = 0"
+
+# Fluctuation amplitude (H0 and Omega_Lambda come from constants.yaml; omega_b from dark_sector_2026.yaml).
+planck2018:
+  sigma8: 0.8111
+  n_s: 0.9649
+  source: "Planck Collaboration 2020, A&A 641, A6 (arXiv:1807.06209), TT,TE,EE+lowE+lensing"
+
+# Press-Schechter collapse threshold (linear, Einstein-de Sitter value).
+collapse:
+  delta_c: 1.686
+  delta_c_low: 1.63
+  why_low: "the threshold drops slightly when Lambda dominates; 1.63 is a sensitivity test"
+
+# Rough scaling of the DESI hint (Note V44, DESI bet).
+desi:
+  dr2_years: 3.0
+  final_years: 5.0
+  dr2_bao_cmb_sigma: 3.1
+  source: "DESI Collaboration 2025 (arXiv:2503.14738): DR2 = first three years; BAO + CMB prefer w0waCDM at 3.1 sigma"

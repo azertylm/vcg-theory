@@ -59,6 +59,7 @@ Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecte
 13. **V40.2 :** les nombres des 10 classes fermées (hors ratio 217) et les prévisions SNR/Euclid/Gaia sont « non recalculés ». La pente Σ₀ de `mu2d_sparc.py` est un estimateur grossier (Υ\* fixes) : ne pas la présenter comme le test à 4,7σ.
 14. **V42 :** μ₂D a une action explicite (Note V42), mais ce n'est pas une dérivation. Ne pas présenter μ₂D comme stable dans un plongement khronométrique au-delà de x = 2 + √3. Une loi choisie sur SPARC n'est pas un test indépendant. Ne plus réutiliser c_s = 0,0724 c (formule hors BPS, a₀ retiré) ni le dictionnaire α = φ(μ⁻¹ − 1)K_ξ² du Résultat 279. Citer Blanchet et Marsat (2011), Flanagan (2023) et Blanchet et Skordis (2024) comme antécédents. **Amendement B :** ne jamais modifier les fichiers listés dans `V41B_SHA256SUMS.txt` ; ne jamais lire de profils indépendants avant d'avoir consigné la source dans `results/V41B_SOURCES_LOG.csv` ; un convertisseur n'importe aucune loi ; un jeu n'est scoré qu'une fois.
 15. **V43 :** ne jamais présenter la VCG comme une explication de l'énergie noire : Λ est ajouté à la main. L'énergie de polarisation (0,20 ρ_Λc² à saturation) n'est que la coïncidence a₀ ~ c√Λ ; sa moyenne cosmique est d'au plus 4,4 × 10⁻⁶ ρ_Λc². Les valeurs publiées vont dans `data/literature/dark_sector_2026.yaml`, avec leur source. Le c₂ canonique (2 × 10⁻³) reste dans `constants.yaml`, mais il est en tension avec la cosmologie (Note V43) : le signaler à chaque usage.
+16. **V44 :** la Note V44 est un avis de Claude (des paris), pas un résultat de la VCG. Ses sections 1 et 2 sont gelées : leur empreinte est dans `tests/test_paris_v44.py`. Le calcul 1 n'inclut pas la rétroaction des baryons : ne pas le présenter comme une réfutation du ΛCDM. Sur SPARC, μ₂D à un paramètre par galaxie fait jeu égal avec McGaugh, mais ce n'est pas un test (a₀ y a été ajusté).
 
 ---
 
@@ -91,6 +92,8 @@ vcg-theory/
 ├── docs/NOTE_V42_ACTION_SELLE1.md              # Note V42 : action du Selle 1, dictionnaire khronométrique, stabilité, lois stables
 ├── docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md     # Note V43 : matière et énergie noires fin 2026, place de la VCG, couloir de c₂
 ├── data/literature/dark_sector_2026.yaml      # Valeurs publiées (avec source, non recalculées) lues par le script 15
+├── docs/NOTE_V44_PARIS_CHIFFRES.md            # Note V44 : paris de Claude (avis), prédictions horodatées (e412c4c), calculs 16 et 17
+├── data/literature/paris_v44.yaml             # Moster 2013, Dutton et Macciò 2014, Planck 2018 (σ₈, n_s), DESI : lus par 16 et 17
 ├── archive/notes_historiques/                  # 111 PDF historiques V1-V40.2 (ne pas lire en entrée)
 ├── results/AUDIT_GLOBAL_V1_V40_2.md            # Bilan global (lanceur : scripts/audit_all_v1_v40_2.py)
 ├── scripts/
@@ -100,6 +103,8 @@ vcg-theory/
 │   ├── verify_notes_v41.py                     # Recalcule les 33 chiffres des Notes 5-7 -> results/notes_v41_checks.json
 │   ├── 13_action_selle1_v42.py                 # Note V42 (≈ 1 min) -> results/action_selle1_v42.json ; tests/test_action_selle1_v42.py
 │   ├── 15_dark_sector_v43.py                   # Note V43 (< 10 s) -> results/dark_sector_v43.json ; tests/test_dark_sector_v43.py
+│   ├── 16_lcdm_halos_sparc_v44.py              # Note V44 (≈ 10 s) : halos ΛCDM vs lois MOND sur les 62 galaxies du contrôle
+│   ├── 17_lambda_anthropique_v44.py            # Note V44 (< 5 s, colossus) : Λ anthropique, mise à l'échelle DESI ; tests/test_paris_v44.py
 │   ├── 14_run_v41b.py                          # Amendement B (gelé) : --control (n'écrase jamais), --status, --independent DIR --label NOM
 │   ├── verify_nogo_bounds.py                   # 10 no-go : recalculé / borne versionnée / documentary_only -> results/nogo_bounds_check.json
 │   ├── 08_sparc_sigma0_sio_v40_2.py            # Mesure réelle Sigma_0, S_io, R_d (bootstrap) -> results/sparc_v40_2_real_audit.json
@@ -136,3 +141,4 @@ git push -u origin ma-branche
 4. **Chiffrer la tension avec KiDS** sur le déclin de 18 %.
 5. **Tester la fenêtre 8,3–14 kau** sur les données de Gaia DR4, et recalculer Palomar 14.
 6. **Vérifier la croissance des structures** en φ = 0 avec un code de Boltzmann (CLASS / EFTCAMB), puis une simulation.
+7. **Halos ΛCDM avec rétroaction** (profils à cœur de type DC14) sur les 62 galaxies du contrôle, à armes égales avec McGaugh et μ₂D (suite du calcul 1 de la Note V44).

@@ -52,6 +52,8 @@ REQUIRED = [
     "V41B_SHA256SUMS.txt", "results/V41B_SOURCES_LOG.csv",
     "docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md", "scripts/15_dark_sector_v43.py", "tests/test_dark_sector_v43.py",
     "data/literature/dark_sector_2026.yaml",
+    "docs/NOTE_V44_PARIS_CHIFFRES.md", "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
+    "tests/test_paris_v44.py", "data/literature/paris_v44.yaml",
 ]
 
 
@@ -261,6 +263,8 @@ def main():
              run("verify_notes_v41", [PY, "scripts/verify_notes_v41.py"]),
              run("action du Selle 1 (V42)", [PY, "scripts/13_action_selle1_v42.py"]),
              run("secteur sombre et couloir de c2 (V43)", [PY, "scripts/15_dark_sector_v43.py"]),
+             run("halos LCDM sur SPARC (V44)", [PY, "scripts/16_lcdm_halos_sparc_v44.py"]),
+             run("Lambda anthropique (V44)", [PY, "scripts/17_lambda_anthropique_v44.py"]),
              run("amendement B : contrôle (comparaison, sans écriture)", [PY, "scripts/14_run_v41b.py", "--control"]),
              run("vcg_suite_v40_2", [PY, "vcg_suite_v40_2.py"]),
              run("audit SPARC Σ₀/S_io (V40.2)", [PY, "scripts/08_sparc_sigma0_sio_v40_2.py"]),
