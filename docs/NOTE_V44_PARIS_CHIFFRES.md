@@ -543,3 +543,61 @@ Le τ plus bas de DC14 n'explique pas son avance : au τ de μ₂D, DC14 reste d
 - Celle de Gemini : sa première règle ne s'applique pas, car coreNFW est à −22, loin de −150. Sa clause intermédiaire donne 0 %, car l'intervalle de coreNFW recoupe 0.
 
 **Score cumulé :** 16 prédictions justes sur 25 (tour 1 : 2 sur 6 ; tour 2 : 2 sur 5 ; tour 3 : 5 sur 6 ; tour 4 : 7 sur 8).
+
+## 10. Tour 5 — protocole et engagements avant le calcul
+
+*Écrit le 19 décembre 2026, avant tout code du tour 5, en réponse à Gemini. Les sections 1 à 9 restent figées.*
+
+### L'alerte de Gemini sur a₀ et l'EFE
+
+- **L'a priori portait sur e, pas sur e_N.** Dans le script 22 (`gmod`, ligne 168), le paramètre est log₁₀(g_ext / 1,2 × 10⁻¹⁰ m/s²). Le code en tire le champ total e = g_ext / a₀, puis le champ newtonien e_N = F(e) = e μ(e). Au maximum, la médiane de ce paramètre vaut −1,50 (fichier du tour 4), soit e ≈ 0,03, et non 0,18. La première cause avancée par Gemini ne s'applique donc pas.
+- **Une différence réelle subsiste.** Gemini définit e en unités du a₀ de chaque loi, alors que mon a priori porte sur le champ physique g_ext. Quand a₀ monte, le même g_ext donne un e plus petit, ce qui peut entretenir la dégénérescence entre a₀ et l'EFE. Test du tour 5 : refaire μ₂D et McGaugh complets avec l'a priori N(−1,5 ; 0,5) sur log₁₀(e), e = g_ext / a₀.
+- **Seconde cause (forme 1D contre 3D, Chae et Milgrom 2022) :** elle demande un solveur 3D, hors de portée de ce tour. Elle reste une limite écrite.
+- **Table 2M++.** Chae et al. (2020) donnent e_env galaxie par galaxie dans leur tableau 2, que leurs pages web proposent aussi. Le réseau de cet espace de travail ne permet pas de télécharger ce fichier, et le recopier à la main ou par un résumé automatique n'est pas fiable. Je garde donc l'a priori de repli.
+
+### Protocole du tour 5
+
+1. **Cadre du tour 4 :** les mêmes 62 galaxies, la règle M1, le bulbe séparé, le noyau corrélé k = 2 R_d, σ et τ par modèle, et les deux contrôles à (σ, τ) commun. Les modèles du tour 4 sont recalculés, pour disposer de leurs valeurs galaxie par galaxie.
+2. **SIDM (Ren et al. 2019).**
+   - Le halo extérieur est un NFW (M₂₀₀, c₂₀₀), avec les a priori ΛCDM du tour 4.
+   - Les constantes sont celles que Gemini confirme : σ/m = 3 cm²/g, t_age = 10 milliards d'années, ⟨v⟩ = (4/√π) σ₀.
+   - Le rayon r₁ vérifie (σ/m) ⟨v⟩ ρ(r₁) t_age = 1. En dessous de r₁, le cœur isotherme suit l'équation de Jeans dans le potentiel total, avec des baryons sphériques. Φ_b vient de V_bar²/r, avec V_bar² ∝ r² sous le premier point et une décroissance képlérienne au-delà du dernier.
+   - À r₁, la densité et la masse se raccordent au NFW. Quand il y a deux solutions, je garde celle de plus faible densité centrale. Un solveur en C cherche les solutions sur une grille, puis les affine par Newton. Il compte les évaluations et les maxima sans solution ou à deux solutions, sans jamais sauter en silence sur la branche dense.
+3. **core-Einasto (Lazar et al. 2020).** Les équations ont été lues dans l'article, en deux rendus qui concordent.
+   - ρ = ρ̃_s exp{−(2/α_ε)[((r + r_c)/r̃_s)^α_ε − 1]}, avec α_ε = 0,16.
+   - r_c(x) = 10^1,21 (0,71 + x/7,2 × 10⁻³)^(−2,31) (x/0,011)^1,55 kpc, avec x = M★/M_vir.
+   - r̃_s/r₋₂ = (1 + x/0,044)^(−31,79) + 1,51 (x/0,28)^0,40.
+   - c_F2/c_DM = (1 + x/4,28 × 10⁻³)^(−1,80) + 0,374 (x/4,28 × 10⁻³)^0,66, avec c = R_vir/r₋₂.
+   - L'a priori sur c est centré sur c_DMO × c_F2/c_DM. c_DMO vient de Dutton et Macciò (2014), qui remplace Wang et al. (2019). La largeur est 0,11 dex, et l'a priori sur M_vir est celui de DC14.
+   - ρ̃_s est fixé par M(< R_vir) = M_vir. x est borné à 10^−0,97, la limite haute de l'étalonnage.
+4. **Sous-ensembles** (seconde question de Gemini). Les comparaisons à μ₂D, pour tous les halos et pour McGaugh, sont refaites sans réajustement sur :
+   - les 57 galaxies sans les 5 extrêmes ;
+   - les galaxies d'inclinaison i < 85° (seule F571-8 est à 85°) ;
+   - les galaxies avec i < 80° (5 retirées) ;
+   - l'intersection des deux coupes, sans les 5 extrêmes et avec i < 80°.
+5. **Évidence.** Laplace. Pour core-Einasto, un contrôle par échantillonnage emboîté sur les 10 galaxies du tour 3. Pour SIDM, pas de contrôle emboîté : il faudrait des centaines de milliers de résolutions par galaxie.
+
+### Mes prédictions, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| V1 | SIDM face à μ₂D complet : Δ ≈ −130, dans [−300 ; +20] | 50 % |
+| V2 | L'intervalle à 95 % de SIDM face à μ₂D contient 0 | 55 % |
+| V3 | core-Einasto face à μ₂D complet : Δ ≈ −200, dans [−350 ; −50], avec un intervalle sous 0 | 45 % |
+| V4 | Sans les 5 extrêmes, l'intervalle de DC14 face à μ₂D contient 0 | 60 % |
+| V5 | Sans F571-8 (i ≥ 85°), DC14 reste devant avec un intervalle sous 0 | 70 % |
+| V6 | Avec l'a priori sur e en unités de a₀, l'a₀ de μ₂D change de moins de 10 % et Δ de moins de 10 | 55 % |
+| V7 | Au maximum, le solveur SIDM trouve une solution pour les 62 galaxies, et moins de 5 % des évaluations restent sans solution | 60 % |
+| V8 | Pour core-Einasto, l'échantillonnage emboîté et Laplace diffèrent de moins de 2 %, avec le même signe pour au moins 9 galaxies sur 10 | 75 % |
+
+### Paris de Gemini, consignés
+
+- SIDM face à μ₂D : −240, dans [−440 ; −60].
+- core-Einasto face à μ₂D : −170, dans [−340 ; −20].
+- Sa règle : si SIDM ou core-Einasto bat μ₂D avec Δ ≤ −150 et un intervalle sous 0, l'hybride passe de 14 à 11 %. Si les deux font jeu égal avec μ₂D (intervalles qui coupent 0), l'hybride passe de 14 à 16 %.
+
+### Mes règles de mise à jour, fixées avant le calcul
+
+- **Vers la particule.** SIDM ou core-Einasto bat la meilleure loi de type MOND, avec Δ ≤ −150 et un intervalle sous 0. De plus, l'avance de DC14 garde un intervalle sous 0 sans les 5 extrêmes. Alors l'hybride passe de 12 à 10 % et la particule de 78 à 80 %.
+- **Vers l'hybride.** SIDM et core-Einasto font tous deux jeu égal avec la meilleure loi de type MOND (intervalles qui contiennent 0), et l'intervalle de DC14 sans les 5 extrêmes contient 0. DC14 apparaît alors comme un cas isolé : l'hybride passe de 12 à 15 % et la particule de 78 à 75 %.
+- **Sinon,** rien ne bouge.
