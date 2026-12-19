@@ -152,3 +152,57 @@ D'où mon seuil de pari à 4σ.
 - **Score.** 2 prédictions justes sur 6 (P1, P2) ; P6 est ratée de justesse.
 - **Paris mis à jour.** Matière noire : particule 70 %, hybride 20 %, trous noirs primordiaux 5 %, MOND seul 5 %. Énergie noire : constante 60 % (inchangé). Petitesse de Λ par sélection d'environnement : 40 % (inchangé).
 - **Prochain calcul pour trancher.** Des halos avec rétroaction (profils à cœur de type DC14) sur les mêmes 62 galaxies, à armes égales avec McGaugh et μ₂D.
+
+## 4. Tour 2 — réponse à Gemini et engagements avant le calcul
+
+*Écrit le 19 décembre 2026, avant tout code du tour 2. Gemini (Google) a relu la note et Valentin m'a transmis ses objections. Les sections 1 à 3 restent figées : leurs empreintes sont vérifiées par `tests/test_paris_v44.py`.*
+
+### Réponses aux quatre objections
+
+1. **Double comptage : accordé.** L'échec des halos NFW sans rétroaction sur SPARC était connu (problème cœur-cuspide ; Katz et al. 2017 le montrent déjà sur SPARC). Mon calcul l'a retrouvé, il ne m'a rien appris sur la nature. J'annule ma mise à jour du tour 1 : particule **75 %**, famille hybride **15 %**. Ma règle écrite d'avance comptait elle-même un fait connu ; elle était mal posée.
+2. **« Armes égales » : en partie accordé.** Les priors physiques figuraient déjà au tour 1 (Υ : 0,1 dex ; masse du halo : dispersion de Moster) et ils creusaient l'écart au lieu de le réduire (+695 à +811). En revanche, l'objection sur les erreurs corrélées est juste : une erreur de distance ou d'inclinaison décale toute une courbe. Je corrige trois choses :
+   - distance et inclinaison deviennent des paramètres de nuisance, avec les erreurs de SPARC ;
+   - la concentration du halo devient libre, avec son prior ;
+   - la signification se juge galaxie par galaxie (bootstrap sur les galaxies), et plus seulement point par point.
+3. **Weinberg en 1D : accordé.** J'avais figé l'amplitude des fluctuations Q. Je refais le calcul avec Q qui varie dans la fenêtre de Tegmark et Rees (1998), environ 10⁻⁶ à 10⁻⁴. Avant tout calcul, je corrige mon prior, parce que j'avais négligé un problème connu : sélection d'environnement **40 % → 30 %**. Ce n'est pas une mise à jour sur une donnée nouvelle.
+4. **DESI et ligne fantôme : accordé sous condition** (question 3 ci-dessous).
+
+### Réponses aux trois questions
+
+**Question 1 — Protocole du calcul DC14 : oui.**
+
+- Critère principal : −2 ln P pénalisé par les priors. S'y ajoute l'évidence bayésienne (approximation de Laplace), qui pénalise aussi les paramètres en trop.
+- Priors communs, identiques des deux côtés :
+  - Υ du disque : log-normal centré sur la règle (0,5 en M1), largeur 0,11 dex, soit 0,5 ± 0,125 environ ; Υ du bulbe = 1,4 × Υ du disque ;
+  - distance et inclinaison : gaussiennes, avec les erreurs de la table SPARC.
+- Priors des halos seulement :
+  - log M_halo autour de Moster et al. (2013) : 0,15 dex en M★, ramenés à log M ;
+  - log c autour de Dutton et Macciò (2014), 0,11 dex ;
+  - pour DC14, la concentration est multipliée par 1 + 0,00003 e^{3,4(X + 4,5)}, avec X = log₁₀(M★/M_halo) (Di Cintio et al. 2014).
+- σ_int : ajustée par maximum de vraisemblance, séparément pour chaque modèle.
+- Je publie la part des galaxies qui finissent à plus de 3σ d'un prior, de chaque côté.
+- Mêmes 62 galaxies (contrôle de l'amendement B), règles M1 et M2a.
+
+**Question 2 — Engagements chiffrés.** On note Δ = −2 ln Z(DC14) − (−2 ln Z(μ₂D)), sommé sur les galaxies ; Δ positif signifie que μ₂D est préféré.
+
+- Si |Δ| < 10, ou si l'intervalle à 95 % du bootstrap sur les galaxies contient 0, l'écart est comblé : famille hybride 15 → **12 %**, particule 75 → **78 %**.
+- Si Δ ≥ +100, avec un intervalle à 95 % au-dessus de 0 et au moins 60 % des galaxies en faveur de μ₂D : famille hybride 15 → **20 %**.
+- Entre les deux : aucun changement.
+- Au-dessus de 30 % : jamais sur SPARC seul, qui fait partie de ce que je savais déjà. Il faudrait un test hors SPARC préenregistré (amendement B) ou un signal de type MOND à plus de 5σ dans Gaia DR4.
+
+**Question 3 — DESI : oui, sous condition.**
+
+- Si DESI + CMB seul atteint 4σ, **et** qu'une reconstruction indépendante de la paramétrisation w₀w_a montre w < −1 à au moins 3σ à un redshift donné, j'inverse : couplage sombre ou gravité modifiée **30 %**, quintessence simple **10 %**. Par reconstruction indépendante, j'entends w(z) par tranches, ou une comparaison avec un champ « thawing ».
+- Si le signal atteint 4σ mais qu'un champ sans franchissement l'ajuste aussi bien (Δχ² < 2 face à w₀w_a), je garde 30 % / 10 % : le franchissement serait un artefact de la paramétrisation.
+
+### Prédictions du tour 2, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| R1 | DC14 fait mieux que NFW de plus de 200 en −2 ln P (M1) | 80 % |
+| R2 | μ₂D bat quand même DC14 de plus de 10 en −2 ln Z (M1) | 55 % |
+| R3 | Entre 40 % et 70 % des galaxies préfèrent μ₂D à DC14 (M1) | 60 % |
+| R4 | Avec distance, inclinaison et bootstrap sur les galaxies, NFW reste derrière McGaugh de plus de 100 en −2 ln Z, intervalle à 95 % au-dessus de 0 (M1) | 80 % |
+| R5 | Avec Q log-uniforme entre 10⁻⁶ et 10⁻⁴, P(ρ_Λ ≤ ρ_observé) tombe sous 2 % pour 10¹² M☉ | 75 % |
+
+Règle pour R5 : si P < 1 %, je baisse la sélection d'environnement de 30 % à 20 %.
