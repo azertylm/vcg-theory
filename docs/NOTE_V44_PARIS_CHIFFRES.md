@@ -332,8 +332,10 @@ Surtout, la petitesse de Λ ne départage pas Λ et la quintessence. Tout champ 
 
 **B. Domaine de DC14.**
 
-- Au maximum de vraisemblance, X va de −3,08 à −1,06. Aucune galaxie n'est sous −4,1, et une seule est au-dessus de −1,3 (NGC 5371).
-- Si l'on revient à NFW au-dessus de −1,3, Δ devient −822,9 (intervalle [−1 329 ; −390], 13 galaxies pour μ₂D). L'écart de 183 vient surtout de σ_int, commune à toutes les galaxies : une seule galaxie mal ajustée l'augmente pour toutes.
+- Au maximum trouvé par l'optimiseur, X va de −3,08 à −1,06. Aucune galaxie n'est sous −4,1, une seule est au-dessus de −1,3 (NGC 5371), et six autres sont entre −1,4 et −1,3.
+- La masse a posteriori dit plus. Elle vient de l'échantillonnage emboîté des 62 galaxies ([`scripts/20_tour3_domaine_v44.py`](../scripts/20_tour3_domaine_v44.py) → [`results/tour3_domaine_v44.json`](../results/tour3_domaine_v44.json)). NGC 5371 et NGC 2955 en ont plus de 90 % au-dessus de −1,3, et six autres entre 7 et 43 %. NGC 6674 a deux modes : 0,03 % ou 76 % selon le passage.
+- La variante revient à NFW (concentration sans baryons) au-dessus de −1,3. J'ai calculé son évidence et celle du tour 2 par échantillonnage emboîté, avec la σ_int du tour 2. Le Δ change de +18,6, et de +20,1 par le contrôle sur la région commune aux deux versions. Il vaut alors −986,9 (intervalle à 95 % [−1 523 ; −529], 9 galaxies pour μ₂D). NGC 5371 compte pour +13,6.
+- **Erratum.** La première version de ce paragraphe (commit d66df59) donnait −822,9 et attribuait l'écart de 183 à σ_int. C'était faux. J'ai voulu vérifier cette explication, que j'avais écrite sans calcul. J'ai alors trouvé la vraie cause : la variante crée une discontinuité à X = −1,3, et l'optimiseur du script 19 s'y arrêtait pour 4 galaxies (NGC 5985, NGC 6674, UGC 3205, UGC 9133). Il s'arrêtait à un point moins bon que le maximum du tour 2, qui appartient aussi à la variante, et la hessienne n'y est pas définie positive. Le script 19 et son fichier de résultats restent tels quels, comme trace.
 
 **C. Échantillonnage emboîté**, avec dynesty (tranches aléatoires, 300 points vivants), sur 10 galaxies.
 
@@ -362,6 +364,17 @@ Sur ces 10 galaxies, le Δ total vaut −558,4 par Laplace et −561,6 par écha
 
 Avec le noyau, toute la dispersion en trop devient corrélée (σ blanche ≈ 0). Les écarts corrélés de μ₂D sont deux fois plus grands que ceux de DC14.
 
+**E. Laplace face à l'échantillonnage emboîté, sur les 62 galaxies.** Scripts [`20`](../scripts/20_tour3_domaine_v44.py) et [`21`](../scripts/21_nested_complet_v44.py) → [`results/tour3_nested_complet_v44.json`](../results/tour3_nested_complet_v44.json).
+
+| Modèle | Somme par Laplace | Somme par échantillonnage emboîté | Écart | Plus grand écart par galaxie |
+| :--- | --: | --: | --: | :--- |
+| DC14 | −5 066,2 | −5 092,6 | 0,5 % | 31,7 (NGC 2955) |
+| μ₂D | −4 060,7 | −4 059,0 | 0,04 % | 2,2 (NGC 5371) |
+
+- Sans aucune approximation de Laplace, DC14 face à μ₂D donne −1 033,6 (intervalle à 95 % [−1 575 ; −582], 11 galaxies pour μ₂D), contre −1 005,6 par Laplace.
+- Pour DC14, deux galaxies ont deux modes. Pour NGC 2955, Laplace manque le mode au-dessus de −1,3. Pour NGC 6674, l'échantillonnage manque un mode étroit selon le passage. Pour elles, aucune des deux méthodes n'est sûre à mieux que 10 à 30 près.
+- Deux corrections de ce tour vont dans le sens de mon pari : la variante (section B) et NGC 2955. C'est le schéma du débogage asymétrique, où l'on cherche surtout les erreurs qui nous desservent. D'où ce contrôle de μ₂D sur les 62 galaxies, avec la même méthode. Il ne cache aucun avantage pour μ₂D.
+
 **Verdicts.**
 
 | | Prédiction | Résultat | Verdict |
@@ -370,15 +383,15 @@ Avec le noyau, toute la dispersion en trop devient corrélée (σ blanche ≈ 0)
 | S2 | L'échantillonnage emboîté confirme Laplace | 0,6 % d'écart, 10 signes sur 10 | ✓ |
 | S3 | Le noyau corrélé divise \|Δ\| au moins par deux (k = 1) | −429 contre −1 006 | ✓ |
 | S4 | Δ reste négatif, intervalle sous 0 (k = 1 et 2) | −429 et −331, intervalles sous 0 | ✓ |
-| S5 | 3 à 15 galaxies hors du domaine de DC14 | 1 | ✗ |
-| S6 | Revenir à NFW au-dessus de −1,3 change Δ de moins de 100 | 183 | ✗ |
+| S5 | 3 à 15 galaxies hors du domaine de DC14 | 1 au maximum (2 ou 3 en masse a posteriori) | ✗ |
+| S6 | Revenir à NFW au-dessus de −1,3 change Δ de moins de 100 | +18,6 (première version, fausse : 183) | ✓ |
 
 **Lecture.**
 
 - Gemini avait raison sur l'ampleur : les corrélations radiales gonflaient le Δ du tour 2 d'un facteur 2 à 3.
-- Mais le sens tient, dans tous les cas. Laplace est validé, le résultat ne dépend pas de 5 galaxies, et il résiste aux corrélations. La version la plus prudente (k = 2 R_d) donne encore −331, avec un intervalle de [−579 ; −97], et 46 galaxies sur 62 préfèrent DC14.
+- Mais le sens tient, dans tous les cas. Laplace est validé (section E), le résultat ne dépend pas de 5 galaxies, et il résiste aux corrélations. La version la plus prudente (k = 2 R_d) donne encore −331, avec un intervalle de [−579 ; −97], et 46 galaxies sur 62 préfèrent DC14.
 - La fourchette honnête est donc de −330 à −1 000 selon le modèle de bruit, toujours en faveur des halos ΛCDM avec rétroaction.
 
 **Mise à jour.** Selon la règle écrite d'avance, le tour 2 tient. Je garde 78 % (particule) et 12 % (famille hybride) : je ne recompte pas le tour 2.
 
-**Score cumulé :** 8 prédictions justes sur 17 (tour 1 : 2 sur 6 ; tour 2 : 2 sur 5 ; tour 3 : 4 sur 6).
+**Score cumulé :** 9 prédictions justes sur 17 (tour 1 : 2 sur 6 ; tour 2 : 2 sur 5 ; tour 3 : 5 sur 6, dont S6 après correction).

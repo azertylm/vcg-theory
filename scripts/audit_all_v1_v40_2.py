@@ -55,6 +55,8 @@ REQUIRED = [
     "docs/NOTE_V44_PARIS_CHIFFRES.md", "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
+    "scripts/20_tour3_domaine_v44.py", "results/tour3_domaine_v44.json", "scripts/21_nested_complet_v44.py",
+    "results/tour3_nested_complet_v44.json",
 ]
 
 

@@ -9,6 +9,8 @@ AI-assisted calculations, not peer-reviewed. Do not use python -I.
 A  Concentration: per-galaxy Delta recomputed with script 18 (deterministic, checked against round 2);
    share of the 5 galaxies with the largest |Delta_g|.
 B  DC14 domain: X = log10(M*/M_vir) at the maximum; variant with NFW and no concentration factor above -1.3.
+   The variant figure of this script (-822.9) is wrong: the optimiser stops on the discontinuity at X = -1.3.
+   Use scripts/20_tour3_domaine_v44.py (nested sampling, both versions).
 C  Nested sampling (dynesty, no Laplace approximation) on 10 galaxies, the 5 largest |Delta_g| and the 5 closest
    to the median, for DC14 and mu_2D at the round-2 sigma_int. The prior truncation by the fit bounds is
    corrected, so ln Z can be compared with Laplace.

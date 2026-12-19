@@ -202,5 +202,41 @@ def test_note_quotes_round3():
     with open(NOTE, encoding="utf-8") as f:
         t = f.read()
     for s in ("−429,1", "−330,9", "[−579 ; −97]", "−558,4", "−561,6", "0,6 %", "−822,9", "50 %", "−502",
-              "8 prédictions justes sur 17", "7e9f71f"):
+              "9 prédictions justes sur 17", "7e9f71f", "d66df59", "+18,6", "+20,1", "−986,9", "[−1 523 ; −529]", "+13,6",
+              "−1 033,6", "[−1 575 ; −582]", "0,04 %", "−5 092,6"):
         assert s in t, s
+
+
+# ----------------------------------------------------------------------- round 3, section B redone (script 20, about 20 min)
+def test_round3_domain_redone():
+    with open(os.path.join(BASE, "results", "tour3_domaine_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    with open(ROUND3_JSON, encoding="utf-8") as f:
+        r3 = json.load(f)
+    assert d["variant_likelihood_matches_script19"]
+    a = d["script19_variant_audit"]
+    assert a["failures"] == ["NGC5985", "NGC6674", "UGC03205", "UGC09133"] and a["n_variant_hessian_not_pd"] == 4
+    n = d["nested"]
+    rows = n["per_galaxy"]
+    assert len(rows) == 62 and not n["any_hit_maxcall"]
+    assert abs(sum(r["change"] for r in rows) - n["change_variant_minus_round2"]) < 0.05
+    assert abs(n["delta_round2_vs_mu2D"] - r3["A_concentration"]["delta_total"]) < 0.5
+    assert abs(n["delta_variant_vs_mu2D"] - n["delta_round2_vs_mu2D"] - n["change_variant_minus_round2"]) < 0.05
+    assert n["boot_95"][1] < 0 and n["refined"] == ["NGC2955", "NGC5371", "NGC6674", "UGC02885", "UGC05721"]
+    assert all("first_pass" in r for r in rows if r["refined"])
+    assert d["S6_nfw_above_changes_lt_100_corrected"]
+    assert abs(n["change_variant_minus_round2"]) < 100 and abs(n["change_shared_region_estimate"]) < 100
+
+
+# ----------------------------------------------------------------------- round 3, mu_2D by nested sampling (script 21, about 25 min)
+def test_round3_full_nested():
+    with open(os.path.join(BASE, "results", "tour3_nested_complet_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    with open(os.path.join(BASE, "results", "tour3_domaine_v44.json"), encoding="utf-8") as f:
+        dom = {r["name"]: r for r in json.load(f)["nested"]["per_galaxy"]}
+    rows = d["per_galaxy"]
+    assert len(rows) == 62 and not d["any_hit_maxcall"]
+    assert all(r["DC14_nested"] == dom[r["name"]]["m2lnZ_round2_nested"] for r in rows)
+    assert abs(sum(r["delta_nested"] for r in rows) - d["delta_DC14_vs_mu2D_nested"]) < 0.05
+    assert abs(d["delta_DC14_vs_mu2D_laplace"] + 1005.55) < 0.5
+    assert d["boot_95_nested"][1] < 0 and d["mu2D_laplace_vs_nested_max_abs"] < 5
