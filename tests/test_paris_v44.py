@@ -13,6 +13,9 @@ import pytest
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOTE = os.path.join(BASE, "docs", "NOTE_V44_PARIS_CHIFFRES.md")
 PREDICTIONS_SHA256 = "24dd2c63a224888ad183a93d6a51271bee309c7bdba7f144593329bdb9803f85"
+ROUND1_RESULTS_SHA256 = "322c75a945a229ab5209df644977181306bcf004122739afafbf3f06bae57a1c"   # section 3, commit 7e14232
+ROUND2_PREDICTIONS_SHA256 = "7ca5c6b5517b3d7d16bb757f2280991caafa05e9e52a3a3a8d436e8f4f50b9fc"  # section 4, commit 6731ea4
+ROUND2_JSON = os.path.join(BASE, "results", "tour2_dc14_v44.json")
 
 
 def _module(name, filename):
@@ -36,6 +39,15 @@ def test_predictions_were_not_edited():
     with open(NOTE, encoding="utf-8") as f:
         t = f.read()
     assert hashlib.sha256(t[: t.index("## 3. Résultats")].encode()).hexdigest() == PREDICTIONS_SHA256
+
+
+def test_rounds_are_frozen():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    i3, i4, i5 = t.index("## 3. Résultats"), t.index("## 4. Tour 2"), t.index("## 5. Tour 2")
+    h = lambda x: hashlib.sha256(x.rstrip("\n").encode()).hexdigest()
+    assert h(t[i3:i4]) == ROUND1_RESULTS_SHA256
+    assert h(t[i4:i5]) == ROUND2_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -96,4 +108,64 @@ def test_note_quotes_the_scripts():
         t = f.read()
     for s in ("+977", "+1 340", "−985,7", "−3 313,8", "−3 777,4", "+464", "+561", "+695", "+808", "0,176", "−0,087",
               "2,98 %", "6,6 %", "16 %", "4,0σ", "0,67σ", "70 %", "20 %", "e412c4c"):
+        assert s in t, s
+
+
+# ----------------------------------------------------------------------- round 2 (script 18, about 3 min: checked on disk)
+@pytest.fixture(scope="module")
+def t2():
+    return _module("tour2_v44", "18_tour2_dc14_v44.py")
+
+
+@pytest.fixture(scope="module")
+def r2():
+    with open(ROUND2_JSON, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_dc14_profile(t2):
+    from scipy.integrate import quad
+    assert t2.dc14_shape(-5.0) == (1.0, 3.0, 1.0)
+    a, b, g = t2.dc14_shape(-2.7)
+    assert abs(a - 2.5165) < 1e-3 and abs(b - 2.5074) < 1e-3 and abs(g - 0.2344) < 1e-3
+    for (a, b, g) in ((1.0, 3.0, 1.0), (a, b, g), t2.dc14_shape(-1.3)):
+        for y in (0.3, 3.0, 30.0):
+            num = quad(lambda x: x ** (2 - g) * (1 + x ** a) ** (-(b - g) / a), 0, y, limit=400)[0]
+            assert abs(t2.enclosed(y, a, b, g) / num - 1) < 1e-6
+    assert 0.03 < t2.m200_to_mvir(11.0) - 11.0 < 0.1
+    assert 100 < t2.DELTA_VIR < 106
+
+
+def test_round2_likelihood_matches_round1_at_prior_centres(t2):
+    import math
+    import numpy as np
+    err = t2.read_errors()
+    g = t2.E11.sparc_control()[0]
+    gx = t2.Galaxy(g, err[g["name"]], "M1")
+    th = [math.log10(gx.yd0), 1.0, gx.inc]
+    d2 = gx.m2lnp(th, "McGaugh_1.062", 0.05)[2]
+    d1 = t2.E11.residuals(g, "M1", "McGaugh_1.062")[0]
+    assert np.allclose(d1, d2, atol=1e-12)
+
+
+def test_round2_verdicts_and_numbers(r2):
+    v = r2["verdicts"]
+    assert v["R1_DC14_beats_NFW_by_200_m2lnP_M1"] and v["R5_p_below_2pct_logQ_1e12"] and v["rule_r5_p_below_1pct"]
+    assert not (v["R2_mu2D_beats_DC14_by_10_m2lnZ_M1"] or v["R3_share_prefer_mu2D_40_70_M1"] or v["R4_NFW_behind_McGaugh_by_100_ci_above_0_M1"])
+    for rule in ("M1", "M2a"):
+        c = r2["A_sparc"][rule]["comparisons"]
+        assert c["DC14_vs_mu2D"]["delta_m2lnZ"] < -900 and c["DC14_vs_mu2D"]["boot_95"][1] < 0
+        assert c["mu2D_vs_McGaugh"]["boot_95"][0] < 0 < c["mu2D_vs_McGaugh"]["boot_95"][1]
+        assert c["NFW_vs_McGaugh"]["boot_95"][0] < 0 < c["NFW_vs_McGaugh"]["boot_95"][1]
+    for v_ in r2["A_sparc"]["sensitivity_common_sigma_M1_exploratory"].values():
+        assert v_["DC14_vs_mu2D"]["boot_95"][1] < 0
+    q = r2["B_lambda_Q"]["1e+12"]
+    assert q["uniform"]["p_rho_le_obs"] < q["log_uniform"]["p_rho_le_obs"] < q["Q_fixed"]["p_rho_le_obs"] < q["power_minus_4"]["p_rho_le_obs"]
+
+
+def test_note_quotes_round2():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("−1 005,6", "[−1 549 ; −541]", "11 sur 62", "−297,3", "+21,0", "0,46 %", "47 %", "78 %", "12 %",
+              "4 prédictions justes sur 11", "6731ea4", "790", "1 390"):
         assert s in t, s

@@ -59,7 +59,7 @@ Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecte
 13. **V40.2 :** les nombres des 10 classes fermées (hors ratio 217) et les prévisions SNR/Euclid/Gaia sont « non recalculés ». La pente Σ₀ de `mu2d_sparc.py` est un estimateur grossier (Υ\* fixes) : ne pas la présenter comme le test à 4,7σ.
 14. **V42 :** μ₂D a une action explicite (Note V42), mais ce n'est pas une dérivation. Ne pas présenter μ₂D comme stable dans un plongement khronométrique au-delà de x = 2 + √3. Une loi choisie sur SPARC n'est pas un test indépendant. Ne plus réutiliser c_s = 0,0724 c (formule hors BPS, a₀ retiré) ni le dictionnaire α = φ(μ⁻¹ − 1)K_ξ² du Résultat 279. Citer Blanchet et Marsat (2011), Flanagan (2023) et Blanchet et Skordis (2024) comme antécédents. **Amendement B :** ne jamais modifier les fichiers listés dans `V41B_SHA256SUMS.txt` ; ne jamais lire de profils indépendants avant d'avoir consigné la source dans `results/V41B_SOURCES_LOG.csv` ; un convertisseur n'importe aucune loi ; un jeu n'est scoré qu'une fois.
 15. **V43 :** ne jamais présenter la VCG comme une explication de l'énergie noire : Λ est ajouté à la main. L'énergie de polarisation (0,20 ρ_Λc² à saturation) n'est que la coïncidence a₀ ~ c√Λ ; sa moyenne cosmique est d'au plus 4,4 × 10⁻⁶ ρ_Λc². Les valeurs publiées vont dans `data/literature/dark_sector_2026.yaml`, avec leur source. Le c₂ canonique (2 × 10⁻³) reste dans `constants.yaml`, mais il est en tension avec la cosmologie (Note V43) : le signaler à chaque usage.
-16. **V44 :** la Note V44 est un avis de Claude (des paris), pas un résultat de la VCG. Ses sections 1 et 2 sont gelées : leur empreinte est dans `tests/test_paris_v44.py`. Le calcul 1 n'inclut pas la rétroaction des baryons : ne pas le présenter comme une réfutation du ΛCDM. Sur SPARC, μ₂D à un paramètre par galaxie fait jeu égal avec McGaugh, mais ce n'est pas un test (a₀ y a été ajusté).
+16. **V44 :** la Note V44 est un avis de Claude (des paris), pas un résultat de la VCG. Ses sections 1 et 2 sont gelées : leur empreinte est dans `tests/test_paris_v44.py`. Le calcul 1 n'inclut pas la rétroaction des baryons : ne pas le présenter comme une réfutation du ΛCDM. Sur SPARC, μ₂D à un paramètre par galaxie fait jeu égal avec McGaugh, mais ce n'est pas un test (a₀ y a été ajusté). **Tour 2 (script 18) :** avec Υ, distance et inclinaison en nuisance pour tous et l'évidence de Laplace, les halos DC14 (ΛCDM avec rétroaction) l'emportent sur μ₂D d'environ 1 000 en −2 ln Z sur les 62 galaxies du contrôle (11 sur 62 pour μ₂D). Ne plus citer le « +464 à +811 à armes égales » du tour 1 sans cette correction. Sections 3 et 4 de la note également gelées.
 
 ---
 
@@ -105,6 +105,7 @@ vcg-theory/
 │   ├── 15_dark_sector_v43.py                   # Note V43 (< 10 s) -> results/dark_sector_v43.json ; tests/test_dark_sector_v43.py
 │   ├── 16_lcdm_halos_sparc_v44.py              # Note V44 (≈ 10 s) : halos ΛCDM vs lois MOND sur les 62 galaxies du contrôle
 │   ├── 17_lambda_anthropique_v44.py            # Note V44 (< 5 s, colossus) : Λ anthropique, mise à l'échelle DESI ; tests/test_paris_v44.py
+│   ├── 18_tour2_dc14_v44.py                    # Note V44, tour 2 (≈ 3 min) : DC14, nuisances complètes, évidence de Laplace ; Q qui varie
 │   ├── 14_run_v41b.py                          # Amendement B (gelé) : --control (n'écrase jamais), --status, --independent DIR --label NOM
 │   ├── verify_nogo_bounds.py                   # 10 no-go : recalculé / borne versionnée / documentary_only -> results/nogo_bounds_check.json
 │   ├── 08_sparc_sigma0_sio_v40_2.py            # Mesure réelle Sigma_0, S_io, R_d (bootstrap) -> results/sparc_v40_2_real_audit.json
@@ -141,4 +142,4 @@ git push -u origin ma-branche
 4. **Chiffrer la tension avec KiDS** sur le déclin de 18 %.
 5. **Tester la fenêtre 8,3–14 kau** sur les données de Gaia DR4, et recalculer Palomar 14.
 6. **Vérifier la croissance des structures** en φ = 0 avec un code de Boltzmann (CLASS / EFTCAMB), puis une simulation.
-7. **Halos ΛCDM avec rétroaction** (profils à cœur de type DC14) sur les 62 galaxies du contrôle, à armes égales avec McGaugh et μ₂D (suite du calcul 1 de la Note V44).
+7. **Halos ΛCDM avec rétroaction :** fait au tour 2 de la Note V44 (DC14 l'emporte). Suite : ajouter l'effet de champ externe aux lois de type MOND et à μ₂D, laisser a₀ libre, puis refaire la comparaison sur des données hors SPARC (amendement B).

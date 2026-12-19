@@ -75,9 +75,9 @@ def mstar_over_mhalo(log_m):
 
 
 def log_m200_from_mstar(mstar):
-    """Inverse of the Moster relation (monotonic over 8 < log M < 15.5)."""
+    """Inverse of the Moster relation (monotonic over 6 < log M < 18)."""
     f = lambda lm: math.log10(mstar_over_mhalo(lm) * 10 ** lm) - math.log10(mstar)
-    return brentq(f, 8.0, 15.5)
+    return brentq(f, 6.0, 18.0)
 
 
 def c200(log_m):

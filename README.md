@@ -23,7 +23,7 @@ VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitati
 - [`docs/PREPRINT_VCG_SYNTHESIS.md`](docs/PREPRINT_VCG_SYNTHESIS.md) : ébauche du préprint unique (6 sections de la Note 8) · [`V41_SHA256SUMS.txt`](V41_SHA256SUMS.txt) : empreintes des fichiers gelés V41.
 - [`docs/NOTE_V42_ACTION_SELLE1.md`](docs/NOTE_V42_ACTION_SELLE1.md) : action explicite du Selle 1, dictionnaire khronométrique corrigé, instabilité de μ₂D au-delà de (2 + √3) a₀, loi stable candidate (`scripts/13_action_selle1_v42.py`).
 - [`docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md`](docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md) : matière noire et énergie noire fin 2026 (données publiées, sourcées), place de la VCG, couloir de c₂ resserré par la cosmologie (`scripts/15_dark_sector_v43.py`).
-- [`docs/NOTE_V44_PARIS_CHIFFRES.md`](docs/NOTE_V44_PARIS_CHIFFRES.md) : paris chiffrés de Claude (avis, pas un résultat de la VCG), prédictions horodatées puis calculs : halos ΛCDM sur SPARC à armes égales (`scripts/16_lcdm_halos_sparc_v44.py`), Λ anthropique (`scripts/17_lambda_anthropique_v44.py`).
+- [`docs/NOTE_V44_PARIS_CHIFFRES.md`](docs/NOTE_V44_PARIS_CHIFFRES.md) : paris chiffrés de Claude (avis, pas un résultat de la VCG), relus par Gemini ; prédictions horodatées puis calculs. Tour 2 (`scripts/18_tour2_dc14_v44.py`) : avec nuisances complètes, des halos ΛCDM avec rétroaction (DC14) l'emportent sur μ₂D sur les 62 galaxies du contrôle.
 - [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table 1).
 - [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md) : rapport des mesures réelles.
 - [`archive/v11.1/`](archive/v11.1/) : V11.1 (tag `v11.1-legacy`, voir [`TAG_LEGACY_COMMIT.md`](archive/v11.1/TAG_LEGACY_COMMIT.md)).
@@ -144,6 +144,7 @@ python scripts/13_action_selle1_v42.py  # Note V42: Saddle 1 action, stability, 
 python scripts/15_dark_sector_v43.py    # Note V43: c2 corridor, w = -1 against DESI, polarisation energy (under 10 s)
 python scripts/16_lcdm_halos_sparc_v44.py   # Note V44: LambdaCDM haloes vs MOND-type laws on the 62 control galaxies (about 10 s)
 python scripts/17_lambda_anthropique_v44.py # Note V44: Weinberg's anthropic Lambda, DESI scaling (a few s; needs colossus)
+python scripts/18_tour2_dc14_v44.py         # Note V44 round 2: DC14 haloes, full nuisances, Laplace evidence; Q scanning (about 3 min)
 python scripts/mu2d_sparc.py      # SPARC fit and Sigma_0 slope on data/sparc/ (no network needed)
 python scripts/09_verification_v40_2.py
 python scripts/vcg_checks.py      # V40.2 checks (Q2 with prefactor 1/15)
@@ -170,7 +171,7 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | [`docs/PROTOCOL_V41_AMENDMENT_B.md`](docs/PROTOCOL_V41_AMENDMENT_B.md), `scripts/14_run_v41b.py` | V41 amendment B: frozen stable law H_B, SPARC control, decision rule (`V41B_SHA256SUMS.txt`) |
 | [`docs/NOTE_V42_ACTION_SELLE1.md`](docs/NOTE_V42_ACTION_SELLE1.md), `scripts/13_action_selle1_v42.py` | Saddle 1 action, khronometric dictionary, stability, stable laws (`results/action_selle1_v42.json`) |
 | [`docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md`](docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md), `scripts/15_dark_sector_v43.py`, [`data/literature/dark_sector_2026.yaml`](data/literature/dark_sector_2026.yaml) | Dark matter and dark energy in 2026, c₂ corridor, polarisation energy (`results/dark_sector_v43.json`); published values with their sources |
-| [`docs/NOTE_V44_PARIS_CHIFFRES.md`](docs/NOTE_V44_PARIS_CHIFFRES.md), `scripts/16_lcdm_halos_sparc_v44.py`, `scripts/17_lambda_anthropique_v44.py` | Claude's dated bets (an opinion, not a VCG result). At one free parameter per galaxy, MOND-type laws beat dark-matter-only NFW haloes by 460 to 810 in −2 ln L on the 62 control galaxies (no baryonic feedback tested); our Λ sits at the 3rd–16th percentile of Weinberg's anthropic distribution |
+| [`docs/NOTE_V44_PARIS_CHIFFRES.md`](docs/NOTE_V44_PARIS_CHIFFRES.md), `scripts/16_lcdm_halos_sparc_v44.py`, `scripts/17_lambda_anthropique_v44.py`, `scripts/18_tour2_dc14_v44.py` | Claude's dated bets (an opinion, not a VCG result), reviewed by Gemini. Round 2, on the 62 control galaxies with distance, inclination and M/L nuisances for every model and Laplace evidence: feedback-modified ΛCDM haloes (DC14) beat μ₂D by about 1,000 in −2 ln Z (95% galaxy-bootstrap interval −1,549 to −541; 11 of 62 galaxies prefer μ₂D). The round-1 claim that MOND-type laws won "at equal footing" does not survive. Weinberg's anthropic Λ works only if the fluctuation amplitude Q does not scan |
 | [`docs/SYNTHESE_V38.3_FR.md`](docs/SYNTHESE_V38.3_FR.md) | Current synthesis (French) |
 | [`archive/v11.1/`](archive/v11.1) | V11.1 scripts, documents and figures; Git tag `v11.1-legacy` |
 
