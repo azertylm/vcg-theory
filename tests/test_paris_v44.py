@@ -16,6 +16,9 @@ PREDICTIONS_SHA256 = "24dd2c63a224888ad183a93d6a51271bee309c7bdba7f144593329bdb9
 ROUND1_RESULTS_SHA256 = "322c75a945a229ab5209df644977181306bcf004122739afafbf3f06bae57a1c"   # section 3, commit 7e14232
 ROUND2_PREDICTIONS_SHA256 = "7ca5c6b5517b3d7d16bb757f2280991caafa05e9e52a3a3a8d436e8f4f50b9fc"  # section 4, commit 6731ea4
 ROUND2_JSON = os.path.join(BASE, "results", "tour2_dc14_v44.json")
+ROUND2_RESULTS_SHA256 = "db891836c68aa2d6bfdde909eed2d685dfaf458fc407fecad427f1d18c73fa1b"   # section 5, commit 6dd9f68
+ROUND3_PREDICTIONS_SHA256 = "fc4d47aef3f207ee667d8f47805a9271318a483e29f46254d848597c429c8b7e"  # section 6, commit 7e9f71f
+ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
 def _module(name, filename):
@@ -48,6 +51,9 @@ def test_rounds_are_frozen():
     h = lambda x: hashlib.sha256(x.rstrip("\n").encode()).hexdigest()
     assert h(t[i3:i4]) == ROUND1_RESULTS_SHA256
     assert h(t[i4:i5]) == ROUND2_PREDICTIONS_SHA256
+    i6, i7 = t.index("## 6. Tour 3"), t.index("## 7. Tour 3")
+    assert h(t[i5:i6]) == ROUND2_RESULTS_SHA256
+    assert h(t[i6:i7]) == ROUND3_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -168,4 +174,33 @@ def test_note_quotes_round2():
         t = f.read()
     for s in ("−1 005,6", "[−1 549 ; −541]", "11 sur 62", "−297,3", "+21,0", "0,46 %", "47 %", "78 %", "12 %",
               "4 prédictions justes sur 11", "6731ea4", "790", "1 390"):
+        assert s in t, s
+
+
+# ----------------------------------------------------------------------- round 3 (script 19, 10-30 min: checked on disk)
+def test_round3_audit(r2):
+    with open(ROUND3_JSON, encoding="utf-8") as f:
+        r3 = json.load(f)
+    a = r3["A_concentration"]
+    assert abs(a["delta_total"] - r2["A_sparc"]["M1"]["comparisons"]["DC14_vs_mu2D"]["delta_m2lnZ"]) < 0.5
+    assert abs(a["delta_total"] - sum(x["delta"] for x in a["top5"]) - a["delta_without_top5"]) < 0.5
+    c = r3["C_nested"]
+    assert abs(c["delta_laplace_sum"] - sum(g["delta_laplace"] for g in c["galaxies"])) < 0.05
+    assert c["relative_difference"] < 0.02 and c["same_sign_count"] == 10
+    assert not any(g[m]["hit_maxcall"] for g in c["galaxies"] for m in ("DC14", "mu2D_0.77"))
+    for k in ("k_1_Rd", "k_2_Rd"):
+        d = r3["D_correlated"][k]
+        assert d["delta_vs_mu2D"] < 0 and d["boot_95"][1] < 0
+        assert all(m["hessian_pd"] == 62 for m in d["models"].values())
+    v = r3["verdicts"]
+    assert v["S1_top5_share_30_70"] and v["S2_nested_confirms_laplace"] and v["S3_corr_k1_halves_delta"]
+    assert v["S4_corr_negative_ci_below_0_k1_k2"] and not v["S5_out_of_domain_3_15"] and not v["S6_nfw_above_changes_lt_100"]
+    assert v["rule"] == "round 2 holds: keep 78 / 12"
+
+
+def test_note_quotes_round3():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("−429,1", "−330,9", "[−579 ; −97]", "−558,4", "−561,6", "0,6 %", "−822,9", "50 %", "−502",
+              "8 prédictions justes sur 17", "7e9f71f"):
         assert s in t, s

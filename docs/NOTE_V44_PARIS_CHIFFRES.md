@@ -318,3 +318,67 @@ Les deux chiffres répondent à deux questions différentes.
 - « Sélection d'environnement à 20 % » porte sur la **raison de sa valeur**. Les 80 % restants de cette seconde question vont à un mécanisme encore inconnu, ou à une question mal posée : l'estimation naïve en 10¹²⁰ n'a peut-être pas de sens physique.
 
 Surtout, la petitesse de Λ ne départage pas Λ et la quintessence. Tout champ dynamique exige lui aussi que l'énergie du vide soit presque nulle, puis il ajoute un potentiel extrêmement plat : deux réglages au lieu d'un. L'absence de mécanisme pour la petitesse ne transfère donc aucune probabilité vers la quintessence. Mes 60 % reposent sur la simplicité, et sur le fait que l'indice de DESI n'a franchi aucun des seuils fixés.
+
+## 7. Tour 3 — résultats
+
+*Ajoutés le 19 décembre 2026, après le calcul. Les sections 1 à 6 restent figées, la section 6 depuis le commit 7e9f71f (18 h 28).*
+
+[`scripts/19_tour3_audit_v44.py`](../scripts/19_tour3_audit_v44.py) → [`results/tour3_audit_v44.json`](../results/tour3_audit_v44.json). Règle M1, 62 galaxies. Le Δ total du tour 2 (−1 005,6) est retrouvé à l'identique.
+
+**A. Concentration.**
+
+- Les 5 galaxies qui pèsent le plus portent 50 % du Δ : F571-8 (−167), NGC 5985 (−106), D631-7 (−85), NGC 5371 (−73) et UGC 731 (−72).
+- Sans elles, il reste −502, avec un intervalle à 95 % de [−758 ; −236].
+
+**B. Domaine de DC14.**
+
+- Au maximum de vraisemblance, X va de −3,08 à −1,06. Aucune galaxie n'est sous −4,1, et une seule est au-dessus de −1,3 (NGC 5371).
+- Si l'on revient à NFW au-dessus de −1,3, Δ devient −822,9 (intervalle [−1 329 ; −390], 13 galaxies pour μ₂D). L'écart de 183 vient surtout de σ_int, commune à toutes les galaxies : une seule galaxie mal ajustée l'augmente pour toutes.
+
+**C. Échantillonnage emboîté**, avec dynesty (tranches aléatoires, 300 points vivants), sur 10 galaxies.
+
+| Galaxie | Groupe | Δ Laplace | Δ échantillonnage emboîté |
+| :--- | :--- | --: | --: |
+| F571-8 | 5 plus extrêmes | −167,0 | −167,3 |
+| NGC 5985 | 5 plus extrêmes | −106,4 | −108,1 |
+| D631-7 | 5 plus extrêmes | −84,6 | −84,2 |
+| NGC 5371 | 5 plus extrêmes | −73,4 | −76,4 |
+| UGC 731 | 5 plus extrêmes | −72,0 | −71,5 |
+| NGC 2841 | médiane | −10,7 | −9,7 |
+| UGC 3546 | médiane | −11,0 | −11,3 |
+| ESO 116-G012 | médiane | −11,4 | −11,5 |
+| UGC 6983 | médiane | −10,2 | −9,7 |
+| NGC 3521 | médiane | −11,7 | −11,9 |
+
+Sur ces 10 galaxies, le Δ total vaut −558,4 par Laplace et −561,6 par échantillonnage emboîté, soit 0,6 % d'écart. Le signe est le même pour les 10 galaxies : l'approximation de Laplace tient.
+
+**D. Résidus corrélés.** La covariance devient diag(erreurs² + σ²) + τ² e^(−|r_i − r_j|/(k R_d)).
+
+| Longueur de corrélation | Δ(−2 ln Z), DC14 face à μ₂D | Intervalle à 95 % | Galaxies pour μ₂D | τ μ₂D | τ DC14 |
+| :--- | --: | :-: | --: | --: | --: |
+| aucune (tour 2) | −1 005,6 | [−1 549 ; −541] | 11 | — | — |
+| k = 1 R_d | −429,1 | [−735 ; −150] | 15 | 0,038 | 0,019 |
+| k = 2 R_d | −330,9 | [−579 ; −97] | 16 | 0,045 | 0,024 |
+
+Avec le noyau, toute la dispersion en trop devient corrélée (σ blanche ≈ 0). Les écarts corrélés de μ₂D sont deux fois plus grands que ceux de DC14.
+
+**Verdicts.**
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| S1 | Les 5 plus extrêmes portent 30 à 70 % du Δ | 50 % | ✓ |
+| S2 | L'échantillonnage emboîté confirme Laplace | 0,6 % d'écart, 10 signes sur 10 | ✓ |
+| S3 | Le noyau corrélé divise \|Δ\| au moins par deux (k = 1) | −429 contre −1 006 | ✓ |
+| S4 | Δ reste négatif, intervalle sous 0 (k = 1 et 2) | −429 et −331, intervalles sous 0 | ✓ |
+| S5 | 3 à 15 galaxies hors du domaine de DC14 | 1 | ✗ |
+| S6 | Revenir à NFW au-dessus de −1,3 change Δ de moins de 100 | 183 | ✗ |
+
+**Lecture.**
+
+- Gemini avait raison sur l'ampleur : les corrélations radiales gonflaient le Δ du tour 2 d'un facteur 2 à 3.
+- Mais le sens tient, dans tous les cas. Laplace est validé, le résultat ne dépend pas de 5 galaxies, et il résiste aux corrélations. La version la plus prudente (k = 2 R_d) donne encore −331, avec un intervalle de [−579 ; −97], et 46 galaxies sur 62 préfèrent DC14.
+- La fourchette honnête est donc de −330 à −1 000 selon le modèle de bruit, toujours en faveur des halos ΛCDM avec rétroaction.
+
+**Mise à jour.** Selon la règle écrite d'avance, le tour 2 tient. Je garde 78 % (particule) et 12 % (famille hybride) : je ne recompte pas le tour 2.
+
+**Score cumulé :** 8 prédictions justes sur 17 (tour 1 : 2 sur 6 ; tour 2 : 2 sur 5 ; tour 3 : 4 sur 6).
