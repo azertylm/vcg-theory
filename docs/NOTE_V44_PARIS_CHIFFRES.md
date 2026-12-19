@@ -283,3 +283,38 @@ Avec un prior log-uniforme, notre Q lui-même tombe au 0,8ᵉ centile. L'argumen
   - Énergie noire : constante 60 %, champ qui évolue 30 %, autre 10 % (la règle DESI reste en attente).
   - Petitesse de Λ par sélection d'environnement : 20 %.
 - **Score cumulé :** 4 prédictions justes sur 11 (tour 1 : 2 sur 6 ; tour 2 : 2 sur 5).
+
+## 6. Tour 3 — audit du −1 005,6, engagements avant le calcul
+
+*Écrit le 19 décembre 2026, avant tout code du tour 3, en réponse aux trois alertes de Gemini. Les sections 1 à 5 restent figées.*
+
+### Les trois alertes, et le test que je leur oppose
+
+1. **Erreurs radiales corrélées : juste en principe.** Une barre, un gauchissement ou un mouvement non circulaire décale plusieurs points de suite dans le même sens. Test : un noyau exponentiel ajouté à la covariance des résidus de chaque galaxie, avec une longueur de corrélation de 1 R_d, puis 2 R_d. Son amplitude est ajustée par maximum de vraisemblance pour chaque modèle.
+2. **Approximation de Laplace : juste en principe.** Test : un échantillonnage emboîté (dynesty), sans approximation, sur 10 galaxies, pour DC14 et pour μ₂D. Ce sont les 5 galaxies qui pèsent le plus dans le Δ et les 5 plus proches de la médiane.
+3. **Domaine de DC14 : en partie juste.** Au tour 2, sous X = −4,1, j'ai pris le profil NFW, comme Di Cintio et al. (2014). Au-dessus de X = −1,3, en revanche, j'ai figé la forme à X = −1,3 au lieu de revenir à NFW. Test : compter les galaxies hors domaine au maximum, puis refaire l'ajustement avec NFW au-dessus de −1,3.
+
+### Prédictions du tour 3, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| S1 | Les 5 galaxies les plus extrêmes portent entre 30 % et 70 % du Δ total | 60 % |
+| S2 | Sur les 10 galaxies, l'échantillonnage emboîté confirme Laplace : même signe du Δ total, écart de moins de 20 %, même signe pour au moins 8 galaxies sur 10 | 70 % |
+| S3 | Avec le noyau corrélé (ℓ = 1 R_d), \|Δ\| baisse d'au moins la moitié | 60 % |
+| S4 | Avec le noyau corrélé, Δ reste négatif avec un intervalle à 95 % sous 0, pour ℓ = 1 et 2 R_d | 55 % |
+| S5 | Entre 3 et 15 galaxies ont leur mode DC14 hors du domaine calibré | 60 % |
+| S6 | Revenir à NFW au-dessus de X = −1,3 change Δ de moins de 100 | 70 % |
+
+### Règles de mise à jour, fixées avant le calcul
+
+- Le résultat du tour 2 devient « non concluant » dans deux cas : si l'échantillonnage emboîté renverse le signe du Δ total des 10 galaxies, ou si le noyau corrélé donne un intervalle à 95 % qui contient 0 (pour ℓ = 1 ou 2 R_d). Je reviens alors à 75 % (particule) et 15 % (hybride).
+- Si tout tient, je garde 78 % et 12 % : le tour 2 est déjà compté, je ne le compte pas une seconde fois.
+
+### Question sur Λ : pas de contradiction
+
+Les deux chiffres répondent à deux questions différentes.
+
+- « Constante à 60 % » porte sur la **nature** de l'énergie noire : w = −1, sans dynamique.
+- « Sélection d'environnement à 20 % » porte sur la **raison de sa valeur**. Les 80 % restants de cette seconde question vont à un mécanisme encore inconnu, ou à une question mal posée : l'estimation naïve en 10¹²⁰ n'a peut-être pas de sens physique.
+
+Surtout, la petitesse de Λ ne départage pas Λ et la quintessence. Tout champ dynamique exige lui aussi que l'énergie du vide soit presque nulle, puis il ajoute un potentiel extrêmement plat : deux réglages au lieu d'un. L'absence de mécanisme pour la petitesse ne transfère donc aucune probabilité vers la quintessence. Mes 60 % reposent sur la simplicité, et sur le fait que l'indice de DESI n'a franchi aucun des seuils fixés.
