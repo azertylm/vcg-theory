@@ -1,0 +1,127 @@
+# Published values copied with their source (state on 19 December 2026). VCG does not recompute them.
+# Read by scripts/15_dark_sector_v43.py (Note V43). Floats always carry a point and a signed exponent
+# (1.0e+12, 2.2e-48); otherwise PyYAML reads them as text.
+
+metadata:
+  compiled: "2026-12-19"
+  note: "docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md"
+  warning: "Published values, not recomputed. Each one carries its source."
+
+# Standard parameters (flat LambdaCDM). H0 and H_Lambda come from constants.yaml.
+cosmology:
+  omega_b_h2: 0.02237
+  omega_b_h2_source: "Planck Collaboration 2020, A&A 641, A6 (arXiv:1807.06209), TT,TE,EE+lowE+lensing"
+  n_eff_standard: 3.044
+  n_eff_source: "Bennett et al. 2021, JCAP 04, 073 (arXiv:2012.02726)"
+
+# Published bounds on the gravitational constant in the Friedmann equation, G_cos, relative to the local
+# constant G_N. kind = abs_gcos_gn: |G_cos/G_N - 1| < value ; abs_gn_gcos: |G_N/G_cos - 1| < value ;
+# ratio_min: G_cos/G_N >= value ; log10_lambda_minus_1: log10(lambda_H - 1) < value, with lambda_H - 1 = c2
+# when beta = 0.
+g_cos_bounds:
+  - id: bbn_carroll_lim
+    probe: "BBN"
+    kind: abs_gcos_gn
+    value: 0.13
+    level: "cited without a confidence level"
+    source: "Carroll and Lim 2004, cited by Blas, Pujolas and Sibiryakov 2011, JHEP 04, 018 (arXiv:1007.3503)"
+  - id: bbn_one_eighth
+    probe: "BBN (helium abundance)"
+    kind: abs_gcos_gn
+    value: 0.125
+    level: "cited without a confidence level"
+    source: "Gumrukcuoglu, Saravani and Sotiriou 2018, PRD 97, 024032 (arXiv:1711.08845), eq. (10)"
+  - id: bbn_alvey_2020
+    probe: "BBN + omega_b from Planck"
+    kind: ratio_min
+    value: 0.94
+    level: "2 sigma: G_BBN/G_0 = 0.99 +0.06 -0.05"
+    source: "Alvey, Sabti, Escudero and Fairbairn 2020, EPJC 80, 148 (arXiv:1910.10730)"
+  - id: bbn_yeh_2022
+    probe: "BBN"
+    kind: ratio_min
+    value: 0.96
+    level: "-0.040 < Delta G/G < 0.006"
+    source: "Yeh et al. 2022, quoted by Uzan 2024, review arXiv:2410.07281, eq. (329)"
+  - id: cmb_audren_2013
+    probe: "WMAP-7 + SPT + WiggleZ, khronometric Theta-CDM (alpha = 2 beta)"
+    kind: abs_gn_gcos
+    value: 0.018
+    level: "95 %"
+    source: "Audren, Blas, Lesgourgues and Sibiryakov 2013 (arXiv:1305.0009)"
+  - id: horava_bkp
+    probe: "Planck 2018 + BICEP2/Keck 2015 (BKP), xi = 1 after GW170817"
+    kind: abs_gcos_gn
+    value: 0.0035
+    level: "95 %, log priors on lambda_H - 1 and eta"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_pantheon
+    probe: "BKP + lensing + DES-1Y + Pantheon"
+    kind: abs_gcos_gn
+    value: 0.0019
+    level: "95 %, log priors"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_jla
+    probe: "BKP + lensing + DES-1Y + JLA"
+    kind: abs_gcos_gn
+    value: 0.0027
+    level: "95 %, log priors"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_bkp_nu
+    probe: "BKP, Sum m_nu free"
+    kind: abs_gcos_gn
+    value: 0.0044
+    level: "95 %, log priors"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_pantheon_nu
+    probe: "BKP + lensing + DES-1Y + Pantheon, Sum m_nu free"
+    kind: abs_gcos_gn
+    value: 0.0022
+    level: "95 %, log priors"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_jla_nu
+    probe: "BKP + lensing + DES-1Y + JLA, Sum m_nu free"
+    kind: abs_gcos_gn
+    value: 0.0028
+    level: "95 %, log priors"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_lambda_pantheon
+    probe: "BKP + lensing + DES-1Y + Pantheon"
+    kind: log10_lambda_minus_1
+    value: -3.2
+    level: "95 %, log prior (the bound depends on the prior)"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_lambda_jla
+    probe: "BKP + lensing + DES-1Y + JLA"
+    kind: log10_lambda_minus_1
+    value: -3.1
+    level: "95 %, log prior; the text gives -3.2, table III gives -3.1"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+  - id: horava_lambda_nu
+    probe: "BKP + lensing + DES-1Y + Pantheon or JLA, Sum m_nu free"
+    kind: log10_lambda_minus_1
+    value: -2.8
+    level: "95 %, log prior"
+    source: "Frusciante and Benetti (arXiv:2005.14705), table III"
+
+# Preference for a time-varying dark energy (w0waCDM against LambdaCDM), as published.
+dark_energy:
+  vcg_failure_threshold_sigma: 5.0
+  vcg_failure_threshold_source: "docs/SYNTHESE_V38.3_FR.md: a varying dark energy confirmed above 5 sigma rules out the constant-Lambda version"
+  preferences:
+    - {data: "DESI DR2 BAO + CMB", sigma: 3.1, source: "DESI Collaboration 2025 (arXiv:2503.14738)"}
+    - {data: "DESI DR2 + CMB + Pantheon+", sigma: 2.8, source: "DESI Collaboration 2025 (arXiv:2503.14738)"}
+    - {data: "DESI DR2 + CMB + Union3", sigma: 3.8, source: "DESI Collaboration 2025 (arXiv:2503.14738)"}
+    - {data: "DESI DR2 + CMB + DESY5", sigma: 4.2, source: "DESI Collaboration 2025 (arXiv:2503.14738)"}
+    - {data: "DESI DR2 + CMB + DES-Dovekie (DES supernovae recalibrated)", sigma: 3.2, source: "Popovic et al. 2026, MNRAS 548 (arXiv:2511.07517)"}
+  w0wa:
+    - {data: "DESI DR2 + CMB + DESY5", w0: -0.752, w0_sigma: 0.057, source: "DESI Collaboration 2025 (arXiv:2503.14738)"}
+    - {data: "DESI DR2 + CMB + Union3", w0: -0.667, w0_sigma: 0.088, wa: -1.09, wa_plus: 0.31, wa_minus: 0.27, source: "DESI Collaboration 2025 (arXiv:2503.14738)"}
+    - {data: "DESI DR2 + CMB + DES-Dovekie", w0: -0.803, w0_sigma: 0.054, wa: -0.72, wa_sigma: 0.21, source: "Popovic et al. 2026 (arXiv:2511.07517)"}
+
+# Generous inputs used only for upper bounds (section C of script 15). They are assumptions, not measurements.
+assumptions:
+  m_baryon_max_msun: 1.0e+12
+  m_baryon_max_why: "baryonic mass of the largest galaxies, taken high; large ellipticals are in phase phi = 0 anyway"
+  r_field_max_mpc: 3.0
+  r_field_max_why: "outer radius of the deep-field region around each galaxy, taken high (the external field cuts it earlier)"

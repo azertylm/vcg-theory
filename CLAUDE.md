@@ -27,6 +27,7 @@ L'état à jour est dans `docs/SYNTHESE_V38.3_FR.md`. Les valeurs sont dans `con
 - Le déclin de 18 % du lentillage prévu entre 250 et 800 kpc, face à des données KiDS à peu près plates.
 - Le choix de ξ : Branche A (40 pc), ou fenêtre 8,3–14 kau, en tension avec Palomar 14.
 - Les obstructions n° 1, 8 et 9 du catalogue V11.1 visaient des mécanismes voisins du Selle 0 : montrer pourquoi la V38.3 y échappe, effet sur S₈ compris.
+- **Énergie noire et c₂ (Note V43) :** la VCG met Λ à la main (w = −1) et n'explique pas l'énergie noire. En cosmologie, c'est le coin α = β = 0 du khronon, où G_cos/G_N = 1/(1 + 3c₂/2). Les bornes publiées (CMB, lentillage, supernovas), transposées, donnent c₂ ≲ 6,3 × 10⁻⁴ à 2,9 × 10⁻³ : la valeur canonique 2 × 10⁻³ est en tension. À recalculer avec un code de Boltzmann.
 - **Stabilité du Selle 1 (Note V42) :** dans un plongement khronométrique, μ₂D est instable là où l'accélération filtrée dépasse (2 + √3) a₀ (critère (xμ)′ ≤ 1 de Flanagan 2023 ; 17 % des points SPARC). Une loi stable de type McGaugh fait jeu égal sur SPARC (Δ = +0,16) et garde les bornes locales. Le choix de la loi revient à l'auteur et demande un test indépendant.
 
 ### Archive V11.1
@@ -57,6 +58,7 @@ Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecte
 
 13. **V40.2 :** les nombres des 10 classes fermées (hors ratio 217) et les prévisions SNR/Euclid/Gaia sont « non recalculés ». La pente Σ₀ de `mu2d_sparc.py` est un estimateur grossier (Υ\* fixes) : ne pas la présenter comme le test à 4,7σ.
 14. **V42 :** μ₂D a une action explicite (Note V42), mais ce n'est pas une dérivation. Ne pas présenter μ₂D comme stable dans un plongement khronométrique au-delà de x = 2 + √3. Une loi choisie sur SPARC n'est pas un test indépendant. Ne plus réutiliser c_s = 0,0724 c (formule hors BPS, a₀ retiré) ni le dictionnaire α = φ(μ⁻¹ − 1)K_ξ² du Résultat 279. Citer Blanchet et Marsat (2011), Flanagan (2023) et Blanchet et Skordis (2024) comme antécédents. **Amendement B :** ne jamais modifier les fichiers listés dans `V41B_SHA256SUMS.txt` ; ne jamais lire de profils indépendants avant d'avoir consigné la source dans `results/V41B_SOURCES_LOG.csv` ; un convertisseur n'importe aucune loi ; un jeu n'est scoré qu'une fois.
+15. **V43 :** ne jamais présenter la VCG comme une explication de l'énergie noire : Λ est ajouté à la main. L'énergie de polarisation (0,20 ρ_Λc² à saturation) n'est que la coïncidence a₀ ~ c√Λ ; sa moyenne cosmique est d'au plus 4,4 × 10⁻⁶ ρ_Λc². Les valeurs publiées vont dans `data/literature/dark_sector_2026.yaml`, avec leur source. Le c₂ canonique (2 × 10⁻³) reste dans `constants.yaml`, mais il est en tension avec la cosmologie (Note V43) : le signaler à chaque usage.
 
 ---
 
@@ -87,6 +89,8 @@ vcg-theory/
 ├── docs/PROTOCOL_V41_AMENDMENT_B.md            # Amendement B : loi stable H_B gelée, sources élargies, règle de décision
 ├── docs/PREPRINT_VCG_SYNTHESIS.md              # Ébauche du préprint unique (6 sections de la Note 8)
 ├── docs/NOTE_V42_ACTION_SELLE1.md              # Note V42 : action du Selle 1, dictionnaire khronométrique, stabilité, lois stables
+├── docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md     # Note V43 : matière et énergie noires fin 2026, place de la VCG, couloir de c₂
+├── data/literature/dark_sector_2026.yaml      # Valeurs publiées (avec source, non recalculées) lues par le script 15
 ├── archive/notes_historiques/                  # 111 PDF historiques V1-V40.2 (ne pas lire en entrée)
 ├── results/AUDIT_GLOBAL_V1_V40_2.md            # Bilan global (lanceur : scripts/audit_all_v1_v40_2.py)
 ├── scripts/
@@ -95,6 +99,7 @@ vcg-theory/
 │   ├── 09_verification_v40_2.py, vcg_checks.py # Extension V40.2 (Q2 avec le facteur 1/15)
 │   ├── verify_notes_v41.py                     # Recalcule les 33 chiffres des Notes 5-7 -> results/notes_v41_checks.json
 │   ├── 13_action_selle1_v42.py                 # Note V42 (≈ 1 min) -> results/action_selle1_v42.json ; tests/test_action_selle1_v42.py
+│   ├── 15_dark_sector_v43.py                   # Note V43 (< 10 s) -> results/dark_sector_v43.json ; tests/test_dark_sector_v43.py
 │   ├── 14_run_v41b.py                          # Amendement B (gelé) : --control (n'écrase jamais), --status, --independent DIR --label NOM
 │   ├── verify_nogo_bounds.py                   # 10 no-go : recalculé / borne versionnée / documentary_only -> results/nogo_bounds_check.json
 │   ├── 08_sparc_sigma0_sio_v40_2.py            # Mesure réelle Sigma_0, S_io, R_d (bootstrap) -> results/sparc_v40_2_real_audit.json

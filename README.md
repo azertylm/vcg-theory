@@ -22,6 +22,7 @@ VCG (also *Gravitational Coherence Vacuum*, French *Vide à Cohérence Gravitati
 - [`HISTORY_V1_V40_2.md`](HISTORY_V1_V40_2.md) · [`docs/`](docs/SYNTHESE_V38.3_FR.md) · [`archive/notes_historiques/`](archive/notes_historiques/README.md) (111 PDF historiques, **à ne pas lire en entrée** ; [journal de dédoublonnage](archive/notes_historiques/DEDUPLICATION_LOG.md)) · [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) (8 notes de réflexion théorique exploratoires, non relues par des pairs)
 - [`docs/PREPRINT_VCG_SYNTHESIS.md`](docs/PREPRINT_VCG_SYNTHESIS.md) : ébauche du préprint unique (6 sections de la Note 8) · [`V41_SHA256SUMS.txt`](V41_SHA256SUMS.txt) : empreintes des fichiers gelés V41.
 - [`docs/NOTE_V42_ACTION_SELLE1.md`](docs/NOTE_V42_ACTION_SELLE1.md) : action explicite du Selle 1, dictionnaire khronométrique corrigé, instabilité de μ₂D au-delà de (2 + √3) a₀, loi stable candidate (`scripts/13_action_selle1_v42.py`).
+- [`docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md`](docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md) : matière noire et énergie noire fin 2026 (données publiées, sourcées), place de la VCG, couloir de c₂ resserré par la cosmologie (`scripts/15_dark_sector_v43.py`).
 - [`data/sparc/`](data/sparc/) : données SPARC (175 fichiers `*_rotmod.dat` + table 1).
 - [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md) : rapport des mesures réelles.
 - [`archive/v11.1/`](archive/v11.1/) : V11.1 (tag `v11.1-legacy`, voir [`TAG_LEGACY_COMMIT.md`](archive/v11.1/TAG_LEGACY_COMMIT.md)).
@@ -93,9 +94,10 @@ Aucune valeur de prédiction n'est affichée ici : les chiffres de prévision (�
 | Solar System | Q₂ ∝ ξ⁻³; ξ ≥ 5.2 kau (Cassini 2026, 2σ), ξ ≥ 8.3 kau (dark density at Saturn) | Branch A (ξ = 40 pc) passes |
 | Wide binaries | Branch A: Newtonian. At ξ = 8.3 kau: +3% at 10 kau, +10 to +13% at 20 kau | Open test with Gaia DR4 |
 | Phase flip φ: 0 → 1 | The dust has to leave the galaxy, which takes about 2 Gyr | No complete equation yet |
+| Dark energy and dark matter ([Note V43](docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md)) | Background: Saddle 0 dust + Λ added by hand, so w = −1 (same status as ΛCDM against DESI). The polarisation energy is at most 4.4 × 10⁻⁶ ρ_Λc² on average. Transposed published bounds give c₂ ≲ 6.3 × 10⁻⁴ to 2.9 × 10⁻³; the canonical c₂ = 2 × 10⁻³ is excluded by the 7 combinations that include supernovae | VCG does not explain dark energy; c₂ to recompute with a Boltzmann code |
 | Saddle 1 action ([Note V42](docs/NOTE_V42_ACTION_SELLE1.md)) | Explicit action, whose field equation is the one solved by script 07. In a khronometric embedding μ₂D is unstable above (2 + √3) a₀ (17% of SPARC points). A stable McGaugh-type law: Δ(−2 ln L) = +0.16 against McGaugh, ξ ≥ 5.1 kau (Cassini), ξ ≥ 8.2 kau (Saturn) | Law chosen on SPARC itself: not a test |
 
-1 kau = 1,000 au. These numbers are recomputed by `scripts/07_audit_v38.py` (last row: `scripts/13_action_selle1_v42.py`).
+1 kau = 1,000 au. These numbers are recomputed by `scripts/07_audit_v38.py` (last two rows: `scripts/15_dark_sector_v43.py` and `scripts/13_action_selle1_v42.py`).
 
 ## Retracted claims
 
@@ -117,6 +119,7 @@ The full list is in the [corrections register](docs/REGISTRE_CORRECTIONS_V30_V38
 5. Keeping gravitational waves at the speed of light needs a fine-tuning of about 10⁻¹².
 6. The V11.1 catalogue had closed neighbouring mechanisms (obstructions 1, 8 and 9). Why V38.3 would escape them remains to be shown, including the effect on S₈.
 7. In a khronometric embedding, μ₂D is unstable where the filtered acceleration exceeds (2 + √3) a₀ (criterion of Flanagan 2023). The choice of a stable Saddle 1 law is open; it needs an independent test (V41 protocol, amendment B written beforehand). The khronon speed 0.0724 c used in R304/R306 does not follow from the Blas–Pujolàs–Sibiryakov formula.
+8. VCG puts Λ in by hand: it does not explain dark energy (w = −1). Cosmologically it is the α = β = 0 corner of the khronon, where G_cos/G_N = 1/(1 + 3c₂/2); published CMB, lensing and supernova bounds, transposed, give c₂ ≲ 6.3 × 10⁻⁴ to 2.9 × 10⁻³, below the canonical 2 × 10⁻³ ([Note V43](docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md); to confirm with CLASS or EFTCAMB).
 
 ---
 
@@ -137,6 +140,7 @@ python scripts/08_sparc_sigma0_sio_v40_2.py        # Sigma_0, S_io, R_d on real 
 python scripts/09_sparc_ml_gradient_v40_3.py       # V40.3: M/L gradient test, writes results/sparc_v40_3_ml_audit.json
 python scripts/make_docs_v40_2.py  # regenerate corpus and README tables
 python scripts/13_action_selle1_v42.py  # Note V42: Saddle 1 action, stability, stable laws on SPARC (about 1 min)
+python scripts/15_dark_sector_v43.py    # Note V43: c2 corridor, w = -1 against DESI, polarisation energy (under 10 s)
 python scripts/mu2d_sparc.py      # SPARC fit and Sigma_0 slope on data/sparc/ (no network needed)
 python scripts/09_verification_v40_2.py
 python scripts/vcg_checks.py      # V40.2 checks (Q2 with prefactor 1/15)
@@ -162,6 +166,7 @@ Do not run Python with `-I`: the scripts import their neighbours.
 | [`notes/reflexions_v41/`](notes/reflexions_v41/README.md) | 8 exploratory post-V41 theory notes |
 | [`docs/PROTOCOL_V41_AMENDMENT_B.md`](docs/PROTOCOL_V41_AMENDMENT_B.md), `scripts/14_run_v41b.py` | V41 amendment B: frozen stable law H_B, SPARC control, decision rule (`V41B_SHA256SUMS.txt`) |
 | [`docs/NOTE_V42_ACTION_SELLE1.md`](docs/NOTE_V42_ACTION_SELLE1.md), `scripts/13_action_selle1_v42.py` | Saddle 1 action, khronometric dictionary, stability, stable laws (`results/action_selle1_v42.json`) |
+| [`docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md`](docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md), `scripts/15_dark_sector_v43.py`, [`data/literature/dark_sector_2026.yaml`](data/literature/dark_sector_2026.yaml) | Dark matter and dark energy in 2026, c₂ corridor, polarisation energy (`results/dark_sector_v43.json`); published values with their sources |
 | [`docs/SYNTHESE_V38.3_FR.md`](docs/SYNTHESE_V38.3_FR.md) | Current synthesis (French) |
 | [`archive/v11.1/`](archive/v11.1) | V11.1 scripts, documents and figures; Git tag `v11.1-legacy` |
 

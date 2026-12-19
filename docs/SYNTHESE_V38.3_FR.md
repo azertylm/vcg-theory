@@ -99,4 +99,6 @@ Les démonstrations de stabilité et de causalité (Résultats 252, 255, 279, 28
 
 **Mise à jour du 18 décembre 2026 ([Note V42](NOTE_V42_ACTION_SELLE1.md)).** Le terme φ L_pol est maintenant écrit en forme fermée ; son équation est celle de `scripts/07_audit_v38.py`. Le Résultat 279 (dictionnaire de Hořava-Lifshitz) et le Résultat 255B (dispersion réelle à tout k) sont corrigés : dans un plongement khronométrique, μ₂D est instable au-delà de (2 + √3) a₀. La vitesse c_s = 0,0724 c n'est pas celle du mode scalaire de Blas, Pujolàs et Sibiryakov.
 
+**Mise à jour du 19 décembre 2026 ([Note V43](NOTE_V43_MATIERE_ENERGIE_NOIRES.md)).** La VCG ajoute Λ à la main (w = −1) : elle n'explique pas l'énergie noire. Le c₂ canonique (2 × 10⁻³) est en tension avec les bornes cosmologiques publiées, transposées au coin α = β = 0 du khronon (c₂ ≲ 6,3 × 10⁻⁴ à 2,9 × 10⁻³) ; `constants.yaml` n'est pas modifié avant un calcul Boltzmann.
+
 Voir aussi le [registre des corrections](REGISTRE_CORRECTIONS_V30_V38.3.md) et l'[archive des notes](notes/README.md).

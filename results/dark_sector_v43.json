@@ -1,0 +1,347 @@
+{
+  "script": "scripts/15_dark_sector_v43.py",
+  "literature": "data/literature/dark_sector_2026.yaml",
+  "a0_m_s2": 7.7e-11,
+  "c2": 0.002,
+  "A_couloir_c2": {
+    "hypothesis": "phi = 0 on the background (Note V42 §6), beta = 0, local alpha zero: alpha = beta = 0 corner, lambda = c2, G_cos/G_N = 1/(1 + 3 c2/2)",
+    "canonical_c2": 0.002,
+    "repo_range": [
+      0.00025,
+      0.38
+    ],
+    "canonical_abs_delta_g": 0.00299103,
+    "canonical_delta_neff_equivalent": -0.0222748,
+    "repo_min_abs_delta_g": 0.000374859,
+    "bounds": [
+      {
+        "id": "bbn_carroll_lim",
+        "probe": "BBN",
+        "kind": "abs_gcos_gn",
+        "value": 0.13,
+        "level": "cited without a confidence level",
+        "source": "Carroll and Lim 2004, cited by Blas, Pujolas and Sibiryakov 2011, JHEP 04, 018 (arXiv:1007.3503)",
+        "c2_max": 0.0996169,
+        "canonical_c2_allowed": true,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "bbn_one_eighth",
+        "probe": "BBN (helium abundance)",
+        "kind": "abs_gcos_gn",
+        "value": 0.125,
+        "level": "cited without a confidence level",
+        "source": "Gumrukcuoglu, Saravani and Sotiriou 2018, PRD 97, 024032 (arXiv:1711.08845), eq. (10)",
+        "c2_max": 0.0952381,
+        "canonical_c2_allowed": true,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "bbn_alvey_2020",
+        "probe": "BBN + omega_b from Planck",
+        "kind": "ratio_min",
+        "value": 0.94,
+        "level": "2 sigma: G_BBN/G_0 = 0.99 +0.06 -0.05",
+        "source": "Alvey, Sabti, Escudero and Fairbairn 2020, EPJC 80, 148 (arXiv:1910.10730)",
+        "c2_max": 0.0425532,
+        "canonical_c2_allowed": true,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "bbn_yeh_2022",
+        "probe": "BBN",
+        "kind": "ratio_min",
+        "value": 0.96,
+        "level": "-0.040 < Delta G/G < 0.006",
+        "source": "Yeh et al. 2022, quoted by Uzan 2024, review arXiv:2410.07281, eq. (329)",
+        "c2_max": 0.0277778,
+        "canonical_c2_allowed": true,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "cmb_audren_2013",
+        "probe": "WMAP-7 + SPT + WiggleZ, khronometric Theta-CDM (alpha = 2 beta)",
+        "kind": "abs_gn_gcos",
+        "value": 0.018,
+        "level": "95 %",
+        "source": "Audren, Blas, Lesgourgues and Sibiryakov 2013 (arXiv:1305.0009)",
+        "c2_max": 0.012,
+        "canonical_c2_allowed": true,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_bkp",
+        "probe": "Planck 2018 + BICEP2/Keck 2015 (BKP), xi = 1 after GW170817",
+        "kind": "abs_gcos_gn",
+        "value": 0.0035,
+        "level": "95 %, log priors on lambda_H - 1 and eta",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.00234153,
+        "canonical_c2_allowed": true,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_pantheon",
+        "probe": "BKP + lensing + DES-1Y + Pantheon",
+        "kind": "abs_gcos_gn",
+        "value": 0.0019,
+        "level": "95 %, log priors",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.00126908,
+        "canonical_c2_allowed": false,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_jla",
+        "probe": "BKP + lensing + DES-1Y + JLA",
+        "kind": "abs_gcos_gn",
+        "value": 0.0027,
+        "level": "95 %, log priors",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.00180487,
+        "canonical_c2_allowed": false,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_bkp_nu",
+        "probe": "BKP, Sum m_nu free",
+        "kind": "abs_gcos_gn",
+        "value": 0.0044,
+        "level": "95 %, log priors",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.0029463,
+        "canonical_c2_allowed": true,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_pantheon_nu",
+        "probe": "BKP + lensing + DES-1Y + Pantheon, Sum m_nu free",
+        "kind": "abs_gcos_gn",
+        "value": 0.0022,
+        "level": "95 %, log priors",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.0014699,
+        "canonical_c2_allowed": false,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_jla_nu",
+        "probe": "BKP + lensing + DES-1Y + JLA, Sum m_nu free",
+        "kind": "abs_gcos_gn",
+        "value": 0.0028,
+        "level": "95 %, log priors",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.00187191,
+        "canonical_c2_allowed": false,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_lambda_pantheon",
+        "probe": "BKP + lensing + DES-1Y + Pantheon",
+        "kind": "log10_lambda_minus_1",
+        "value": -3.2,
+        "level": "95 %, log prior (the bound depends on the prior)",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.000630957,
+        "canonical_c2_allowed": false,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_lambda_jla",
+        "probe": "BKP + lensing + DES-1Y + JLA",
+        "kind": "log10_lambda_minus_1",
+        "value": -3.1,
+        "level": "95 %, log prior; the text gives -3.2, table III gives -3.1",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.000794328,
+        "canonical_c2_allowed": false,
+        "repo_c2_min_allowed": true
+      },
+      {
+        "id": "horava_lambda_nu",
+        "probe": "BKP + lensing + DES-1Y + Pantheon or JLA, Sum m_nu free",
+        "kind": "log10_lambda_minus_1",
+        "value": -2.8,
+        "level": "95 %, log prior",
+        "source": "Frusciante and Benetti (arXiv:2005.14705), table III",
+        "c2_max": 0.00158489,
+        "canonical_c2_allowed": false,
+        "repo_c2_min_allowed": true
+      }
+    ],
+    "c2_max_bbn_most_severe": 0.0277778,
+    "c2_max_bbn_most_lenient": 0.0996169,
+    "c2_max_cmb_lss_range": [
+      0.000630957,
+      0.0029463
+    ],
+    "c2_max_cmb_audren_2013": 0.012,
+    "post_gw170817_bounds_excluding_canonical": 7,
+    "post_gw170817_bounds_total": 9,
+    "bounds_with_supernovae_excluding_canonical": 7,
+    "bounds_with_supernovae_total": 7,
+    "repo_c2_min_allowed_by_all": true,
+    "consistency_with_v42_bbn_13pct": 0.0996169,
+    "caveats": [
+      "published bounds transposed to the alpha = beta = 0 corner; no VCG-specific Boltzmann code",
+      "log priors on lambda_H - 1 and eta: the 95 % limits depend on the prior",
+      "Saddle 0 dust treated as CDM; Lorentz violation in the dark sector (Y) is not modelled",
+      "data before DESI; to redo with CLASS or EFTCAMB (chantier 6)"
+    ]
+  },
+  "B_energie_noire": {
+    "vcg_w0": -1.0,
+    "vcg_wa": 0.0,
+    "basis": "background of phase phi = 0: Saddle 0 dust (pressureless) + Lambda added by hand (constants.yaml has no dark-energy parameter); the khronon term lambda K^2 only rescales G_cos, it does not change w",
+    "published_preferences": [
+      {
+        "data": "DESI DR2 BAO + CMB",
+        "sigma": 3.1,
+        "source": "DESI Collaboration 2025 (arXiv:2503.14738)"
+      },
+      {
+        "data": "DESI DR2 + CMB + Pantheon+",
+        "sigma": 2.8,
+        "source": "DESI Collaboration 2025 (arXiv:2503.14738)"
+      },
+      {
+        "data": "DESI DR2 + CMB + Union3",
+        "sigma": 3.8,
+        "source": "DESI Collaboration 2025 (arXiv:2503.14738)"
+      },
+      {
+        "data": "DESI DR2 + CMB + DESY5",
+        "sigma": 4.2,
+        "source": "DESI Collaboration 2025 (arXiv:2503.14738)"
+      },
+      {
+        "data": "DESI DR2 + CMB + DES-Dovekie (DES supernovae recalibrated)",
+        "sigma": 3.2,
+        "source": "Popovic et al. 2026, MNRAS 548 (arXiv:2511.07517)"
+      }
+    ],
+    "published_w0wa": [
+      {
+        "data": "DESI DR2 + CMB + DESY5",
+        "w0": -0.752,
+        "w0_sigma": 0.057,
+        "source": "DESI Collaboration 2025 (arXiv:2503.14738)"
+      },
+      {
+        "data": "DESI DR2 + CMB + Union3",
+        "w0": -0.667,
+        "w0_sigma": 0.088,
+        "wa": -1.09,
+        "wa_plus": 0.31,
+        "wa_minus": 0.27,
+        "source": "DESI Collaboration 2025 (arXiv:2503.14738)"
+      },
+      {
+        "data": "DESI DR2 + CMB + DES-Dovekie",
+        "w0": -0.803,
+        "w0_sigma": 0.054,
+        "wa": -0.72,
+        "wa_sigma": 0.21,
+        "source": "Popovic et al. 2026 (arXiv:2511.07517)"
+      }
+    ],
+    "max_preference_sigma": 4.2,
+    "max_preference_data": "DESI DR2 + CMB + DESY5",
+    "failure_threshold_sigma": 5.0,
+    "failure_criterion_met": false,
+    "same_status_as_lambda_cdm": true
+  },
+  "C_energie_de_polarisation": {
+    "saturation_energy_J_m3": 1.06037e-10,
+    "rho_lambda_c2_J_m3": 5.25429e-10,
+    "saturation_over_rho_lambda": 0.20181,
+    "same_as_10_a0sq_over_c_HLambda_sq": 0.20181,
+    "H_mu2d_values": {
+      "x=1": 0.68777,
+      "x=10": 15.0203,
+      "x=50": 29.2359,
+      "x=1000": 30.0
+    },
+    "sign_with_H0_zero": "negative: Lambda_eff = -30 a0^2/c^4 where phi = 1 and x >> 1; the constant in H is degenerate with the bare Lambda",
+    "lambda_eff_m2": -2.20201e-53,
+    "lambda_obs_m2": 1.09113e-52,
+    "lambda_eff_over_lambda_obs": -0.20181,
+    "extra_acceleration_at_10_kpc_over_a0": 2.64363e-06,
+    "x_equals_1_at_gN_over_a0": 0.413064,
+    "omega_b": 0.0492432,
+    "strong_field_volume_fraction_max": 7.54457e-06,
+    "strong_field_mean_over_rho_lambda_max": 1.52257e-06,
+    "deep_field_energy_over_rho_lambda_max": 2.85009e-06,
+    "total_over_rho_lambda_max": 4.37267e-06,
+    "inputs": {
+      "m_baryon_max_msun": 1000000000000.0,
+      "r_field_max_mpc": 3.0
+    },
+    "stable_law_H_B": {
+      "x=10": {
+        "H_B": 12.1877,
+        "H_B_over_x": 1.21877
+      },
+      "x=100": {
+        "H_B": 133.998,
+        "H_B_over_x": 1.33998
+      },
+      "x=1000": {
+        "H_B": 1393.83,
+        "H_B_over_x": 1.39383
+      },
+      "x=10000": {
+        "H_B": 14406.9,
+        "H_B_over_x": 1.44069
+      }
+    },
+    "stable_law_note": "stable means d(g - g_N)/d(g_N) >= 0, so 1 - mu >= Delta_1/x beyond any x_1 and H >= H(x_1) + 2 Delta_1 (x - x_1): no saturation, no vacuum-like term"
+  },
+  "D_coincidences": {
+    "ratios": {
+      "mu2d_a0_0.77": {
+        "a0_over_cH0_over_2pi": 0.738823,
+        "a0_over_cHLambda_over_2pi": 0.892589
+      },
+      "H_B_a0_1.071": {
+        "a0_over_cH0_over_2pi": 1.02764,
+        "a0_over_cHLambda_over_2pi": 1.24151
+      }
+    },
+    "H0_km_s_mpc": 67.4,
+    "H_Lambda_s1": 1.808e-18,
+    "spread_between_laws": 1.39091,
+    "status": "known MOND coincidence (Milgrom 1983); nothing in VCG derives it; the ratio moves by 40 % between two laws that fit SPARC equally well, so it is not a prediction"
+  },
+  "E_binaires_larges": {
+    "source": "results/summary_v38.3.json (script 07), not recomputed here",
+    "dr4_xi_central_and_1sigma_kau": [
+      9.515,
+      7.076,
+      13.64
+    ],
+    "dr4_alpha_vs_xi_kau": {
+      "3.1": 0.4782,
+      "4.1": 0.3788,
+      "5.2": 0.2986,
+      "6.3": 0.2399,
+      "7.3": 0.1994,
+      "8.3": 0.1678,
+      "9.4": 0.1403,
+      "11.0": 0.1103,
+      "13.0": 0.08391,
+      "16.0": 0.05822,
+      "20.0": 0.03815,
+      "27.0": 0.02064,
+      "40.0": 0.008589
+    },
+    "boost_1.45Msun_xi_8.3_kau": {
+      "5 kau": 1.006,
+      "10 kau": 1.034,
+      "20 kau": 1.128,
+      "30 kau": 1.218,
+      "50 kau": 1.319
+    },
+    "dr4_input": "alpha = 0.138 +0.070 -0.060, early public Gaia DR4 analysis, not peer-reviewed (hard-coded in script 07, Kupferberg 2026)"
+  }
+}

@@ -50,6 +50,8 @@ REQUIRED = [
     "notes/reflexions_v41/note_vcg_08_preprint_unique_nettoyage.pdf", "scripts/verify_notes_v41.py",
     "docs/NOTE_V42_ACTION_SELLE1.md", "scripts/13_action_selle1_v42.py", "tests/test_action_selle1_v42.py",
     "V41B_SHA256SUMS.txt", "results/V41B_SOURCES_LOG.csv",
+    "docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md", "scripts/15_dark_sector_v43.py", "tests/test_dark_sector_v43.py",
+    "data/literature/dark_sector_2026.yaml",
 ]
 
 
@@ -231,7 +233,11 @@ def write_report(inv, steps, final):
           "- Zenodo 21768240 : Vgas/Vdisk/Vbul uniquement pour SPARC.",
           "- 24 galaxies exclues (18 LITTLE THINGS + 6 THINGS), motif `baryonic_tables_unavailable` (`results/EXCLUSIONS_LOG_V41.csv`).",
           "- Contrôle SPARC (62 galaxies) exécuté ; aucun score sur données indépendantes.",
-          "- Test indépendant réel : nécessite une autre source et un amendement B écrit avant tout calcul.", ""]
+          "- Test indépendant réel : nécessite une autre source et un amendement B écrit avant tout calcul.",
+          "- Amendement B : journal des sources `results/V41B_SOURCES_LOG.csv` (sources examinées, aucune admissible à ce jour).", ""]
+    L += ["## (v) Secteur sombre (Note V43)", "",
+          "- La VCG ajoute Λ à la main : w = −1 ; l'énergie de polarisation n'est pas de l'énergie noire (`results/dark_sector_v43.json`).",
+          "- Couloir de c₂ : bornes cosmologiques publiées transposées au coin α = β = 0 du khronon ; c₂ canonique en tension. Valeurs publiées : `data/literature/dark_sector_2026.yaml`.", ""]
     L += ["", "Intégrité des fichiers gelés (SHA-256 avant / après l'audit) :", "", "| Fichier | Inchangé |", "| :--- | :-: |"]
     for f, h in final["frozen_compare"].items():
         L.append(f"| `{f}` | {'oui' if h else '**NON**'} |")
@@ -254,6 +260,7 @@ def main():
     steps = [run("verify_nogo_bounds", [PY, "scripts/verify_nogo_bounds.py"]),
              run("verify_notes_v41", [PY, "scripts/verify_notes_v41.py"]),
              run("action du Selle 1 (V42)", [PY, "scripts/13_action_selle1_v42.py"]),
+             run("secteur sombre et couloir de c2 (V43)", [PY, "scripts/15_dark_sector_v43.py"]),
              run("amendement B : contrôle (comparaison, sans écriture)", [PY, "scripts/14_run_v41b.py", "--control"]),
              run("vcg_suite_v40_2", [PY, "vcg_suite_v40_2.py"]),
              run("audit SPARC Σ₀/S_io (V40.2)", [PY, "scripts/08_sparc_sigma0_sio_v40_2.py"]),

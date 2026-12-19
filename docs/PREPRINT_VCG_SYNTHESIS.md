@@ -61,7 +61,7 @@ Commande unique : `python scripts/audit_all_v1_v40_2.py` (rapport : `results/AUD
 
 ## 5. Les murs ouverts (≈ 3 pages)
 
-Synthèse des Notes 1 à 6, puis de la Note V42.
+Synthèse des Notes 1 à 6, puis des Notes V42 et V43.
 
 1. **Caustiques dans les amas (Note 2).** Un champ réel donne un flux monovalué ; deux flux ne peuvent pas se croiser (Amas du Boulet). Voie proposée : champ complexe quasi libre (potentiel quantique de Bohm). Contraintes : pas de choc, vortex, masse ≳ 10⁻²¹–10⁻²⁰ eV (Lyman-α). Rien n'est simulé ; la masse reste indéterminée (`constants.yaml`).
 2. **Origine de a₀ (Note 3).** Trois hypothèses : horizon de Sitter (A), condensat (B), sélection dans ΛCDM (C). Le discriminant est a₀(z) à z ≈ 1–2 et le lentillage à grand rayon (Note 4 : platitude jusqu'à ≈ 1 Mpc, effet de champ externe, écart ETG/LTG, quadrupôle). Les prédictions numériques d'Euclid sont **non recalculées**.
@@ -69,6 +69,8 @@ Synthèse des Notes 1 à 6, puis de la Note V42.
 4. **Contraintes locales PPN, Système solaire (Note 6).** γ = 1 en khronométrique pur ; les bornes de pulsars (α₁, α₂) ne laissent que la limite cuscuton. La loi simple μ = x/(1+x) sans écran serait exposée au quadrupôle de Cassini (valeur de la note, **non recalculée**) ; ce n'est pas μ₂D. Branche B exclue, Branche B′ en tension avec Palomar 14, Branche A non auditée faute d'action.
 
 5. **Stabilité du Selle 1 (Note V42).** Dans le plongement khronométrique, la loi galactique doit vérifier (xμ)′ ≤ 1. μ₂D la viole dans 17 % des points SPARC (38 galaxies). Le filtre ξ lève toutefois l'obstruction de Flanagan : le Système solaire ne voit pas la queue de la loi, si bien qu'une loi stable reste compatible avec Cassini et Saturne. Le filtre rend aussi automatique, à petite échelle, la limite cuscuton exigée par la Note 6.
+
+6. **Énergie noire et c₂ (Note V43).** La VCG ajoute Λ à la main : w = −1, même statut que ΛCDM face à DESI, et aucune explication de l'énergie noire. L'énergie de polarisation sature à 0,20 ρ_Λc² (simple réécriture de la coïncidence a₀ ~ c√Λ), mais sa moyenne cosmique ne dépasse pas 4,4 × 10⁻⁶ ρ_Λc². En cosmologie, la VCG est le coin α = β = 0 du khronon : G_cos/G_N = 1/(1 + 3c₂/2). Les bornes publiées (CMB, lentillage, supernovas, après GW170817), transposées, donnent c₂ ≲ 6,3 × 10⁻⁴ à 2,9 × 10⁻³ ; la valeur canonique 2 × 10⁻³ est en tension. Calcul Boltzmann propre à la VCG à faire (`scripts/15_dark_sector_v43.py`).
 
 **Bilan honnête :** un seul champ khronon ne peut pas jouer les deux rôles (poussière lente au CMB, rapide partout ailleurs) sans mécanisme non linéaire spécifique. La Note 3 conclut plus largement que les mécanismes locaux à champ réel unique sont « morts » : le dépôt ne le démontre pas, seul le no-go n° 10 est recalculé.
 
