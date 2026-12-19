@@ -93,3 +93,30 @@ round4:
   corenfw_source: "Read, Agertz and Collins 2016, MNRAS 459, 2573: M(<r) = M_NFW(<r) f^n, f = tanh(r/r_c), r_c = eta R_1/2, n = tanh(kappa t_SF / t_dyn), t_dyn = 2 pi sqrt(r_s^3 / (G M_NFW(r_s)))"
   a0_prior_range: [0.5e-10, 2.0e-10]
   a0_prior_note: "log-uniform range used only to estimate the Occam penalty of a0, which maximum likelihood ignores"
+
+# Round 5 (section 10 of the note, commit 8ded14b), written before script 23.
+round5:
+  sidm_sigma_over_m_cm2_g: 3.0
+  sidm_t_age_gyr: 10.0
+  sidm_no_solution_penalty: 1.0e+4
+  sidm_source: "Ren, Kwa, Kaplinghat and Yu 2019, Phys. Rev. X 9, 031020: isothermal core matched to NFW at r1, (sigma/m) <v> rho(r1) t_age = 1, <v> = (4/sqrt(pi)) sigma0; values confirmed by Gemini (round 5)"
+  cein:
+    alpha_eps: 0.16
+    A1: 1.21
+    A2: 0.71
+    x1: 7.2e-3
+    x2: 0.011
+    beta1: 2.31
+    gamma1: 1.55
+    B: 1.51
+    x3: 0.044
+    x4: 0.28
+    beta2: 31.79
+    gamma2: 0.40
+    C: 0.374
+    x5: 4.28e-3
+    beta3: 1.80
+    gamma3: 0.66
+    log_x_max: -0.97
+    source: "Lazar et al. 2020, MNRAS 497, 2393 (arXiv:2004.10817): Eq. (8) profile, Eq. (12) and Table 1 (r_c, kpc), Eq. (13) and Table 2 (r_s~/r_-2), Eq. (14) and Table 3 (c_F2/c_DM), rows x = M*/M_halo; validity -3.54 < log10(M*/M_halo) < -0.97; read in two renderings (arXiv PDF, ar5iv) that agree"
+    c_dmo_note: "c_DMO from Dutton and Maccio 2014 (virial, NFW), in place of Wang et al. 2019"

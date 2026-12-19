@@ -1,0 +1,1611 @@
+{
+  "method": {
+    "proposal": "multivariate t, 5 dof, centred on the SIDM maximum, scale 2.0 x NFW posterior width",
+    "draws": 4000,
+    "ess_min": 200,
+    "max_draws": 32000
+  },
+  "check_nfw": {
+    "sum_laplace": -5331.99,
+    "sum_importance": -5331.77,
+    "max_abs_difference": 0.481711,
+    "min_ess": 383.426
+  },
+  "sidm": {
+    "sum_laplace_script23_frame": -5035.29,
+    "sum_importance": -5529.06,
+    "sum_m2lnP_map": -5967.54,
+    "sum_nfw_m2lnP_map_same_hyp": -5984.03,
+    "n_gal_posterior_touching_no_solution_region": 62,
+    "galaxies_touching": [
+      "D631-7",
+      "DDO161",
+      "ESO079-G014",
+      "ESO116-G012",
+      "ESO563-G021",
+      "F568-3",
+      "F571-8",
+      "F574-1",
+      "F583-1",
+      "NGC0024",
+      "NGC0801",
+      "NGC1003",
+      "NGC1090",
+      "NGC2403",
+      "NGC2841",
+      "NGC2903",
+      "NGC2955",
+      "NGC2998",
+      "NGC3109",
+      "NGC3198",
+      "NGC3521",
+      "NGC3741",
+      "NGC3893",
+      "NGC3917",
+      "NGC3972",
+      "NGC4088",
+      "NGC4100",
+      "NGC4157",
+      "NGC4183",
+      "NGC4559",
+      "NGC5005",
+      "NGC5033",
+      "NGC5055",
+      "NGC5371",
+      "NGC5585",
+      "NGC5985",
+      "NGC6195",
+      "NGC6503",
+      "NGC6674",
+      "NGC6946",
+      "NGC7331",
+      "NGC7793",
+      "UGC00128",
+      "UGC00731",
+      "UGC02487",
+      "UGC02885",
+      "UGC03205",
+      "UGC03546",
+      "UGC05721",
+      "UGC06446",
+      "UGC06614",
+      "UGC06786",
+      "UGC06917",
+      "UGC06983",
+      "UGC07399",
+      "UGC07524",
+      "UGC07603",
+      "UGC08490",
+      "UGC09133",
+      "UGC11914",
+      "UGC12632",
+      "UGC12732"
+    ],
+    "min_ess": 1.13162,
+    "n_laplace_not_pd": 15
+  },
+  "comparisons": {
+    "all": {
+      "SIDM_vs_mu2D": {
+        "delta": -186.106,
+        "boot_95": [
+          -471.395,
+          64.495
+        ],
+        "n_gal": 62,
+        "n_gal_prefer_b": 26
+      },
+      "SIDM_vs_best_mond": {
+        "delta": -175.014,
+        "boot_95": [
+          -451.92,
+          72.1735
+        ],
+        "n_gal": 62,
+        "n_gal_prefer_b": 27
+      },
+      "NFW_importance_vs_mu2D": {
+        "delta": 11.183,
+        "boot_95": [
+          -231.836,
+          276.155
+        ],
+        "n_gal": 62,
+        "n_gal_prefer_b": 30
+      }
+    },
+    "without_5_extreme": {
+      "SIDM_vs_mu2D": {
+        "delta": -9.39704,
+        "boot_95": [
+          -186.184,
+          166.816
+        ],
+        "n_gal": 57,
+        "n_gal_prefer_b": 25
+      },
+      "SIDM_vs_best_mond": {
+        "delta": -3.25276,
+        "boot_95": [
+          -180.905,
+          173.413
+        ],
+        "n_gal": 57,
+        "n_gal_prefer_b": 26
+      },
+      "NFW_importance_vs_mu2D": {
+        "delta": 135.195,
+        "boot_95": [
+          -30.9237,
+          365.643
+        ],
+        "n_gal": 57,
+        "n_gal_prefer_b": 29
+      }
+    },
+    "inc_below_85": {
+      "SIDM_vs_mu2D": {
+        "delta": -104.452,
+        "boot_95": [
+          -319.986,
+          101.72
+        ],
+        "n_gal": 61,
+        "n_gal_prefer_b": 26
+      },
+      "SIDM_vs_best_mond": {
+        "delta": -98.2152,
+        "boot_95": [
+          -315.502,
+          107.419
+        ],
+        "n_gal": 61,
+        "n_gal_prefer_b": 27
+      },
+      "NFW_importance_vs_mu2D": {
+        "delta": 58.2876,
+        "boot_95": [
+          -152.248,
+          315.059
+        ],
+        "n_gal": 61,
+        "n_gal_prefer_b": 30
+      }
+    }
+  },
+  "verdicts_redone": {
+    "V1_sidm_-300_+20": true,
+    "V2_sidm_ci_contains_0": true
+  },
+  "gemini_redone": {
+    "G1_sidm_-440_-60": true
+  },
+  "per_galaxy": {
+    "D631-7": {
+      "NFW": {
+        "laplace": -7.78254,
+        "importance": -7.68612,
+        "ess": 689.524,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -30.6664,
+        "importance": -30.9681,
+        "ess": 620.088,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.0985,
+        "m2lnP_map": -44.2611,
+        "nfw_m2lnP_map_same_hyp": -22.5234,
+        "solver_failures": 0,
+        "solver_evals": 3607
+      },
+      "mu2D_full": 12.9146,
+      "McGaugh_full": 12.3782
+    },
+    "DDO161": {
+      "NFW": {
+        "laplace": -90.4897,
+        "importance": -90.4788,
+        "ess": 586.347,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -104.482,
+        "importance": -104.924,
+        "ess": 448.449,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.28325,
+        "m2lnP_map": -113.545,
+        "nfw_m2lnP_map_same_hyp": -98.9708,
+        "solver_failures": 4,
+        "solver_evals": 2872
+      },
+      "mu2D_full": -95.6639,
+      "McGaugh_full": -96.9333
+    },
+    "ESO079-G014": {
+      "NFW": {
+        "laplace": -22.6743,
+        "importance": -22.666,
+        "ess": 678.708,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -42.6779,
+        "importance": -43.4504,
+        "ess": 546.895,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.22575,
+        "m2lnP_map": -50.7896,
+        "nfw_m2lnP_map_same_hyp": -30.0745,
+        "solver_failures": 97,
+        "solver_evals": 3195
+      },
+      "mu2D_full": -28.2719,
+      "McGaugh_full": -28.4313
+    },
+    "ESO116-G012": {
+      "NFW": {
+        "laplace": -38.4162,
+        "importance": -38.475,
+        "ess": 683.651,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -52.4459,
+        "importance": -52.0662,
+        "ess": 579.209,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.14375,
+        "m2lnP_map": -61.2936,
+        "nfw_m2lnP_map_same_hyp": -47.865,
+        "solver_failures": 163,
+        "solver_evals": 3589
+      },
+      "mu2D_full": -45.9135,
+      "McGaugh_full": -46.3547
+    },
+    "ESO563-G021": {
+      "NFW": {
+        "laplace": 11.4722,
+        "importance": 11.4849,
+        "ess": 677.638,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -35.813,
+        "importance": -51.5623,
+        "ess": 18.4488,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.280938,
+        "m2lnP_map": -45.4632,
+        "nfw_m2lnP_map_same_hyp": -0.00302172,
+        "solver_failures": 2762,
+        "solver_evals": 25773
+      },
+      "mu2D_full": -10.4356,
+      "McGaugh_full": -8.84343
+    },
+    "F568-3": {
+      "NFW": {
+        "laplace": 18.6429,
+        "importance": 18.6948,
+        "ess": 673.976,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -19.8068,
+        "importance": -19.9423,
+        "ess": 619.334,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.073,
+        "m2lnP_map": -28.6711,
+        "nfw_m2lnP_map_same_hyp": 9.61945,
+        "solver_failures": 41,
+        "solver_evals": 3750
+      },
+      "mu2D_full": -1.35721,
+      "McGaugh_full": -1.05696
+    },
+    "F571-8": {
+      "NFW": {
+        "laplace": 53.5814,
+        "importance": 54.0631,
+        "ess": 489.581,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": 17.4678,
+        "importance": 19.5131,
+        "ess": 368.657,
+        "n": 8000,
+        "pd": true,
+        "fraction_without_solution": 0.54725,
+        "m2lnP_map": 7.64191,
+        "nfw_m2lnP_map_same_hyp": 42.1165,
+        "solver_failures": 1215,
+        "solver_evals": 4838
+      },
+      "mu2D_full": 101.168,
+      "McGaugh_full": 96.3118
+    },
+    "F574-1": {
+      "NFW": {
+        "laplace": -40.3984,
+        "importance": -40.4089,
+        "ess": 632.055,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -38.5224,
+        "importance": -38.1118,
+        "ess": 589.768,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.157,
+        "m2lnP_map": -45.2506,
+        "nfw_m2lnP_map_same_hyp": -48.3963,
+        "solver_failures": 47,
+        "solver_evals": 3420
+      },
+      "mu2D_full": -33.7473,
+      "McGaugh_full": -33.553
+    },
+    "F583-1": {
+      "NFW": {
+        "laplace": -20.5062,
+        "importance": -20.4618,
+        "ess": 646.713,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -40.4074,
+        "importance": -40.5104,
+        "ess": 526.429,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.089,
+        "m2lnP_map": -49.0191,
+        "nfw_m2lnP_map_same_hyp": -28.9365,
+        "solver_failures": 5,
+        "solver_evals": 3650
+      },
+      "mu2D_full": -19.0686,
+      "McGaugh_full": -18.8509
+    },
+    "NGC0024": {
+      "NFW": {
+        "laplace": -66.2059,
+        "importance": -66.1797,
+        "ess": 689.164,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -60.8106,
+        "importance": -60.4493,
+        "ess": 225.078,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.3585,
+        "m2lnP_map": -71.7155,
+        "nfw_m2lnP_map_same_hyp": -77.5543,
+        "solver_failures": 1049,
+        "solver_evals": 3616
+      },
+      "mu2D_full": -64.4791,
+      "McGaugh_full": -64.439
+    },
+    "NGC0801": {
+      "NFW": {
+        "laplace": 3.21847,
+        "importance": 3.2446,
+        "ess": 684.939,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -5.4231,
+        "importance": -8.2275,
+        "ess": 348.033,
+        "n": 16000,
+        "pd": false,
+        "fraction_without_solution": 0.502062,
+        "m2lnP_map": -22.8175,
+        "nfw_m2lnP_map_same_hyp": -8.34345,
+        "solver_failures": 5825,
+        "solver_evals": 13793
+      },
+      "mu2D_full": -1.96816,
+      "McGaugh_full": -2.78846
+    },
+    "NGC1003": {
+      "NFW": {
+        "laplace": -141.245,
+        "importance": -141.219,
+        "ess": 668.466,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -143.664,
+        "importance": -145.083,
+        "ess": 478.717,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.11,
+        "m2lnP_map": -154.261,
+        "nfw_m2lnP_map_same_hyp": -150.63,
+        "solver_failures": 45,
+        "solver_evals": 3606
+      },
+      "mu2D_full": -134.137,
+      "McGaugh_full": -136.337
+    },
+    "NGC1090": {
+      "NFW": {
+        "laplace": -82.6818,
+        "importance": -82.741,
+        "ess": 656.283,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -92.6553,
+        "importance": -93.231,
+        "ess": 372.447,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.2395,
+        "m2lnP_map": -102.342,
+        "nfw_m2lnP_map_same_hyp": -91.4589,
+        "solver_failures": 501,
+        "solver_evals": 3544
+      },
+      "mu2D_full": -83.773,
+      "McGaugh_full": -83.36
+    },
+    "NGC2403": {
+      "NFW": {
+        "laplace": -348.166,
+        "importance": -348.282,
+        "ess": 683.558,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -337.275,
+        "importance": -338.451,
+        "ess": 343.859,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.13025,
+        "m2lnP_map": -351.995,
+        "nfw_m2lnP_map_same_hyp": -360.854,
+        "solver_failures": 157,
+        "solver_evals": 3637
+      },
+      "mu2D_full": -348.999,
+      "McGaugh_full": -350.13
+    },
+    "NGC2841": {
+      "NFW": {
+        "laplace": -228.721,
+        "importance": -228.301,
+        "ess": 383.426,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -235.134,
+        "importance": -234.632,
+        "ess": 78.0414,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.583969,
+        "m2lnP_map": -247.783,
+        "nfw_m2lnP_map_same_hyp": -239.289,
+        "solver_failures": 11994,
+        "solver_evals": 25308
+      },
+      "mu2D_full": -232.126,
+      "McGaugh_full": -232.98
+    },
+    "NGC2903": {
+      "NFW": {
+        "laplace": -107.842,
+        "importance": -107.867,
+        "ess": 690.408,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -87.991,
+        "importance": -109.198,
+        "ess": 14.9542,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.469375,
+        "m2lnP_map": -107.255,
+        "nfw_m2lnP_map_same_hyp": -116.404,
+        "solver_failures": 11738,
+        "solver_evals": 28719
+      },
+      "mu2D_full": -110.056,
+      "McGaugh_full": -109.616
+    },
+    "NGC2955": {
+      "NFW": {
+        "laplace": -45.6385,
+        "importance": -45.5671,
+        "ess": 525.952,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -26.963,
+        "importance": -36.2286,
+        "ess": 1.13162,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.252312,
+        "m2lnP_map": -38.3078,
+        "nfw_m2lnP_map_same_hyp": -57.4887,
+        "solver_failures": 4967,
+        "solver_evals": 28894
+      },
+      "mu2D_full": -55.4609,
+      "McGaugh_full": -54.6477
+    },
+    "NGC2998": {
+      "NFW": {
+        "laplace": -25.2461,
+        "importance": -25.2716,
+        "ess": 622.135,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -15.5957,
+        "importance": -17.4702,
+        "ess": 340.819,
+        "n": 8000,
+        "pd": false,
+        "fraction_without_solution": 0.511,
+        "m2lnP_map": -26.6157,
+        "nfw_m2lnP_map_same_hyp": -33.963,
+        "solver_failures": 3282,
+        "solver_evals": 7195
+      },
+      "mu2D_full": -23.6784,
+      "McGaugh_full": -23.7959
+    },
+    "NGC3109": {
+      "NFW": {
+        "laplace": 27.4089,
+        "importance": 27.4053,
+        "ess": 698.964,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -79.1031,
+        "importance": -79.5771,
+        "ess": 590.448,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.09075,
+        "m2lnP_map": -90.3971,
+        "nfw_m2lnP_map_same_hyp": 13.0942,
+        "solver_failures": 2,
+        "solver_evals": 3640
+      },
+      "mu2D_full": -64.3121,
+      "McGaugh_full": -63.8509
+    },
+    "NGC3198": {
+      "NFW": {
+        "laplace": -181.997,
+        "importance": -182.108,
+        "ess": 675.518,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -181.579,
+        "importance": -181.675,
+        "ess": 594.709,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.1015,
+        "m2lnP_map": -192.606,
+        "nfw_m2lnP_map_same_hyp": -192.093,
+        "solver_failures": 90,
+        "solver_evals": 3685
+      },
+      "mu2D_full": -175.273,
+      "McGaugh_full": -175.541
+    },
+    "NGC3521": {
+      "NFW": {
+        "laplace": -146.911,
+        "importance": -146.959,
+        "ess": 643.337,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -136.748,
+        "importance": -140.941,
+        "ess": 23.1333,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.492594,
+        "m2lnP_map": -145.132,
+        "nfw_m2lnP_map_same_hyp": -153.784,
+        "solver_failures": 10567,
+        "solver_evals": 26805
+      },
+      "mu2D_full": -145.213,
+      "McGaugh_full": -145.726
+    },
+    "NGC3741": {
+      "NFW": {
+        "laplace": -47.6151,
+        "importance": -47.5841,
+        "ess": 668.87,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -53.516,
+        "importance": -53.9447,
+        "ess": 688.137,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.08825,
+        "m2lnP_map": -65.3668,
+        "nfw_m2lnP_map_same_hyp": -59.982,
+        "solver_failures": 0,
+        "solver_evals": 3648
+      },
+      "mu2D_full": -56.3271,
+      "McGaugh_full": -57.5507
+    },
+    "NGC3893": {
+      "NFW": {
+        "laplace": -31.5943,
+        "importance": -31.6569,
+        "ess": 663.476,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -27.7504,
+        "importance": -28.7979,
+        "ess": 255.441,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.37475,
+        "m2lnP_map": -39.6706,
+        "nfw_m2lnP_map_same_hyp": -41.1096,
+        "solver_failures": 1201,
+        "solver_evals": 3703
+      },
+      "mu2D_full": -34.5579,
+      "McGaugh_full": -34.3196
+    },
+    "NGC3917": {
+      "NFW": {
+        "laplace": -52.5062,
+        "importance": -52.6919,
+        "ess": 721.479,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -59.3885,
+        "importance": -59.9433,
+        "ess": 654.832,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.096,
+        "m2lnP_map": -69.7083,
+        "nfw_m2lnP_map_same_hyp": -62.3785,
+        "solver_failures": 100,
+        "solver_evals": 3717
+      },
+      "mu2D_full": -56.6868,
+      "McGaugh_full": -56.6481
+    },
+    "NGC3972": {
+      "NFW": {
+        "laplace": -26.8907,
+        "importance": -26.9547,
+        "ess": 704.867,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -30.3747,
+        "importance": -30.8235,
+        "ess": 588.28,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.13425,
+        "m2lnP_map": -42.1302,
+        "nfw_m2lnP_map_same_hyp": -38.2394,
+        "solver_failures": 226,
+        "solver_evals": 3690
+      },
+      "mu2D_full": -28.5451,
+      "McGaugh_full": -28.7478
+    },
+    "NGC4088": {
+      "NFW": {
+        "laplace": -39.521,
+        "importance": -39.5994,
+        "ess": 695.585,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -37.0037,
+        "importance": -37.2332,
+        "ess": 478.947,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.173,
+        "m2lnP_map": -47.1476,
+        "nfw_m2lnP_map_same_hyp": -48.6815,
+        "solver_failures": 323,
+        "solver_evals": 3632
+      },
+      "mu2D_full": -35.8268,
+      "McGaugh_full": -36.2305
+    },
+    "NGC4100": {
+      "NFW": {
+        "laplace": -91.3639,
+        "importance": -91.2762,
+        "ess": 647.934,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -95.5496,
+        "importance": -95.759,
+        "ess": 340.324,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.27775,
+        "m2lnP_map": -106.465,
+        "nfw_m2lnP_map_same_hyp": -100.523,
+        "solver_failures": 795,
+        "solver_evals": 3685
+      },
+      "mu2D_full": -91.5166,
+      "McGaugh_full": -91.0734
+    },
+    "NGC4157": {
+      "NFW": {
+        "laplace": -59.4205,
+        "importance": -59.3945,
+        "ess": 523.346,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -56.9368,
+        "importance": -56.8206,
+        "ess": 310.515,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.29925,
+        "m2lnP_map": -69.4266,
+        "nfw_m2lnP_map_same_hyp": -70.7199,
+        "solver_failures": 514,
+        "solver_evals": 3318
+      },
+      "mu2D_full": -57.0048,
+      "McGaugh_full": -57.5176
+    },
+    "NGC4183": {
+      "NFW": {
+        "laplace": -80.0122,
+        "importance": -79.9823,
+        "ess": 685.631,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -67.6504,
+        "importance": -68.0201,
+        "ess": 577.375,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.1135,
+        "m2lnP_map": -76.8564,
+        "nfw_m2lnP_map_same_hyp": -90.1473,
+        "solver_failures": 43,
+        "solver_evals": 3590
+      },
+      "mu2D_full": -72.6548,
+      "McGaugh_full": -72.273
+    },
+    "NGC4559": {
+      "NFW": {
+        "laplace": -123.346,
+        "importance": -123.208,
+        "ess": 621.613,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -121.486,
+        "importance": -121.672,
+        "ess": 545.651,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.12825,
+        "m2lnP_map": -133.335,
+        "nfw_m2lnP_map_same_hyp": -134.422,
+        "solver_failures": 138,
+        "solver_evals": 3626
+      },
+      "mu2D_full": -119.324,
+      "McGaugh_full": -119.53
+    },
+    "NGC5005": {
+      "NFW": {
+        "laplace": -53.0816,
+        "importance": -53.1062,
+        "ess": 554.542,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -51.2629,
+        "importance": -51.3089,
+        "ess": 258.62,
+        "n": 8000,
+        "pd": true,
+        "fraction_without_solution": 0.49725,
+        "m2lnP_map": -63.7675,
+        "nfw_m2lnP_map_same_hyp": -64.2591,
+        "solver_failures": 3174,
+        "solver_evals": 7197
+      },
+      "mu2D_full": -54.088,
+      "McGaugh_full": -53.9634
+    },
+    "NGC5033": {
+      "NFW": {
+        "laplace": -90.2718,
+        "importance": -90.3439,
+        "ess": 545.658,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": 28.2818,
+        "importance": -57.4513,
+        "ess": 7.43924,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.542406,
+        "m2lnP_map": 3.41247,
+        "nfw_m2lnP_map_same_hyp": -104.714,
+        "solver_failures": 15004,
+        "solver_evals": 29648
+      },
+      "mu2D_full": -95.5532,
+      "McGaugh_full": -94.6166
+    },
+    "NGC5055": {
+      "NFW": {
+        "laplace": -132.145,
+        "importance": -132.229,
+        "ess": 671.206,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -125.379,
+        "importance": -125.258,
+        "ess": 308.386,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.39,
+        "m2lnP_map": -138.574,
+        "nfw_m2lnP_map_same_hyp": -143.398,
+        "solver_failures": 1243,
+        "solver_evals": 3684
+      },
+      "mu2D_full": -129.036,
+      "McGaugh_full": -129.872
+    },
+    "NGC5371": {
+      "NFW": {
+        "laplace": -52.03,
+        "importance": -52.0048,
+        "ess": 613.822,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -5.21894,
+        "importance": -52.0994,
+        "ess": 285.239,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.470406,
+        "m2lnP_map": -63.8289,
+        "nfw_m2lnP_map_same_hyp": -61.5002,
+        "solver_failures": 5023,
+        "solver_evals": 21971
+      },
+      "mu2D_full": -52.48,
+      "McGaugh_full": -53.4887
+    },
+    "NGC5585": {
+      "NFW": {
+        "laplace": -28.5355,
+        "importance": -28.5403,
+        "ess": 687.936,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -29.9339,
+        "importance": -29.8091,
+        "ess": 321.946,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.10475,
+        "m2lnP_map": -41.5779,
+        "nfw_m2lnP_map_same_hyp": -40.8058,
+        "solver_failures": 14,
+        "solver_evals": 3596
+      },
+      "mu2D_full": -36.1979,
+      "McGaugh_full": -36.1181
+    },
+    "NGC5985": {
+      "NFW": {
+        "laplace": -140.982,
+        "importance": -140.991,
+        "ess": 547.78,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -139.132,
+        "importance": -146.49,
+        "ess": 27.0204,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.403969,
+        "m2lnP_map": -152.396,
+        "nfw_m2lnP_map_same_hyp": -153.465,
+        "solver_failures": 10323,
+        "solver_evals": 29397
+      },
+      "mu2D_full": -136.419,
+      "McGaugh_full": -135.072
+    },
+    "NGC6195": {
+      "NFW": {
+        "laplace": -79.4426,
+        "importance": -79.4516,
+        "ess": 532.665,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -75.1014,
+        "importance": -81.8793,
+        "ess": 44.9992,
+        "n": 32000,
+        "pd": true,
+        "fraction_without_solution": 0.285781,
+        "m2lnP_map": -89.9929,
+        "nfw_m2lnP_map_same_hyp": -90.6945,
+        "solver_failures": 5334,
+        "solver_evals": 28190
+      },
+      "mu2D_full": -80.8625,
+      "McGaugh_full": -82.1435
+    },
+    "NGC6503": {
+      "NFW": {
+        "laplace": -145.401,
+        "importance": -145.538,
+        "ess": 700.715,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -140.465,
+        "importance": -140.769,
+        "ess": 337.79,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.344,
+        "m2lnP_map": -155.355,
+        "nfw_m2lnP_map_same_hyp": -157.992,
+        "solver_failures": 997,
+        "solver_evals": 3622
+      },
+      "mu2D_full": -140.972,
+      "McGaugh_full": -141.611
+    },
+    "NGC6674": {
+      "NFW": {
+        "laplace": -42.7078,
+        "importance": -42.5671,
+        "ess": 484.123,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": 30.0258,
+        "importance": -50.3522,
+        "ess": 206.297,
+        "n": 16000,
+        "pd": false,
+        "fraction_without_solution": 0.5445,
+        "m2lnP_map": -61.2973,
+        "nfw_m2lnP_map_same_hyp": -52.3833,
+        "solver_failures": 5765,
+        "solver_evals": 13054
+      },
+      "mu2D_full": -50.1806,
+      "McGaugh_full": -49.977
+    },
+    "NGC6946": {
+      "NFW": {
+        "laplace": -250.254,
+        "importance": -250.46,
+        "ess": 554.656,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -171.469,
+        "importance": -238.344,
+        "ess": 3.19734,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.292875,
+        "m2lnP_map": -188.15,
+        "nfw_m2lnP_map_same_hyp": -263.542,
+        "solver_failures": 6977,
+        "solver_evals": 29606
+      },
+      "mu2D_full": -250.517,
+      "McGaugh_full": -251.058
+    },
+    "NGC7331": {
+      "NFW": {
+        "laplace": -183.526,
+        "importance": -183.554,
+        "ess": 519.814,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -178.343,
+        "importance": -179.076,
+        "ess": 329.463,
+        "n": 16000,
+        "pd": true,
+        "fraction_without_solution": 0.477187,
+        "m2lnP_map": -193.833,
+        "nfw_m2lnP_map_same_hyp": -195.551,
+        "solver_failures": 5795,
+        "solver_evals": 14161
+      },
+      "mu2D_full": -182.493,
+      "McGaugh_full": -183.053
+    },
+    "NGC7793": {
+      "NFW": {
+        "laplace": -104.684,
+        "importance": -104.808,
+        "ess": 696.14,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -97.8048,
+        "importance": -98.3879,
+        "ess": 379.669,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.1405,
+        "m2lnP_map": -108.996,
+        "nfw_m2lnP_map_same_hyp": -115.061,
+        "solver_failures": 306,
+        "solver_evals": 3745
+      },
+      "mu2D_full": -107.646,
+      "McGaugh_full": -107.177
+    },
+    "UGC00128": {
+      "NFW": {
+        "laplace": -97.3967,
+        "importance": -97.3491,
+        "ess": 629.602,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -93.8595,
+        "importance": -95.0396,
+        "ess": 450.748,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.0915,
+        "m2lnP_map": -102.128,
+        "nfw_m2lnP_map_same_hyp": -105.488,
+        "solver_failures": 23,
+        "solver_evals": 3658
+      },
+      "mu2D_full": -81.8011,
+      "McGaugh_full": -81.2155
+    },
+    "UGC00731": {
+      "NFW": {
+        "laplace": -43.2185,
+        "importance": -43.2765,
+        "ess": 655.634,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -30.8896,
+        "importance": -32.5489,
+        "ess": 445.196,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.073,
+        "m2lnP_map": -39.6445,
+        "nfw_m2lnP_map_same_hyp": -52.2652,
+        "solver_failures": 9,
+        "solver_evals": 3718
+      },
+      "mu2D_full": 8.93266,
+      "McGaugh_full": 9.03858
+    },
+    "UGC02487": {
+      "NFW": {
+        "laplace": -56.3639,
+        "importance": -56.4688,
+        "ess": 540.776,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -50.1282,
+        "importance": -60.8199,
+        "ess": 12.6637,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.201375,
+        "m2lnP_map": -57.7683,
+        "nfw_m2lnP_map_same_hyp": -67.0026,
+        "solver_failures": 3781,
+        "solver_evals": 29338
+      },
+      "mu2D_full": -73.4784,
+      "McGaugh_full": -73.6223
+    },
+    "UGC02885": {
+      "NFW": {
+        "laplace": -61.5137,
+        "importance": -61.6281,
+        "ess": 549.869,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -58.644,
+        "importance": -58.6317,
+        "ess": 234.817,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.39275,
+        "m2lnP_map": -72.8638,
+        "nfw_m2lnP_map_same_hyp": -74.119,
+        "solver_failures": 1240,
+        "solver_evals": 3670
+      },
+      "mu2D_full": -67.0699,
+      "McGaugh_full": -67.6912
+    },
+    "UGC03205": {
+      "NFW": {
+        "laplace": -185.009,
+        "importance": -184.976,
+        "ess": 471.652,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -197.245,
+        "importance": -199.601,
+        "ess": 257.094,
+        "n": 32000,
+        "pd": true,
+        "fraction_without_solution": 0.517094,
+        "m2lnP_map": -216.631,
+        "nfw_m2lnP_map_same_hyp": -197.14,
+        "solver_failures": 13874,
+        "solver_evals": 29328
+      },
+      "mu2D_full": -188.393,
+      "McGaugh_full": -187.84
+    },
+    "UGC03546": {
+      "NFW": {
+        "laplace": -105.843,
+        "importance": -105.815,
+        "ess": 512.552,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -55.5226,
+        "importance": -90.2134,
+        "ess": 13.2571,
+        "n": 32000,
+        "pd": false,
+        "fraction_without_solution": 0.30275,
+        "m2lnP_map": -69.0747,
+        "nfw_m2lnP_map_same_hyp": -116.342,
+        "solver_failures": 7245,
+        "solver_evals": 29558
+      },
+      "mu2D_full": -105.545,
+      "McGaugh_full": -105.944
+    },
+    "UGC05721": {
+      "NFW": {
+        "laplace": -52.9449,
+        "importance": -52.9343,
+        "ess": 668.572,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -53.6553,
+        "importance": -52.5891,
+        "ess": 393.462,
+        "n": 4000,
+        "pd": false,
+        "fraction_without_solution": 0.19475,
+        "m2lnP_map": -61.0564,
+        "nfw_m2lnP_map_same_hyp": -61.3969,
+        "solver_failures": 424,
+        "solver_evals": 3646
+      },
+      "mu2D_full": -51.9866,
+      "McGaugh_full": -51.701
+    },
+    "UGC06446": {
+      "NFW": {
+        "laplace": -52.9796,
+        "importance": -53.003,
+        "ess": 691.766,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -36.1583,
+        "importance": -37.2298,
+        "ess": 455.037,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.0945,
+        "m2lnP_map": -43.9592,
+        "nfw_m2lnP_map_same_hyp": -61.6132,
+        "solver_failures": 18,
+        "solver_evals": 3641
+      },
+      "mu2D_full": -43.841,
+      "McGaugh_full": -43.2986
+    },
+    "UGC06614": {
+      "NFW": {
+        "laplace": -36.2666,
+        "importance": -36.318,
+        "ess": 507.247,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -33.4986,
+        "importance": -34.0926,
+        "ess": 228.188,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.298,
+        "m2lnP_map": -46.8653,
+        "nfw_m2lnP_map_same_hyp": -47.4179,
+        "solver_failures": 807,
+        "solver_evals": 3616
+      },
+      "mu2D_full": -32.5783,
+      "McGaugh_full": -33.4039
+    },
+    "UGC06786": {
+      "NFW": {
+        "laplace": -204.749,
+        "importance": -204.687,
+        "ess": 501.548,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -201.76,
+        "importance": -202.519,
+        "ess": 283.18,
+        "n": 16000,
+        "pd": true,
+        "fraction_without_solution": 0.488063,
+        "m2lnP_map": -219.607,
+        "nfw_m2lnP_map_same_hyp": -217.001,
+        "solver_failures": 6464,
+        "solver_evals": 14656
+      },
+      "mu2D_full": -201.948,
+      "McGaugh_full": -202.167
+    },
+    "UGC06917": {
+      "NFW": {
+        "laplace": -37.4373,
+        "importance": -37.3719,
+        "ess": 654.132,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -39.8154,
+        "importance": -40.093,
+        "ess": 680.433,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.0915,
+        "m2lnP_map": -50.1776,
+        "nfw_m2lnP_map_same_hyp": -47.7506,
+        "solver_failures": 66,
+        "solver_evals": 3701
+      },
+      "mu2D_full": -37.1745,
+      "McGaugh_full": -37.3245
+    },
+    "UGC06983": {
+      "NFW": {
+        "laplace": -55.3829,
+        "importance": -55.3439,
+        "ess": 659.855,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -53.0927,
+        "importance": -52.9086,
+        "ess": 626.863,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.10925,
+        "m2lnP_map": -63.7723,
+        "nfw_m2lnP_map_same_hyp": -66.8496,
+        "solver_failures": 66,
+        "solver_evals": 3630
+      },
+      "mu2D_full": -51.2485,
+      "McGaugh_full": -50.8976
+    },
+    "UGC07399": {
+      "NFW": {
+        "laplace": -28.977,
+        "importance": -28.9017,
+        "ess": 649.666,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -28.0517,
+        "importance": -28.5298,
+        "ess": 596.729,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.1865,
+        "m2lnP_map": -37.1692,
+        "nfw_m2lnP_map_same_hyp": -37.7652,
+        "solver_failures": 353,
+        "solver_evals": 3608
+      },
+      "mu2D_full": -27.6265,
+      "McGaugh_full": -27.9204
+    },
+    "UGC07524": {
+      "NFW": {
+        "laplace": -100.46,
+        "importance": -100.499,
+        "ess": 700.899,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -98.7044,
+        "importance": -99.7104,
+        "ess": 582.332,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.08075,
+        "m2lnP_map": -109.678,
+        "nfw_m2lnP_map_same_hyp": -112.294,
+        "solver_failures": 3,
+        "solver_evals": 3681
+      },
+      "mu2D_full": -95.9145,
+      "McGaugh_full": -95.495
+    },
+    "UGC07603": {
+      "NFW": {
+        "laplace": -30.9776,
+        "importance": -30.9531,
+        "ess": 651.758,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -36.8344,
+        "importance": -37.0244,
+        "ess": 603.177,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.12375,
+        "m2lnP_map": -46.2264,
+        "nfw_m2lnP_map_same_hyp": -40.0868,
+        "solver_failures": 50,
+        "solver_evals": 3556
+      },
+      "mu2D_full": -29.6962,
+      "McGaugh_full": -30.421
+    },
+    "UGC08490": {
+      "NFW": {
+        "laplace": -108.873,
+        "importance": -108.676,
+        "ess": 620.936,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -100.824,
+        "importance": -102.083,
+        "ess": 290.03,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.131,
+        "m2lnP_map": -112.48,
+        "nfw_m2lnP_map_same_hyp": -119.07,
+        "solver_failures": 124,
+        "solver_evals": 3601
+      },
+      "mu2D_full": -111.082,
+      "McGaugh_full": -110.868
+    },
+    "UGC09133": {
+      "NFW": {
+        "laplace": -312.943,
+        "importance": -313.09,
+        "ess": 538.385,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -204.274,
+        "importance": -284.046,
+        "ess": 57.4961,
+        "n": 32000,
+        "pd": true,
+        "fraction_without_solution": 0.523969,
+        "m2lnP_map": -296.142,
+        "nfw_m2lnP_map_same_hyp": -325.476,
+        "solver_failures": 14644,
+        "solver_evals": 29878
+      },
+      "mu2D_full": -319.073,
+      "McGaugh_full": -318.494
+    },
+    "UGC11914": {
+      "NFW": {
+        "laplace": -318.593,
+        "importance": -318.647,
+        "ess": 509.545,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -315.042,
+        "importance": -316.724,
+        "ess": 4.56936,
+        "n": 32000,
+        "pd": true,
+        "fraction_without_solution": 0.569625,
+        "m2lnP_map": -327.867,
+        "nfw_m2lnP_map_same_hyp": -328.211,
+        "solver_failures": 15107,
+        "solver_evals": 28880
+      },
+      "mu2D_full": -314.348,
+      "McGaugh_full": -314.548
+    },
+    "UGC12632": {
+      "NFW": {
+        "laplace": -49.0299,
+        "importance": -49.0808,
+        "ess": 667.676,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -42.7391,
+        "importance": -43.8129,
+        "ess": 540.162,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.085,
+        "m2lnP_map": -51.7707,
+        "nfw_m2lnP_map_same_hyp": -57.9689,
+        "solver_failures": 5,
+        "solver_evals": 3666
+      },
+      "mu2D_full": -38.2635,
+      "McGaugh_full": -37.7405
+    },
+    "UGC12732": {
+      "NFW": {
+        "laplace": -57.109,
+        "importance": -57.0302,
+        "ess": 627.688,
+        "n": 4000,
+        "pd": true
+      },
+      "SIDM": {
+        "laplace": -48.7974,
+        "importance": -49.4186,
+        "ess": 435.782,
+        "n": 4000,
+        "pd": true,
+        "fraction_without_solution": 0.087,
+        "m2lnP_map": -56.3138,
+        "nfw_m2lnP_map_same_hyp": -65.3961,
+        "solver_failures": 16,
+        "solver_evals": 3669
+      },
+      "mu2D_full": -52.0769,
+      "McGaugh_full": -51.9052
+    }
+  }
+}

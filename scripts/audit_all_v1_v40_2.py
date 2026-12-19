@@ -57,7 +57,8 @@ REQUIRED = [
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
     "scripts/20_tour3_domaine_v44.py", "results/tour3_domaine_v44.json", "scripts/21_nested_complet_v44.py",
     "results/tour3_nested_complet_v44.json", "scripts/22_tour4_efe_corenfw_v44.py", "results/tour4_efe_corenfw_v44.json",
-    "results/tour4_premier_passage_a0_non_converge.json",
+    "results/tour4_premier_passage_a0_non_converge.json", "scripts/23_tour5_sidm_cein_v44.py", "scripts/sidm_ren2019.c",
+    "results/tour5_sidm_cein_v44.json", "scripts/24_tour5_sidm_importance_v44.py", "results/tour5_sidm_importance_v44.json",
 ]
 
 

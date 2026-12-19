@@ -22,6 +22,7 @@ ROUND3_PREDICTIONS_SHA256 = "fc4d47aef3f207ee667d8f47805a9271318a483e29f46254d84
 ROUND3_RESULTS_SHA256 = "bb6c06e57687f316b6a741393583e3f3c2f4f8ab73e358883739b5ebb2282461"  # section 7, commit ccc7ae5
 ROUND4_PREDICTIONS_SHA256 = "e172e93fb6e127a2408b45bc90c3a190554528f138df051c041c00e94aa149ae"  # section 8, commit c259186
 ROUND4_RESULTS_SHA256 = "873218345ff04068e5deee5e7a8fc688bf668da033fcf34d52bc98990dc26eef"  # section 9, commit 6d04cda
+ROUND5_PREDICTIONS_SHA256 = "4b06b026f96c98fd1e61109eb8fab4d0c55eee5ef70bdcbffe228f7dd4d567b5"  # section 10, commit 8ded14b
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -58,10 +59,11 @@ def test_rounds_are_frozen():
     i6, i7 = t.index("## 6. Tour 3"), t.index("## 7. Tour 3")
     assert h(t[i5:i6]) == ROUND2_RESULTS_SHA256
     assert h(t[i6:i7]) == ROUND3_PREDICTIONS_SHA256
-    i8, i9, i10 = t.index("## 8. Tour 4"), t.index("## 9. Tour 4"), t.index("## 10. Tour 5")
+    i8, i9, i10, i11 = t.index("## 8. Tour 4"), t.index("## 9. Tour 4"), t.index("## 10. Tour 5"), t.index("## 11. Tour 5")
     assert h(t[i7:i8]) == ROUND3_RESULTS_SHA256
     assert h(t[i8:i9]) == ROUND4_PREDICTIONS_SHA256
     assert h(t[i9:i10]) == ROUND4_RESULTS_SHA256
+    assert h(t[i10:i11]) == ROUND5_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -295,4 +297,51 @@ def test_note_quotes_round4():
     for s in ("c259186", "−318,7", "[−592 ; −72]", "−307,6", "−22,2", "[−305 ; +194]", "+11,0", "−11,1", "+296,5",
               "−293,3", "−618,8", "+11,5", "+5,5", "−4,7", "0,89", "1,22", "1,71", "0,09 %", "0,14 %",
               "16 prédictions justes sur 25", "30,9", "−23,1", "−211,4", "−107,2"):
+        assert s in t, s
+
+
+# ----------------------------------------------------------------------- round 5 (scripts 23 and 24, 35 min and 2 h: checked on disk)
+def test_round5():
+    with open(os.path.join(BASE, "results", "tour5_sidm_cein_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    with open(os.path.join(BASE, "results", "tour5_sidm_importance_v44.json"), encoding="utf-8") as f:
+        s = json.load(f)
+    assert all(d["round4_reproduced"].values()) and d["n_galaxies"] == 62 and d["best_mond_law"] == "McGaugh_full"
+    assert d["subset_sizes"] == {"all": 62, "without_5_extreme": 57, "inc_below_85": 61, "inc_below_80": 57, "without_5_extreme_inc_below_80": 53}
+    m, c = d["models"], d["comparisons"]["all"]
+    assert abs(c["cEin_bulge_vs_mu2D"]["delta"] - (m["cEin_bulge"]["m2lnZ"] - m["mu2D_full"]["m2lnZ"])) < 0.05
+    assert m["SIDM_bulge"]["n_hessian_pd"] == 50 and d["sidm"]["n_map_without_solution"] == 0
+    assert d["sidm"]["fail_fraction"] > 0.05 and d["sidm"]["n_map_two_or_more_solutions"] == 31
+    e = d["efe_prior_own_a0"]
+    assert abs(e["mu2D_full_eown"]["a0"] / e["mu2D_full_eown"]["a0_physical_prior"] - 1) < 0.10
+    n = d["nested_check_cein"]
+    assert n["relative_difference"] < 0.02 and n["same_sign_vs_mu2D"] == 10
+    # importance sampling: checked on NFW, then SIDM
+    assert s["check_nfw"]["max_abs_difference"] < 1.0 and abs(s["check_nfw"]["sum_laplace"] - m["NFW_bulge"]["m2lnZ"]) < 0.5
+    pg = s["per_galaxy"]
+    assert len(pg) == 62
+    assert abs(sum(v["SIDM"]["importance"] for v in pg.values()) - s["sidm"]["sum_importance"]) < 0.5
+    sv = s["comparisons"]["all"]["SIDM_vs_mu2D"]
+    assert abs(sv["delta"] - sum(v["SIDM"]["importance"] - v["mu2D_full"] for v in pg.values())) < 0.05
+    assert sv["boot_95"][0] < 0 < sv["boot_95"][1] and s["verdicts_redone"] == {"V1_sidm_-300_+20": True, "V2_sidm_ci_contains_0": True}
+    three = sum(pg[g]["SIDM"]["importance"] - pg[g]["mu2D_full"] for g in ("F571-8", "D631-7", "UGC00731"))
+    assert abs(three + 167.1) < 0.1
+    assert sum(v["SIDM"]["ess"] < 200 for v in pg.values()) == 13
+    v = d["verdicts"]
+    assert not v["V3_cein_-350_-50_ci_below_0"] and v["V4_dc14_without_5_ci_contains_0"] and v["V5_dc14_inc_below_85_ci_below_0"]
+    assert v["V6_eown_a0_within_10pc_delta_within_10"] and not v["V7_sidm_all_maps_and_fail_below_5pc"] and v["V8_cein_nested"]
+    # rules (section 10), with the SIDM evidence of script 24
+    sb = s["comparisons"]["all"]["SIDM_vs_best_mond"]
+    cb = d["comparisons"]["all"]["cEin_bulge_vs_best_mond"]
+    d5 = d["comparisons"]["without_5_extreme"]["DC14_bulge_vs_best_mond"]
+    inside = lambda x: x["boot_95"][0] <= 0 <= x["boot_95"][1]
+    assert inside(sb) and inside(cb) and inside(d5)          # my rule: hybrid 12 -> 15
+    assert inside(sv) and inside(d["comparisons"]["all"]["cEin_bulge_vs_mu2D"])   # Gemini's rule: hybrid 14 -> 16
+
+
+def test_note_quotes_round5():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("8ded14b", "−186,1", "[−471 ; +64]", "−175,0", "−123,5", "[−396 ; +98]", "−5 529,1", "−5 154,0", "−107,2",
+              "−151,7", "−167,1", "1,26", "1,91", "−320,4", "0,09 %", "13 %", "de 12 à 15 %", "22 prédictions justes sur 33"):
         assert s in t, s
