@@ -1,17 +1,19 @@
 {
   "inventory": {
-    "git_head": "d66df59c65492518ad9430ee1911742ee8256c36",
+    "git_head": "c259186970e5ddeb93a8bdffb24197ebdb6e13d4",
     "git_branch": "main",
     "git_dirty_before": [
       "M CLAUDE.md",
+      " M README.md",
+      " M data/literature/paris_v44.yaml",
       " M docs/NOTE_V44_PARIS_CHIFFRES.md",
-      " M scripts/19_tour3_audit_v44.py",
+      " M docs/PREPRINT_VCG_SYNTHESIS.md",
+      " M docs/SYNTHESE_V38.3_FR.md",
       " M scripts/audit_all_v1_v40_2.py",
       " M tests/test_paris_v44.py",
-      "?? results/tour3_domaine_v44.json",
-      "?? results/tour3_nested_complet_v44.json",
-      "?? scripts/20_tour3_domaine_v44.py",
-      "?? scripts/21_nested_complet_v44.py"
+      "?? results/tour4_efe_corenfw_v44.json",
+      "?? results/tour4_premier_passage_a0_non_converge.json",
+      "?? scripts/22_tour4_efe_corenfw_v44.py"
     ],
     "required": {
       "archive/v11.1": true,
@@ -61,7 +63,10 @@
       "scripts/20_tour3_domaine_v44.py": true,
       "results/tour3_domaine_v44.json": true,
       "scripts/21_nested_complet_v44.py": true,
-      "results/tour3_nested_complet_v44.json": true
+      "results/tour3_nested_complet_v44.json": true,
+      "scripts/22_tour4_efe_corenfw_v44.py": true,
+      "results/tour4_efe_corenfw_v44.json": true,
+      "results/tour4_premier_passage_a0_non_converge.json": true
     },
     "pdf_count": 119,
     "pdf_historic_v1_v40_2": 111,
@@ -114,7 +119,7 @@
       "name": "action du Selle 1 (V42)",
       "cmd": "scripts/13_action_selle1_v42.py",
       "returncode": 0,
-      "seconds": 39.7,
+      "seconds": 39.8,
       "stdout_sha256": "70cdb8acfc5cedf2adf27538ab14189dfc7b627b96975de02a93b261322b8ccd",
       "tail": [
         "  \"Bonetti & Barausse 2015, Phys. Rev. D 91, 084053 (arXiv:1502.05554)\",",
@@ -144,7 +149,7 @@
       "name": "halos LCDM sur SPARC (V44)",
       "cmd": "scripts/16_lcdm_halos_sparc_v44.py",
       "returncode": 0,
-      "seconds": 8.0,
+      "seconds": 8.1,
       "stdout_sha256": "88bb2af48a22018a4f653bde78c25a117501eeb7ada0d865314c1354b6be9838",
       "tail": [
         "  Mf_mu2D_0.77_free_Yd               rms 0.0782  sigma_int 0.0599  -2lnL   -3791.5  (avec prior -3791.5)",
@@ -174,7 +179,7 @@
       "name": "tour 2 : DC14 et nuisances (V44)",
       "cmd": "scripts/18_tour2_dc14_v44.py",
       "returncode": 0,
-      "seconds": 135.7,
+      "seconds": 141.1,
       "stdout_sha256": "508d16f30545bc525268749a34227ab421e248068fab55bd3e003cc39479be23",
       "tail": [
         "  sensibilite sigma_0.033 {'DC14_vs_mu2D': (-790.1, [-1313.9, -372.5], 20), 'NFW_vs_McGaugh': (-228.4, [-648.6, 211.4], 26)}",
@@ -199,7 +204,7 @@
       "name": "vcg_suite_v40_2",
       "cmd": "vcg_suite_v40_2.py",
       "returncode": 0,
-      "seconds": 1.5,
+      "seconds": 1.7,
       "stdout_sha256": "d4cdfcd8dae929ec17d90c0d8e8bb5561982a8cca220ddd06e0da6158dc66730",
       "tail": [
         "  S_io def A       gas_gt_0.70   N= 22 <S_io>=-0.048 std=0.187 pente=+0.031 ± 0.091",
@@ -229,7 +234,7 @@
       "name": "audit M/L (V40.3)",
       "cmd": "scripts/09_sparc_ml_gradient_v40_3.py",
       "returncode": 0,
-      "seconds": 56.4,
+      "seconds": 64.7,
       "stdout_sha256": "b403bb2598d5608f797f3a8a2ecdafa8cafac47ccb95412a8b05f45436c8b350",
       "tail": [
         "- S_io : std(A, M1) = 0.135 dont σ_meas = 0.062 et σ_int = 0.120 ; avec M3 et la sélection C : std = 0.140, σ_int = 0.125. Une dispersion intrinsèque encore bien supérieure à 0,047 dex signifie que ni μ₂D ni ΛCDM ne sont départagés par la dispersion.",
@@ -272,13 +277,13 @@
       "name": "run_all",
       "cmd": "run_all.py",
       "returncode": 0,
-      "seconds": 205.5,
-      "stdout_sha256": "16518f8ab4349f561a56502a330d16ebc73ec973df4d20295e3f9c235c65f7e7",
+      "seconds": 190.7,
+      "stdout_sha256": "c4f0fd338b35fe30eb9fbb064bca8f474408d96127f5cc4c2c1fe76c825bbdd5",
       "tail": [
         "test_12_upsilon_bias_is_small_against_lcdm_signal (__main__.TestVCGV402.test_12_upsilon_bias_is_small_against_lcdm_signal) ... ok",
         "",
         "----------------------------------------------------------------------",
-        "Ran 12 tests in 1.349s",
+        "Ran 12 tests in 1.086s",
         "",
         "OK"
       ]
@@ -287,15 +292,15 @@
       "name": "pytest",
       "cmd": "-m pytest -v --tb=short -p no:cacheprovider",
       "returncode": 0,
-      "seconds": 76.7,
-      "stdout_sha256": "7fec1f76dc128db2eb60e3759ddcc61b4df17de139eeeb58f8c9549c21a0181b",
+      "seconds": 64.8,
+      "stdout_sha256": "8cc1deb7602be4577fdebfa7919f0825193b7c3637c09e250ac3dd54329faaed",
       "tail": [
         "tests/test_vcg_v41.py::test_frozen_parameters_and_control_sample PASSED  [ 97%]",
         "tests/test_vcg_v41.py::test_run_is_reproducible PASSED                   [ 98%]",
         "tests/test_vcg_v41.py::test_external_checksums PASSED                    [ 99%]",
         "tests/test_vcg_v41.py::test_committed_results_match_script PASSED        [100%]",
         "",
-        "======================== 100 passed in 76.14s (0:01:16) ========================"
+        "======================== 102 passed in 64.31s (0:01:04) ========================"
       ]
     }
   ],

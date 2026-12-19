@@ -19,6 +19,7 @@ ROUND2_JSON = os.path.join(BASE, "results", "tour2_dc14_v44.json")
 ROUND2_RESULTS_SHA256 = "db891836c68aa2d6bfdde909eed2d685dfaf458fc407fecad427f1d18c73fa1b"   # section 5, commit 6dd9f68
 ROUND3_PREDICTIONS_SHA256 = "fc4d47aef3f207ee667d8f47805a9271318a483e29f46254d848597c429c8b7e"  # section 6, commit 7e9f71f
 ROUND3_RESULTS_SHA256 = "bb6c06e57687f316b6a741393583e3f3c2f4f8ab73e358883739b5ebb2282461"  # section 7, commit ccc7ae5
+ROUND4_PREDICTIONS_SHA256 = "e172e93fb6e127a2408b45bc90c3a190554528f138df051c041c00e94aa149ae"  # section 8, commit c259186
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -55,8 +56,9 @@ def test_rounds_are_frozen():
     i6, i7 = t.index("## 6. Tour 3"), t.index("## 7. Tour 3")
     assert h(t[i5:i6]) == ROUND2_RESULTS_SHA256
     assert h(t[i6:i7]) == ROUND3_PREDICTIONS_SHA256
-    i8 = t.index("## 8. Tour 4")
+    i8, i9 = t.index("## 8. Tour 4"), t.index("## 9. Tour 4")
     assert h(t[i7:i8]) == ROUND3_RESULTS_SHA256
+    assert h(t[i8:i9]) == ROUND4_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -243,3 +245,49 @@ def test_round3_full_nested():
     assert abs(sum(r["delta_nested"] for r in rows) - d["delta_DC14_vs_mu2D_nested"]) < 0.05
     assert abs(d["delta_DC14_vs_mu2D_laplace"] + 1005.55) < 0.5
     assert d["boot_95_nested"][1] < 0 and d["mu2D_laplace_vs_nested_max_abs"] < 5
+
+
+# ----------------------------------------------------------------------- round 4 (script 22, about 15 min: checked on disk)
+def test_round4():
+    with open(os.path.join(BASE, "results", "tour4_efe_corenfw_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    assert d["code_checks_pass"] and d["n_galaxies"] == 62 and d["n_with_bulge"] == 18
+    m, c = d["models"], d["comparisons"]
+    assert abs(m["mu2D_base"]["m2lnZ"] + 5322.97) < 1 and abs(m["DC14_base"]["m2lnZ"] + 5653.86) < 1   # round 3, k = 2 R_d
+    assert all(v["n_hessian_pd"] == 62 and v["n_at_bound"] == 0 for v in m.values())
+    pairs = {"DC14_vs_mu2D": ("DC14_bulge", "mu2D_full"), "coreNFW_vs_mu2D": ("coreNFW_bulge", "mu2D_full"),
+             "NFW_vs_mu2D": ("NFW_bulge", "mu2D_full"), "McGaugh_vs_mu2D": ("McGaugh_full", "mu2D_full"),
+             "coreNFW_vs_DC14": ("coreNFW_bulge", "DC14_bulge"), "base_DC14_vs_mu2D": ("DC14_base", "mu2D_base"),
+             "bulge_DC14_vs_mu2D": ("DC14_bulge", "mu2D_bulge"), "a0_DC14_vs_mu2D": ("DC14_bulge", "mu2D_bulge_a0")}
+    for k, (a, b) in pairs.items():
+        assert abs(c[k]["delta"] - (m[a]["m2lnZ"] - m[b]["m2lnZ"])) < 0.05, k
+    L, S = d["ladder"], d["ladder_steps"]
+    assert abs(S["bulge"] + S["a0"] + S["efe"] - (L["after_efe"] - L["baseline_round3"])) < 0.01
+    for k in ("mu2D_bulge_a0", "mu2D_full", "McGaugh_full"):
+        assert m[k]["m2lnP_profile_min"] <= m[k]["m2lnP_after_3_passes"] + 1e-6
+    best = d["best_mond_law"]
+    assert best == min(("mu2D_full", "McGaugh_full"), key=lambda k: m[k]["m2lnZ"])
+    v = d["verdicts"]
+    dd, ci, ng = c["DC14_vs_mu2D"]["delta"], c["DC14_vs_mu2D"]["boot_95"], c["DC14_vs_mu2D"]["n_gal_prefer_b"]
+    assert v["T1_delta_-380_-160_and_17_23_gal"] == (-380 <= dd <= -160 and 17 <= ng <= 23)
+    assert v["T2_ci_below_0"] == (ci[1] < 0)
+    assert v["T4_mcgaugh_mu2d_within_30"] == (abs(c["McGaugh_vs_mu2D"]["delta"]) < 30)
+    assert v["T6_controls_ci_below_0"] == all(x["DC14_vs_mu2D"]["boot_95"][1] < 0 for x in d["controls"].values())
+    n = d["nested_check"]
+    assert v["T8_nested"] == (all(x["relative_difference"] < 0.02 for x in n["sums"].values()) and n["same_sign_coreNFW_vs_mu2D"] >= 9)
+    assert not any(x["hit_maxcall"] for g in n["galaxies"].values() for x in g.values())
+    assert [k for k, x in v.items() if x is False] == ["T3_steps"]
+    assert d["update_mine"] == "no change (78 / 12)" and d["gemini"]["rule"] == "no change (an interval crosses 0)"
+    with open(os.path.join(BASE, "results", "tour4_premier_passage_a0_non_converge.json"), encoding="utf-8") as f:
+        first = json.load(f)                       # first run, a0 after the 3 alternating passes only (section 9)
+    assert abs(first["ladder_steps"]["efe"] + 30.918) < 0.01 and abs(first["comparisons"]["McGaugh_vs_mu2D"]["delta"] + 23.119) < 0.01
+    assert {k: x for k, x in first["verdicts"].items() if k != "T7_n_recovered"} == {k: x for k, x in v.items() if k != "T7_n_recovered"}
+
+
+def test_note_quotes_round4():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("c259186", "−318,7", "[−592 ; −72]", "−307,6", "−22,2", "[−305 ; +194]", "+11,0", "−11,1", "+296,5",
+              "−293,3", "−618,8", "+11,5", "+5,5", "−4,7", "0,89", "1,22", "1,71", "0,09 %", "0,14 %",
+              "16 prédictions justes sur 25", "30,9", "−23,1"):
+        assert s in t, s

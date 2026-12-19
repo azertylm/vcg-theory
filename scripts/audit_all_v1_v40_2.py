@@ -56,7 +56,8 @@ REQUIRED = [
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
     "scripts/20_tour3_domaine_v44.py", "results/tour3_domaine_v44.json", "scripts/21_nested_complet_v44.py",
-    "results/tour3_nested_complet_v44.json",
+    "results/tour3_nested_complet_v44.json", "scripts/22_tour4_efe_corenfw_v44.py", "results/tour4_efe_corenfw_v44.json",
+    "results/tour4_premier_passage_a0_non_converge.json",
 ]
 
 

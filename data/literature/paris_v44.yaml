@@ -75,3 +75,21 @@ round2_priors:
   bulge_over_disk: 1.4
   n_boot: 10000
   seed: 20261219
+
+# Round 4 (section 8 of the note, commit c259186), written before script 22.
+round4:
+  k_rd: 2.0
+  bulge_upsilon: 0.70
+  bulge_log_dex: 0.11
+  bulge_source: "Meidt et al. 2014, ApJ 788, 144 (3.6 micron mass-to-light ratio); value of the M1 rule"
+  efe_a0_ref: 1.2e-10
+  efe_prior_mean: -1.5
+  efe_prior_sd: 0.5
+  efe_source: "Famaey and McGaugh 2012, Living Rev. Relativ. 15, 10 (1D form); Chae et al. 2020, ApJ 904, 51 (closed form for the simple law); prior = fallback proposed by Gemini, log10(g_ext / 1.2e-10 m/s^2) ~ N(-1.5, 0.5)"
+  corenfw_eta: 1.75
+  corenfw_kappa: 0.04
+  corenfw_t_sf_gyr: 14.0
+  corenfw_rhalf_over_rd: 1.678
+  corenfw_source: "Read, Agertz and Collins 2016, MNRAS 459, 2573: M(<r) = M_NFW(<r) f^n, f = tanh(r/r_c), r_c = eta R_1/2, n = tanh(kappa t_SF / t_dyn), t_dyn = 2 pi sqrt(r_s^3 / (G M_NFW(r_s)))"
+  a0_prior_range: [0.5e-10, 2.0e-10]
+  a0_prior_note: "log-uniform range used only to estimate the Occam penalty of a0, which maximum likelihood ignores"

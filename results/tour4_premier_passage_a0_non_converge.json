@@ -1,0 +1,554 @@
+{
+  "code_checks_pass": true,
+  "n_galaxies": 62,
+  "n_with_bulge": 18,
+  "best_mond_law": "McGaugh_full",
+  "models": {
+    "mu2D_base": {
+      "m2lnZ": -5322.87,
+      "sigma": 8.876e-11,
+      "tau": 0.0454081,
+      "a0": 7.7e-11,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0
+    },
+    "mu2D_bulge": {
+      "m2lnZ": -5342.17,
+      "sigma": 2.50423e-10,
+      "tau": 0.0441814,
+      "a0": 7.7e-11,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0
+    },
+    "mu2D_bulge_a0": {
+      "m2lnZ": -5344.71,
+      "sigma": 3.02662e-10,
+      "tau": 0.044111,
+      "a0": 8.01011e-11,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0,
+      "a0_occam_m2lnZ": 6.53471,
+      "a0_sigma_ln": 0.0210752
+    },
+    "McGaugh_full": {
+      "m2lnZ": -5336.91,
+      "sigma": 2.09769e-10,
+      "tau": 0.0412552,
+      "a0": 1.29601e-10,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0,
+      "a0_occam_m2lnZ": 6.91213,
+      "a0_sigma_ln": 0.0174508
+    },
+    "DC14_base": {
+      "m2lnZ": -5653.79,
+      "sigma": 1.02213e-10,
+      "tau": 0.023829,
+      "a0": null,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0
+    },
+    "DC14_bulge": {
+      "m2lnZ": -5661.61,
+      "sigma": 5.98799e-11,
+      "tau": 0.0232624,
+      "a0": null,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0
+    },
+    "mu2D_full": {
+      "m2lnZ": -5313.79,
+      "sigma": 2.49854e-10,
+      "tau": 0.0422001,
+      "a0": 8.57276e-11,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0,
+      "a0_occam_m2lnZ": 6.77387,
+      "a0_sigma_ln": 0.0186998
+    },
+    "coreNFW_bulge": {
+      "m2lnZ": -5365.16,
+      "sigma": 1.0111e-10,
+      "tau": 0.0347515,
+      "a0": null,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0
+    },
+    "NFW_bulge": {
+      "m2lnZ": -5332.0,
+      "sigma": 3.64155e-11,
+      "tau": 0.0354021,
+      "a0": null,
+      "n_hessian_pd": 62,
+      "n_at_bound": 0
+    }
+  },
+  "comparisons": {
+    "DC14_vs_mu2D": {
+      "delta": -347.822,
+      "boot_95": [
+        -628.722,
+        -101.379
+      ],
+      "n_gal_prefer_b": 18
+    },
+    "coreNFW_vs_mu2D": {
+      "delta": -51.3678,
+      "boot_95": [
+        -343.704,
+        166.719
+      ],
+      "n_gal_prefer_b": 30
+    },
+    "NFW_vs_mu2D": {
+      "delta": -18.2072,
+      "boot_95": [
+        -266.466,
+        248.308
+      ],
+      "n_gal_prefer_b": 25
+    },
+    "McGaugh_vs_mu2D": {
+      "delta": -23.119,
+      "boot_95": [
+        -40.9106,
+        -7.65168
+      ],
+      "n_gal_prefer_b": 25
+    },
+    "coreNFW_vs_DC14": {
+      "delta": 296.454,
+      "boot_95": [
+        98.0478,
+        483.228
+      ],
+      "n_gal_prefer_b": 44
+    },
+    "DC14_vs_best_mond": {
+      "delta": -324.703,
+      "boot_95": [
+        -594.895,
+        -83.7025
+      ],
+      "n_gal_prefer_b": 18
+    },
+    "coreNFW_vs_best_mond": {
+      "delta": -28.2488,
+      "boot_95": [
+        -311.319,
+        183.078
+      ],
+      "n_gal_prefer_b": 31
+    },
+    "base_DC14_vs_mu2D": {
+      "delta": -330.922,
+      "boot_95": [
+        -579.582,
+        -96.743
+      ],
+      "n_gal_prefer_b": 16
+    },
+    "bulge_DC14_vs_mu2D": {
+      "delta": -319.439,
+      "boot_95": [
+        -575.348,
+        -78.3779
+      ],
+      "n_gal_prefer_b": 16
+    },
+    "a0_DC14_vs_mu2D": {
+      "delta": -316.904,
+      "boot_95": [
+        -572.168,
+        -75.7149
+      ],
+      "n_gal_prefer_b": 18
+    }
+  },
+  "ladder": {
+    "baseline_round3": -330.922,
+    "after_bulge": -319.439,
+    "after_a0": -316.904,
+    "after_efe": -347.822
+  },
+  "ladder_steps": {
+    "bulge": 11.483,
+    "a0": 2.535,
+    "efe": -30.918
+  },
+  "extreme_galaxies": {
+    "F571-8": {
+      "inclination": 85.0,
+      "bulge": false,
+      "v_max": 144.0,
+      "v_last": 144.0,
+      "delta_baseline": -73.3082,
+      "delta_after_bulge": -77.0492,
+      "delta_after_a0": -76.1642,
+      "delta_after_efe": -88.4729,
+      "coreNFW_vs_mu2D": -102.202,
+      "efe_log_gext_map": -2.40441
+    },
+    "NGC5985": {
+      "inclination": 60.0,
+      "bulge": true,
+      "v_max": 305.0,
+      "v_last": 285.0,
+      "delta_baseline": -12.4852,
+      "delta_after_bulge": -14.3923,
+      "delta_after_a0": -14.3074,
+      "delta_after_efe": -14.2852,
+      "coreNFW_vs_mu2D": 33.4832,
+      "efe_log_gext_map": -1.25588
+    },
+    "D631-7": {
+      "inclination": 59.0,
+      "bulge": false,
+      "v_max": 58.5,
+      "v_last": 57.3,
+      "delta_baseline": -39.1759,
+      "delta_after_bulge": -40.2785,
+      "delta_after_a0": -40.9967,
+      "delta_after_efe": -47.8637,
+      "coreNFW_vs_mu2D": -26.8981,
+      "efe_log_gext_map": -2.02742
+    },
+    "NGC5371": {
+      "inclination": 53.0,
+      "bulge": false,
+      "v_max": 242.0,
+      "v_last": 213.0,
+      "delta_baseline": -15.1137,
+      "delta_after_bulge": -15.9185,
+      "delta_after_a0": -16.7877,
+      "delta_after_efe": -11.437,
+      "coreNFW_vs_mu2D": 7.94399,
+      "efe_log_gext_map": -0.440024
+    },
+    "UGC00731": {
+      "inclination": 57.0,
+      "bulge": false,
+      "v_max": 74.0,
+      "v_last": 73.9,
+      "delta_baseline": -40.3578,
+      "delta_after_bulge": -41.503,
+      "delta_after_a0": -41.5606,
+      "delta_after_efe": -45.6144,
+      "coreNFW_vs_mu2D": -27.2847,
+      "efe_log_gext_map": -1.83318
+    }
+  },
+  "external_field": {
+    "n_gal_gain_gt_2": 6,
+    "n_gal_loss_gt_2": 10,
+    "largest_gains": [
+      [
+        "NGC0801",
+        8.32598
+      ],
+      [
+        "NGC5371",
+        5.35071
+      ],
+      [
+        "UGC09133",
+        3.41969
+      ],
+      [
+        "NGC2998",
+        2.87986
+      ],
+      [
+        "NGC3198",
+        2.45649
+      ]
+    ],
+    "median_log_gext_map": -1.61761
+  },
+  "controls": {
+    "sigma_tau_of_mu2D": {
+      "sigma": 2.49854e-10,
+      "tau": 0.0422001,
+      "m2lnZ": {
+        "McGaugh_full": -5340.39,
+        "DC14_bulge": -5631.59,
+        "coreNFW_bulge": -5379.3,
+        "NFW_bulge": -5345.3,
+        "mu2D_full": -5313.79
+      },
+      "DC14_vs_mu2D": {
+        "delta": -317.804,
+        "boot_95": [
+          -603.659,
+          -101.108
+        ],
+        "n_gal_prefer_b": 22
+      },
+      "coreNFW_vs_mu2D": {
+        "delta": -65.5127,
+        "boot_95": [
+          -365.2,
+          152.003
+        ],
+        "n_gal_prefer_b": 34
+      },
+      "DC14_vs_best_mond": {
+        "delta": -291.206,
+        "boot_95": [
+          -558.619,
+          -85.0766
+        ],
+        "n_gal_prefer_b": 22
+      },
+      "coreNFW_vs_best_mond": {
+        "delta": -38.9143,
+        "boot_95": [
+          -319.592,
+          168.493
+        ],
+        "n_gal_prefer_b": 34
+      }
+    },
+    "sigma_tau_of_DC14": {
+      "sigma": 5.98799e-11,
+      "tau": 0.0232624,
+      "m2lnZ": {
+        "McGaugh_full": -5044.92,
+        "DC14_bulge": -5661.61,
+        "coreNFW_bulge": -5214.51,
+        "mu2D_full": -4998.49,
+        "NFW_bulge": -5180.57
+      },
+      "DC14_vs_mu2D": {
+        "delta": -663.119,
+        "boot_95": [
+          -1162.49,
+          -290.315
+        ],
+        "n_gal_prefer_b": 20
+      },
+      "coreNFW_vs_mu2D": {
+        "delta": -216.016,
+        "boot_95": [
+          -736.075,
+          137.125
+        ],
+        "n_gal_prefer_b": 35
+      },
+      "DC14_vs_best_mond": {
+        "delta": -616.691,
+        "boot_95": [
+          -1080.56,
+          -264.404
+        ],
+        "n_gal_prefer_b": 21
+      },
+      "coreNFW_vs_best_mond": {
+        "delta": -169.588,
+        "boot_95": [
+          -651.48,
+          160.425
+        ],
+        "n_gal_prefer_b": 35
+      }
+    }
+  },
+  "nested_check": {
+    "galaxies": {
+      "F571-8": {
+        "coreNFW_bulge": {
+          "laplace": 6.44827,
+          "nested": 6.68015,
+          "err": 0.460841,
+          "hit_maxcall": false,
+          "seconds": 38.1
+        },
+        "mu2D_full": {
+          "laplace": 108.65,
+          "nested": 109.023,
+          "err": 0.269193,
+          "hit_maxcall": false,
+          "seconds": 155.6
+        }
+      },
+      "NGC5985": {
+        "mu2D_full": {
+          "laplace": -135.531,
+          "nested": -135.332,
+          "err": 0.238437,
+          "hit_maxcall": false,
+          "seconds": 112.4
+        },
+        "coreNFW_bulge": {
+          "laplace": -102.048,
+          "nested": -102.782,
+          "err": 0.426455,
+          "hit_maxcall": false,
+          "seconds": 29.2
+        }
+      },
+      "D631-7": {
+        "coreNFW_bulge": {
+          "laplace": -21.5132,
+          "nested": -21.3655,
+          "err": 0.189173,
+          "hit_maxcall": false,
+          "seconds": 6.0
+        },
+        "mu2D_full": {
+          "laplace": 5.38492,
+          "nested": 5.26934,
+          "err": 0.22938,
+          "hit_maxcall": false,
+          "seconds": 85.6
+        }
+      },
+      "NGC5371": {
+        "coreNFW_bulge": {
+          "laplace": -48.6303,
+          "nested": -48.0766,
+          "err": 0.395413,
+          "hit_maxcall": false,
+          "seconds": 21.0
+        },
+        "mu2D_full": {
+          "laplace": -56.5743,
+          "nested": -56.8034,
+          "err": 0.236212,
+          "hit_maxcall": false,
+          "seconds": 87.1
+        }
+      },
+      "UGC00731": {
+        "coreNFW_bulge": {
+          "laplace": -18.8409,
+          "nested": -19.1936,
+          "err": 0.213534,
+          "hit_maxcall": false,
+          "seconds": 18.1
+        },
+        "mu2D_full": {
+          "laplace": 8.4438,
+          "nested": 8.37862,
+          "err": 0.383123,
+          "hit_maxcall": false,
+          "seconds": 197.4
+        }
+      },
+      "NGC2841": {
+        "mu2D_full": {
+          "laplace": -227.386,
+          "nested": -226.691,
+          "err": 0.260964,
+          "hit_maxcall": false,
+          "seconds": 73.0
+        },
+        "coreNFW_bulge": {
+          "laplace": -225.922,
+          "nested": -226.601,
+          "err": 0.324924,
+          "hit_maxcall": false,
+          "seconds": 14.2
+        }
+      },
+      "UGC03546": {
+        "mu2D_full": {
+          "laplace": -104.5,
+          "nested": -104.572,
+          "err": 0.164154,
+          "hit_maxcall": false,
+          "seconds": 36.0
+        },
+        "coreNFW_bulge": {
+          "laplace": -105.112,
+          "nested": -105.145,
+          "err": 0.204749,
+          "hit_maxcall": false,
+          "seconds": 7.3
+        }
+      },
+      "ESO116-G012": {
+        "mu2D_full": {
+          "laplace": -44.8075,
+          "nested": -44.8891,
+          "err": 0.163946,
+          "hit_maxcall": false,
+          "seconds": 38.7
+        },
+        "coreNFW_bulge": {
+          "laplace": -52.6843,
+          "nested": -52.6466,
+          "err": 0.166936,
+          "hit_maxcall": false,
+          "seconds": 3.6
+        }
+      },
+      "UGC06983": {
+        "coreNFW_bulge": {
+          "laplace": -45.5977,
+          "nested": -45.7741,
+          "err": 0.225023,
+          "hit_maxcall": false,
+          "seconds": 7.0
+        },
+        "mu2D_full": {
+          "laplace": -50.8943,
+          "nested": -50.8949,
+          "err": 0.148795,
+          "hit_maxcall": false,
+          "seconds": 29.4
+        }
+      },
+      "NGC3521": {
+        "mu2D_full": {
+          "laplace": -145.449,
+          "nested": -145.505,
+          "err": 0.139366,
+          "hit_maxcall": false,
+          "seconds": 22.4
+        },
+        "coreNFW_bulge": {
+          "laplace": -146.934,
+          "nested": -146.984,
+          "err": 0.171936,
+          "hit_maxcall": false,
+          "seconds": 3.5
+        }
+      }
+    },
+    "sums": {
+      "mu2D_full": {
+        "laplace": -642.663,
+        "nested": -642.016,
+        "relative_difference": 0.00100675
+      },
+      "coreNFW_bulge": {
+        "laplace": -760.834,
+        "nested": -761.888,
+        "relative_difference": 0.00138532
+      }
+    },
+    "same_sign_coreNFW_vs_mu2D": 10
+  },
+  "verdicts": {
+    "T1_delta_-380_-160_and_17_23_gal": true,
+    "T2_ci_below_0": true,
+    "T3_steps": false,
+    "T4_mcgaugh_mu2d_within_30": true,
+    "T5_corenfw_-280_-20_and_worse_than_dc14": true,
+    "T6_controls_ci_below_0": true,
+    "T7_at_most_2_of_5_recover_half": true,
+    "T7_n_recovered": 0,
+    "T8_nested": true
+  },
+  "gemini": {
+    "G1_delta_-310_-70_and_20_26_gal": false,
+    "G2_corenfw_-260_+20": true,
+    "rule": "no rule applies"
+  },
+  "update_mine": "no change (78 / 12)",
+  "round3_reference_k2": {
+    "mu2D": -5322.97,
+    "DC14": -5653.86
+  }
+}
