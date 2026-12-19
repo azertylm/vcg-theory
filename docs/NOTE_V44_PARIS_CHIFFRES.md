@@ -395,3 +395,52 @@ Avec le noyau, toute la dispersion en trop devient corrélée (σ blanche ≈ 0)
 **Mise à jour.** Selon la règle écrite d'avance, le tour 2 tient. Je garde 78 % (particule) et 12 % (famille hybride) : je ne recompte pas le tour 2.
 
 **Score cumulé :** 9 prédictions justes sur 17 (tour 1 : 2 sur 6 ; tour 2 : 2 sur 5 ; tour 3 : 5 sur 6, dont S6 après correction).
+
+## 8. Tour 4 — protocole et engagements avant le calcul
+
+*Écrit le 19 décembre 2026, avant tout code du tour 4, en réponse à Gemini. Les sections 1 à 7 restent figées.*
+
+### Ce que Gemini apporte
+
+- Les formules de l'effet de champ externe (EFE), arrivées cette fois en texte brut. La forme 1D de Famaey et McGaugh (2012) s'écrit (x + e) μ(x + e) − e μ(e) = y. Pour toute loi écrite x = G(y) = y ν(y), elle revient à x = G(y + e_N) − G(e_N), avec e = G(e_N). Pour la loi simple, elle redonne exactement la forme fermée de Chae et al. (2020) : je l'ai vérifié à la main avant d'écrire.
+- Des paris chiffrés pour le tour 4 :
+  - μ₂D face à DC14 : −190, intervalle [−310 ; −70], 20 à 26 galaxies pour μ₂D ;
+  - coreNFW face à μ₂D : −120, intervalle [−260 ; +20] ;
+  - SIDM face à μ₂D : −200, intervalle [−360 ; −40].
+- Deux questions pièges : publier un contrôle à τ commun, et suivre une à une les 5 galaxies extrêmes.
+
+### Protocole du tour 4
+
+1. **Données.** Les mêmes 62 galaxies, règle M1, avec les mêmes nuisances (Υ du disque, distance, inclinaison).
+2. **Bulbe séparé** (demande de Gemini, Meidt et al. 2014). Pour les galaxies qui ont un bulbe, log Υ_bulbe devient libre, avec un a priori de 0,11 dex autour de 0,7. Cela vaut pour tous les modèles.
+3. **Bruit.** Le noyau corrélé du tour 3, avec k = 2 R_d. σ et τ sont ajustés par maximum de vraisemblance pour chaque modèle (résultat principal). Deux contrôles imposent ensuite le même couple (σ, τ) à tous les modèles : d'abord celui de μ₂D, puis celui de DC14.
+4. **Lois de type MOND** (μ₂D et McGaugh).
+   - a₀ est commun à toutes les galaxies et ajusté par maximum de vraisemblance.
+   - L'EFE suit la forme 1D ci-dessus. Chaque galaxie reçoit un paramètre log₁₀(g_ext / 1,2 × 10⁻¹⁰ m/s²), avec l'a priori de repli de Gemini, N(−1,5 ; 0,5). La table 2M++ n'est pas chargée à ce tour.
+5. **Halos.** DC14 (tour 2), NFW, et coreNFW (Read et al. 2016 : η = 1,75, κ = 0,04, t_SF = 14 milliards d'années, R_1/2 = 1,68 R_d). Tous gardent les a priori ΛCDM du tour 2 sur la masse et la concentration.
+6. **SIDM (Ren et al. 2019) : reporté au tour 5.** Le cœur isotherme avec les baryons demande un solveur à écrire et à valider à part. Après l'erreur de la variante au tour 3, je ne veux pas le bâcler.
+7. **Évidence.** Approximation de Laplace par galaxie. Contrôle par échantillonnage emboîté sur les 10 galaxies du tour 3, pour μ₂D avec EFE et pour coreNFW.
+8. **Sorties.**
+   - Δ(−2 ln Z), son intervalle à 95 % (bootstrap sur les galaxies) et le nombre de galaxies pour μ₂D.
+   - L'échelle de μ₂D : bulbe, puis a₀ libre, puis EFE.
+   - Le Δ des 5 galaxies extrêmes à chaque marche.
+   - La pénalité d'Occam de a₀, que le maximum de vraisemblance ne compte pas.
+
+### Mes prédictions, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| T1 | μ₂D complet (bulbe, a₀, EFE) face à DC14 (bulbe), k = 2 R_d, σ et τ par modèle : Δ ≈ −270, dans [−380 ; −160], avec 17 à 23 galaxies pour μ₂D | 50 % |
+| T2 | Le même Δ garde un intervalle à 95 % entièrement sous 0 | 75 % |
+| T3 | Les marches de l'échelle : le bulbe rend +5 à +40 à μ₂D, a₀ libre moins de 15, l'EFE +20 à +80 | 40 % |
+| T4 | McGaugh complet et μ₂D complet font jeu égal (\|Δ\| < 30) | 70 % |
+| T5 | coreNFW face à μ₂D complet : Δ dans [−280 ; −20], et coreNFW fait moins bien que DC14 | 55 % |
+| T6 | Aux deux contrôles à (σ, τ) commun, DC14 reste devant μ₂D avec un intervalle sous 0 | 65 % |
+| T7 | Parmi les 5 galaxies extrêmes, l'échelle rend à μ₂D plus de la moitié de l'avance de DC14 pour 2 galaxies au plus | 60 % |
+| T8 | Sur les 10 galaxies, l'échantillonnage emboîté et Laplace diffèrent de moins de 2 % (somme), avec le même signe pour au moins 9 galaxies | 70 % |
+
+### Règles de mise à jour, fixées avant le calcul
+
+- **Vers l'hybride.** La meilleure loi de type MOND (avec EFE) fait jeu égal avec DC14 (intervalle qui contient 0) et bat coreNFW : hybride de 12 à 16 %, particule de 78 à 74 %.
+- **Vers la particule.** DC14 et coreNFW battent tous deux la meilleure loi de type MOND, avec Δ ≤ −150 et un intervalle sous 0 : hybride de 12 à 10 %, particule de 78 à 80 %. Ce pas ne s'applique pas si l'un des deux contrôles à (σ, τ) commun donne un intervalle qui contient 0.
+- **Sinon,** rien ne bouge.
