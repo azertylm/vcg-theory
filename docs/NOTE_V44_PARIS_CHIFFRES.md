@@ -813,3 +813,79 @@ Sur les 62 galaxies, l'avance de gNFW tient. Sur les 53 propres, elle dépend du
 - Le dernier avantage net des halos ne tient pas à DC14 seul : un halo à pente centrale libre, avec les a priori ΛCDM sur sa masse et sa concentration, bat aussi les lois de type MOND.
 - Ce n'est pas la loi de rétroaction de DC14 qui gagne : X libre fait au moins aussi bien. Ce qui gagne, c'est la liberté de forme au centre, et les données réclament des cœurs.
 - Pour la VCG, une loi universelle sans paramètre de halo (μ₂D ou McGaugh) fait jeu égal avec NFW, coreNFW, core-Einasto et SIDM. Elle perd face aux halos dont la forme centrale s'ajuste à chaque galaxie (gNFW, DC14 à X libre). La question devient : cette liberté de forme est-elle de la physique (rétroaction, interactions de la matière noire), ou seulement de la souplesse d'ajustement ?
+
+## 14. Tour 7 — protocole et engagements avant le calcul
+
+*Écrit le 20 décembre 2026, avant tout code du tour 7, en réponse à Gemini. Les sections 1 à 13 restent figées.*
+
+### Ce que Gemini apporte
+
+- **Le témoin synthétique (sa première question).** Mon test du tour 6 était un faux dilemme, et Gemini a raison. Une corrélation entre γ et la brillance de surface ne prouve pas la physique des halos : dans un monde régi par μ₂D, la forme de la matière noire fantôme dépend elle aussi de la brillance. Il faut donc ajuster gNFW sur des courbes simulées purement μ₂D, puis comparer les deux corrélations.
+- **Le contrôle de τ manquant (sa seconde question).** DC14 et DC14 à X libre n'ont pas encore été évalués au (σ, τ) de μ₂D sur les 53 galaxies propres.
+- **Yang (2024).** Gemini donne la structure du modèle, mais refuse d'en citer les constantes de mémoire. Je les ai lues dans les deux articles (ci-dessous). Une correction : sa formule de t_c,0 prend C = 0,75, la valeur de Yang et al. (2024), alors que Yang (2024) prend C ≈ 0,9.
+- **Ses paris.**
+  - Corrélation de Spearman entre la médiane a posteriori de γ et SBdisk, sur les 62 : +0,45 dans [+0,22 ; +0,68]. À V_max fixé (corrélation partielle) : +0,30 dans [+0,05 ; +0,55].
+  - SIDM de Yang face à μ₂D : −210 dans [−460 ; +10] sur les 62 à τ libre ; −160 dans [−390 ; +40] sur les 62 au τ de μ₂D ; −25 dans [−130 ; +80] sur les 53 au τ de μ₂D.
+- **Son compteur après le tour 6 :** particules 79 %, hybride 13 %, trous noirs primordiaux 6 %, MOND seul 2 %.
+- **Sa règle.**
+  - Si SIDM de Yang bat μ₂D avec un intervalle sous 0, à τ libre et au (σ, τ) de μ₂D, sur les 62 et sur les 53 : particules 79 → 82 %, hybride 13 → 10 %.
+  - Si l'intervalle de SIDM de Yang contient 0 au (σ, τ) de μ₂D sur les 53, et que le témoin μ₂D reproduit la corrélation observée à 2σ près : particules 79 → 76 %, hybride 13 → 16 %.
+  - Sinon, rien ne bouge.
+
+### Le modèle de Yang (2024), tel que je l'ai lu
+
+Sources : Yang, Nadler, Yu et Zhong (2024, JCAP 02, 032, arXiv:2305.16176), éq. 2.1 à 2.3, 3.1 et 3.2 ; Yang (2024, PRD 110, 103044, arXiv:2405.03787), éq. 5, 8 à 10 et 15 à 17. Les constantes sont dans `data/literature/paris_v44.yaml` (bloc round7).
+
+1. **Halo initial :** le NFW de ΛCDM (M₂₀₀, c₂₀₀), avec les a priori de NFW. Il donne ρ_s,0 et r_s,0.
+2. **Baryons :** un profil de Hernquist (ρ_H, r_H), de masse 2π ρ_H r_H³. J'y mets les étoiles (disque et bulbe, avec Υ et la distance ajustés), pas le gaz. Le rayon vient du rayon de demi-masse, r_1/2 = (1 + √2) r_H, avec r_1/2 = 1,678 R_d pour le disque. Quand il y a un bulbe, je prends la moyenne pondérée par la masse, avec le rayon de demi-masse du bulbe lu sur sa courbe SPARC.
+3. **Facteur de forme (éq. 8 et 10),** avec ρ̂_H = ρ_H/ρ_s,0, r̂_H = r_H/r_s,0, α = 1,6 et γ_Y = 20 :
+   - r̂_eff = (1 + α ρ̂_H r̂_H³/2) / (1 + α ρ̂_H r̂_H²/2) ;
+   - F_t = [1/r̂_eff + γ_Y ρ̂_H r̂_H³ / (r̂_eff (r̂_eff + r̂_H)²)]⁻¹ (1 + α ρ̂_H r̂_H²/2)^(−1/2).
+4. **Temps d'effondrement (éq. 5) :** t_c,0 = (150/C) [1/((σ/m) ρ_s,0)] (4πG ρ_s,0 r_s,0²)^(−1/2), avec C = 0,9. Avec les baryons, t_c,b = F_t t_c,0. La section efficace vaut σ/m = 3 cm²/g pour toutes les galaxies, comme au tour 5.
+5. **Âge :** le temps écoulé depuis la formation, t_L(z_f), avec z_f et t_L(z) des éq. 3.1 et 3.2 de Yang et al. (2024), en prenant M_vir égal à M₂₀₀.
+6. **Phase :** τ = t_L(z_f)/t_c,b, figée à 1,1 au-delà, comme le prescrit l'article.
+7. **Profil (« Contracted β4 », éq. 15 à 17) :** ρ = ρ_s / {[(r^k + r_c^k)^(1/k) / r_s] (1 + r/r_s)²}, avec ρ_s = ρ_s,0 g_ρ(τ), r_s = r_s,0 g_r(τ), r_c = r_s,0 g_c(τ) F_t² et k = 4 √F_t. Les fonctions g sont celles de l'éq. 2.3 de Yang et al. (2024). L'article ne réécrit pas le profil avec k : remplacer 4 par k est ma lecture de sa liste de trajectoires.
+8. **Limite assumée :** je n'implémente pas le second modèle de l'article, « Cored-DZ », recommandé pour les galaxies massives où la contraction adiabatique compte. Ce tour teste donc Contracted β4 seul.
+9. **Sensibilité, au maximum et hors verdicts :** C = 0,75, et σ/m = 1 et 10 cm²/g.
+
+### Protocole du tour 7
+
+1. **Cadre du tour 5 :** 62 galaxies, règle M1, bulbe séparé, noyau corrélé k = 2 R_d, σ et τ par maximum de vraisemblance pour chaque modèle. Les halos sont évalués par échantillonnage emboîté (réglages du tour 3) ; μ₂D garde Laplace (a₀ = 1,219 × 10⁻¹⁰ m/s², −2 ln Z = −5 342,95).
+2. **A. Le contrôle de τ demandé par Gemini :** DC14 et DC14 à X libre, avec le (σ, τ) de μ₂D, sur les 62 galaxies.
+3. **B. SIDM de Yang :** évidence avec son propre (σ, τ) (3 passes alternées), puis avec celui de μ₂D.
+4. **C. Diversité.**
+   - Pour chaque galaxie, je prends la médiane a posteriori de γ. Pour cela, je relance gNFW avec les graines et le (σ, τ) du tour 6, ce qui vérifie au passage que le calcul se reproduit.
+   - Je calcule sa corrélation de Spearman avec SBdisk (brillance centrale du disque, table 1 de SPARC), puis la corrélation partielle à V_max fixé (V_max est la plus grande vitesse observée). Les intervalles viennent d'un bootstrap sur les galaxies (10 000 tirages).
+   - À titre descriptif, je donne aussi les corrélations avec M★ et V_max, celle de X (DC14 à X libre) avec SBdisk, et celles des pentes prédites à 0,5 R_d, à leur maximum, par SIDM de Yang et par core-Einasto (Lazar 2020).
+5. **D. Le témoin μ₂D (question de Gemini).**
+   - Pour chaque galaxie, je pars de l'ajustement de μ₂D au maximum, et j'y ajoute un bruit gaussien de même covariance : erreurs de mesure, σ et τ de μ₂D, k = 2 R_d. Cela donne 62 courbes synthétiques.
+   - Sur ces courbes, je refais la procédure des données : σ et τ de gNFW par maximum de vraisemblance, puis l'échantillonnage emboîté.
+   - Il y a deux réalisations du bruit : la première décide, la seconde sert de contrôle.
+   - Le témoin reproduit la corrélation observée si l'intervalle à 95 % de ρ_S(données) − ρ_S(témoin), par bootstrap apparié sur les galaxies, contient 0.
+6. **Sous-ensembles :** les 62 galaxies et les 53 propres.
+
+### Mes prédictions, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| Y1 | Sur les 53, au (σ, τ) de μ₂D, l'intervalle de DC14 face à μ₂D reste sous 0 | 50 % |
+| Y2 | Sur les 53, au (σ, τ) de μ₂D, DC14 à X libre fait au moins aussi bien que DC14 | 60 % |
+| Y3 | Sur les 62, au (σ, τ) de μ₂D, DC14 et DC14 à X libre gardent tous deux un intervalle sous 0 | 85 % |
+| Y4 | Sur les 62, à τ libre, l'intervalle de SIDM de Yang face à μ₂D contient 0 | 60 % |
+| Y5 | Sur les 53, au (σ, τ) de μ₂D, l'intervalle de SIDM de Yang face à μ₂D contient 0 | 75 % |
+| Y6 | Sur les 62, ρ_S(γ, SBdisk) est entre −0,30 et +0,20 | 60 % |
+| Y7 | Le témoin μ₂D reproduit la corrélation observée | 60 % |
+| Y8 | Dans le témoin, ρ_S(γ, SBdisk) est négative | 55 % |
+| Y9 | La médiane des γ du témoin est plus basse que celle des données d'au moins 0,1 | 55 % |
+
+Pourquoi je parie contre Gemini sur le témoin (Y6, Y8 et Y9) :
+
+- Dans μ₂D, l'écart à Newton décroît comme une exponentielle quand g dépasse a₀. Au centre des galaxies brillantes, la matière noire fantôme est donc presque nulle : son profil est creux, et gNFW devrait y trouver un γ bas.
+- Au centre d'une galaxie diffuse, en régime profond, g ≈ √(g_N a₀), avec g_N ∝ r au centre d'un disque exponentiel. La masse croît alors comme r^(5/2), et la densité fantôme comme r^(−1/2) : γ ≈ 0,5.
+- J'attends donc, dans le témoin, des γ plus bas que dans les données, et une corrélation faible ou négative avec SBdisk, pas +0,45.
+
+### Mes règles de mise à jour, fixées avant le calcul (avec le contrôle à τ commun)
+
+- **Vers la particule.** SIDM de Yang bat μ₂D avec un intervalle sous 0, sur les 62 et sur les 53, à τ libre et au (σ, τ) de μ₂D. Alors la particule passe de 77 à 80 % et l'hybride de 13 à 10 %.
+- **Vers l'hybride.** Au (σ, τ) de μ₂D, aucun halo (gNFW, DC14, DC14 à X libre, SIDM de Yang) ne bat μ₂D avec un intervalle sous 0 sur les 53, et le témoin μ₂D reproduit la corrélation observée. Alors l'hybride passe de 13 à 16 % et la particule de 77 à 74 %.
+- **Sinon,** rien ne bouge.

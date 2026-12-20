@@ -120,3 +120,26 @@ round5:
     log_x_max: -0.97
     source: "Lazar et al. 2020, MNRAS 497, 2393 (arXiv:2004.10817): Eq. (8) profile, Eq. (12) and Table 1 (r_c, kpc), Eq. (13) and Table 2 (r_s~/r_-2), Eq. (14) and Table 3 (c_F2/c_DM), rows x = M*/M_halo; validity -3.54 < log10(M*/M_halo) < -0.97; read in two renderings (arXiv PDF, ar5iv) that agree"
     c_dmo_note: "c_DMO from Dutton and Maccio 2014 (virial, NFW), in place of Wang et al. 2019"
+
+# Round 7 (section 14 of the note), written before script 27. SIDM halo with baryons, parametric model of Yang.
+round7:
+  yang_sigma_over_m_cm2_g: 3.0
+  yang_C: 0.9
+  yang_C_2023: 0.75
+  yang_alpha: 1.6
+  yang_gamma: 20.0
+  yang_tau_freeze: 1.1
+  yang_g_rho: [2.033, 0.7381, 7.264, -12.73, 9.915]
+  yang_g_rho_powers: [0, 1, 5, 7, 9]
+  yang_g_r: [0.7178, -0.1026, 0.2474, -0.4079]
+  yang_g_r_powers: [0, 1, 2, 3]
+  yang_g_c: [2.555, -3.632, 2.131, -1.415, 0.4683]
+  yang_g_c_powers: [0.5, 1, 2, 3, 4]
+  yang_log_eps: 0.001
+  yang_zf: [1.4807, -0.1043, -0.0064]
+  yang_zf_mass_ref: 1.0e+10
+  yang_tL: [13.647, 11.020, 1.5800, 2.4965]
+  sources: "Yang, Nadler, Yu and Zhong 2024, JCAP 02, 032 (arXiv:2305.16176): Eq. (2.1) beta4 profile, Eq. (2.2) t_c, Eq. (2.3) g_rho, g_r, g_c with the log term a + (1 - a) ln(tau + 0.001) / ln(0.001), Eq. (3.1) z_f = 1.4807 - 0.1043 x - 0.0064 x^2 with x = log10(M_vir / 1e10 Msun), Eq. (3.2) t_L(z) = 13.647 - 11.020 ln(1.5800 / (1+z)^1.5 + sqrt(1 + 2.4965 / (1+z)^3)) Gyr, age = t_L(z_f); Yang 2024, Phys. Rev. D 110, 103044 (arXiv:2405.03787): Eq. (5) t_c0, Eq. (8) r_eff, Eq. (10) F_t with alpha = 1.6, gamma = 20, C ~ 0.9, Eqs. (15)-(17) Contracted beta4: rho_s = rho_s0 g_rho, r_s = r_s0 g_r, r_c = r_s0 g_c F_t^2, k = 4 F_t^(1/2), profile frozen at tau = 1.1; read on the arXiv HTML renderings (v3 and v2)"
+  hernquist_note: "stars only (disk and bulge), r_1/2 = (1 + sqrt(2)) r_H, disk r_1/2 = 1.678 R_d, bulge r_1/2 read on the SPARC bulge curve; mass-weighted mean when both"
+  sensitivity_sigma_over_m_cm2_g: [1.0, 10.0]
+  mock_realisations: 2
