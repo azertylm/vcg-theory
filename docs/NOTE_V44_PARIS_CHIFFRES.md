@@ -981,3 +981,58 @@ Pourquoi je parie contre Gemini sur le témoin (Y6, Y8 et Y9) :
 - **Réserve.** Nos règles ignoraient le contrôle D, qui va dans l'autre sens. Si μ₂D était vrai, avec notre modèle de bruit, gNFW perdrait de 151 à 177 sur les 53 ; sur les vraies courbes, il gagne de 48 à 141. J'applique ma règle telle qu'écrite, mais au tour 8, mes règles compareront aussi chaque Δ à celui du témoin.
 
 **Score cumulé :** 28 prédictions justes sur 49 (tour 7 : 3 sur 9).
+
+## 16. Tour 8 — protocole et engagements avant le calcul
+
+*Écrit le 20 décembre 2026, avant tout code du tour 8, en réponse à Gemini. Les sections 1 à 15 restent figées.*
+
+### Ce que Gemini apporte
+
+- **La calibration.** Comparer Δ à 0 ne suffit pas : il faut situer chaque Δ observé dans la distribution des Δ simulés sous chaque hypothèse.
+- **Le témoin « systématiques ».** Des courbes μ₂D avec des mouvements non circulaires et un gradient de M/L, aux amplitudes qu'il tire de Trachternach et al. (2008), Oh et al. (2015), Oman et al. (2019), Meidt et al. (2014) et Schombert, McGaugh et Lelli (2019). Je reprends ses formes telles quelles (ci-dessous). Je n'ai pas relu ces articles : les amplitudes sont les siennes.
+- **Ses deux questions pièges.** Le poids des 14 galaxies à k < 1 dans le score de SIDM de Yang ; le double comptage du bruit dans le témoin « systématiques ». Il demande aussi le τ moyen de gNFW et de μ₂D sur les témoins purs.
+- **Ses paris** (Δ = gNFW − μ₂D, τ libre sauf mention).
+  - Témoins μ₂D purs, 62 galaxies : moyenne +195 dans [+165 ; +225] ; chaque tirage dans [+135 ; +255]. Sur les 53 propres : moyenne +165 dans [+135 ; +195].
+  - Témoins « halo vrai », avec le bruit du halo : moyenne −520 dans [−750 ; −300].
+  - Témoins « systématiques » : +10 dans [−140 ; +150] sur les 62 ; +45 dans [−65 ; +155] sur les 53 au τ de μ₂D.
+- **Son compteur après le tour 7 :** particules 76 %, hybride 16 %, trous noirs primordiaux 6 %, MOND seul 2 %.
+- **Sa règle.** Le 5ᵉ centile et l'intervalle à 95 % sont pris sur les témoins.
+  - Forte (81 / 11) : sur les 62 et les 53, à τ libre et au τ de μ₂D, les Δ observés de gNFW et de SIDM de Yang sont sous le 5ᵉ centile des témoins « systématiques », et dans l'intervalle à 95 % des témoins « halo vrai ».
+  - Modérée (78 / 14) : sous le 5ᵉ centile sur les 62 (aux deux τ), mais dans les témoins « systématiques » sur les 53 au τ de μ₂D, ou hors des témoins « halo vrai ».
+  - Hybride (73 / 19) : dans l'intervalle à 95 % des témoins « systématiques » sur les 62 et sur les 53 (au τ de μ₂D), et au-dessus du 95ᵉ centile des témoins « halo vrai ».
+  - Sinon, rien ne bouge.
+
+### Protocole du tour 8
+
+1. **Trois familles de témoins,** construites comme au tour 7 (ajustement au maximum, puis bruit gaussien corrélé, k = 2 R_d) :
+   - **μ₂D pur** (10 tirages) : vérité μ₂D, bruit de μ₂D (σ, τ = 0,0416).
+   - **μ₂D + systématiques** (10 tirages) : vérité μ₂D calculée avec un gradient de M/L du disque, Υ(r) = Υ₀ 10^(g (r/R_d − 1,5)), g ~ N(−0,04 ; 0,03) borné à [−0,12 ; +0,04] ; puis des mouvements non circulaires ΔV = cos(2φ) A (r/r_p) e^(1 − r/r_p), avec φ ~ U(0, π), r_p ~ U(0,5 ; 1,5) R_d, log₁₀ A ~ N(log₁₀ A_med ; 0,25), A_med = max(4,5 km/s ; 0,05 V_max), A borné à min(25 km/s ; 0,25 V_max). Les modèles ajustés gardent un Υ constant. Le bruit de fond τ_base est réglé sur le premier tirage (deux corrections successives de τ_base²) pour que μ₂D y retrouve τ ≈ 0,042.
+   - **Halo vrai** (6 tirages, faute de temps de calcul) : vérité SIDM de Yang à son maximum du tour 7, bruit de SIDM de Yang (σ, τ = 0,0254).
+2. **Sur chaque témoin :** μ₂D (σ, τ, a₀ par maximum de vraisemblance, Laplace) ; gNFW (σ, τ par maximum de vraisemblance, échantillonnage emboîté) ; SIDM de Yang (σ, τ par maximum de vraisemblance, Laplace).
+3. **Au τ de μ₂D :** pour gNFW, l'évidence est obtenue en repondérant les tirages de l'échantillonnage emboîté par le rapport des vraisemblances (même a priori) ; pour SIDM de Yang, par Laplace.
+4. **Économie de calcul :** l'échantillonnage emboîté de gNFW passe à 150 points vivants. Pour comparer à méthode égale, je refais gNFW sur les vraies données de la même façon (150 points, repondération), et je vérifie la repondération contre le calcul direct du tour 6 (contrôle E). Pour SIDM, la comparaison se fait Laplace contre Laplace (écart de 0,5 % au tour 7).
+5. **Centiles :** pour chaque famille, moyenne et écart-type des Δ simulés ; 5ᵉ centile = moyenne − 1,645 écart-type, intervalle à 95 % = moyenne ± 1,96 écart-type. Je donne aussi le rang du Δ observé parmi les tirages.
+6. **Les questions pièges de Gemini.**
+   - k < 1 : part des 14 galaxies dans le Δ de SIDM de Yang (tour 7) ; variante à k = 4 fixé (Laplace).
+   - σ/m ajusté globalement : Laplace sur la grille 1, 3, 10 et 30 cm²/g.
+   - Cored-DZ reste non implémenté : il demande les relations a(M★/M_h) et c(M★/M_h) d'un autre article, que je n'ai pas lues.
+7. **Sous-ensembles :** les 62 galaxies et les 53 propres.
+
+### Mes prédictions, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| Z1 | Témoins μ₂D purs, 62, τ libre : moyenne de Δ dans [+170 ; +230] | 70 % |
+| Z2 | Témoins μ₂D purs : le τ moyen de gNFW est au moins celui de μ₂D (gNFW ne comprime pas τ quand μ₂D est vrai) | 70 % |
+| Z3 | Témoins « systématiques », 62, τ libre : moyenne de Δ au-dessus de +100 | 55 % |
+| Z4 | Données, gNFW, 62, τ libre : Δ sous le 5ᵉ centile des témoins « systématiques » | 75 % |
+| Z5 | Données, gNFW, 53, τ de μ₂D : Δ sous le 5ᵉ centile des témoins « systématiques » | 55 % |
+| Z6 | Témoins « halo vrai », 62, τ libre : moyenne de Δ dans [−550 ; −150] | 60 % |
+| Z7 | Les 14 galaxies à k < 1 portent moins de la moitié du Δ de SIDM de Yang (−331,0, 62, τ libre) | 60 % |
+| Z8 | Sur la grille, la meilleure section efficace est d'au moins 10 cm²/g | 55 % |
+
+### Mes règles de mise à jour, fixées avant le calcul
+
+- **Vers la particule.** Le Δ observé de gNFW est sous le 5ᵉ centile des témoins « systématiques » sur les 62 et sur les 53, à τ libre et au τ de μ₂D. Alors la particule passe de 74 à 78 % et l'hybride de 16 à 12 %.
+- **Vers l'hybride.** Sur les 53 au τ de μ₂D, le Δ observé de gNFW est dans l'intervalle à 95 % des témoins « systématiques », et au-dessus du 95ᵉ centile des témoins « halo vrai ». Alors l'hybride passe de 16 à 19 % et la particule de 74 à 71 %.
+- **Sinon,** rien ne bouge.
