@@ -24,6 +24,7 @@ ROUND4_PREDICTIONS_SHA256 = "e172e93fb6e127a2408b45bc90c3a190554528f138df051c041
 ROUND4_RESULTS_SHA256 = "873218345ff04068e5deee5e7a8fc688bf668da033fcf34d52bc98990dc26eef"  # section 9, commit 6d04cda
 ROUND5_PREDICTIONS_SHA256 = "4b06b026f96c98fd1e61109eb8fab4d0c55eee5ef70bdcbffe228f7dd4d567b5"  # section 10, commit 8ded14b
 ROUND5_RESULTS_SHA256 = "22f197db7617528ea48b1ecb658fbca31ee6a479e42de9807f908e3ce5c1c622"  # section 11, commit dee6b7d
+ROUND6_PREDICTIONS_SHA256 = "5fe77c0f68a71200f27ba8eba816ec2b749625f1c92447ed37ef89fdaccc8362"  # section 12, commit 4e7dca5
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -61,12 +62,13 @@ def test_rounds_are_frozen():
     assert h(t[i5:i6]) == ROUND2_RESULTS_SHA256
     assert h(t[i6:i7]) == ROUND3_PREDICTIONS_SHA256
     i8, i9, i10, i11 = t.index("## 8. Tour 4"), t.index("## 9. Tour 4"), t.index("## 10. Tour 5"), t.index("## 11. Tour 5")
-    i12 = t.index("## 12. Tour 6")
+    i12, i13 = t.index("## 12. Tour 6"), t.index("## 13. Tour 6")
     assert h(t[i7:i8]) == ROUND3_RESULTS_SHA256
     assert h(t[i8:i9]) == ROUND4_PREDICTIONS_SHA256
     assert h(t[i9:i10]) == ROUND4_RESULTS_SHA256
     assert h(t[i10:i11]) == ROUND5_PREDICTIONS_SHA256
     assert h(t[i11:i12]) == ROUND5_RESULTS_SHA256
+    assert h(t[i12:i13]) == ROUND6_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -347,4 +349,37 @@ def test_note_quotes_round5():
         t = f.read()
     for s in ("8ded14b", "−186,1", "[−471 ; +64]", "−175,0", "−123,5", "[−396 ; +98]", "−5 529,1", "−5 154,0", "−107,2",
               "−151,7", "−167,1", "1,26", "1,91", "−320,4", "0,09 %", "13 %", "de 12 à 15 %", "22 prédictions justes sur 33"):
+        assert s in t, s
+
+
+# ----------------------------------------------------------------------- round 6 (scripts 25 and 26, 20 and 10 min: checked on disk)
+def test_round6():
+    with open(os.path.join(BASE, "results", "tour6_gnfw_dc14libre_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    with open(os.path.join(BASE, "results", "tour6_controle_tau_v44.json"), encoding="utf-8") as f:
+        c = json.load(f)
+    assert d["subset_sizes"] == {"all": 62, "clean_53": 53, "without_5_extreme": 57, "inc_below_85": 61}
+    assert not d["checks"]["any_hit_maxcall"] and not c["any_hit_maxcall"]
+    pg = d["per_galaxy"]
+    assert len(pg) == 62 and abs(sum(v["gNFW"] for v in pg.values()) - d["totals"]["gNFW"]) < 0.5
+    assert abs(d["totals"]["mu2D"] + 5342.95) < 0.5 and abs(d["totals"]["SIDM_zero_weight"] + 5529.06) < 0.5
+    A, C = d["comparisons"]["all"], d["comparisons"]["clean_53"]
+    clean = [n for n, v in pg.items() if n not in ("F571-8", "NGC5985", "D631-7", "NGC5371", "UGC00731") and v["inclination"] < 80]
+    assert len(clean) == 53 and abs(C["gNFW_vs_mu2D"]["delta"] - sum(pg[n]["gNFW"] - pg[n]["mu2D"] for n in clean)) < 0.05
+    assert A["gNFW_vs_mu2D"]["boot_95"][1] < 0 and C["gNFW_vs_mu2D"]["boot_95"][1] < 0       # rule towards the particle
+    assert A["DC14free_vs_DC14"]["delta"] < 0 and d["checks"]["DC14_nested_vs_laplace"]["relative_difference"] < 0.01
+    v = d["verdicts"]
+    assert [k for k, x in v.items() if x] == ["W5_dc14_nested_laplace_within_1pc", "W6_sidm_renormalisation_gain_20_100",
+                                              "W7_sidm_renormalised_ci_contains_0"]
+    assert d["update_mine"] == "particle 75 -> 77, hybrid 15 -> 13" and d["gemini"]["rule"] == "hybrid 16 -> 13"
+    assert all(d["gemini"][k] for k in ("G1_gnfw_53_-160_+80", "G2_gnfw_vs_dc14_53_+20_+220", "G3_dc14free_53_-210_+20"))
+    # tau control (added after the results): all 62 still below 0, the 53 clean ones not
+    assert c["gNFW_vs_mu2D_all"]["boot_95"][1] < 0 and c["gNFW_vs_mu2D_clean_53"]["boot_95"][0] < 0 < c["gNFW_vs_mu2D_clean_53"]["boot_95"][1]
+
+
+def test_note_quotes_round6():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("4e7dca5", "−282,7", "[−524 ; −85]", "−141,3", "[−240 ; −37]", "+41,6", "−35,1", "−389,4", "−197,2", "−5 697,2",
+              "0,63 %", "34,3", "−220,4", "−267,1", "−47,6", "[−129 ; +37]", "de 75 à 77 %", "25 prédictions justes sur 40"):
         assert s in t, s
