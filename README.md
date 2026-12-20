@@ -1,6 +1,8 @@
 # Variable Khronometric Gravity (VCG) — V40.2
 
 > **Navigation :** [Résumé canonique d'une page (FR)](SUMMARY_FR.md) · [Canonical One-Page Summary (EN)](SUMMARY_EN.md) · [Registre Amendement B — Protocole hors-SPARC pré-enregistré](docs/REGISTRE_AMENDEMENT_B.md)
+>
+> **Application interactive :** [VCG — L'Enquête en Clair (application web interactive, V37–V45)](https://azertylm.github.io/VCG-l-enqu-te/) — compagnon visuel et pédagogique (vulgarisation des tests, retraits et limites), strictement distinct des scripts d'audit Python/C reproductibles de ce dépôt. · [VCG — The Investigation Explained (interactive web app, V37–V45)](https://azertylm.github.io/VCG-l-enqu-te/) — visual and educational companion (overview of tests, retractions, and limits), strictly distinct from the reproducible Python/C audit scripts in this repository.
 
 [![VCG Reproducibility CI](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-V40.2-1f4e79.svg)]()
