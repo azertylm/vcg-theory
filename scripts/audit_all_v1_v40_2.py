@@ -62,6 +62,8 @@ REQUIRED = [
     "scripts/25_tour6_gnfw_dc14libre_v44.py", "results/tour6_gnfw_dc14libre_v44.json", "scripts/26_tour6_controle_tau_v44.py",
     "results/tour6_controle_tau_v44.json", "scripts/27_tour7_yang_diversite_v44.py", "results/tour7_yang_diversite_v44.json",
     "scripts/28_tour8_calibration_v44.py", "results/tour8_calibration_v44.json",
+    "scripts/29_tour9_systematiques_dc14_v44.py", "results/tour9_systematiques_dc14_v44.json",
+    "scripts/30_tour9_filtre_xi_v44.py", "results/tour9_filtre_xi_v44.json",
 ]
 
 

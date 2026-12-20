@@ -30,6 +30,7 @@ ROUND7_PREDICTIONS_SHA256 = "f79e0b7b08944a9cd24f4794c92b0c36b1c48a75b30919a76b6
 ROUND7_RESULTS_SHA256 = "a4b563b7f853d03cc26d8897a415a4123fdfa58f198c5fdc65acf1a5e9159e3b"  # section 15, commit b5d5129
 ROUND8_PREDICTIONS_SHA256 = "cfabd74abcca6304196ff662a8b3689a703dd3eb11d818465b7736637c2ddf08"  # section 16, commit 3f1177a
 ROUND8_RESULTS_SHA256 = "4c41b2e399d89a1b6c44ff10583bb7c7bd1265ffde8edf7270ba0d5ed575bff2"  # section 17, commit 5276f98
+ROUND9_PREDICTIONS_SHA256 = "74e3f511ae64ff0276fa4cbb08d9432cb47a6816f363cbc156ad58f326d10851"  # section 18, commit 05b978b
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -83,6 +84,8 @@ def test_rounds_are_frozen():
     assert h(t[i16:i17]) == ROUND8_PREDICTIONS_SHA256
     i18 = t.index("## 18. Tour 9")
     assert h(t[i17:i18]) == ROUND8_RESULTS_SHA256
+    i19 = t.index("## 19. Tour 9")
+    assert h(t[i18:i19]) == ROUND9_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -478,4 +481,36 @@ def test_note_quotes_round8():
         t = f.read()
     for s in ("3f1177a", "−286,1", "+231,6 ± 29,5", "+209,2 ± 23,4", "+171,6 ± 23,4", "−229,1 ± 22,4", "−63,6 ± 15,8",
               "−5 610,7", "τ_base = 0,0420", "−27,2", "−5 669,7", "de 74 à 78 %", "35 prédictions justes sur 57"):
+        assert s in t, s
+
+
+def test_round9():
+    with open(os.path.join(BASE, "results", "tour9_systematiques_dc14_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    with open(os.path.join(BASE, "results", "tour9_filtre_xi_v44.json"), encoding="utf-8") as f:
+        b = json.load(f)
+    assert d["n_mocks"] == {"strong": 10, "dc14": 6} and d["checks"]["n_nested"] == 62 * 16 and not d["checks"]["any_hit_maxcall"]
+    assert d["checks"]["tune"]["tau_base"] < 0.002 and d["checks"]["strong0_tau_recovered_by_mu2D"] > 0.1   # tuning impossible
+    z = d["z_sys_gNFW"]
+    assert z["all_own"] < -10 and -2 < z["clean_53_mu"] < -1.8
+    st = d["calibration"]["strong"]
+    assert abs(st["all"]["gNFW_own"]["mean"] - 4.7) < 0.1 and abs(st["clean_53"]["gNFW_mu"]["mean"] + 13.4) < 0.1
+    t = d["tau_mean_per_family"]
+    assert t["strong"]["mu2D"] > 2.5 * d["tau_data"]["mu2D"] and t["strong"]["gNFW"] < t["strong"]["mu2D"]
+    assert [k for k, x in d["verdicts"].items() if x] == ["Q1_dc14_mean_62_-330_-150", "Q4_z_62_own_at_most_-3"]
+    assert d["update_mine"] == "hybrid 12 -> 15, particle 78 -> 75" and d["gemini"]["rule"] == "particles 76 -> 79, hybrid 16 -> 13"
+    assert sum(v for k, v in d["gemini"].items() if k != "rule") == 3
+    assert abs(b["local_check_no_filter_Q2"] / 3.642e-26 - 1) < 1e-3 and abs(b["alpha_check_reference_law"] - 1) < 1e-3
+    op = b["operator_filter_v38_3"]["g_1.917e-10_xi_8.3"]
+    assert abs(op["AQUAL_grid"] / 1.314e-27 - 1) < 0.01 and abs(op["QUMOND_grid"] / op["QUMOND_kernels"] - 1) < 0.01
+    assert all(b["verdicts"].values()) and all(b["gemini"].values()) and b["rule_gemini"]["window_survives_F1"]
+    best = b["rule_gemini"]["best_alpha_F1_compatible"]
+    assert abs(best["p2"]["xi0_kau"] - 11.84) < 0.01 and abs(best["p4"]["xi0_kau"] - 8.14) < 0.01
+
+
+def test_note_quotes_round9():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("05b978b", "+4,7 ± 23,4", "−13,4 ± 18,0", "−12,4", "−1,9", "−195,1 ± 38,7", "0,115", "2,03 × 10⁻²⁷", "3,642 × 10⁻²⁶",
+              "11,8 kau", "8,1 kau", "de 12 à 15 %", "39 prédictions justes sur 65"):
         assert s in t, s
