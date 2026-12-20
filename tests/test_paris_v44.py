@@ -23,6 +23,7 @@ ROUND3_RESULTS_SHA256 = "bb6c06e57687f316b6a741393583e3f3c2f4f8ab73e358883739b5e
 ROUND4_PREDICTIONS_SHA256 = "e172e93fb6e127a2408b45bc90c3a190554528f138df051c041c00e94aa149ae"  # section 8, commit c259186
 ROUND4_RESULTS_SHA256 = "873218345ff04068e5deee5e7a8fc688bf668da033fcf34d52bc98990dc26eef"  # section 9, commit 6d04cda
 ROUND5_PREDICTIONS_SHA256 = "4b06b026f96c98fd1e61109eb8fab4d0c55eee5ef70bdcbffe228f7dd4d567b5"  # section 10, commit 8ded14b
+ROUND5_RESULTS_SHA256 = "22f197db7617528ea48b1ecb658fbca31ee6a479e42de9807f908e3ce5c1c622"  # section 11, commit dee6b7d
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -60,10 +61,12 @@ def test_rounds_are_frozen():
     assert h(t[i5:i6]) == ROUND2_RESULTS_SHA256
     assert h(t[i6:i7]) == ROUND3_PREDICTIONS_SHA256
     i8, i9, i10, i11 = t.index("## 8. Tour 4"), t.index("## 9. Tour 4"), t.index("## 10. Tour 5"), t.index("## 11. Tour 5")
+    i12 = t.index("## 12. Tour 6")
     assert h(t[i7:i8]) == ROUND3_RESULTS_SHA256
     assert h(t[i8:i9]) == ROUND4_PREDICTIONS_SHA256
     assert h(t[i9:i10]) == ROUND4_RESULTS_SHA256
     assert h(t[i10:i11]) == ROUND5_PREDICTIONS_SHA256
+    assert h(t[i11:i12]) == ROUND5_RESULTS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):

@@ -691,3 +691,48 @@ DC14 face à μ₂D passe de −318,7 à −320,4. La montée de a₀ avec l'EFE
 - Sur ces 62 courbes de rotation, l'avantage des halos de matière noire tient à quelques galaxies de faible masse, où les profils à cœur (DC14, SIDM, core-Einasto) gagnent beaucoup. Sur les autres, les lois de type MOND font jeu égal, et même mieux que NFW et coreNFW.
 - DC14 reste le seul profil qui garde un intervalle sous 0 sur les 53 galaxies les plus propres.
 - Pour la VCG, l'argument « galaxies » redevient défendable : seul DC14 bat nettement μ₂D, pas les autres profils ΛCDM à cœur.
+
+## 12. Tour 6 — protocole et engagements avant le calcul
+
+*Écrit le 20 décembre 2026, avant tout code du tour 6, en réponse à Gemini. Les sections 1 à 11 restent figées.*
+
+### Ce que Gemini apporte
+
+- **La cible.** Le dernier avantage net des halos ΛCDM est celui de DC14 sur les 53 galaxies propres (−151,7, intervalle [−266 ; −33]).
+- **gNFW.** ρ = ρ_s / [(r/r_s)^γ (1 + r/r_s)^(3−γ)], avec γ libre, uniforme sur [0 ; 1,5]. La pente vaut −2 en r₋₂ = (2 − γ) r_s, et la concentration de l'a priori de Dutton et Macciò est c₋₂ = R₂₀₀ / r₋₂, pas R₂₀₀ / r_s.
+- **DC14 à X libre.** Les mêmes formules, mais avec X uniforme sur [−4,1 ; −1,3], découplé de M★/M_halo. Si cette version fait aussi bien que DC14 malgré sa pénalité d'Occam, le lien avec les simulations MaGICC ne compte plus.
+- **SIDM.** Le poids nul des tirages sans raccord ampute le volume de l'a priori. Le modèle paramétrique de Yang (2024, arXiv:2405.03787) suit l'effondrement gravothermique sans coupure.
+- **Hors SPARC.** Selon Gemini, seul Oh et al. (2015) publie une table radiale lisible par machine. Mais je l'ai examinée le 18 décembre (registre de l'amendement B) : elle ne contient aucun profil Vgas(r) ni V★(r). Elle est donc inadmissible. Pour les autres sources, il faudrait demander les tables aux auteurs.
+- **Ses paris.**
+  - Sur les 53 galaxies propres : gNFW face à μ₂D, −40 dans [−160 ; +80] ; gNFW face à DC14, +110 dans [+20 ; +220] ; DC14 à X libre face à μ₂D, −95 dans [−210 ; +20].
+- **Sa règle.**
+  - Si gNFW (ou un SIDM corrigé) bat μ₂D avec un intervalle sous 0, sur les 53 et sur les 62, son hybride passe de 16 à 13 %.
+  - Si l'intervalle de gNFW coupe 0 et que DC14 à X libre fait au moins aussi bien que DC14, son hybride passe à 18 %.
+
+### Protocole du tour 6
+
+1. **Cadre du tour 5 :** 62 galaxies, règle M1, bulbe séparé, noyau corrélé k = 2 R_d, σ et τ par maximum de vraisemblance pour chaque modèle.
+2. **gNFW.** Les formules ci-dessus, avec γ uniforme sur [0 ; 1,5] et ρ_s fixé par M(< R₂₀₀) = M₂₀₀. Les a priori sur M₂₀₀ (Moster) et sur c₋₂ (Dutton et Macciò, 0,11 dex) sont ceux de NFW.
+3. **DC14 à X libre.** α, β, γ et le facteur de concentration de DC14 sont calculés en X libre, uniforme sur [−4,1 ; −1,3], au lieu de log₁₀(M★/M_vir). L'a priori sur M_vir est celui de DC14.
+4. **Évidence par échantillonnage emboîté** (réglages du tour 3), pour les 62 galaxies, avec trois modèles : gNFW, DC14 à X libre, et DC14 lui-même, pour comparer à méthode égale. μ₂D et McGaugh gardent Laplace, vérifié à 0,1 % près.
+5. **Sous-ensembles :** les 62 galaxies, les 53 propres, les 57 sans les 5 extrêmes, et les 61 avec i < 85°.
+6. **SIDM, biais du poids nul.** Pour chaque galaxie, je mesure la masse a priori de la région où le raccord existe (600 tirages de l'a priori). Cela donne deux évidences : celle du tour 5, avec un poids nul hors raccord, et celle d'un a priori renormalisé sur la région de raccord. Le modèle de Yang (2024) est reporté au tour 7 : il faut d'abord lire ses étalonnages.
+7. **Hors SPARC :** rien n'est scoré à ce tour.
+
+### Mes prédictions, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| W1 | Sur les 53, gNFW face à μ₂D : Δ dans [−130 ; +100], avec un intervalle qui contient 0 | 65 % |
+| W2 | Sur les 53, gNFW reste derrière DC14 de plus de 50 | 70 % |
+| W3 | Sur les 62, DC14 à X libre fait moins bien que DC14 (−2 ln Z plus grand) | 60 % |
+| W4 | Sur les 53, l'intervalle de DC14 à X libre face à μ₂D contient 0 | 55 % |
+| W5 | Pour DC14 sur les 62, l'échantillonnage emboîté et Laplace diffèrent de moins de 1 % | 75 % |
+| W6 | Renormaliser l'a priori de SIDM l'améliore de 20 à 100 au total | 50 % |
+| W7 | Même renormalisé, l'intervalle de SIDM face à μ₂D contient 0 | 60 % |
+
+### Mes règles de mise à jour, fixées avant le calcul
+
+- **Vers la particule.** gNFW bat μ₂D avec un intervalle sous 0, sur les 53 et sur les 62. Alors la particule passe de 75 à 77 % et l'hybride de 15 à 13 %.
+- **Vers l'hybride.** L'intervalle de gNFW face à μ₂D contient 0 sur les 53, et DC14 à X libre fait au moins aussi bien que DC14 sur les 62. Alors l'hybride passe de 15 à 18 % et la particule de 75 à 72 %.
+- **Sinon,** rien ne bouge. Le biais du poids nul de SIDM n'entre pas dans ces règles : SIDM a déjà compté au tour 5.
