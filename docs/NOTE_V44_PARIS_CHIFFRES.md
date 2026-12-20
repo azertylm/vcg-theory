@@ -1036,3 +1036,81 @@ Pourquoi je parie contre Gemini sur le témoin (Y6, Y8 et Y9) :
 - **Vers la particule.** Le Δ observé de gNFW est sous le 5ᵉ centile des témoins « systématiques » sur les 62 et sur les 53, à τ libre et au τ de μ₂D. Alors la particule passe de 74 à 78 % et l'hybride de 16 à 12 %.
 - **Vers l'hybride.** Sur les 53 au τ de μ₂D, le Δ observé de gNFW est dans l'intervalle à 95 % des témoins « systématiques », et au-dessus du 95ᵉ centile des témoins « halo vrai ». Alors l'hybride passe de 16 à 19 % et la particule de 74 à 71 %.
 - **Sinon,** rien ne bouge.
+
+## 17. Tour 8 — résultats
+
+*Ajoutés le 20 décembre 2026, après le calcul. Les sections 1 à 16 restent figées, la section 16 depuis le commit 3f1177a (12 h 35).*
+
+[`scripts/28_tour8_calibration_v44.py`](../scripts/28_tour8_calibration_v44.py) → [`results/tour8_calibration_v44.json`](../results/tour8_calibration_v44.json), environ 1 h 30 sur 2 cœurs, 1 674 échantillonnages emboîtés. Δ = −2 ln Z du modèle moins celui de μ₂D (négatif : le halo est devant).
+
+**Contrôles de méthode.**
+
+- La repondération au τ de μ₂D redonne le calcul direct du tour 6 : −5 610,7 contre −5 610,0 au total (1,2 au plus par galaxie).
+- Avec 150 points vivants, gNFW donne −5 629,1 au total, contre −5 625,7 avec 300.
+- Le bruit de fond du témoin « systématiques » est réglé à τ_base = 0,0420 ; μ₂D y retrouve τ = 0,0416, comme sur les vraies données. Les systématiques ne sont donc pas comptées en plus du bruit (seconde question de Gemini).
+
+**A. gNFW face à μ₂D : les vraies données et les trois familles de témoins.**
+
+| | 62, τ libre | 62, τ de μ₂D | 53, τ libre | 53, τ de μ₂D |
+| :--- | :-: | :-: | :-: | :-: |
+| Vraies données | −286,1 | −267,7 | −141,5 | −47,8 |
+| μ₂D pur (10) | +231,6 ± 29,5 | +272,4 ± 45,9 | +185,1 ± 26,5 | +216,8 ± 39,5 |
+| μ₂D + systématiques (10) | +209,2 ± 23,4 | +239,4 ± 38,4 | +150,5 ± 12,3 | +171,6 ± 23,4 |
+| SIDM de Yang vrai (6) | −229,1 ± 22,4 | −243,0 ± 19,5 | −70,8 ± 26,4 | −63,6 ± 15,8 |
+
+(moyenne ± écart-type des témoins)
+
+- Sur les 20 témoins où μ₂D est vrai, avec ou sans systématiques, gNFW perd toujours : le Δ le plus bas vaut +123. Les vraies données sont sous tous les tirages, à environ 20 écarts-types sur les 62 et 9 sur les 53 au τ de μ₂D.
+- Les systématiques injectées, aux amplitudes de Gemini, ne mangent qu'environ 20 points sur les 62 et 45 sur les 53 au τ de μ₂D. Elles sont très loin de combler l'écart de 200 à 500 points.
+- Quand SIDM de Yang est vrai, le Δ ressemble à celui des données : −229 contre −286 sur les 62, et −64 contre −48 sur les 53 au τ de μ₂D. Sur les 62 à τ libre, les données vont même un peu au-delà des témoins halo (5ᵉ centile −266).
+
+**B. Le τ de chaque modèle (deuxième question de Gemini).**
+
+| τ moyen | μ₂D | gNFW | SIDM de Yang |
+| :--- | :-: | :-: | :-: |
+| μ₂D pur | 0,032 | 0,039 | 0,040 |
+| μ₂D + systématiques | 0,039 | 0,043 | 0,044 |
+| SIDM de Yang vrai | 0,037 | 0,017 | 0,014 |
+| Vraies données | 0,042 | 0,025 | 0,025 |
+
+- Quand μ₂D est vrai, gNFW ne comprime pas τ : son τ est plus haut que celui de μ₂D.
+- Quand un halo est vrai, μ₂D gonfle τ et les halos le baissent : c'est exactement le motif des vraies données. L'écart de τ que je soupçonnais d'avantager les halos est donc ce qu'on attend si un halo est vrai.
+
+**C. SIDM de Yang (Laplace contre Laplace).**
+
+- Vraies données face à μ₂D : −302,3 (62, τ libre), −229,8 (62, τ de μ₂D), −145,5 (53, τ libre), −1,8 (53, τ de μ₂D). Les témoins μ₂D, avec ou sans systématiques, donnent tous au moins +180.
+- Sur les 53 au τ de μ₂D, Laplace (−1,8) s'écarte beaucoup de l'échantillonnage emboîté du tour 7 (−59,3). Ce chiffre est donc peu sûr.
+- **Première question de Gemini (k < 1).** Les 14 galaxies à k < 1 portent −27,2 des −331,0 du tour 7 sur les 62, et −41,6 des −162,8 sur les 53. Avec k = 4 fixé, Laplace donne −5 650,0, contre −5 645,2 : le score ne vient pas de la transition très douce.
+- **Section efficace (Laplace, grille).** −5 570,2 à 1 cm²/g, −5 645,2 à 3, −5 669,7 à 10, −5 599,6 à 30. La meilleure valeur de la grille est 10 cm²/g.
+- Cored-DZ n'est toujours pas implémenté.
+
+**Verdicts.**
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| Z1 | Témoins μ₂D purs, 62, τ libre : moyenne dans [+170 ; +230] | +231,6 | ✗ |
+| Z2 | Témoins μ₂D purs : τ de gNFW au moins égal à celui de μ₂D | 0,039 contre 0,032 | ✓ |
+| Z3 | Témoins « systématiques », 62 : moyenne au-dessus de +100 | +209,2 | ✓ |
+| Z4 | Données, 62, τ libre : sous le 5ᵉ centile des témoins « systématiques » | −286,1 contre +170,7 | ✓ |
+| Z5 | Données, 53, τ de μ₂D : sous le 5ᵉ centile des témoins « systématiques » | −47,8 contre +133,0 | ✓ |
+| Z6 | Témoins « halo vrai », 62 : moyenne dans [−550 ; −150] | −229,1 | ✓ |
+| Z7 | Les galaxies à k < 1 portent moins de la moitié du Δ de SIDM | −27,2 sur −331,0 | ✓ |
+| Z8 | Meilleure section efficace d'au moins 10 cm²/g | 10 | ✓ |
+
+**Paris de Gemini :** un juste sur six.
+
+- Témoins μ₂D purs, 62 : +195 dans [+165 ; +225], résultat +231,6. Faux, de peu.
+- Chaque tirage pur dans [+135 ; +255] : un tirage vaut +295. Faux.
+- Témoins μ₂D purs, 53 : +165 dans [+135 ; +195], résultat +185,1. Juste.
+- Témoins halo vrai, 62 : −520 dans [−750 ; −300], résultat −229,1. Faux.
+- Témoins « systématiques », 62 : +10 dans [−140 ; +150], résultat +209,2. Faux.
+- Témoins « systématiques », 53 au τ de μ₂D : +45 dans [−65 ; +155], résultat +171,6. Faux.
+
+**Mises à jour, selon les règles écrites d'avance.**
+
+- **La mienne.** Les Δ observés de gNFW sont sous le 5ᵉ centile des témoins « systématiques » sur les 62 et les 53, aux deux τ : la règle vers la particule s'applique. La particule passe de 74 à 78 % et l'hybride de 16 à 12 %. Les trous noirs primordiaux et MOND seul restent à 5 %.
+- **Celle de Gemini.** Aucune branche ne s'applique, donc rien ne bouge (76 / 16). Sa branche forte demande aussi que les données restent dans les témoins halo vrai, ce qui échoue deux fois : gNFW sur les 62 à τ libre va au-delà de ces témoins (−286 contre [−273 ; −185]), et SIDM sur les 53 au τ de μ₂D est au-dessus (−1,8, chiffre de Laplace peu sûr). Sa règle ne prévoyait pas le cas « hors des témoins μ₂D, et un peu au-delà des témoins halo ».
+
+**Limites.** Les systématiques sont celles que Gemini a proposées : pas de gauchissement, pas de lissage par le faisceau, pas de correction de pression, pas d'erreur de distance au-delà des a priori. Il n'y a que 10, 10 et 6 témoins, et les centiles supposent une loi normale. Le seul halo simulé est SIDM de Yang.
+
+**Score cumulé :** 35 prédictions justes sur 57 (tour 8 : 7 sur 8).

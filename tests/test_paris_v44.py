@@ -28,6 +28,7 @@ ROUND6_PREDICTIONS_SHA256 = "5fe77c0f68a71200f27ba8eba816ec2b749625f1c92447ed37e
 ROUND6_RESULTS_SHA256 = "5aa0b96a91604e6a232c519031c2cd9fd90ed288355d7bd03b742011cb1a99f1"  # section 13, commit 51644d8
 ROUND7_PREDICTIONS_SHA256 = "f79e0b7b08944a9cd24f4794c92b0c36b1c48a75b30919a76b65af034a8fedad"  # section 14, commit ecdeb19
 ROUND7_RESULTS_SHA256 = "a4b563b7f853d03cc26d8897a415a4123fdfa58f198c5fdc65acf1a5e9159e3b"  # section 15, commit b5d5129
+ROUND8_PREDICTIONS_SHA256 = "cfabd74abcca6304196ff662a8b3689a703dd3eb11d818465b7736637c2ddf08"  # section 16, commit 3f1177a
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -77,6 +78,8 @@ def test_rounds_are_frozen():
     assert h(t[i14:i15]) == ROUND7_PREDICTIONS_SHA256
     i16 = t.index("## 16. Tour 8")
     assert h(t[i15:i16]) == ROUND7_RESULTS_SHA256
+    i17 = t.index("## 17. Tour 8")
+    assert h(t[i16:i17]) == ROUND8_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -438,4 +441,38 @@ def test_note_quotes_round7():
     for s in ("ecdeb19", "−311,9", "−68,7", "[−163 ; +25]", "−66,5", "−331,0", "−162,8", "[−277 ; −33]", "−296,1", "−59,3",
               "[−149 ; +33]", "−5 674,0", "+0,21 [−0,04 ; +0,46]", "+0,23", "+205,1", "+176,8", "+151,3", "de 199 à 488",
               "de 77 à 74 %", "28 prédictions justes sur 49"):
+        assert s in t, s
+
+
+def test_round8():
+    with open(os.path.join(BASE, "results", "tour8_calibration_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    assert d["n_mocks"] == {"pure": 10, "syst": 10, "halo": 6} and d["nlive"] == 150
+    c = d["checks"]
+    assert not c["any_hit_maxcall"] and c["n_nested"] == 62 * 27
+    assert abs(c["data_gNFW_reweighted_total"] - c["data_gNFW_direct_round6_total"]) < 2
+    assert abs(c["syst0_tau_recovered_by_mu2D"] - 0.0416) < 0.001
+    cal = d["calibration"]
+    mu_true = [v for f in ("pure", "syst") for s in cal[f].values() for q in ("gNFW_own", "gNFW_mu") for v in s[q]["values"]]
+    assert len(mu_true) == 80 and min(mu_true) > 120                      # gNFW always loses when mu_2D is true
+    for s in ("all", "clean_53"):
+        for q in ("gNFW_own", "gNFW_mu"):
+            st = cal["syst"][s][q]
+            assert st["n_mocks_below_obs"] == 0 and st["obs"] < st["p5"]
+    assert cal["halo"]["clean_53"]["gNFW_mu"]["ci95"][0] < d["observed"]["clean_53"]["gNFW_mu"] < cal["halo"]["clean_53"]["gNFW_mu"]["ci95"][1]
+    t = d["tau_mean_per_family"]
+    assert t["pure"]["gNFW"] > t["pure"]["mu2D"] and t["halo"]["gNFW"] < t["halo"]["mu2D"]
+    assert d["sigma_over_m_grid"]["best_cm2_g"] == 10.0 and abs(d["k_audit"]["all"]["delta_k_below_1"] + 27.24) < 0.05
+    v = d["verdicts"]
+    assert [k for k, x in v.items() if not x] == ["Z1_pure_mean_62_+170_+230"]
+    g = d["gemini"]
+    assert [k for k, x in g.items() if k[0] == "G" and x] == ["GC_pure_mean_53_+135_+195"] and g["rule"] == "no change (76 / 16)"
+    assert d["update_mine"] == "particle 74 -> 78, hybrid 16 -> 12"
+
+
+def test_note_quotes_round8():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("3f1177a", "−286,1", "+231,6 ± 29,5", "+209,2 ± 23,4", "+171,6 ± 23,4", "−229,1 ± 22,4", "−63,6 ± 15,8",
+              "−5 610,7", "τ_base = 0,0420", "−27,2", "−5 669,7", "de 74 à 78 %", "35 prédictions justes sur 57"):
         assert s in t, s

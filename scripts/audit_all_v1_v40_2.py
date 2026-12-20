@@ -61,6 +61,7 @@ REQUIRED = [
     "results/tour5_sidm_cein_v44.json", "scripts/24_tour5_sidm_importance_v44.py", "results/tour5_sidm_importance_v44.json",
     "scripts/25_tour6_gnfw_dc14libre_v44.py", "results/tour6_gnfw_dc14libre_v44.json", "scripts/26_tour6_controle_tau_v44.py",
     "results/tour6_controle_tau_v44.json", "scripts/27_tour7_yang_diversite_v44.py", "results/tour7_yang_diversite_v44.json",
+    "scripts/28_tour8_calibration_v44.py", "results/tour8_calibration_v44.json",
 ]
 
 
