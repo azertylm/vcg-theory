@@ -1,5 +1,7 @@
 # Variable Khronometric Gravity (VCG) — V40.2
 
+> **Navigation :** [Résumé canonique d'une page (FR)](SUMMARY_FR.md) · [Canonical One-Page Summary (EN)](SUMMARY_EN.md) · [Registre Amendement B — Protocole hors-SPARC pré-enregistré](docs/REGISTRE_AMENDEMENT_B.md)
+
 [![VCG Reproducibility CI](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-V40.2-1f4e79.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
