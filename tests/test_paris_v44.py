@@ -26,6 +26,7 @@ ROUND5_PREDICTIONS_SHA256 = "4b06b026f96c98fd1e61109eb8fab4d0c55eee5ef70bdcbffe2
 ROUND5_RESULTS_SHA256 = "22f197db7617528ea48b1ecb658fbca31ee6a479e42de9807f908e3ce5c1c622"  # section 11, commit dee6b7d
 ROUND6_PREDICTIONS_SHA256 = "5fe77c0f68a71200f27ba8eba816ec2b749625f1c92447ed37ef89fdaccc8362"  # section 12, commit 4e7dca5
 ROUND6_RESULTS_SHA256 = "5aa0b96a91604e6a232c519031c2cd9fd90ed288355d7bd03b742011cb1a99f1"  # section 13, commit 51644d8
+ROUND7_PREDICTIONS_SHA256 = "f79e0b7b08944a9cd24f4794c92b0c36b1c48a75b30919a76b65af034a8fedad"  # section 14, commit ecdeb19
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -70,8 +71,9 @@ def test_rounds_are_frozen():
     assert h(t[i10:i11]) == ROUND5_PREDICTIONS_SHA256
     assert h(t[i11:i12]) == ROUND5_RESULTS_SHA256
     assert h(t[i12:i13]) == ROUND6_PREDICTIONS_SHA256
-    i14 = t.index("## 14. Tour 7")
+    i14, i15 = t.index("## 14. Tour 7"), t.index("## 15. Tour 7")
     assert h(t[i13:i14]) == ROUND6_RESULTS_SHA256
+    assert h(t[i14:i15]) == ROUND7_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -385,4 +387,52 @@ def test_note_quotes_round6():
         t = f.read()
     for s in ("4e7dca5", "−282,7", "[−524 ; −85]", "−141,3", "[−240 ; −37]", "+41,6", "−35,1", "−389,4", "−197,2", "−5 697,2",
               "0,63 %", "34,3", "−220,4", "−267,1", "−47,6", "[−129 ; +37]", "de 75 à 77 %", "25 prédictions justes sur 40"):
+        assert s in t, s
+
+
+def test_round7():
+    with open(os.path.join(BASE, "results", "tour7_yang_diversite_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    with open(os.path.join(BASE, "results", "tour6_gnfw_dc14libre_v44.json"), encoding="utf-8") as f:
+        r6 = json.load(f)
+    with open(os.path.join(BASE, "results", "tour6_controle_tau_v44.json"), encoding="utf-8") as f:
+        c6 = json.load(f)
+    assert d["subset_sizes"] == {"all": 62, "clean_53": 53}
+    assert not d["checks"]["any_hit_maxcall"] and d["checks"]["n_nested"] == 434
+    assert d["checks"]["gNFW_rerun_reproduces_round6"]["max_abs_difference"] < 1.0
+    pg = d["per_galaxy"]
+    clean = [n for n, v in pg.items() if n not in ("F571-8", "NGC5985", "D631-7", "NGC5371", "UGC00731") and v["inclination"] < 80]
+    A, C = d["comparisons"]["all"], d["comparisons"]["clean_53"]
+    assert len(clean) == 53 and abs(C["SIDMY_muTau_vs_mu2D"]["delta"] - sum(pg[n]["SIDMY_muTau"] - pg[n]["mu2D"] for n in clean)) < 0.05
+    assert abs(d["totals"]["mu2D"] + 5342.95) < 0.5
+    # tau control: at the (sigma, tau) of mu_2D every halo keeps an interval below 0 on the 62, none on the 53
+    for p in ("DC14_muTau_vs_mu2D", "DC14free_muTau_vs_mu2D", "gNFW_muTau_vs_mu2D", "SIDMY_muTau_vs_mu2D"):
+        assert A[p]["boot_95"][1] < 0 and C[p]["boot_95"][0] < 0 < C[p]["boot_95"][1], p
+    assert A["SIDMY_own_vs_mu2D"]["boot_95"][1] < 0 and C["SIDMY_own_vs_mu2D"]["boot_95"][1] < 0
+    assert abs(d["checks"]["SIDMY_laplace_total"] - d["totals"]["SIDMY_own"]) / abs(d["totals"]["SIDMY_own"]) < 0.01
+    D = d["diversity"]["all"]
+    assert 0.20 < D["rho_gamma_SBdisk"]["value"] < 0.22 and D["mock0_rho_gamma_SBdisk"]["value"] > 0
+    assert D["data_minus_mock0"]["boot_95"][0] < 0 < D["data_minus_mock0"]["boot_95"][1]
+    v = d["verdicts"]
+    assert [k for k, x in v.items() if x] == ["Y3_dc14_and_dc14free_62_muTau_ci_below_0", "Y5_sidmy_53_muTau_ci_contains_0",
+                                              "Y7_mock_reproduces_correlation"]
+    g = d["gemini"]
+    assert [k for k, x in g.items() if k[0] == "G" and x] == ["G3_sidmy_62_own_-460_+10", "G4_sidmy_62_muTau_-390_+40",
+                                                              "G5_sidmy_53_muTau_-130_+80"]
+    assert d["update_mine"] == "hybrid 13 -> 16, particle 77 -> 74" and g["rule"] == "particles 79 -> 76, hybrid 13 -> 16"
+    # added control (not pre-registered): on the mu_2D mocks, mu_2D wins; the swings quoted in the note
+    m = d["mock_gnfw_vs_mu2D_added_control"]
+    assert all(m[f"mock{r}"][s]["boot_95"][0] > 0 for r in (0, 1) for s in ("all", "clean_53"))
+    data = {("all", 0): r6["comparisons"]["all"]["gNFW_vs_mu2D"]["delta"], ("clean_53", 0): r6["comparisons"]["clean_53"]["gNFW_vs_mu2D"]["delta"],
+            ("all", 1): c6["gNFW_vs_mu2D_all"]["delta"], ("clean_53", 1): c6["gNFW_vs_mu2D_clean_53"]["delta"]}
+    sw = [data[(s, t)] - m[f"mock{r}"][s]["delta"] for s in ("all", "clean_53") for t in (0, 1) for r in (0, 1)]
+    assert round(-max(sw)) == 199 and round(-min(sw)) == 488
+
+
+def test_note_quotes_round7():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("ecdeb19", "−311,9", "−68,7", "[−163 ; +25]", "−66,5", "−331,0", "−162,8", "[−277 ; −33]", "−296,1", "−59,3",
+              "[−149 ; +33]", "−5 674,0", "+0,21 [−0,04 ; +0,46]", "+0,23", "+205,1", "+176,8", "+151,3", "de 199 à 488",
+              "de 77 à 74 %", "28 prédictions justes sur 49"):
         assert s in t, s

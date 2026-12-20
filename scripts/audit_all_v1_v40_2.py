@@ -60,7 +60,7 @@ REQUIRED = [
     "results/tour4_premier_passage_a0_non_converge.json", "scripts/23_tour5_sidm_cein_v44.py", "scripts/sidm_ren2019.c",
     "results/tour5_sidm_cein_v44.json", "scripts/24_tour5_sidm_importance_v44.py", "results/tour5_sidm_importance_v44.json",
     "scripts/25_tour6_gnfw_dc14libre_v44.py", "results/tour6_gnfw_dc14libre_v44.json", "scripts/26_tour6_controle_tau_v44.py",
-    "results/tour6_controle_tau_v44.json",
+    "results/tour6_controle_tau_v44.json", "scripts/27_tour7_yang_diversite_v44.py", "results/tour7_yang_diversite_v44.json",
 ]
 
 

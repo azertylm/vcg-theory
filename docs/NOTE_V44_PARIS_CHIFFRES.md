@@ -889,3 +889,95 @@ Pourquoi je parie contre Gemini sur le témoin (Y6, Y8 et Y9) :
 - **Vers la particule.** SIDM de Yang bat μ₂D avec un intervalle sous 0, sur les 62 et sur les 53, à τ libre et au (σ, τ) de μ₂D. Alors la particule passe de 77 à 80 % et l'hybride de 13 à 10 %.
 - **Vers l'hybride.** Au (σ, τ) de μ₂D, aucun halo (gNFW, DC14, DC14 à X libre, SIDM de Yang) ne bat μ₂D avec un intervalle sous 0 sur les 53, et le témoin μ₂D reproduit la corrélation observée. Alors l'hybride passe de 13 à 16 % et la particule de 77 à 74 %.
 - **Sinon,** rien ne bouge.
+
+## 15. Tour 7 — résultats
+
+*Ajoutés le 20 décembre 2026, après le calcul. Les sections 1 à 14 restent figées, la section 14 depuis le commit ecdeb19 (11 h 30).*
+
+[`scripts/27_tour7_yang_diversite_v44.py`](../scripts/27_tour7_yang_diversite_v44.py) → [`results/tour7_yang_diversite_v44.json`](../results/tour7_yang_diversite_v44.json), environ 30 min sur 2 cœurs. Δ est le −2 ln Z du halo moins celui de μ₂D (négatif : le halo est devant). Les halos sont évalués par échantillonnage emboîté (434 passages, aucun n'atteint la limite d'appels).
+
+**A. Le contrôle de τ demandé par Gemini.**
+
+| Face à μ₂D, au (σ, τ) de μ₂D | 62 galaxies | 53 galaxies propres |
+| :--- | :-: | :-: |
+| DC14 | −311,9 [−586 ; −99] | −68,7 [−163 ; +25] |
+| DC14 à X libre | −320,8 [−602 ; −104] | −66,5 [−160 ; +26] |
+| gNFW (tour 6, contrôle E) | −267,1 [−530 ; −68] | −47,6 [−129 ; +37] |
+| SIDM de Yang | −296,1 [−572 ; −80] | −59,3 [−149 ; +33] |
+
+- Sur les 62 galaxies, les quatre halos gardent un intervalle sous 0.
+- Sur les 53 propres, aucun ne le garde : au τ de μ₂D, tous les intervalles contiennent 0. Gemini avait raison : sur les disques propres de SPARC, aucun halo n'a encore battu μ₂D indépendamment de τ.
+- Au τ de μ₂D, X libre ne fait plus mieux que DC14 sur les 53 (+2,2). Sur les 62, il garde une petite avance (−8,9).
+
+**B. SIDM de Yang (Contracted β4, σ/m = 3 cm²/g pour toutes les galaxies).**
+
+| SIDM de Yang face à | 62 galaxies | 53 galaxies propres |
+| :--- | :-: | :-: |
+| μ₂D, τ de chaque modèle | −331,0 [−596 ; −105] | −162,8 [−277 ; −33] |
+| μ₂D, τ de μ₂D | −296,1 [−572 ; −80] | −59,3 [−149 ; +33] |
+| SIDM de Ren (tour 5, poids nul) | −144,9 [−345 ; +71] | −195,9 [−356 ; −39] |
+| DC14 | +23,2 [−89 ; +137] | +20,1 [−54 ; +103] |
+
+- Sans paramètre de forme par galaxie, et avec une section efficace fixée d'avance, SIDM de Yang fait jeu égal avec DC14. À τ libre, il bat μ₂D sur les 62 comme sur les 53. Il fait aussi mieux que le raccord de Ren (2019), nettement sur les 53.
+- Son τ ajusté (0,025) est, comme celui des autres halos, bien plus bas que celui de μ₂D (0,042).
+- Laplace donne −5 645,2, contre −5 674,0 par échantillonnage emboîté (0,5 % d'écart).
+- Au maximum, la phase τ vaut 0,25 en médiane, et 9 galaxies sont dans la phase d'effondrement (τ figé à 1,1). Le facteur F_t vaut 0,21 en médiane : les étoiles accélèrent l'évolution et réduisent le cœur (r_c ≈ 0,11 R_d en médiane).
+- Pour 14 galaxies, k < 1 : la transition du cœur devient très douce. Cela tient à ma lecture de l'article (remplacer 4 par k).
+- Sensibilité au maximum, hors verdicts : σ/m = 10 cm²/g améliore −2 ln P de 20,7 ; σ/m = 1 cm²/g le dégrade de 88,1 ; C = 0,75 le dégrade de 6,4.
+
+**C. Diversité.** La relance de gNFW reproduit le tour 6 à 0,43 près au plus par galaxie (les hyperparamètres sont arrondis à 6 chiffres).
+
+| Spearman, 62 galaxies | Données | Témoin 1 | Témoin 2 |
+| :--- | :-: | :-: | :-: |
+| ρ_S(γ, SBdisk) | +0,21 [−0,04 ; +0,46] | +0,23 [−0,04 ; +0,47] | +0,22 [−0,05 ; +0,44] |
+| à V_max fixé | −0,04 [−0,30 ; +0,25] | −0,01 [−0,27 ; +0,28] | −0,03 [−0,34 ; +0,27] |
+| médiane des γ | 0,73 | 0,87 | 0,80 |
+
+- Données moins témoin 1 : −0,01 [−0,21 ; +0,19]. Le témoin μ₂D reproduit donc la corrélation observée, et le témoin 2 donne la même chose (−0,00 [−0,34 ; +0,34]).
+- La corrélation avec SBdisk disparaît à V_max fixé, dans les données comme dans le témoin. γ suit surtout la masse : ρ_S(γ, M★) = +0,47 [+0,22 ; +0,67], ρ_S(γ, V_max) = +0,47.
+- Galaxie par galaxie, les γ des données et du témoin 1 se ressemblent (ρ_S = +0,65 [+0,47 ; +0,77]).
+- Gemini avait raison sur le piège : μ₂D produit la même corrélation. Et je m'étais trompé de sens : les γ du témoin ne sont pas plus bas que ceux des données, mais plus hauts (13 galaxies sous 0,5 dans le témoin 1, contre 21 dans les données). Les vraies galaxies ont donc un peu plus de cœurs que le monde μ₂D, mais ce constat n'était pas prévu, et je ne l'ai pas testé.
+- Descriptif : la pente prédite par SIDM de Yang à 0,5 R_d suit SBdisk (+0,25 [+0,00 ; +0,48]), celle de core-Einasto non (−0,02). Pour X libre (moyenne a posteriori du tour 6) : +0,15 [−0,11 ; +0,39].
+
+**D. Contrôle ajouté, non prévu : gNFW face à μ₂D sur le témoin.** Sur les courbes du témoin, j'ai aussi réajusté μ₂D (σ, τ et a₀ par maximum de vraisemblance), pour voir ce que donne la comparaison quand μ₂D est vrai.
+
+| gNFW face à μ₂D | 62 galaxies | 53 galaxies propres |
+| :--- | :-: | :-: |
+| Témoin 1 | +205,1 [+137 ; +273] | +176,8 [+121 ; +233] |
+| Témoin 2 | +191,8 [+123 ; +262] | +151,3 [+88 ; +218] |
+| Vraies données, τ de chaque modèle | −282,7 [−524 ; −85] | −141,3 [−240 ; −37] |
+| Vraies données, τ de μ₂D | −267,1 [−530 ; −68] | −47,6 [−129 ; +37] |
+
+- Quand μ₂D est vrai et que le bruit suit notre modèle, l'évidence choisit bien μ₂D, de 151 à 205 : la souplesse de gNFW ne suffit pas à le faire gagner.
+- Sur les vraies courbes, l'écart au témoin va de 199 à 488 en faveur de gNFW, selon l'échantillon et le τ. Les vraies données ne ressemblent donc pas à un monde μ₂D bruité comme le suppose notre modèle de bruit.
+- Deux lectures restent possibles. Soit la loi μ₂D est fausse. Soit les courbes contiennent des structures que notre modèle de bruit ignore (mouvements non circulaires, gradients de M/L, erreurs de distance), et que les halos absorbent mieux. Ce contrôle ne tranche pas entre les deux.
+
+**Verdicts.**
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| Y1 | Sur les 53, au τ de μ₂D, l'intervalle de DC14 reste sous 0 | [−163 ; +25] | ✗ |
+| Y2 | Sur les 53, au τ de μ₂D, X libre fait au moins aussi bien que DC14 | +2,2 | ✗ |
+| Y3 | Sur les 62, au τ de μ₂D, DC14 et X libre gardent un intervalle sous 0 | [−586 ; −99] et [−602 ; −104] | ✓ |
+| Y4 | Sur les 62, à τ libre, l'intervalle de SIDM de Yang contient 0 | [−596 ; −105] | ✗ |
+| Y5 | Sur les 53, au τ de μ₂D, l'intervalle de SIDM de Yang contient 0 | [−149 ; +33] | ✓ |
+| Y6 | Sur les 62, ρ_S(γ, SBdisk) entre −0,30 et +0,20 | +0,214 | ✗ |
+| Y7 | Le témoin reproduit la corrélation observée | [−0,21 ; +0,19] | ✓ |
+| Y8 | Dans le témoin, ρ_S(γ, SBdisk) est négative | +0,227 | ✗ |
+| Y9 | La médiane des γ du témoin est plus basse d'au moins 0,1 | 0,87 contre 0,73 | ✗ |
+
+**Paris de Gemini :** trois justes sur cinq.
+
+- ρ_S(γ, SBdisk) sur les 62 : il prédisait +0,45, dans [+0,22 ; +0,68]. Résultat : +0,214, juste sous sa borne. C'est faux, de peu, comme mon Y6 (borne haute +0,20).
+- À V_max fixé : il prédisait +0,30, dans [+0,05 ; +0,55]. Résultat : −0,04. C'est faux.
+- SIDM de Yang sur les 62 à τ libre : il prédisait −210, dans [−460 ; +10]. Résultat : −331,0. C'est juste.
+- Sur les 62, au τ de μ₂D : il prédisait −160, dans [−390 ; +40]. Résultat : −296,1. C'est juste.
+- Sur les 53, au τ de μ₂D : il prédisait −25, dans [−130 ; +80]. Résultat : −59,3. C'est juste.
+
+**Mises à jour, selon les règles écrites d'avance.**
+
+- **La mienne.** Au τ de μ₂D, aucun halo ne bat μ₂D avec un intervalle sous 0 sur les 53, et le témoin reproduit la corrélation : la règle vers l'hybride s'applique. L'hybride passe de 13 à 16 % et la particule de 77 à 74 %. Les trous noirs primordiaux et MOND seul restent à 5 %.
+- **Celle de Gemini.** Sa branche « retour hybride » s'applique : particules 79 → 76 %, hybride 13 → 16 %.
+- **Réserve.** Nos règles ignoraient le contrôle D, qui va dans l'autre sens. Si μ₂D était vrai, avec notre modèle de bruit, gNFW perdrait de 151 à 177 sur les 53 ; sur les vraies courbes, il gagne de 48 à 141. J'applique ma règle telle qu'écrite, mais au tour 8, mes règles compareront aussi chaque Δ à celui du témoin.
+
+**Score cumulé :** 28 prédictions justes sur 49 (tour 7 : 3 sur 9).
