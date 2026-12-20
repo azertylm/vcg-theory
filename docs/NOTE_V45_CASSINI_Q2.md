@@ -86,4 +86,85 @@ Aucun spectre C_ℓ n'est lancé ici, car les briques suivantes manquent :
 
 ## 9. Résultats et verdict
 
-*(À remplir au Commit 2. Les sections 1 à 8 ne sont pas modifiées.)*
+*(Rempli au Commit 2. Les sections 1 à 8 ne sont pas modifiées : leur empreinte est dans `tests/test_cassini_q2.py`. Script : `scripts/27_cassini_q2_qumond_v45.py` (≈ 10 s) ; résultats bruts : `results/cassini_q2_v45.json`.)*
+
+### 9.1 Verdict mécanique : **EXCLU** (comme loi universelle non filtrée, sans écrantage additionnel)
+
+À a₀ = 0,77 × 10⁻¹⁰ m/s² gelé, μ₂D donne en QUMOND un Q₂ positif, au-dessus de la borne Cassini à plus de 3σ aux trois valeurs de g_ext de la règle (section 6) :
+
+| g_ext (10⁻¹⁰ m/s²) | e_N | Q₂ (10⁻²⁶ s⁻²) | n_σ (Park 2026) | n_σ (Hees 2014) |
+|---|---|---|---|---|
+| 1,74 (−25 %) | 1,417 | 2,626 | 13,7 | 7,8 |
+| 1,917 (V38.0, hors règle) | 1,626 | 2,947 | 15,5 | 8,8 |
+| **2,32 (Gaia, nominal)** | 2,119 | **3,642** | **19,3** | 11,1 |
+| 2,90 (+25 %) | 2,860 | 4,541 | 24,3 | 14,1 |
+
+Borne : Q₂ = (1,6 ± 1,8) × 10⁻²⁷ s⁻² (Park et al. 2026) ; contrôle (3 ± 3) × 10⁻²⁷ (Hees et al. 2014), même verdict EXCLU. Déviation radiale compatible (section 9.4), ce qui ne change pas le verdict.
+
+### 9.2 Contrôles de sensibilité (hors règle de verdict)
+
+| a₀ (10⁻¹⁰ m/s²) | Q₂ à g_ext = 1,74 | 2,32 | 2,90 (10⁻²⁶ s⁻²) |
+|---|---|---|---|
+| 0,77 (gelé) | 2,626 | 3,642 | 4,541 |
+| 0,89 (V44, sans EFE) | 2,725 | 3,860 | 4,907 |
+| 1,20 | 2,853 | 4,205 | 5,537 |
+| 1,22 (V44, avec EFE) | 2,858 | 4,220 | 5,566 |
+
+Aucun a₀ de la liste ne change le verdict (n_σ de 13,7 à 30,0 selon Park 2026). Q₂ varie peu avec a₀ parce que e_N change en sens inverse. Q₂(r) à 1, 9,54 et 30 UA est égal à Q₂(0) à 7 × 10⁻⁵ près : le quadrupole est constant dans le Système solaire interne et externe, comme attendu pour R_M ≈ 8 800 UA.
+
+### 9.3 Calibration du solveur (réussie avant la lecture de μ₂D)
+
+| Test | Résultat | Critère (section 5, P6) |
+|---|---|---|
+| ν constant : Q₂ | −3,8 × 10⁻³¹ s⁻² (valeur de référence 3,4 × 10⁻²⁶) | ≈ 0 : réussi |
+| RAR/McGaugh, a₀ = 1,02 × 10⁻¹⁰, e_N = 1,643 | 3,3868 × 10⁻²⁶ (formule de Park/Milgrom : 3,3868 × 10⁻²⁶) ; publié 3,387 × 10⁻²⁶ ; écart 7 × 10⁻⁵ | 2 % : réussi |
+| a_e = 2,32 × 10⁻¹⁰ inversé en e_N | e_N = 1,6433 (publié 1,643), Q₂ = 3,3873 × 10⁻²⁶ | cohérent |
+| μ₁ (B&N : g_e = 1,9, a₀ = 1,2), QUMOND | 2,80 × 10⁻²⁶ ; AQUAL publié 3,8 × 10⁻²⁶ ; rapport 0,74 | 0,5 à 1,1 : réussi |
+| μ₂ (idem) | 1,98 × 10⁻²⁶ ; AQUAL publié 2,2 × 10⁻²⁶ ; rapport 0,90 | 0,5 à 1,1 : réussi |
+| Solveur contre formule indépendante | écart maximal 1 × 10⁻⁴ | — |
+
+Convergence (doublement de la grille et élargissement du domaine de r) : écart inférieur à 5 × 10⁻⁵ pour tous les points, contre un seuil de 1 %.
+
+### 9.4 Asymptotique et déviation radiale
+
+Partie A (`x`, `y` de 10² à 10⁸) :
+
+| x | 1 − μ₁ | 1 − μ₂ | 1 − μ McGaugh | 1 − μ₂D | log₁₀(ν₂D − 1) |
+|---|---|---|---|---|---|
+| 10² | 9,9 × 10⁻³ | 5,0 × 10⁻⁵ | 4,5 × 10⁻⁵ | 1,1 × 10⁻⁵ | −5,0 |
+| 10³ | 1,0 × 10⁻³ | 5,0 × 10⁻⁷ | 1,9 × 10⁻¹⁴ | 1,7 × 10⁻¹⁸ | −17,8 |
+| 10⁴ | 1,0 × 10⁻⁴ | 5,0 × 10⁻⁹ | 3,7 × 10⁻⁴⁴ | 5,4 × 10⁻⁶⁰ | −59,3 |
+| 10⁵ | 1,0 × 10⁻⁵ | 5,0 × 10⁻¹¹ | 4,6 × 10⁻¹³⁸ | 2,7 × 10⁻¹⁹² | −191,6 |
+| 10⁶ | 1,0 × 10⁻⁶ | 5,0 × 10⁻¹³ | 0 (sous-flux) | 0 (sous-flux) | −611,0 |
+| 10⁷ | 1,0 × 10⁻⁷ | 5,0 × 10⁻¹⁵ | 0 (sous-flux) | 0 (sous-flux) | −1 938,6 |
+| 10⁸ | 1,0 × 10⁻⁸ | 5,0 × 10⁻¹⁷ | 0 (sous-flux) | 0 (sous-flux) | −6 137,7 |
+
+**Comportement de μ₂D en champ fort :** 1 − μ₂D(x) = (1 + √(2x)) e^(−√(2x)), décroissance exponentielle comme la loi de McGaugh (e^(−√x)), plus rapide que μ₁ (1/x) et μ₂ (1/(2x²)). Les complémentaires algébriques recoupent le module gelé à 1,1 × 10⁻¹⁶ (1 − μ₂D) et 1,2 × 10⁻¹⁵ (ν₂D).
+
+Déviation radiale (champ du Soleil seul, a₀ gelé) : à 9,54 UA, y = 8,5 × 10⁵ et log₁₀(ν − 1) = −561,9 ; la densité fantôme est nulle en double précision, très inférieure à 1,1 × 10⁻²⁰ g/cm³ (Pitjev & Pitjeva 2013). À 30 UA, ν − 1 = 9,0 × 10⁻¹⁷⁸ (ρ_ph = 6,5 × 10⁻¹⁸⁷ g/cm³) ; à 1 UA, log₁₀(ν − 1) = −5 386. **Compatible.**
+
+### 9.5 Prédictions de la section 5 : bilan
+
+| Prédiction | Résultat |
+|---|---|
+| P1 : Q₂ ≈ 2 × 10⁻²⁶, plage 0,8 à 5 × 10⁻²⁶ | **3,64 × 10⁻²⁶** : dans la plage, 1,8 fois la valeur centrale |
+| P2 : la queue asymptotique ne décide pas de Q₂ | confirmé : ν − 1 est nul à Saturne et Q₂ vaut 3,6 × 10⁻²⁶ |
+| P3 : Q₂ dans un facteur 3 sur ±25 % de g_ext | confirmé : 2,63 à 4,54 × 10⁻²⁶ (facteur 1,7) |
+| P3 (suite) : à a₀ = 1,20, 3 à 4 × 10⁻²⁶ (1,5 à 2 fois) | **manquée** : 4,2 × 10⁻²⁶ (1,15 fois), car e_N varie avec a₀ ; sans effet sur le verdict |
+| P4 : ν − 1 sous 10⁻³⁰⁰, éphémérides compatibles | confirmé |
+| P5 : EXCLU, n_σ central ≈ 10 | EXCLU confirmé ; n_σ central **19,3**, au-dessus de l'estimation |
+| P6 : calibration (a), (b), (c) | réussie ; les trois critères sont tenus |
+
+### 9.6 Incidents et écarts de protocole, consignés avant le verdict
+
+1. **Formule de Park et al. (2026) mal transcrite.** Lue d'après un résumé de la page, elle plaçait e_N devant tout le crochet et donnait 6,68 × 10⁻²⁶ au lieu de 3,387 × 10⁻²⁶. Le solveur principal donnait déjà 3,387 × 10⁻²⁶. La dérivation (intégration par parties de la même intégrale) montre que e_N ne multiplie que le terme en (3ξ − 5ξ³) : la forme corrigée est dans le script et reproduit le solveur à 1 × 10⁻⁴. Corrigée au Commit 2, avant toute lecture de μ₂D ; les critères de la section 5 n'ont pas changé.
+2. **Seuil du test ν constant.** La section 5 dit « Q₂ = 0 » sans tolérance chiffrée. Un premier seuil absolu (10⁻¹⁰ de a₀/R_M) était inférieur au bruit d'arrondi de la quadrature (4 × 10⁻⁶ de a₀/R_M) ; la tolérance retenue est 10⁻⁴ du Q₂ de référence RAR. Fixée avant la lecture de μ₂D.
+3. **Rayon de Saturne.** 9,54 UA (demandé) et non 9,58 UA (`constants.yaml`) : sans effet, ν − 1 est nul aux deux.
+
+### 9.7 Portée et limites
+
+- Le verdict vise μ₂D prise comme loi QUMOND universelle, non filtrée (ξ → 0). Il ne dit rien du cadre filtré de la V38.3 : l'écrantage par le filtre ξ (ξ ≥ 5,2 kau par Cassini, `scripts/07_audit_v38.py`) n'est pas recalculé ici.
+- La loi RAR/McGaugh donne un excès comparable (3,4 × 10⁻²⁶, Park et al. 2026) : l'exclusion n'est pas propre à μ₂D, elle touche toute loi qui reste à ν − 1 ≈ 0,4 pour g ≈ 1,6 × 10⁻¹⁰ m/s².
+- QUMOND uniquement : AQUAL donne un effet un peu plus grand (Park et al. 2026 ; rapport QUMOND/AQUAL de 0,74 et 0,90 ici, section 9.3), donc un verdict AQUAL ne serait pas plus favorable.
+- Terme de densité surfacique de Park et al. (2026) non inclus. La borne de Cassini suppose une direction fixe du champ externe, comme ici.
+- μ₂D reste une loi empirique non dérivée ; ce test ne dit rien de la physique sous-jacente. Aucun spectre CMB n'a été calculé (section 8).
