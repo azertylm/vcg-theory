@@ -95,6 +95,7 @@ vcg-theory/
 ├── docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md     # Note V43 : matière et énergie noires fin 2026, place de la VCG, couloir de c₂
 ├── data/literature/dark_sector_2026.yaml      # Valeurs publiées (avec source, non recalculées) lues par le script 15
 ├── docs/NOTE_V44_PARIS_CHIFFRES.md            # Note V44 : paris de Claude (avis), prédictions horodatées (e412c4c), calculs 16 et 17
+├── docs/recueils/                              # Recueil des Notes V46-V50 (PDF archivé tel quel, non recalculé) et sa liste de corrections
 ├── docs/NOTE_V45_CASSINI_Q2.md                 # Note V45 : test pré-enregistré de μ₂D contre Cassini (sections 1-8 gelées par empreinte), verdict EXCLU en QUMOND non filtré
 ├── data/literature/paris_v44.yaml             # Moster 2013, Dutton et Macciò 2014, Planck 2018 (σ₈, n_s), DESI : lus par 16 et 17
 ├── archive/notes_historiques/                  # 111 PDF historiques V1-V40.2 (ne pas lire en entrée)
