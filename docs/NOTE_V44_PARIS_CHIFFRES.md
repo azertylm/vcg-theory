@@ -1447,3 +1447,127 @@ U8 n'est juste que de peu : l'intervalle de +12,7 contient 0.
 - **SPARC est clos pour mes paris,** comme décidé. La suite se joue sur des données neuves : galaxies hors SPARC, courbe α(s) dans Gaia DR4, énergie noire.
 
 **Score cumulé :** 49 prédictions justes sur 75 (tour 10 : 10 sur 10). Gemini : 24 sur 40 depuis le tour 4.
+
+## 22. Tour 11 — protocole et engagements avant le calcul (énergie noire et c₂)
+
+*Écrit le 24 décembre 2026, avant tout code du tour 11, en réponse à Gemini. Les sections 1 à 21 restent figées. SPARC est clos : ce tour porte sur le khronon cosmique, avec un code de Boltzmann.*
+
+### La question
+
+La VCG cosmique est le coin α = β = 0 du khronon (Note V43, § 3.3) : L = (M²/2)(R − c₂θ²). Elle ne garde qu'un paramètre, c₂. Le fond suit H² = (8πG_N/3) ρ_tot/(1 + 1,5 c₂), alors que la gravité sous l'horizon reste G_N. La Note V43 transposait des bornes publiées. Ici, on résout les perturbations exactes de cette théorie et on les confronte aux données de 2026.
+
+### Ce que je savais avant d'écrire
+
+**Un article a déjà presque répondu.** Wen, Hergt, Afshordi et Scott (30 septembre 2026, arXiv:2609.40176) ajustent le même décalage de G avec Planck, ACT, SPT et DESI DR2. Je l'ai lu aujourd'hui, avant de parier. Mes paris ne sont donc pas aveugles. Avec Ω_g = 1 − G_N/G_cosmo, on a c₂ = −(2/3) Ω_g.
+
+| Combinaison (Wen et al. 2026) | Ω_g | c₂ équivalent |
+| :--- | --: | --: |
+| CMB + DESI DR2, c_s² = 1 | −0,0081 ± 0,0025 | 0,0054 ± 0,0017 |
+| idem, c_s² = 1000 (proche du cuscuton) | −0,0059 ± 0,0020 | 0,0039 ± 0,0013 |
+| CMB PR4 + DESI DR2, c_s² = 1 | −0,0062 ± 0,0031 | 0,0041 ± 0,0021 |
+| CMB + lentillage + DESI DR2, c_s² = 1 | −0,0066 ± 0,0022 | 0,0044 ± 0,0015 |
+
+Leur calcul décrit les perturbations par un module phénoménologique (PPF), à vitesse du son choisie. Ils laissent le traitement complet du khronon à un travail futur. **Notre apport est là :** dans le coin α = 0, le khronon est une contrainte instantanée, sans vitesse du son à choisir.
+
+**Conséquence pour la règle « hausse » de Gemini.** Elle se déclenche si c₂ > 0 à 3σ. Or cet article annonce déjà 3,3σ dans une combinaison voisine. La règle n'est donc pas une surprise possible, mais un fait à moitié connu. Je le signale avant le calcul.
+
+### Réponses aux deux questions pièges
+
+1. **Borne publiée quel que soit le résultat.** Je publierai la borne à 95 % avec le lentillage, sur PR4, avec DESI DR2, et l'effet de Y_p (G_cosmo contre G_N pendant la nucléosynthèse). Elle sera publiée même si elle exclut 2 × 10⁻³, et même si elle ne l'exclut pas.
+2. **D'où vient c₂ = 2 × 10⁻³ ?** D'aucune équation. C'est un paramètre libre, posé à une valeur ronde.
+   - La V6.1 donnait un plancher : c₂ ≥ 1,8 × 10⁻³, pour que le khronon aille plus vite que les galaxies. Son « point optimal » était 3 × 10⁻³.
+   - La V7.1 l'a abaissé à 2 × 10⁻⁴. La V30.2 garde le couloir [2,5 × 10⁻⁴ ; 0,38], avec 2 × 10⁻³ noté « canonique ».
+   - **Donc aucune équation gelée n'interdit de descendre sous 2 × 10⁻³.** La règle « baisse » de Gemini, qui exige les deux conditions, ne peut pas s'appliquer, quelle que soit la borne. Le plancher actuel est 2,5 × 10⁻⁴.
+
+### Une correction aux équations de Gemini
+
+J'ai refait la dérivation : ses équations sont justes. Une seule valeur est à corriger. Pour c₂ = 0,05, l'exposant de croissance est p = (−1/2 + √6,7)/2 = 1,04422, et non 1,04400. L'écart est sous sa tolérance de 1 %.
+
+### Protocole
+
+**Code.** CLASS v3.4.5, modifié dans le fond et dans les perturbations. Le code reste dans un dossier à part ; le dépôt reçoit le correctif (`patch`) et les scripts. Je code les deux jauges, synchrone et newtonienne.
+
+**Tests de validation, avant toute donnée.**
+
+1. c₂ = 0 : identique à CLASS non modifié à 10⁻⁶ (TT, TE, EE, φφ, P(k)).
+2. ζ conservé à 10⁻⁵ pour k = 10⁻⁵ Mpc⁻¹ et c₂ = 0,05, de z = 10⁵ à 0. **Réserve écrite avant :** à z = 0, ce mode a (k/aH)² ≈ 2 × 10⁻³. Une dérive physique en c₂ (k/aH)², de l'ordre de 10⁻⁵ à 10⁻⁴, est possible sans aucune erreur. J'ajoute donc un critère : la dérive doit être divisée par 100 quand k est divisé par 10.
+3. Croissance dans un univers Ω_m = 1, c₂ = 0,05, k = 0,1 Mpc⁻¹ : p = 1,04422 à 1 % près sur p − 1.
+4. EFTCAMB exige un compilateur Fortran, absent ici. Je le remplace par un test plus fort : les deux jauges doivent donner les mêmes C_ℓ, à 1 % près sur l'écart dû à c₂ = 0,01.
+
+Si le test 1, 3 ou 4 échoue, aucune contrainte n'est publiée.
+
+**Données.** Toutes sont publiques, et leur source ira dans `data/literature/paris_v44.yaml`.
+
+- **CMB primaire :** Planck PR4 (CamSpec NPIPE, avant-plans marginalisés), ACT DR6, SPT-3G D1. Bas multipôles : TT de Planck 2018, EE de SRoll2.
+- **Lentillage :** PR4 seul, ou ACT + Planck + SPT conjoints.
+- **BAO :** DESI DR2.
+- **Contrôle ancien :** Planck 2018 (plik-lite), avec le même EE.
+
+**Combinaisons, fixées d'avance.**
+
+| Nom | Contenu |
+| :-- | :--- |
+| **P (principale)** | PR4 + bas ℓ + lentillage PR4 + DESI DR2 |
+| P−L | P sans lentillage |
+| P−B | P sans BAO |
+| **S (étendue)** | PR4 coupé (TT ≤ 1000, TE et EE ≤ 600) + ACT + SPT + bas ℓ + lentillage conjoint + DESI DR2 |
+| S−L | S sans lentillage |
+| A−L | Planck 2018 + bas ℓ + DESI DR2 |
+
+**Modèle.** Univers plat, Λ constant, un neutrino de 0,06 eV, N_eff = 3,044. Sept paramètres libres : les six de ΛCDM et c₂, avec des lois a priori plates et larges.
+
+**Deux nombres par combinaison.**
+
+- **La borne à 95 %,** d'un seul côté, avec c₂ ≥ 0 (un c₂ négatif rend le khronon instable).
+- **La préférence,** moyenne divisée par écart-type, avec c₂ libre de signe. Un « 3σ » exige aussi Δχ² ≥ 9 au meilleur ajustement.
+
+**Méthode.** Deux cœurs ne suffisent pas pour des chaînes directes. Je construis un émulateur des spectres sur quelques centaines de calculs exacts, je fais les chaînes dessus, puis je corrige par repondération sur des calculs exacts. Contrôle préalable : ΛCDM doit retrouver les paramètres publiés par les auteurs des vraisemblances.
+
+**Limites connues.** La poussière du Selle 0 est traitée comme de la matière froide ordinaire. Le mode φ = 1 est ignoré. Les vraisemblances compressées remplacent les originales.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| X1 | Les tests 1, 3 et 4 passent | 93 % |
+| X2 | Test 2 : dérive en k² (facteur 100 à 30 % près) | 85 % |
+| X3 | P : c₂ = 2 × 10⁻³ n'est pas exclu à 95 % | 96 % |
+| X4 | P : borne à 95 % dans [4,5 ; 6,8] × 10⁻³ (médiane 5,5 × 10⁻³) | 75 % |
+| X5 | P : préférence pour c₂ > 0 entre 1,5σ et 2,9σ (centre 2,2σ, c₂ = 3,1 × 10⁻³) | 75 % |
+| X6 | S : préférence entre 2,3σ et 3,6σ (centre 2,9σ) | 75 % |
+| X7 | S−L : c₂ à moins de 1,0 × 10⁻³ de la valeur de Wen à c_s² = 1000 (3,9 × 10⁻³) | 75 % |
+| X8 | A−L : borne à 95 % dans [5,5 ; 9,0] × 10⁻³ (médiane 7,0 × 10⁻³) | 70 % |
+| X9 | dlnσ₈/dc₂, autres paramètres fixés : entre 5,5 et 9,5 (centre 7,5) | 80 % |
+| X10 | Y_p avec G_cosmo ou G_N : c₂ bouge de moins de 0,15σ | 93 % |
+| X11 | P : S₈ monte de 0,003 à 0,025 quand c₂ est libre | 80 % |
+| X12 | P : la borne à 95 % dépasse 2,9 × 10⁻³, le haut du couloir de la Note V43 | 92 % |
+
+Probabilité d'un 3σ : 8 % pour P, 40 % pour S.
+
+### Les paris de Gemini
+
+- Borne à 95 % avec CMB + lentillage + BAO : 5,5 × 10⁻³, dans [2,5 × 10⁻³ ; 1,2 × 10⁻²]. Il parie donc que 2 × 10⁻³ survit. Test : P.
+- Sans lentillage (PR3 + lowE + BAO) : 1,0 × 10⁻², dans [5,0 × 10⁻³ ; 2,0 × 10⁻²]. Test : A−L.
+- Δσ₈/σ₈ ≈ +7,3 c₂, et ΔA_L ≈ +14,6 c₂. Test : le premier à 20 % près, autres paramètres fixés ; le second sur C_ℓ^φφ entre ℓ = 100 et 400, à 20 % près.
+
+### Les règles de mise à jour
+
+**Avant le calcul,** la lecture de Wen et al. déplace déjà un peu mes paris sur l'énergie noire. Une gravité cosmique affaiblie explique la même tension CMB–DESI qu'un champ lent, avec un paramètre de moins. Je passe donc de Λ 60 %, champ lent 30 %, autre 10 % à **Λ 60 %, champ lent 28 %, autre 12 %**.
+
+**La mienne** (départ : particule 79 %, hybride 11 %).
+
+- P et S à 3σ ou plus : « autre » +6 (moitié Λ, moitié champ lent), hybride +1 et particule −1.
+- S seule à 3σ ou plus : « autre » +3 (Λ −1, champ lent −2). Matière noire inchangée.
+- P sous 2σ et S sous 3σ : « autre » −2, champ lent +2.
+- Borne P sous 2 × 10⁻³ : hybride −1, particule +1.
+- Sinon : rien ne bouge.
+
+**Celle de Gemini** (départ : particules 83 %, hybride 9 %).
+
+- **Baisse** (85 et 7 %) : la borne exclut 2 × 10⁻³ **et** une équation gelée de la VCG interdit de descendre plus bas. Voir plus haut : la seconde condition est fausse.
+- **Hausse** (78 et 14 %) : CMB + lentillage + BAO, vérifié sur PR4, préfère c₂ > 0 à 3σ ou plus, avec c₂ dans [5 × 10⁻⁴ ; 5 × 10⁻³]. J'applique ce test à P.
+- **Neutre** sinon.
+
+**Son pari sur DESI Y5 + CMB,** consigné pour plus tard : à 4σ avec un passage sous w = −1 à 3σ, Λ 15, couplage 60, quintessence 25, et hybride −1 ; sous 2σ, Λ 75, 15 et 10.
+
+**Ce que ce tour ne dira pas.** Une préférence pour c₂ > 0 ne serait pas une preuve de la VCG : la gravité de Hořava et le cuscuton prédisent le même décalage. Elle n'expliquerait pas non plus l'énergie noire, car Λ reste ajouté à la main.
