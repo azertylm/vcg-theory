@@ -143,3 +143,35 @@ round7:
   hernquist_note: "stars only (disk and bulge), r_1/2 = (1 + sqrt(2)) r_H, disk r_1/2 = 1.678 R_d, bulge r_1/2 read on the SPARC bulge curve; mass-weighted mean when both"
   sensitivity_sigma_over_m_cm2_g: [1.0, 10.0]
   mock_realisations: 2
+
+# Round 10 (section 20 of the note), written before scripts 31 and 32. Clusters and Segue 1, values read in the papers.
+round10:
+  tau_base_main: 0.0225
+  tau_base_max: 0.001
+  tau_window: [0.034, 0.050]
+  alpha_dr4: [0.138, 0.070, 0.060]
+  clusters:
+    Pal14:
+      sigma_kms: 0.38
+      sigma_err_kms: [0.12, 0.12]
+      sigma_with_star15_kms: 0.64
+      sigma_with_star15_err_kms: [0.15, 0.15]
+      r_h_pc: 26.0
+      mass_msun: 12040.0
+      mass_low_msun: 5860.0
+      g_ext_si: 1.92e-11
+      source: "Jordi et al. 2009, AJ 137, 4586 (arXiv:0903.4448): sigma 0.38 +/- 0.12 (16 members), 0.64 +/- 0.15 with star 15 (Sec. 3.2), r_h = 1.28' = 26 pc (Sec. 5.2), M_tot = 12040 (Kroupa-like) or 5860 Msun (declining slope), lower limits (Sec. 4.5); g_ext ~ 0.16 x 1.2e-10 from Sollima et al. 2012 (arXiv:1111.1689)"
+    NGC2419:
+      sigma_kms: 4.14
+      sigma_err_kms: [0.48, 0.48]
+      r_h_pc: 23.0
+      mass_msun: 8.4e+5
+      g_ext_si: 1.2e-11
+      source: "Baumgardt et al. 2009, MNRAS 396, 2051 (arXiv:0904.3329): sigma 4.14 +/- 0.48 (40 stars), M = 9.0e5 Msun and M/L_V = 2.05, hence L_V = 4.4e5 Lsun; stellar M/L_V = 1.90 +/- 0.16 and g_ext = 0.1 x 1.2e-10 at 94.8 kpc from Ibata et al. 2011 (arXiv:1106.4909); r_h ~ 23 pc from arXiv:1404.2202 (Harris 1996)"
+    Segue1:
+      sigma_kms: 3.7
+      sigma_err_kms: [1.4, 1.1]
+      r_h_pc: 29.0
+      mass_msun: 1000.0
+      g_ext_si: 5.6e-11
+      source: "Simon et al. 2011, ApJ 733, 46 (arXiv:1007.4198): sigma 3.7 +1.4 -1.1, r_h = 29 +8 -5 pc, stellar mass ~ 1000 Msun, 28 kpc from the Galactic centre; g_ext = (220 km/s)^2 / 28 kpc is a choice of this note"

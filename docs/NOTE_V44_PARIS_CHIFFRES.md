@@ -1248,3 +1248,89 @@ Les systématiques fortes font baisser le τ des halos par rapport à celui de �
 - **Réserve.** Nos deux règles ignoraient le réglage du bruit, qui a échoué. Les systématiques qui ferment l'écart sur les 53 laissent des résidus près de trois fois plus grands que ceux des vraies données. Elles sont donc trop fortes pour être réelles à ce niveau. J'applique ma règle telle qu'écrite, mais au tour 10, toute famille de témoins devra aussi reproduire le τ observé.
 
 **Score cumulé :** 39 prédictions justes sur 65 (tour 9 : 4 sur 8).
+
+## 20. Tour 10 — protocole et engagements avant le calcul (dernier tour sur SPARC)
+
+*Écrit le 24 décembre 2026, avant tout code du tour 10, en réponse à Gemini. Les sections 1 à 19 restent figées. Valentin a décidé que ce tour est le dernier sur les 62 galaxies de SPARC.*
+
+### Ce qui est acté avec Gemini
+
+- **Une seule théorie.** Q₂ et α_DR4 sont calculés tous les deux en QUMOND, avec le solveur du script 07 et le double filtre de la V38.3 (champ d'entrée, puis flux). Une binaire y est traitée comme une masse unique : c'est une approximation à un corps.
+- **Pas de FFT 3D.** Les modes de Legendre du script 07 suffisent.
+- **Borne basse de r_τ :** loi normale unilatérale (moyenne − 1,645 écart-type, ddof = 1), avec la borne de Student (1,833), le minimum et le maximum à titre de contrôle.
+- **Énergie noire :** le jalon de la Note V50 devient « DESI 5 ans complets et Euclid DR1, fenêtre 2027–2028 ». Cette date vient de Gemini, je ne l'ai pas vérifiée.
+
+### Paris de Gemini
+
+- **Témoins recalibrés** (Note V48) : Δ(gNFW − μ₂D) = +90 dans [+10 ; +170] sur les 62 à τ libre ; +110 dans [+35 ; +185] sur les 53 au τ de μ₂D ; r_τ = τ(gNFW)/τ(μ₂D) = 0,88 dans [0,78 ; 0,98].
+- **ξ minimal en QUMOND :** 5,95 kau dans [5,4 ; 6,5] à g_ext = 1,917 × 10⁻¹⁰ m/s² ; 5,65 kau dans [5,1 ; 6,2] à 2,32 × 10⁻¹⁰.
+- **α en QUMOND à 9,5 kau :** 0,18 dans [0,12 ; 0,26]. **Séparation où α(s) = 0,34 :** 18 kau dans [11 ; 27].
+- **Coupe radiale sur les 53, au τ de μ₂D.** Vraisemblance au maximum : −45 dans [−95 ; −5] pour r < 2 R_d, −5 dans [−45 ; +35] pour r > 2 R_d. Évidences séparées : −25 dans [−80 ; +30], puis +55 dans [0 ; +120].
+
+### Règle de Gemini (départ 79 % particules, 13 % hybride, 6 % trous noirs primordiaux, 2 % MOND seul)
+
+- **Baisse (74 / 18)** si l'une des deux conditions est remplie :
+  - un témoin admissible (τ de μ₂D dans [0,034 ; 0,050]) donne |z_sys| ≤ 1,5 sur les 62 et sur les 53 (au τ de μ₂D), et le r_τ observé (0,60) est au-dessus de la borne basse du témoin ;
+  - sur les 53, Δ ≥ 0 pour r > 2 R_d au τ de μ₂D, et une même échelle ξ dans [8,3 ; 14] kau passe Cassini (Q₂ < 5,2 × 10⁻²⁷ s⁻²), tombe à moins de 1σ de α_DR4 = 0,138 (+0,070 / −0,060) et reste à moins de 2,5σ de Palomar 14 et de NGC 2419.
+- **Hausse (83 / 9)** si le témoin admissible laisse z_sys ≤ −3 sur les 62 et sur les 53 (au τ de μ₂D), et si 0,60 est sous la borne basse du témoin.
+- **Sinon,** rien ne bouge.
+- **Mes deux précisions, fixées avant le calcul.** Le témoin admissible est la famille principale (ci-dessous). Pour r > 2 R_d, Δ désigne l'évidence séparée, comme partout dans la note. Gemini prévoit lui-même +55 dans cette métrique : cette moitié de sa condition est donc facile à remplir.
+
+### Protocole du tour 10
+
+**A. Témoins recalibrés** (script 29 importé, mêmes ajustements qu'aux tours 8 et 9, sans SIDM).
+
+1. Les systématiques fortes du tour 9 sont multipliées par un facteur λ : terme de pression, angle de gauchissement, largeur du faisceau et amplitude des mouvements non circulaires. Le gradient de M/L reste celui du tour 8.
+2. **Famille principale (10 tirages) :** bruit de fond τ_base = 0,0225, au milieu de la fourchette de Gemini. λ est cherché sur le premier tirage pour que μ₂D retrouve τ = 0,0416.
+3. **Famille maximale (6 tirages) :** τ_base = 0,001. Tout le bruit corrélé vient alors des systématiques : c'est le cas le plus favorable à μ₂D. λ est cherché de la même façon.
+4. **Admissibilité :** la moyenne de τ(μ₂D) sur la famille doit être dans [0,034 ; 0,050]. Sinon la famille est écartée.
+5. Je publie Δ, z_sys et r_τ comme au tour 9, avec les Δ observés du tour 8.
+
+**B. Filtre de la V38.3 en QUMOND.**
+
+1. ξ minimal exact par bissection sur Q₂(ξ) = 5,2 × 10⁻²⁷ s⁻², aux deux champs externes.
+2. α_DR4(ξ) avec le traducteur du script 07, en QUMOND. La valeur jugée est celle à g_ext = 1,917 × 10⁻¹⁰, comme le 0,138 du script 07 ; je donne aussi celle à 2,32 × 10⁻¹⁰.
+3. α(s) à ξ = 9,5 kau : rapport des excès de vitesse moyens (modèle sur loi de référence), par tranche de séparation projetée de 3 à 60 kau, avec la population de paires du script 07.
+
+**C. Coupe radiale sur les 53,** au (σ, τ) de μ₂D, pour r < 2 R_d et r > 2 R_d.
+
+1. **Vraisemblance au maximum :** les deux modèles sont ajustés sur toute la courbe, puis −2 ln L est calculé sur chaque zone avec le bloc correspondant de la covariance.
+2. **Évidences séparées :** chaque zone est réajustée seule (gNFW par échantillonnage emboîté à 150 points, μ₂D par Laplace, a₀ fixé à 1,219 × 10⁻¹⁰).
+3. **Résidu signé** (V_obs − V_modèle)/V_modèle au maximum, moyenné par zone, pour μ₂D et gNFW.
+4. À titre descriptif, la première métrique est aussi calculée sur les témoins de la famille principale.
+
+**D. Amas globulaires et Segue 1.** Le script 07 ne traite qu'une masse ponctuelle. J'écris la même équation, en QUMOND, pour une sphère de Plummer dont le rayon est le rayon de demi-lumière projeté. La dispersion globale vient du théorème du viriel, avec l'isotropie. Contrôles : limite newtonienne, et limite MOND profonde isolée σ⁴ = (4/81) G M a₀.
+
+| | σ observée (km/s) | R_h (pc) | Masse (M☉) | g_ext (m/s²) |
+| :--- | :-: | :-: | :-: | :-: |
+| Palomar 14 | 0,38 ± 0,12 (0,64 ± 0,15 avec l'étoile 15) | 26 | 12 040 (variante basse : 5 860) | 1,92 × 10⁻¹¹ |
+| NGC 2419 | 4,14 ± 0,48 | 23 | 8,4 × 10⁵ | 1,2 × 10⁻¹¹ |
+| Segue 1 | 3,7 +1,4 / −1,1 | 29 | 1 000 | 5,6 × 10⁻¹¹ |
+
+- **Sources, lues dans les articles.** Palomar 14 : Jordi et al. (2009, arXiv:0903.4448) pour σ, R_h et les masses par comptage d'étoiles ; Sollima et al. (2012, arXiv:1111.1689) pour g_ext ≈ 0,16 × 1,2 × 10⁻¹⁰. NGC 2419 : Baumgardt et al. (2009, arXiv:0904.3329) pour σ et pour la luminosité (M/(M/L_V)) ; Ibata et al. (2011, arXiv:1106.4909) pour M/L_V = 1,90 et g_ext ; Derakhshani (2014, arXiv:1404.2202) pour R_h. Segue 1 : Simon et al. (2011, arXiv:1007.4198).
+- **Écarts avec les valeurs de Gemini.** R_h de NGC 2419 : 23 pc au lieu de 20. L'échantillon de 166 étoiles est bien celui d'Ibata, mais la dispersion globale vient de Baumgardt (40 étoiles).
+- **Choix de ma part.** Le champ externe de Segue 1 suppose V = 220 km/s à 28 kpc du centre. Pour NGC 2419, la masse vient du M/L des étoiles, pas de la dynamique, sinon le test serait circulaire.
+- **Limites.** Une dispersion globale ne teste pas le profil de NGC 2419, où se joue le débat entre Ibata et Sanders. Les binaires, l'anisotropie et les marées sont ignorées. Segue 1 pourrait garder de la poussière du Selle 0 : elle est calculée, mais aucune règle n'en dépend.
+
+### Mes prédictions, avant le calcul
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| U1 | Famille principale : λ dans [0,25 ; 0,45] | 75 % |
+| U2 | Famille principale, 62, τ libre : moyenne de Δ dans [+60 ; +180] | 60 % |
+| U3 | Famille principale, 53, τ de μ₂D : z_sys ≤ −3 | 75 % |
+| U4 | r_τ observé (0,60) sous la borne basse à 95 % de la famille principale | 70 % |
+| U5 | ξ minimal en QUMOND à 1,917 × 10⁻¹⁰ dans [5,8 ; 6,2] kau | 75 % |
+| U6 | α en QUMOND à 9,5 kau dans [0,14 ; 0,22] | 60 % |
+| U7 | Vraisemblance au maximum, r > 2 R_d : Δ sous −30 (gNFW devant aussi à l'extérieur) | 60 % |
+| U8 | Évidences séparées, r > 2 R_d : Δ au-dessus de 0 | 65 % |
+| U9 | Palomar 14 à ξ = 9,5 kau (masse 12 040 M☉, σ = 0,38) : écart de plus de 2,5σ | 90 % |
+| U10 | Segue 1 : dispersion prédite à plus de 2σ sous l'observation, à 9,5 kau et à 40 pc | 90 % |
+
+### Mes règles de mise à jour, fixées avant le calcul (départ 75 % particule, 15 % hybride, 5 % et 5 %)
+
+- **Vers la particule (79 / 11).** Les deux familles sont admissibles et donnent z_sys ≤ −3 sur les 62 (aux deux τ) et sur les 53 (au τ de μ₂D), et 0,60 est sous la borne basse de la famille principale.
+- **Vers l'hybride (70 / 20).** Une famille admissible donne |z_sys| ≤ 1 sur les 62 à τ libre.
+- **Fenêtre ξ, en plus.** Si aucun ξ de [8,3 ; 14] kau ne passe à la fois Cassini, α_DR4 à 1σ et Palomar 14 à 3σ dans au moins une de ses quatre variantes (deux masses, deux dispersions), l'hybride perd 1 point au profit de la particule. La Branche A (40 pc) resterait alors ouverte, mais sans signal dans Gaia.
+- **Sinon,** rien ne bouge.
+- **Après ce tour,** SPARC ne modifie plus mes chiffres, sauf erreur de code découverte.
