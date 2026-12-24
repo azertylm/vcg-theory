@@ -64,6 +64,8 @@ REQUIRED = [
     "scripts/28_tour8_calibration_v44.py", "results/tour8_calibration_v44.json",
     "scripts/29_tour9_systematiques_dc14_v44.py", "results/tour9_systematiques_dc14_v44.json",
     "scripts/30_tour9_filtre_xi_v44.py", "results/tour9_filtre_xi_v44.json",
+    "scripts/31_tour10_recalibre_coupe_v44.py", "results/tour10_recalibre_coupe_v44.json",
+    "scripts/32_tour10_filtre_amas_v44.py", "results/tour10_filtre_amas_v44.json",
 ]
 
 

@@ -32,6 +32,7 @@ ROUND8_PREDICTIONS_SHA256 = "cfabd74abcca6304196ff662a8b3689a703dd3eb11d818465b7
 ROUND8_RESULTS_SHA256 = "4c41b2e399d89a1b6c44ff10583bb7c7bd1265ffde8edf7270ba0d5ed575bff2"  # section 17, commit 5276f98
 ROUND9_PREDICTIONS_SHA256 = "74e3f511ae64ff0276fa4cbb08d9432cb47a6816f363cbc156ad58f326d10851"  # section 18, commit 05b978b
 ROUND9_RESULTS_SHA256 = "69cc032fa9d7eae7365b2975a60a6af4e3c49658a045803362f92f207d8aa96b"  # section 19, commit 2d80a1a
+ROUND10_PREDICTIONS_SHA256 = "ad6b5865e3c5e1981f6c20245c2cc480dd7dc486ccdddc8bca61522d53f53b77"  # section 20, commit 7429f6c
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -89,6 +90,8 @@ def test_rounds_are_frozen():
     assert h(t[i18:i19]) == ROUND9_PREDICTIONS_SHA256
     i20 = t.index("## 20. Tour 10")
     assert h(t[i19:i20]) == ROUND9_RESULTS_SHA256
+    i21 = t.index("## 21. Tour 10")
+    assert h(t[i20:i21]) == ROUND10_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -516,4 +519,44 @@ def test_note_quotes_round9():
         t = f.read()
     for s in ("05b978b", "+4,7 ± 23,4", "−13,4 ± 18,0", "−12,4", "−1,9", "−195,1 ± 38,7", "0,115", "2,03 × 10⁻²⁷", "3,642 × 10⁻²⁶",
               "11,8 kau", "8,1 kau", "de 12 à 15 %", "39 prédictions justes sur 65"):
+        assert s in t, s
+
+
+def test_round10():
+    with open(os.path.join(BASE, "results", "tour10_recalibre_coupe_v44.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    with open(os.path.join(BASE, "results", "tour10_filtre_amas_v44.json"), encoding="utf-8") as f:
+        b = json.load(f)
+    c = d["checks"]
+    assert c["n_nested"] == 62 * 16 and not c["any_hit_maxcall"] and c["lambda_1_against_round9_max_rel_diff"] == 0
+    for fam, n in (("cal", 10), ("max", 6)):
+        o = d["families"][fam]
+        assert o["admissible"] and 0.034 <= o["tau_mu2D"]["mean"] <= 0.050 and len(o["r_tau"]["values"]) == n
+        assert all(v["z_sys"] <= -3 and min(v["values"]) >= 19.5 for v in o["delta"].values())   # gNFW always loses on the mocks
+        assert o["r_tau_obs_below_p5"] and d["r_tau_obs"] < o["r_tau"]["min"]
+    cut = d["radial_cut_53"]
+    z = {k: (cut["map"][k]["delta"] - cut["map_on_cal_mocks"][k]["mean"]) / cut["map_on_cal_mocks"][k]["sd"] for k in ("inner", "outer")}
+    assert abs(z["inner"]) < 1 and -7.5 < z["outer"] < -6.5
+    assert cut["evidence"]["outer"]["boot_95"][0] < 0 < cut["evidence"]["outer"]["delta"]
+    assert all(d["verdicts"].values()) and all(b["verdicts"].values()) and len(d["verdicts"]) + len(b["verdicts"]) == 10
+    assert sum(d["gemini"].values()) + sum(b["gemini"].values()) == 8 and len(d["gemini"]) + len(b["gemini"]) == 11
+    r = d["rule_conditions"]
+    assert r["gemini_up"] and r["mine_up"] and not r["mine_down"] and not r["gemini_down_mock"]
+    assert b["rule_conditions"]["gemini_window_xi"] == [] and b["rule_conditions"]["my_window_xi"][0] == 9.0
+    k = b["checks"]
+    assert abs(k["newton_virial"] - 1) < 1e-6 and abs(k["deep_mond_isolated"] - 1) < 0.01 and k["point_mass_limit_max_rel_diff"] < 0.005
+    assert abs(k["external_field_dominated"] - 1) < 1e-4 and abs(k["algebraic_isolated_ngc2419"] - 1) < 1e-4
+    x = b["xi_min_kau"]
+    assert abs(x["1.917e-10"]["QUMOND"] - 6.01) < 0.01 and abs(x["2.32e-10"]["QUMOND"] - 5.74) < 0.01
+    assert all(abs(v["Q2_kernels_at_min"] / b["Q2_2sigma_bound"] - 1) < 0.005 for v in x.values())
+    p = b["clusters"]["Pal14"]
+    assert p["reference"]["xi_9.5_kau"]["pull"] > 5 and abs(p["reference"]["xi_40_pc"]["pull"]) < 2
+    assert b["clusters"]["NGC2419"]["reference"]["xi_9.5_kau"]["pull"] > 3
+
+
+def test_note_quotes_round10():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    for s in ("7429f6c", "+166,2 ± 19,3", "+134,2 ± 17,5", "+74,3 ± 35,5", "0,995 ± 0,065", "−144,8", "+79,2 ± 18,9", "+12,7",
+              "6,01 kau", "5,74 kau", "0,176", "15,8 kau", "1,03 (+5,4σ)", "5,76 (+3,4σ)", "de 75 à 79 %", "49 prédictions justes sur 75"):
         assert s in t, s
