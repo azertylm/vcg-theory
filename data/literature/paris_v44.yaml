@@ -175,3 +175,30 @@ round10:
       mass_msun: 1000.0
       g_ext_si: 5.6e-11
       source: "Simon et al. 2011, ApJ 733, 46 (arXiv:1007.4198): sigma 3.7 +1.4 -1.1, r_h = 29 +8 -5 pc, stellar mass ~ 1000 Msun, 28 kpc from the Galactic centre; g_ext = (220 km/s)^2 / 28 kpc is a choice of this note"
+
+# Round 11 (sections 22 and 23 of the note): cosmic khronon, c2. Data sets are not copied in the repository.
+round11:
+  c2_mapping: "c2 = lambda - 1 = (G_N/G_cosmo - 1)/1.5 = -(2/3) Omega_g, with Omega_g = 1 - G_N/G_cosmo"
+  data_sets:
+    planck_pr4_camspec_lite: "CamSpec NPIPE 12.6, foreground marginalised, TT 30-2500, TE and EE 30-2000. Zenodo 20837482 (cmblite_data.tar.xz, md5 88be4ee7bab05a16b9d49c6850a2be1b, M. Bonici, 2026-06-25). Original: Rosenberg, Gratton and Efstathiou 2022 (arXiv:2205.10869)"
+    act_dr6: "ACT DR6 CMB-only, 135 bandpowers, 600 < l < 6126. Same Zenodo archive. Original: Louis et al. 2025 (arXiv:2503.14452)"
+    spt3g_d1: "SPT-3G D1 TT/TE/EE lite, 196 bandpowers. Same Zenodo archive; checked against candl and SouthPoleTelescope/spt_candl_data (f22611a). Original: Camphuis et al. 2025 (arXiv:2506.20707)"
+    low_l: "Planck 2018 Commander TT and SRoll2 EE, 2 <= l <= 29. Same Zenodo archive"
+    plik_lite_2018: "heatherprince/planck-lite-py (2c0d0f6). Original: Planck 2018 results V (arXiv:1907.12875)"
+    lensing_pr4: "carronj/planck_PR4_lensing (e08f1dc). Original: Carron, Mirmelstein and Lewis 2022 (arXiv:2206.07773)"
+    lensing_pr3: "CobayaSampler/planck_supp_data_and_covmats (621f4c5), Planck 2018 results VIII (arXiv:1807.06210)"
+    lensing_act_planck_spt: "Zenodo 20988430 (act_planck_spt3g_lensing_data.tar.xz, md5 1ed73b4f44946e2755d2453f438ff404). Original: Qu et al. 2025 (arXiv:2504.20038)"
+    desi_dr2: "CobayaSampler/bao_data (bb0c1c9), desi_bao_dr2, 13 distances. Original: DESI DR2 results II (arXiv:2503.14738)"
+  wen2026:
+    # Omega_g and 68 % error, read in arXiv:2609.40176 (30 September 2026) before the predictions of section 22
+    cmb_bao_cs2_1: [-0.0081, 0.0025]
+    cmb_bao_cs2_1000: [-0.0059, 0.0020]
+    cmb_pr4_bao_cs2_1: [-0.0062, 0.0031]
+    cmb_lensing_bao_cs2_1: [-0.0066, 0.0022]
+    cmb_only_cs2_1: [-0.0073, 0.0036]
+    source: "Wen, Hergt, Afshordi and Scott 2026, Is DESI Seeing Dynamical Dark Energy, or a Cosmic Glitch in Gravity? (arXiv:2609.40176); chains on Zenodo 23063691, not used here"
+  lcdm_controls:
+    # published LCDM values used to check the likelihoods
+    pr4_camspec_tttee_lowl: {h: [0.6726, 0.0049], omega_b: [0.02218, 0.00013], omega_cdm: [0.1197, 0.0011], n_s: [0.9635, 0.0039], sigma8: [0.8067, 0.0067], tau: [0.0517, 0.0072], source: "Rosenberg et al. 2022, table 5 (arXiv:2205.10869), with SimAll EE instead of SRoll2"}
+    cmb_spa_lensing: {h: [0.6724, 0.0035], sigma8: [0.8137, 0.0038], Omega_m: [0.3166, 0.0051], source: "Camphuis et al. 2025 (arXiv:2506.20707), Planck 2018 plik and a prior tau = 0.051 +/- 0.006"}
+    cmb_spa_lensing_desi: {sigma8: [0.8122, 0.0039], source: "Camphuis et al. 2025, table VI"}

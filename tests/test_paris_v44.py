@@ -9,6 +9,7 @@ import json
 import os
 
 import pytest
+import yaml
 from numeric_close import assert_close
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +35,8 @@ ROUND9_PREDICTIONS_SHA256 = "74e3f511ae64ff0276fa4cbb08d9432cb47a6816f363cbc156a
 ROUND9_RESULTS_SHA256 = "69cc032fa9d7eae7365b2975a60a6af4e3c49658a045803362f92f207d8aa96b"  # section 19, commit 2d80a1a
 ROUND10_PREDICTIONS_SHA256 = "ad6b5865e3c5e1981f6c20245c2cc480dd7dc486ccdddc8bca61522d53f53b77"  # section 20, commit 7429f6c
 ROUND10_RESULTS_SHA256 = "742a644ee945e0f8a79c34954c1ec71a9187272a25c9a513c4734555292ad465"  # section 21, commit da76d6b
+ROUND11_PREDICTIONS_SHA256 = "229eaf2da4ec6bc4777b1bf64bd960ed2c3c97f9694ecae3c2937a3a29919416"  # section 22, commit f4f3c61
+YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
 
@@ -95,6 +98,8 @@ def test_rounds_are_frozen():
     assert h(t[i20:i21]) == ROUND10_PREDICTIONS_SHA256
     i22 = t.index("## 22. Tour 11")
     assert h(t[i21:i22]) == ROUND10_RESULTS_SHA256
+    i23 = t.index("## 23. Tour 11")
+    assert h(t[i22:i23]) == ROUND11_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -562,4 +567,69 @@ def test_note_quotes_round10():
         t = f.read()
     for s in ("7429f6c", "+166,2 ± 19,3", "+134,2 ± 17,5", "+74,3 ± 35,5", "0,995 ± 0,065", "−144,8", "+79,2 ± 18,9", "+12,7",
               "6,01 kau", "5,74 kau", "0,176", "15,8 kau", "1,03 (+5,4σ)", "5,76 (+3,4σ)", "de 75 à 79 %", "49 prédictions justes sur 75"):
+        assert s in t, s
+
+
+def _round11(name):
+    with open(os.path.join(BASE, "results", f"tour11_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round11_validation():
+    v, k = _round11("validation_c2"), _round11("vraisemblances")
+    assert v["test1_c2_zero"]["pass"] and v["test3_growth"]["pass"] and v["test4_two_gauges"]["pass"]
+    z = v["test2_zeta"]
+    assert not z["literal_pass"] and z["k2_scaling_pass"]                                       # reported as such in section 23
+    r = z["runs"]["c2_0.05_k1e-05"]
+    assert 0.5 < r["drift_z0"] / (0.05 * r["k_over_aH_today"] ** 2) < 2                         # physical drift, c2 (k/aH)^2
+    assert abs(v["test3_growth"]["p_exact"] - (-0.5 + 6.7 ** 0.5) / 2) < 1e-9                   # 1.04422, not 1.04400
+    for n in ("camspec", "act", "low_tt", "plik_lite"):
+        assert abs(k[n]["lnL"] - k[n]["reference"]) < 1e-6
+    assert k["spt_against_candl_max_relative"] < 1e-10 and abs(k["lensing_pr4"]["chi2"] - 8.705) < 0.05
+    assert abs(k["low_ee_sroll2"]["lnL"] - k["low_ee_sroll2"]["reference"]) < 0.02
+    with open(os.path.join(BASE, "patches", "class_v3.4.5_c2_khronon.patch"), encoding="utf-8") as f:
+        p = f.read()
+    assert "khr_F = 1.-4.5*pba->c2_khronon*khr_g" in p and "rho_tot/(1.+1.5*pba->c2_khronon)" in p
+
+
+def test_round11_constraints():
+    d, r = _round11("contraintes_c2"), _round11("robustesse_c2")
+    c = {k: v["c2"] for k, v in d["combos"].items()}
+    planned = [k for k, v in d["combos"].items() if v["planned"]]
+    assert planned == ["P", "P-L", "P-B", "S", "S-L", "A-L"]
+    # 2e-3 lies inside every 95 % interval; the bound on P is above the V43 corridor
+    assert all(c[k]["q2.5"] < 2e-3 < c[k]["q97.5"] for k in planned)
+    assert 4.5e-3 < c["P"]["upper95_c2_positive"] < 6.8e-3 and c["P"]["upper95_c2_positive"] > 2.9e-3
+    # rule of section 22: a "3 sigma" needs mean/sigma >= 3 and delta chi2 >= 9
+    three = {k: c[k]["mean_over_sigma"] >= 3 and c[k]["delta_chi2_best"] >= 9 for k in planned}
+    assert not any(three.values()) and 2 <= c["P"]["mean_over_sigma"] < 3 <= c["S"]["mean_over_sigma"]
+    assert all(v["delta_chi2"] < 9 for v in r["A_exact_delta_chi2"]["S"].values())
+    assert c["P-B"]["mean_over_sigma"] < 2                                                     # the preference comes from DESI
+    for x in d["exact_reweighting"].values():
+        assert x["delta_lnL_std"] < 0.03 and abs(x["c2_shift_first_order"]) < 1e-5
+    with open(YAML_ROUND11, encoding="utf-8") as f:
+        y = yaml.safe_load(f)["round11"]
+    w = -2 / 3 * y["wen2026"]["cmb_bao_cs2_1000"][0]
+    assert abs(c["S-L"]["mean"] - w) < 1e-3
+    h, e = y["lcdm_controls"]["pr4_camspec_tttee_lowl"]["h"]
+    assert abs(d["combos"]["PR4 seul"]["lcdm"]["h"][0] - h) < 0.5 * e
+    p = d["combos"]["P"]
+    assert 0.003 < p["free_c2"]["S8"][0] - p["lcdm"]["S8"][0] < 0.025
+    q = d["responses"]
+    assert 5.5 < q["dlnsigma8_dc2_fixed_h"] < 9.5 and abs(q["dlnsigma8_dc2_fixed_h"] / 7.3 - 1) < 0.2
+    assert abs(q["dlnCphiphi_dc2_fixed_h_L100_400"]["mean"] / 14.6 - 1) < 0.2 and abs(d["Yp"]["c2_shift_in_sigma"]) < 0.15
+    assert abs(r["B_supernovae"]["DES-Dovekie seul"]["Omega_m"] - 0.330) < 0.005
+
+
+def test_note_quotes_round11():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 23. Tour 11"):]
+    fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")
+    d = _round11("contraintes_c2")["combos"]
+    for k in ("P", "P-L", "P-B", "S", "S-L", "A-L"):
+        c = d[k]["c2"]
+        for s in (f"{fr(1e3 * c['mean'], 2)} ± {fr(1e3 * c['sigma'], 2)}", fr(c["delta_chi2_best"], 1), fr(1e3 * c["upper95_c2_positive"], 1)):
+            assert s in t, (k, s)
+    for s in ("f4f3c61", "67,32 ± 0,48", "67,45 ± 0,34", "de 0,809 à 0,822", "321 calculs exacts", "61 prédictions justes sur 87", "28 sur 44"):
         assert s in t, s

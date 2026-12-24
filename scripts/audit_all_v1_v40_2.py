@@ -66,6 +66,10 @@ REQUIRED = [
     "scripts/30_tour9_filtre_xi_v44.py", "results/tour9_filtre_xi_v44.json",
     "scripts/31_tour10_recalibre_coupe_v44.py", "results/tour10_recalibre_coupe_v44.json",
     "scripts/32_tour10_filtre_amas_v44.py", "results/tour10_filtre_amas_v44.json",
+    "patches/README.md", "patches/class_v3.4.5_c2_khronon.patch", "scripts/tour11_likelihoods.py", "results/tour11_vraisemblances_v44.json",
+    "scripts/33_tour11_validation_c2_v44.py", "results/tour11_validation_c2_v44.json", "scripts/34_tour11_entrainement_c2_v44.py",
+    "scripts/35_tour11_contraintes_c2_v44.py", "results/tour11_contraintes_c2_v44.json",
+    "scripts/36_tour11_robustesse_c2_v44.py", "results/tour11_robustesse_c2_v44.json",
 ]
 
 

@@ -1,0 +1,215 @@
+diff --git a/include/background.h b/include/background.h
+index ab1b19c..4392815 100644
+--- a/include/background.h
++++ b/include/background.h
+@@ -102,6 +102,8 @@ struct background
+   int * ncdm_input_q_size; /**< Vector of numbers of q bins */
+   double * ncdm_qmax;      /**< Vector of maximum value of q */
+ 
++  double c2_khronon;       /**< khronon coupling c2, L = (M^2/2)(R - c2 theta^2), corner alpha = beta = 0 */
++  int khronon_bbn;         /**< if _TRUE_, the BBN helium table is read with the expansion rate rescaled by G_cos/G_N */
+   double Omega0_k;         /**< \f$ \Omega_{0_k} \f$: curvature contribution */
+ 
+   double Omega0_lambda;    /**< \f$ \Omega_{0_\Lambda} \f$: cosmological constant */
+diff --git a/source/background.c b/source/background.c
+index d4e99d1..79e58f8 100644
+--- a/source/background.c
++++ b/source/background.c
+@@ -600,10 +600,17 @@ int background_functions(
+       only place where the Friedmann equation is assumed. Remember
+       that densities are all expressed in units of \f$ [3c^2/8\pi G] \f$, ie
+       \f$ \rho_{class} = [8 \pi G \rho_{physical} / 3 c^2]\f$ */
+-  pvecback[pba->index_bg_H] = sqrt(rho_tot-pba->K/a/a);
++  /* khronon (alpha = beta = 0): H^2 = rho_tot/(1+3c2/2). Only the Friedmann equation changes. */
++  if (pba->c2_khronon != 0.)
++    pvecback[pba->index_bg_H] = sqrt(rho_tot/(1.+1.5*pba->c2_khronon));
++  else
++    pvecback[pba->index_bg_H] = sqrt(rho_tot-pba->K/a/a);
+ 
+   /** - compute derivative of H with respect to conformal time */
+-  pvecback[pba->index_bg_H_prime] = - (3./2.) * (rho_tot + p_tot) * a + pba->K/a;
++  if (pba->c2_khronon != 0.)
++    pvecback[pba->index_bg_H_prime] = - (3./2.) * (rho_tot + p_tot) * a/(1.+1.5*pba->c2_khronon);
++  else
++    pvecback[pba->index_bg_H_prime] = - (3./2.) * (rho_tot + p_tot) * a + pba->K/a;
+ 
+   /* Total energy density*/
+   pvecback[pba->index_bg_rho_tot] = rho_tot;
+@@ -622,6 +629,7 @@ int background_functions(
+ 
+   /** - compute critical density */
+   rho_crit = rho_tot-pba->K/a/a;
++  if (pba->c2_khronon != 0.) rho_crit = rho_tot/(1.+1.5*pba->c2_khronon);
+   class_test(rho_crit <= 0.,
+              pba->error_message,
+              "rho_crit = %e instead of strictly positive",rho_crit);
+@@ -2508,7 +2516,7 @@ int background_initial_conditions(
+ 
+   /* Just checking that our initial time indeed is deep enough in the radiation
+      dominated regime */
+-  class_test(fabs(pvecback[pba->index_bg_Omega_r]-1.) > ppr->tol_initial_Omega_r,
++  class_test(fabs(pvecback[pba->index_bg_Omega_r]/(1.+1.5*pba->c2_khronon)-1.) > ppr->tol_initial_Omega_r,
+              pba->error_message,
+              "Omega_r = %e, not close enough to 1. Decrease a_ini_over_a_today_default in order to start from radiation domination.",
+              pvecback[pba->index_bg_Omega_r]);
+diff --git a/source/input.c b/source/input.c
+index 5a44148..11dcf75 100644
+--- a/source/input.c
++++ b/source/input.c
+@@ -3354,10 +3354,17 @@ int input_read_parameters_species(struct file_content * pfc,
+     pba->Omega0_scf = param3;
+     Omega_tot += pba->Omega0_scf;
+   }
++  /* khronon c2 */
++  class_read_double("c2_khronon",pba->c2_khronon);
++  class_read_flag("khronon_bbn",pba->khronon_bbn);
++  class_test((pba->c2_khronon != 0.) && (pba->Omega0_k != 0.),errmsg,"c2_khronon is only implemented in a flat universe");
++  class_test((pba->c2_khronon != 0.) && ((flag1 == _TRUE_) || (flag2 == _TRUE_) || (flag3 == _TRUE_)),errmsg,"c2_khronon requires Omega_Lambda to be filled by the budget equation");
++  class_test(1.+1.5*pba->c2_khronon <= 0.,errmsg,"c2_khronon too negative");
+   /* Step 2 */
+   if (flag1 == _FALSE_) {
+     /* Fill with Lambda */
+     pba->Omega0_lambda= 1. - pba->Omega0_k - Omega_tot;
++    if (pba->c2_khronon != 0.) pba->Omega0_lambda += 1.5*pba->c2_khronon;
+     if (input_verbose > 0){
+       printf(" -> matched budget equations by adjusting Omega_Lambda = %g\n",pba->Omega0_lambda);
+     }
+@@ -6200,6 +6207,8 @@ int input_default_params(struct background *pba,
+   /* ** ADDITIONAL SPECIES ** */
+ 
+   /** 9) Dark energy contributions */
++  pba->c2_khronon = 0.;
++  pba->khronon_bbn = _TRUE_;
+   pba->Omega0_fld = 0.;
+   pba->Omega0_scf = 0.;
+   pba->Omega0_lambda = 1.-pba->Omega0_k-pba->Omega0_g-pba->Omega0_ur-pba->Omega0_b-pba->Omega0_cdm-pba->Omega0_ncdm_tot-pba->Omega0_dcdmdr - pba->Omega0_idr -pba->Omega0_idm;
+diff --git a/source/perturbations.c b/source/perturbations.c
+index 53a0d43..f11c365 100644
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -6210,6 +6210,7 @@ int perturbations_initial_conditions(struct precision * ppr,
+        a = [H(t_0)^2 Omega_m(t_0) a(t_0)^3 / 4] x [tau^2 + 4 tau / omega]
+     */
+     om = a*rho_m/sqrt(rho_r);
++    if (pba->c2_khronon != 0.) om /= sqrt(1.+1.5*pba->c2_khronon);
+ 
+     /* (k tau)^2, (k tau)^3 */
+     ktau_two=k*k*tau*tau;
+@@ -6325,6 +6326,28 @@ int perturbations_initial_conditions(struct precision * ppr,
+       //eta = ppr->curvature_ini * s2_squared * (1.-ktau_two/12./(15.+4.*fracnu)*(15.*s2_squared-10.+4.*s2_squared*fracnu - (16.*fracnu*fracnu+280.*fracnu+325)/10./(2.*fracnu+15.)*tau*om));
+       eta = ppr->curvature_ini * (1.-ktau_two/12./(15.+4.*fracnu)*(5.+4.*s2_squared*fracnu - (16.*fracnu*fracnu+280.*fracnu+325)/10./(2.*fracnu+15.)*tau*om));
+ 
++      if (pba->c2_khronon != 0.) {
++        /* khronon: series solution at leading order in k tau, with b = 1+3c2/2 (G_N/G_cos):
++           h = h2 (k tau)^2, eta = 1 + E (k tau)^2, shear_ur = s2 (k tau)^2, theta_ur = n3 k (k tau)^3 */
++        double b = 1.+1.5*pba->c2_khronon, f = fracnu;
++        double h2 = 0.5/b;
++        double E = h2*(-b/18.+pba->c2_khronon/4.-2.*b*f/45.)/(1.+4.*b*f/15.);
++        double s2 = 2./15.*(h2+6.*E);
++        double n3 = -(h2/6.+s2)/3.;
++        double rs = s2*(45.+12.*f)/2.;
++        double rn = -n3*36.*(4.*f+15.)/(4.*f+23.);
++        ppw->pv->y[ppw->pv->index_pt_delta_g] /= b;
++        ppw->pv->y[ppw->pv->index_pt_theta_g] /= b;
++        ppw->pv->y[ppw->pv->index_pt_delta_b] /= b;
++        ppw->pv->y[ppw->pv->index_pt_theta_b] /= b;
++        if (pba->has_cdm == _TRUE_) ppw->pv->y[ppw->pv->index_pt_delta_cdm] /= b;
++        delta_ur = ppw->pv->y[ppw->pv->index_pt_delta_g];
++        theta_ur *= rn;
++        shear_ur *= rs;
++        l3_ur *= rs;
++        eta = ppr->curvature_ini*(1.+E*ktau_two*(1.-(16.*f*f+280.*f+325)/10./(2.*f+15.)/(5.+4.*f)*tau*om));
++      }
++
+     }
+ 
+     /* isocurvature initial conditions taken from Bucher, Moodely,
+@@ -6539,7 +6562,7 @@ int perturbations_initial_conditions(struct precision * ppr,
+         velocity_tot += rho_m_over_rho_r*fracidm*ppw->pv->y[ppw->pv->index_pt_theta_idm]/(1.+rho_m_over_rho_r);
+       }
+ 
+-      alpha = (eta + 3./2.*a_prime_over_a*a_prime_over_a/k/k/s2_squared*(delta_tot + 3.*a_prime_over_a/k/k*velocity_tot))/a_prime_over_a;
++      alpha = (eta + 3./2.*(1.+1.5*pba->c2_khronon)*a_prime_over_a*a_prime_over_a/k/k/s2_squared*(delta_tot + 3.*a_prime_over_a/k/k*velocity_tot))/a_prime_over_a;
+ 
+       ppw->pv->y[ppw->pv->index_pt_phi] = eta - a_prime_over_a*alpha;
+ 
+@@ -7589,6 +7612,8 @@ int perturbations_einstein(
+   double s2_squared;
+   double shear_g = 0.;
+   double shear_idr = 0.;
++  /* khronon: g = Hdot/(k^2/a^2 - 3 Hdot), its conformal derivative, and F = 1 - 9/2 c2 g (F = 1 in GR) */
++  double khr_g=0., khr_g_prime=0., khr_F=1.;
+ 
+   /** - define wavenumber and scale factor related quantities */
+ 
+@@ -7598,6 +7623,17 @@ int perturbations_einstein(
+   a_prime_over_a = ppw->pvecback[pba->index_bg_H]*a;
+   s2_squared = 1.-3.*pba->K/k2;
+ 
++  if (_scalars_ && (pba->c2_khronon != 0.)) {
++    double b = 1.+1.5*pba->c2_khronon;
++    double rpp = ppw->pvecback[pba->index_bg_rho_tot]+ppw->pvecback[pba->index_bg_p_tot];
++    double Hdot = -1.5*rpp/b;
++    double Hdot_prime = -1.5*(-3.*a_prime_over_a*rpp+ppw->pvecback[pba->index_bg_p_tot_prime])/b;
++    double D = k2/a2-3.*Hdot;
++    khr_g = Hdot/D;
++    khr_g_prime = k2/a2*(Hdot_prime+2.*a_prime_over_a*Hdot)/D/D;
++    khr_F = 1.-4.5*pba->c2_khronon*khr_g;
++  }
++
+   /** - sum up perturbations from all species */
+   class_call(perturbations_total_stress_energy(ppr,pba,pth,ppt,index_md,k,y,ppw),
+              ppt->error_message,
+@@ -7627,7 +7663,7 @@ int perturbations_einstein(
+       ppw->pvecmetric[ppw->index_mt_psi] = y[ppw->pv->index_pt_phi] - 4.5 * (a2/k2) * ppw->rho_plus_p_shear;
+ 
+       /* equation for phi' */
+-      ppw->pvecmetric[ppw->index_mt_phi_prime] = -a_prime_over_a * ppw->pvecmetric[ppw->index_mt_psi] + 1.5 * (a2/k2) * ppw->rho_plus_p_theta;
++      ppw->pvecmetric[ppw->index_mt_phi_prime] = -a_prime_over_a * ppw->pvecmetric[ppw->index_mt_psi] + 1.5 * (a2/k2) * ppw->rho_plus_p_theta/khr_F;
+ 
+       /* eventually, infer radiation streaming approximation for
+          gamma and ur (this is exactly the right place to do it
+@@ -7653,7 +7689,7 @@ int perturbations_einstein(
+ 
+       /* first equation involving total density fluctuation */
+       ppw->pvecmetric[ppw->index_mt_h_prime] =
+-        ( k2 * s2_squared * y[ppw->pv->index_pt_eta] + 1.5 * a2 * ppw->delta_rho)/(0.5*a_prime_over_a);  /* h' */
++        ( k2 * s2_squared * y[ppw->pv->index_pt_eta] + 1.5 * a2 * ppw->delta_rho)/(0.5*a_prime_over_a*khr_F);  /* h' */
+ 
+       /* eventually, infer radiation streaming approximation for
+          gamma and ur (this is exactly the right place to do it
+@@ -7677,12 +7713,19 @@ int perturbations_einstein(
+ 
+       /* second equation involving total velocity */
+       ppw->pvecmetric[ppw->index_mt_eta_prime] = (1.5 * a2 * ppw->rho_plus_p_theta + 0.5 * pba->K * ppw->pvecmetric[ppw->index_mt_h_prime])/k2/s2_squared;  /* eta' */
++      if (pba->c2_khronon != 0.)
++        ppw->pvecmetric[ppw->index_mt_eta_prime] -= 0.75*pba->c2_khronon*khr_g*ppw->pvecmetric[ppw->index_mt_h_prime];
+ 
+       /* third equation involving total pressure */
+       ppw->pvecmetric[ppw->index_mt_h_prime_prime] =
+         - 2. * a_prime_over_a * ppw->pvecmetric[ppw->index_mt_h_prime]
+         + 2. * k2 * s2_squared * y[ppw->pv->index_pt_eta]
+         - 9. * a2 * ppw->delta_p;
++      if (pba->c2_khronon != 0.)
++        ppw->pvecmetric[ppw->index_mt_h_prime_prime] =
++          - 2. * a_prime_over_a * ppw->pvecmetric[ppw->index_mt_h_prime]
++          + (2. * k2 * y[ppw->pv->index_pt_eta] - 9. * a2 * ppw->delta_p
++             + 4.5*pba->c2_khronon*khr_g_prime*ppw->pvecmetric[ppw->index_mt_h_prime])/khr_F;
+ 
+       /* alpha = (h'+6eta')/2k^2 */
+       ppw->pvecmetric[ppw->index_mt_alpha] = (ppw->pvecmetric[ppw->index_mt_h_prime] + 6.*ppw->pvecmetric[ppw->index_mt_eta_prime])/2./k2;
+diff --git a/source/thermodynamics.c b/source/thermodynamics.c
+index 64c3ac7..5d2fee8 100644
+--- a/source/thermodynamics.c
++++ b/source/thermodynamics.c
+@@ -749,6 +749,10 @@ int thermodynamics_helium_from_bbn(
+    * using has been computed assuming 3.046.
+    */
+   DeltaNeff = Neff_bbn - 3.046;
++  /* khronon: H is lowered by G_cos/G_N = 1/(1+3c2/2) at fixed weak rates; expressed as an equivalent shift of N_eff
++     before e+e- annihilation (g_* = 43/4, rho = 1 + (7/43) DeltaNeff) */
++  if ((pba->c2_khronon != 0.) && (pba->khronon_bbn == _TRUE_))
++    DeltaNeff += (43./7.)*(1./(1.+1.5*pba->c2_khronon)-1.);
+ 
+   /* the following file is assumed to contain (apart from comments and blank lines):
+      - the two numbers (num_omegab, num_deltaN) = number of values of BBN free parameters

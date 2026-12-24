@@ -1,0 +1,100 @@
+{
+ "script": "scripts/33_tour11_validation_c2_v44.py",
+ "class_version": "v3.4.5",
+ "test1_c2_zero": {
+  "max_relative_deviation": {
+   "tt": 0.0,
+   "te": 0.0,
+   "ee": 0.0,
+   "pp": 0.0,
+   "pk": 0.0
+  },
+  "criterion": 1e-06,
+  "pass": true
+ },
+ "test2_zeta": {
+  "runs": {
+   "c2_0.05_k1e-06": {
+    "drift_z1000": -1.8147680773457286e-09,
+    "drift_z10": 6.951948621759841e-08,
+    "drift_z0": 1.0084817330113793e-06,
+    "max_abs_drift": 1.0084817330113793e-06,
+    "k_over_aH_today": 0.004441369748148146,
+    "zeta_initial": 1.0000000003029286,
+    "poisson_max_residual": 8.022042780635516e-08
+   },
+   "c2_0.05_k1e-05": {
+    "drift_z1000": -1.7955119816996023e-07,
+    "drift_z10": 6.971957187987425e-06,
+    "drift_z0": 0.000100775583151691,
+    "max_abs_drift": 0.000100775583151691,
+    "k_over_aH_today": 0.04441369748148147,
+    "zeta_initial": 1.0000000002034484,
+    "poisson_max_residual": 8.947583895497707e-08
+   },
+   "c2_0_k1e-06": {
+    "drift_z1000": -3.6277841452406e-10,
+    "drift_z10": -2.2739026937407502e-08,
+    "drift_z0": -3.4626105538393404e-08,
+    "max_abs_drift": 3.4626105538393404e-08,
+    "k_over_aH_today": 0.004441369748148146,
+    "zeta_initial": 1.000000000207279,
+    "poisson_max_residual": 8.632164364835176e-08
+   },
+   "c2_0_k1e-05": {
+    "drift_z1000": -2.3488727414968665e-07,
+    "drift_z10": -2.2759450615571367e-06,
+    "drift_z0": -3.4411563225589248e-06,
+    "max_abs_drift": 3.4411563225589248e-06,
+    "k_over_aH_today": 0.04441369748148147,
+    "zeta_initial": 0.9999999999184612,
+    "poisson_max_residual": 7.891666122730667e-08
+   }
+  },
+  "criterion": 1e-05,
+  "literal_pass": false,
+  "ratio_drift_k1e-5_over_k1e-6": 99.92802036261958,
+  "k2_scaling_pass": true
+ },
+ "test3_growth": {
+  "p_c2_0": 0.9997711825422919,
+  "p_c2_0.05": 1.0440083458158704,
+  "p_corrected_for_radiation": 1.0442371632735785,
+  "p_exact": 1.0442179105544784,
+  "relative_error_on_p_minus_1": 0.00043540544676723414,
+  "gemini_value": 1.044,
+  "criterion": 0.01,
+  "pass": true
+ },
+ "test4_two_gauges": {
+  "c2": 0.01,
+  "spectra": {
+   "tt": {
+    "rms_effect": 0.007851942201456161,
+    "rms_gauge_difference_over_effect": 0.0005444762327107385
+   },
+   "te": {
+    "rms_effect": 0.008836989426402594,
+    "rms_gauge_difference_over_effect": 0.00017687745319581395
+   },
+   "ee": {
+    "rms_effect": 0.014853784983921018,
+    "rms_gauge_difference_over_effect": 0.000257492619736607
+   },
+   "pp": {
+    "rms_effect": 0.16189268855087294,
+    "rms_gauge_difference_over_effect": 0.0012569694995580106
+   },
+   "pk": {
+    "rms_effect": 0.11923874856911368,
+    "rms_gauge_difference_over_effect": 0.0013450588335285616
+   }
+  },
+  "dlnsigma8_dc2": {
+   "synchronous": 7.494916960487366,
+   "newtonian": 7.49521303725385
+  },
+  "criterion": 0.01,
+  "pass": true
+ }
+}

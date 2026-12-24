@@ -1,0 +1,28 @@
+{
+ "script": "scripts/tour11_likelihoods.py",
+ "camspec": {
+  "lnL": -3601.929149809822,
+  "reference": -3601.9291498098164
+ },
+ "act": {
+  "lnL": -238.90162767097056,
+  "reference": -238.90162767097053
+ },
+ "low_tt": {
+  "lnL": -10.688385394179818,
+  "reference": -10.688385394179761
+ },
+ "low_ee_sroll2": {
+  "lnL": -195.0837619770469,
+  "reference": -195.0966612212839
+ },
+ "spt_against_candl_max_relative": 2.8310687127941492e-14,
+ "plik_lite": {
+  "lnL": -291.3348123541803,
+  "reference": -291.33481235418026
+ },
+ "lensing_pr4": {
+  "chi2": 8.680022851186445,
+  "reference": 8.705
+ }
+}

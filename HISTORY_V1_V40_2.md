@@ -33,7 +33,7 @@
 | Rés. 279 (V36.1), dictionnaire Hořava | Corrigé : tensoriel, α_⊥ = 2φ(1 − μ)K², α_∥ = 2φ(1 − (xμ)′)K² | `docs/NOTE_V42_ACTION_SELLE1.md` |
 | c_s = 0,0724 c (V28 bis → V36.1) | Formule hors BPS et a₀ retiré ; R304 et R306 à refaire | idem |
 | Rés. 255B (V30.1), dispersion réelle à tout k | Fausse pour μ₂D au-delà de x = 2 + √3 (instabilité le long du champ) | idem, `scripts/13_action_selle1_v42.py` |
-| c₂ = 2 × 10⁻³ (V29–V30) | En tension avec les bornes cosmologiques transposées (c₂ ≲ 6,3 × 10⁻⁴ à 2,9 × 10⁻³) ; constants.yaml inchangé avant un calcul Boltzmann | `docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md`, `scripts/15_dark_sector_v43.py` |
+| c₂ = 2 × 10⁻³ (V29–V30) | En tension avec les bornes cosmologiques transposées (c₂ ≲ 6,3 × 10⁻⁴ à 2,9 × 10⁻³) ; tension non confirmée par le calcul Boltzmann du 24 décembre 2026 : c₂ < 5,8 × 10⁻³ à 95 %, 2 × 10⁻³ permis ; constants.yaml inchangé | `docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md`, `docs/NOTE_V44_PARIS_CHIFFRES.md` (section 23), `scripts/35_tour11_contraintes_c2_v44.py` |
 | Énergie noire | La VCG ajoute Λ à la main (w = −1) ; l'énergie de polarisation n'est pas de l'énergie noire (≤ 4,4 × 10⁻⁶ ρ_Λc² en moyenne) | idem |
 
 ## 3. Les 10 classes d'actions fermées (méta-théorème des axiomes A, B, C)

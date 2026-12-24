@@ -1571,3 +1571,104 @@ Probabilité d'un 3σ : 8 % pour P, 40 % pour S.
 **Son pari sur DESI Y5 + CMB,** consigné pour plus tard : à 4σ avec un passage sous w = −1 à 3σ, Λ 15, couplage 60, quintessence 25, et hybride −1 ; sous 2σ, Λ 75, 15 et 10.
 
 **Ce que ce tour ne dira pas.** Une préférence pour c₂ > 0 ne serait pas une preuve de la VCG : la gravité de Hořava et le cuscuton prédisent le même décalage. Elle n'expliquerait pas non plus l'énergie noire, car Λ reste ajouté à la main.
+
+## 23. Tour 11 — résultats
+
+*Calculé le 24 décembre 2026, après l'enregistrement de la section 22 (commit f4f3c61).*
+
+- Module c₂ de CLASS : [`patches/`](../patches/README.md). Validation : `scripts/33_tour11_validation_c2_v44.py` → [`results/tour11_validation_c2_v44.json`](../results/tour11_validation_c2_v44.json).
+- Calculs exacts : `scripts/34_tour11_entrainement_c2_v44.py`. Vraisemblances : `scripts/tour11_likelihoods.py` → [`results/tour11_vraisemblances_v44.json`](../results/tour11_vraisemblances_v44.json).
+- Contraintes : `scripts/35_tour11_contraintes_c2_v44.py` → [`results/tour11_contraintes_c2_v44.json`](../results/tour11_contraintes_c2_v44.json).
+- Contrôles ajoutés après coup : `scripts/36_tour11_robustesse_c2_v44.py` → [`results/tour11_robustesse_c2_v44.json`](../results/tour11_robustesse_c2_v44.json).
+
+**En bref.** La borne à 95 % est c₂ < 5,8 × 10⁻³ : la valeur 2 × 10⁻³ survit. Les données préfèrent même un c₂ positif, à 2,8σ sur la combinaison principale. C'est sous le seuil de 3σ écrit d'avance, donc aucun pari ne bouge.
+
+### Les quatre tests de validation
+
+| Test | Résultat | Verdict |
+| :--- | :--- | :-: |
+| 1. c₂ = 0 contre CLASS d'origine | spectres identiques, écart nul | ✓ |
+| 2. ζ constant à 10⁻⁵ (k = 10⁻⁵ Mpc⁻¹, c₂ = 0,05) | dérive de 7,0 × 10⁻⁶ à z = 10, mais 1,0 × 10⁻⁴ à z = 0 | ✗ à la lettre |
+| 2 bis. Dérive en k² (critère ajouté en section 22) | rapport de 99,9 entre k = 10⁻⁵ et 10⁻⁶ | ✓ |
+| 3. Croissance, Ω_m = 1, c₂ = 0,05 | p = 1,04424 contre 1,04422 exact | ✓ |
+| 4. Jauge synchrone contre newtonienne, c₂ = 0,01 | écart de 0,02 à 0,13 % de l'effet | ✓ |
+
+Le critère de Gemini au test 2 n'est donc pas atteint à z = 0. La section 22 l'annonçait : cette dérive est physique, de l'ordre de c₂ (k/aH)², et non une erreur du code. Les deux jauges, qui utilisent des équations différentes, donnent le même effet.
+
+### Contrôles des données et de l'émulateur
+
+- **Vraisemblances.** SPT et plik-lite reproduisent les codes officiels à la précision machine. CamSpec, ACT et le TT à bas ℓ retrouvent la valeur de référence fournie avec les données. Le lentillage PR4 donne χ² = 8,68 contre 8,705 dans le test de ses auteurs. Seul l'EE à bas ℓ (SRoll2) diffère de la référence, de 0,013 en ln L. Je n'ai pas trouvé pourquoi ; la formule est celle de Cobaya, et l'écart est sans effet ici.
+- **ΛCDM.** PR4 seul donne H₀ = 67,32 ± 0,48 km/s/Mpc, contre 67,26 ± 0,49 publié (Rosenberg et al. 2022). PR4 + ACT + SPT + lentillage donne 67,45 ± 0,34 et σ₈ = 0,815 ± 0,004, contre 67,24 ± 0,35 et 0,814 ± 0,004 (Camphuis et al. 2025, avec Planck 2018).
+- **Émulateur.** Il repose sur 321 calculs exacts. Sur 120 points des chaînes P et 120 des chaînes S recalculés exactement, ln L s'écarte de 0,02 au plus (écart-type) et c₂ bouge de moins de 0,01σ.
+
+### Contraintes sur c₂
+
+| Combinaison | c₂ (× 10⁻³) | Moyenne / écart-type | Δχ² | Borne à 95 %, c₂ ≥ 0 (× 10⁻³) |
+| :--- | --: | --: | --: | --: |
+| **P** : PR4 + lentillage PR4 + DESI | **3,64 ± 1,30** | **2,8** | **7,1** | **5,8** |
+| P−L : sans lentillage | 3,98 ± 1,46 | 2,7 | 6,7 | 6,4 |
+| P−B : sans BAO | 2,80 ± 2,00 | 1,4 | 1,8 | 6,2 |
+| **S** : PR4 + ACT + SPT + lentillage + DESI | **3,42 ± 1,12** | **3,05** | **8,5** | **5,3** |
+| S−L : sans lentillage | 3,39 ± 1,27 | 2,7 | 6,5 | 5,5 |
+| A−L : Planck 2018 + DESI | 5,23 ± 1,74 | 3,0 | 8,3 | 8,1 |
+
+- **La valeur 2 × 10⁻³ est compatible** avec les six combinaisons. Dans P, l'intervalle à 95 % est [1,1 ; 6,2] × 10⁻³.
+- **c₂ = 0 (ΛCDM) est hors de cet intervalle,** mais sans atteindre 3σ au sens de la section 22.
+- **S est à la limite.** Le rapport vaut 3,05, mais Δχ² = 8,5, sous le 9 exigé. Recalculé exactement, Δχ² reste entre 8,2 et 8,6 (haute précision, halofit). Je ne compte donc pas S comme un 3σ.
+- **La préférence vient de DESI.** Sans BAO, il ne reste que 1,4σ. C'est la même tension entre le CMB et DESI que celle attribuée d'ordinaire à une énergie noire variable. Une erreur dans l'un des deux jeux ferait disparaître les deux signaux.
+- **Planck 2018 pousse vers le haut** (5,2 contre 4,0 × 10⁻³ avec PR4, sans lentillage). C'est l'effet attendu de son excès de lentillage A_L.
+- **Accord avec Wen et al. (2026).** S−L donne 3,39 ± 1,27, contre 3,9 ± 1,3 pour leur cas proche du cuscuton. Notre calcul n'a pas de vitesse du son à choisir.
+- **S₈ monte,** de 0,809 à 0,822 dans P. Un c₂ positif ne réduit donc pas la tension avec le lentillage faible.
+
+### Réponses de σ₈ et du lentillage, et effet de Y_p
+
+- À autres paramètres fixés (h compris), dlnσ₈/dc₂ = 7,5 et dlnC_ℓ^φφ/dc₂ = 14,0 en moyenne entre ℓ = 100 et 400. À θ_s fixé : 7,3 et 14,5.
+- Remplacer G_cosmo par G_N pendant la nucléosynthèse déplace c₂ de 0,009σ. L'effet est négligeable.
+
+### Contrôles ajoutés après coup
+
+- **Supernovas DES-Dovekie :** la préférence baisse à 2,6σ dans P et à 2,8σ dans S. La borne à 95 % devient 5,5 et 5,0 × 10⁻³. La valeur 2 × 10⁻³ reste permise.
+- **CMB seul :** 1,5σ avec PR4, 1,4σ avec PR4 + ACT + SPT.
+
+### Conséquence pour la VCG
+
+**La Note V43 est à corriger sur un point.** Elle disait c₂ = 2 × 10⁻³ « en tension », d'après des bornes publiées en 2020 et transposées (c₂ ≲ 6,3 × 10⁻⁴ à 2,9 × 10⁻³). Le calcul direct, avec les données de 2026, ne confirme pas cette tension. Ces bornes reposaient sur des lois a priori logarithmiques, qui favorisent les petites valeurs, et sur des données d'avant DESI.
+
+Le couloir du dépôt devient [2,5 × 10⁻⁴ ; 5,8 × 10⁻³] au lieu de [2,5 × 10⁻⁴ ; 0,38]. `constants.yaml` n'est pas modifié : ce choix revient à l'auteur.
+
+**Ce que ce résultat ne dit pas.**
+
+- Il ne soutient pas la VCG en particulier. La gravité de Hořava et le cuscuton prédisent le même décalage, et μ₂D n'intervient nulle part.
+- Il n'explique pas l'énergie noire. Λ reste ajouté à la main.
+- La masse des neutrinos est fixée à 0,06 eV, et la poussière du Selle 0 est traitée comme de la matière froide. Aucun des deux choix n'a été relâché.
+- Les vraisemblances compressées remplacent les originales.
+
+### Verdicts : 12 sur 12
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| X1 | Tests 1, 3 et 4 réussis | réussis | ✓ |
+| X2 | Dérive en k² | rapport 99,9 | ✓ |
+| X3 | P : 2 × 10⁻³ non exclu | borne 5,8 × 10⁻³ | ✓ |
+| X4 | P : borne dans [4,5 ; 6,8] × 10⁻³ | 5,8 | ✓ |
+| X5 | P : entre 1,5σ et 2,9σ | 2,8 | ✓ |
+| X6 | S : entre 2,3σ et 3,6σ | 3,05 | ✓ |
+| X7 | S−L à moins de 1,0 × 10⁻³ de Wen et al. | écart 0,5 × 10⁻³ | ✓ |
+| X8 | A−L : borne dans [5,5 ; 9,0] × 10⁻³ | 8,1 | ✓ |
+| X9 | dlnσ₈/dc₂ entre 5,5 et 9,5 | 7,5 | ✓ |
+| X10 | Y_p : moins de 0,15σ | 0,009σ | ✓ |
+| X11 | P : S₈ monte de 0,003 à 0,025 | +0,012 | ✓ |
+| X12 | P : borne au-dessus de 2,9 × 10⁻³ | 5,8 | ✓ |
+
+**Ce score vaut peu.** J'avais lu Wen et al. avant de parier, et X5 passe de justesse. Quatre ou cinq de ces paris découlaient presque de leur article.
+
+**Paris de Gemini : quatre justes sur quatre.** Borne P à 5,5 × 10⁻³ (résultat 5,8) ; borne A−L à 1,0 × 10⁻², dans son intervalle (8,1 × 10⁻³) ; σ₈ à +7,3 c₂ (7,5) ; lentillage à +14,6 c₂ (14,0).
+
+### Mises à jour, selon les règles écrites d'avance
+
+- **La mienne :** P est à 2,8σ et S ne remplit pas Δχ² ≥ 9. Aucune condition n'est remplie : rien ne bouge. Particule 79 %, hybride 11 %. Énergie noire : Λ 60 %, champ lent 28 %, autre 12 %.
+- **Celle de Gemini :** P est sous 3σ et 2 × 10⁻³ n'est pas exclu. Sa branche « neutre » s'applique : particules 83 %, hybride 9 %.
+
+**Ce qui trancherait.** Trois tests indépendants de la tension actuelle : DESI DR3 ou Euclid pour les BAO, une mesure de l'optique τ sans Planck, et le CMB seul avec SPT-3G complet et Simons Observatory. Si le signal est réel, il doit apparaître dans le CMB seul.
+
+**Score cumulé :** 61 prédictions justes sur 87 (tour 11 : 12 sur 12). Gemini : 28 sur 44 depuis le tour 4.

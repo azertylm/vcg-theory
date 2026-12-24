@@ -10,6 +10,8 @@
 - **VCG.** Elle propose une réponse partielle pour la matière noire (deux phases). Elle n'en a **aucune** pour l'énergie noire : Λ est ajouté à la main, donc w = −1.
 - **Nouveau chiffre.** Le khronon cosmique change la constante G de l'équation de Friedmann. Les bornes publiées donnent c₂ ≲ 6,3 × 10⁻⁴ à 2,9 × 10⁻³. La valeur canonique c₂ = 2 × 10⁻³ est exclue par 7 sur 7 des combinaisons qui incluent les supernovas. C'est une transposition, à confirmer avec un code de Boltzmann.
 
+> **Mise à jour du 24 décembre 2026.** Le calcul est fait ([Note V44, section 23](NOTE_V44_PARIS_CHIFFRES.md)). Avec Planck PR4, le lentillage et DESI DR2, c₂ < 5,8 × 10⁻³ à 95 % : la valeur 2 × 10⁻³ n'est pas exclue. Les bornes transposées du § 3.3, gardées telles quelles, sont donc remplacées par ce calcul.
+
 ## 1. Matière noire : ce que disent les données
 
 | Indice | État en décembre 2026 | Source |
@@ -115,7 +117,7 @@ Les six dernières lignes (neuf bornes) viennent de Frusciante et Benetti (arXiv
 | Euclid DR1, cosmologie | juin 2027 | idem ; et lentillage des galaxies isolées jusqu'à 1 Mpc, où un déclin de 18 % est prévu (non recalculé) |
 | Gaia DR4, binaires larges | données publiques depuis le 2 décembre 2026 ; analyses en cours | Branche A : Newton. Fenêtre 8,3–14 kau : excès au-delà de ξ (+3 % à 10 kau, +13 % à 20 kau pour ξ = 8,3 kau, R303). Un protocole gelé doit précéder toute lecture des données. |
 | Suite de LZ, puis XLZD (en projet) | à venir | aucun signal prévu : ce test ne départage pas la VCG |
-| Code de Boltzmann VCG (CLASS/EFTCAMB) | à faire (chantier 6) | fixe c₂ et la croissance en φ = 0 |
+| Code de Boltzmann VCG (CLASS/EFTCAMB) | fait pour c₂ le 24 décembre 2026 (Note V44, section 23) ; reste une simulation | fixe c₂ et la croissance en φ = 0 |
 | Amas du Boulet avec le champ complexe | à faire (chantier 2) | test interne décisif |
 | Amendement B, courbes hors SPARC | en attente de profils baryoniques séparés | tranche entre μ₂D et H_B |
 
