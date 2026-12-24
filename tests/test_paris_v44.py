@@ -37,6 +37,7 @@ ROUND10_PREDICTIONS_SHA256 = "ad6b5865e3c5e1981f6c20245c2cc480dd7dc486ccdddc8bca
 ROUND10_RESULTS_SHA256 = "742a644ee945e0f8a79c34954c1ec71a9187272a25c9a513c4734555292ad465"  # section 21, commit da76d6b
 ROUND11_PREDICTIONS_SHA256 = "229eaf2da4ec6bc4777b1bf64bd960ed2c3c97f9694ecae3c2937a3a29919416"  # section 22, commit f4f3c61
 ROUND11_RESULTS_SHA256 = "24a5cf155e6e7e8aca7de8a873e913c3f76aee2124ec9cf9e7233be008667471"  # section 23, commit 8371d73
+ROUND12_PREDICTIONS_SHA256 = "3f905c73a69b66bf58791bdf80ae8a6aa8644c3cb09b16fe3e83718bf1194d89"  # section 24, commit e70fe5a
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -103,6 +104,8 @@ def test_rounds_are_frozen():
     assert h(t[i22:i23]) == ROUND11_PREDICTIONS_SHA256
     i24 = t.index("## 24. Tour 12")
     assert h(t[i23:i24]) == ROUND11_RESULTS_SHA256
+    i25 = t.index("## 25. Tour 12")
+    assert h(t[i24:i25]) == ROUND12_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -635,4 +638,71 @@ def test_note_quotes_round11():
         for s in (f"{fr(1e3 * c['mean'], 2)} ± {fr(1e3 * c['sigma'], 2)}", fr(c["delta_chi2_best"], 1), fr(1e3 * c["upper95_c2_positive"], 1)):
             assert s in t, (k, s)
     for s in ("f4f3c61", "67,32 ± 0,48", "67,45 ± 0,34", "de 0,809 à 0,822", "321 calculs exacts", "61 prédictions justes sur 87", "28 sur 44"):
+        assert s in t, s
+
+
+def _round12(name):
+    with open(os.path.join(BASE, "results", f"tour12_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round12_controls():
+    d, g, r = _round12("duel"), _round12("croissance")["chains"], _round12("robustesse")
+    for e in d["A_emulators"].values():
+        assert all(v["median_chi2_of_error"] < 1e-3 for v in e.values() if isinstance(v, dict))
+    with open(YAML_ROUND11, encoding="utf-8") as f:
+        y = yaml.safe_load(f)["round12"]["published_controls"]
+    c = d["C_chains"]["P"]["libre"]
+    assert abs(c["LCDM"]["mnu_95"] - y["mnu_lcdm_95"]) < 0.01
+    for k in ("w0", "wa", "Omega_m"):
+        m, s = y["w0wa_desi_cmb"][k]
+        assert abs(c["w0wa"][k][0] - m) < 0.25 * s
+    # growth likelihood: followed without Lyman-alpha, above the threshold of 2 with it; both versions are therefore published
+    assert g["ShapeFit seul (w0wa)"]["residual_std"] < 1.3
+    a = [g[k] for k in ("tout DESI (LCDM)", "tout DESI (w0wa)")]
+    assert max(x["residual_std_without_lya"] for x in a) < 2 < min(x["residual_std_with_lya"] for x in a)
+    # exact recomputation of the decisive fits (the m_nu = 0 edge of LCDM moves by 0.3)
+    for x in d["D_exact"].values():
+        for v in x.values():
+            for m, z in v.items():
+                if isinstance(z, dict) and "exact" in z:
+                    assert abs(z["exact"] - z["emulator"]) < (0.4 if m == "LCDM" else 0.15)
+    f = r["A_fsigma8"]
+    i = [f["z"].index(z) for z in (0.3, 0.4, 0.5, 0.8, 1.0, 1.5)]
+    for j in i:
+        assert f["ratio_minus_1"]["class"][j] > 0.03 and abs(f["ratio_minus_1"]["class"][j] - f["ratio_minus_1"]["ode"][j]) < 0.005
+
+
+def test_round12_verdicts_and_rules():
+    d = _round12("duel")
+    B, C, X = d["B_best_fits"], d["C_chains"], d["D_exact"]
+    p = C["P"]["libre"]["c2"]
+    assert 1.5 < p["c2"]["mean_over_sigma"] < 2.5 and 1.5 < B["P"]["libre"]["c2"]["gain_over_lcdm"] < 5.5                # N2, N3
+    assert 2.4 < p["oscillations"]["mean_over_sigma"] < 3.2 and p["mnu_95_c2_positive"] > 0.16                             # N4, N5 (false)
+    g, s = X["P"]["fixe"]["exact_gain_over_lcdm"], X["S"]["fixe"]["exact_gain_over_lcdm"]
+    assert g["c2"] > max(g["AL_a"], g["AL_b"]) + 2 and abs(s["c2"] - s["AL_a"]) < 0.05 and s["c2"] < s["AL_a"]             # N7, N8 (false)
+    assert all(C["P"]["fixe"][k]["c2"]["mean_over_sigma"] < 2.5 for k in ("c2+AL_a", "c2+AL_b"))                           # N9
+    duel = {k: X[k]["libre"]["exact_delta_c2_minus_w0wa"] for k in ("P", "P+G", "P+Gs", "P+G+W")}
+    assert 1.5 < duel["P+G"] < 1.6 and 0.6 < duel["P+Gs"] < 1.5 and abs(duel["P+G+W"]) < 1                                 # N10 (false with SDSS), N11
+    assert max(abs(duel["P"] - duel[k]) for k in ("P+G", "P+Gs")) < 1.5                                                    # N12
+    assert 0.003 < d["F_alpha"]["f1_for_half_sigma"] < 0.02                                                                # N15
+    # rules: mine moves 3 points inside dark energy, Gemini's stays neutral
+    assert max(duel["P+G"], duel["P+Gs"]) <= 2 and g["c2"] > max(g["AL_a"], g["AL_b"]) + 0.5
+    assert C["P+G"]["libre"]["c2"]["c2"]["mean_over_sigma"] < 2.5 and B["P+G"]["libre"]["c2"]["gain_over_lcdm"] < 6.25
+    assert B["P+G+SN"]["libre"]["delta_c2_minus_w0wa"] > 6
+    e = d["E_claims"]["P"]
+    assert 0.84 < e["S8"]["w0wa"] < 0.86 and min(e["delta_mu_anchored_at_0.05"]) > 0.045 and max(e["delta_mu_anchored_at_0.05"]) < 0.125
+
+
+def test_note_quotes_round12():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 25. Tour 12"):]
+    fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")
+    C = _round12("duel")["C_chains"]
+    for c in (C["P"]["fixe"]["c2"]["c2"], C["P"]["libre"]["c2"]["c2"], C["P"]["libre"]["c2"]["oscillations"], C["S"]["libre"]["c2"]["c2"],
+              C["S"]["libre"]["c2"]["oscillations"]):
+        assert f"{fr(1e3 * c['mean'], 2)} ± {fr(1e3 * c['sigma'], 2)} | {fr(c['mean_over_sigma'], 2)}" in t
+        assert f"{fr(1e3 * c['upper95_c2_positive'], 1)} |" in t
+    for s in ("e70fe5a", "0,175 eV avec c₂ ≥ 0 libre", "| +1,5** |".replace("| +", "**+"), "+7,1", "71 prédictions justes sur 102", "35 sur 51"):
         assert s in t, s

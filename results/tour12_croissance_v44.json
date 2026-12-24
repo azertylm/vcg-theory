@@ -1,0 +1,29 @@
+{
+ "script": "scripts/38_tour12_croissance_v44.py",
+ "n_per_chain": 120,
+ "fiducial_fsigma8_sdss_z": [
+  0.4751694429782428,
+  0.4733431563392161,
+  0.46148217372763406,
+  0.3761997639526192
+ ],
+ "chains": {
+  "ShapeFit seul (w0wa)": {
+   "residual_std": 1.1478493837870452,
+   "correlation": 0.9257921544019716,
+   "spread_of_their_chi2": 3.0229504227259145
+  },
+  "tout DESI (LCDM)": {
+   "residual_std_without_lya": 1.2456674537178922,
+   "residual_std_with_lya": 2.048297208473725,
+   "correlation_without_lya": 0.9118457221912469,
+   "spread_of_their_chi2": 2.7277294560326015
+  },
+  "tout DESI (w0wa)": {
+   "residual_std_without_lya": 1.749466248416983,
+   "residual_std_with_lya": 2.3130960385205723,
+   "correlation_without_lya": 0.8612254413163415,
+   "spread_of_their_chi2": 3.1738886580800276
+  }
+ }
+}

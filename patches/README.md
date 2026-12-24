@@ -36,4 +36,10 @@ python scripts/tour11_likelihoods.py               # contrôle des vraisemblance
 python scripts/34_tour11_entrainement_c2_v44.py 321  # 45 min sur deux cœurs (321 modèles utilisés)
 python scripts/35_tour11_contraintes_c2_v44.py     # chaînes et repondération, 1 h 30
 python scripts/36_tour11_robustesse_c2_v44.py      # contrôles ajoutés après coup, 10 min
+
+# Tour 12 : neutrinos libres, A_L, w0wa (données : bloc round12 de paris_v44.yaml)
+python scripts/37_tour12_entrainement_v44.py c2 360 && python scripts/37_tour12_entrainement_v44.py w 360   # 1 h 45
+python scripts/38_tour12_croissance_v44.py         # validation de la croissance, 5 min
+python scripts/39_tour12_duel_v44.py               # 40 min
+python scripts/40_tour12_robustesse_v44.py         # 5 min
 ```

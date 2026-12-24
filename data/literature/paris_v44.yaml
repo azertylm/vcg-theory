@@ -202,3 +202,25 @@ round11:
     pr4_camspec_tttee_lowl: {h: [0.6726, 0.0049], omega_b: [0.02218, 0.00013], omega_cdm: [0.1197, 0.0011], n_s: [0.9635, 0.0039], sigma8: [0.8067, 0.0067], tau: [0.0517, 0.0072], source: "Rosenberg et al. 2022, table 5 (arXiv:2205.10869), with SimAll EE instead of SRoll2"}
     cmb_spa_lensing: {h: [0.6724, 0.0035], sigma8: [0.8137, 0.0038], Omega_m: [0.3166, 0.0051], source: "Camphuis et al. 2025 (arXiv:2506.20707), Planck 2018 plik and a prior tau = 0.051 +/- 0.006"}
     cmb_spa_lensing_desi: {sigma8: [0.8122, 0.0039], source: "Camphuis et al. 2025, table VI"}
+
+# Round 12 (sections 24 and 25 of the note): growth, weak lensing, dark energy. Data sets are not copied in the repository.
+round12:
+  shapefit_dr1:
+    # DESI 2024 V (arXiv:2411.12021), table 9, "ShapeFit only": alpha_iso, alpha_AP, f sigma_8 / fiducial, m
+    LRG1: [0.976, 0.971, 1.09, 0.028]
+    LRG2: [0.952, 1.023, 1.05, 0.047]
+    LRG3: [0.997, 1.035, 0.96, -0.025]
+    ELG2: [0.977, 0.936, 0.95, 0.060]
+    QSO: [0.988, 1.009, 1.16, 0.065]
+  shapefit_covariances: "Zenodo 18629072 (Forero Sanchez, Gil Marin and Verde 2026, arXiv:2602.18761): 6x6 matrices ordered q_iso, q_ap, df, dm (DR1 ShapeFit), q_iso, q_ap (DR2 BAO); diagonal blocks of the chains, cross blocks of the mocks (their option C). The matrices of LRG3+ELG1 and ELG2 are rebuilt with the same recipe"
+  sdss_fsigma8: "BOSS DR12 (z = 0.38, 0.51), eBOSS DR16 LRG (0.698) and QSO (1.48): CobayaSampler/bao_data (bb0c1c9), files sdss_DR16_BAOplus_*, marginalised over the distances; original papers arXiv:1607.03155 and 2007.08991"
+  s8_weak_lensing:
+    kids_legacy_des_y3: [0.818, 0.013]
+    des_y6_3x2pt: [0.789, 0.012]
+    sources: "KiDS-Legacy + DES Y3 cosmic shear, S8 = 0.818 +0.012 -0.014 (arXiv:2503.19442, eq. 21), symmetrised; DES Y6 3x2pt (arXiv:2601.14559)"
+  published_controls:
+    mnu_lcdm_95: 0.0642
+    mnu_w0wa_95: 0.163
+    delta_chi2_w0wa_desi_cmb: -12.5
+    w0wa_desi_cmb: {w0: [-0.42, 0.21], wa: [-1.75, 0.58], Omega_m: [0.353, 0.021]}
+    sources: "DESI DR2 results II (arXiv:2503.14738), tables V and VI; neutrinos: arXiv:2503.14744"

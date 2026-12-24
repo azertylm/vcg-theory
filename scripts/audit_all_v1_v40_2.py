@@ -70,6 +70,10 @@ REQUIRED = [
     "scripts/33_tour11_validation_c2_v44.py", "results/tour11_validation_c2_v44.json", "scripts/34_tour11_entrainement_c2_v44.py",
     "scripts/35_tour11_contraintes_c2_v44.py", "results/tour11_contraintes_c2_v44.json",
     "scripts/36_tour11_robustesse_c2_v44.py", "results/tour11_robustesse_c2_v44.json",
+    "scripts/tour12_likelihoods.py", "scripts/37_tour12_entrainement_v44.py",
+    "scripts/38_tour12_croissance_v44.py", "results/tour12_croissance_v44.json",
+    "scripts/39_tour12_duel_v44.py", "results/tour12_duel_v44.json",
+    "scripts/40_tour12_robustesse_v44.py", "results/tour12_robustesse_v44.json",
 ]
 
 
