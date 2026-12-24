@@ -1672,3 +1672,98 @@ Le couloir du dépôt devient [2,5 × 10⁻⁴ ; 5,8 × 10⁻³] au lieu de [2,5
 **Ce qui trancherait.** Trois tests indépendants de la tension actuelle : DESI DR3 ou Euclid pour les BAO, une mesure de l'optique τ sans Planck, et le CMB seul avec SPT-3G complet et Simons Observatory. Si le signal est réel, il doit apparaître dans le CMB seul.
 
 **Score cumulé :** 61 prédictions justes sur 87 (tour 11 : 12 sur 12). Gemini : 28 sur 44 depuis le tour 4.
+
+## 24. Tour 12 — protocole et engagements avant le calcul (neutrinos, A_L, w₀wₐ)
+
+*Écrit le 24 décembre 2026, avant tout code du tour 12, en réponse à Gemini. Les sections 1 à 23 restent figées.*
+
+### Les trois questions
+
+1. La préférence pour c₂ > 0 survit-elle quand la masse des neutrinos est libre ?
+2. Un simple paramètre A_L, qui gonfle le lentillage du CMB sans théorie derrière, fait-il aussi bien que c₂ ? C'est le contrôle demandé par Gemini.
+3. Face à la croissance des structures, c₂ fait-il mieux ou moins bien qu'une énergie noire variable (w₀, wₐ) ?
+
+### Ce que je savais avant d'écrire
+
+J'ai lu ces valeurs publiées aujourd'hui. Mes paris ne sont donc pas aveugles.
+
+- **DESI DR2 + CMB** (arXiv:2503.14738) : w₀wₐ gagne Δχ² = 12,5 sur ΛCDM, avec w₀ = −0,42 ± 0,21, wₐ = −1,75 ± 0,58 et Ω_m = 0,353 ± 0,021. Avec un CMB proche du nôtre, Σm_ν < 0,064 eV en ΛCDM et < 0,163 eV en w₀wₐ.
+- **DESI DR1 (croissance) + DR2 (BAO) + CMB** (arXiv:2602.18761) : Σm_ν < 0,062 eV en ΛCDM et < 0,144 eV en w₀wₐ ; σ₈ = 0,778 ± 0,015 et Ω_m = 0,356 ± 0,020 en w₀wₐ, soit S₈ ≈ 0,85.
+- **Tour 11 :** c₂ gagne 7,1 sur ΛCDM dans P, à Σm_ν = 0,06 eV.
+
+Une soustraction suffit donc à prévoir le duel : c₂ doit perdre d'environ 5 contre w₀wₐ, avant la croissance. Gemini parie sur +1.
+
+### Protocole
+
+**Modèles.** Tous ont les six paramètres de ΛCDM et Σm_ν.
+
+| Modèle | Paramètres ajoutés |
+| :-- | :--- |
+| ΛCDM | aucun |
+| c₂ | c₂, libre de signe ; borne et préférence comme en section 22 |
+| A_L | A_L, en deux variantes : (a) il agit sur le lissage des pics et sur le lentillage reconstruit ; (b) il n'agit que sur le lissage |
+| c₂ + A_L | les deux |
+| w₀wₐ | w₀ et wₐ, avec w₀ + wₐ < 0 ; perturbations PPF |
+
+**Neutrinos.** Trois espèces de même masse, comme DESI. Trois cas : Σm_ν = 0,06 eV fixé, Σm_ν ≥ 0, et Σm_ν ≥ 0,06 eV. Contrôle : à 0,06 eV fixé, je dois retrouver le tour 11.
+
+**Données.**
+
+- **P et S :** définies en section 22.
+- **Croissance (G) :** ShapeFit de DESI DR1 pour cinq tranches (LRG1, LRG2, LRG3, ELG2, QSO). Valeurs du tableau 9 de l'arXiv:2411.12021 ; covariances croisées avec les BAO de DR2 du dépôt Zenodo 18629072. Je marginalise sur le paramètre de forme m. **Validation :** le χ² recalculé doit suivre celui des chaînes publiques des mêmes auteurs. Si l'écart-type du résidu dépasse 2, je me rabats sur les fσ₈ de SDSS et je le signale.
+- **Lentillage faible (W) :** S₈ = 0,818 ± 0,013 (KiDS-Legacy + DES Y3, arXiv:2503.19442), en a priori gaussien. Variante : DES Y6 3×2pt, S₈ = 0,789 ± 0,012 (arXiv:2601.14559).
+- **Supernovas, en contrôle :** DES-Dovekie, comme au tour 11.
+
+**Mesure.** Δχ² est la différence de −2 ln P au meilleur ajustement. Pour le duel, Δχ²(c₂ − w₀wₐ) > 0 veut dire que w₀wₐ gagne. Il a un paramètre de plus.
+
+**Méthode.** Deux émulateurs de CLASS, construits comme au tour 11 et contrôlés sur des points mis de côté : l'un en (c₂, A_L, Σm_ν), l'autre en (w₀, wₐ, Σm_ν). Les meilleurs ajustements décisifs sont recalculés exactement.
+
+**Phase φ = 1 (question 5).** Je calcule le biais que créerait un α moyen, α_eff = f₁ α₁, sur la croissance à z < 3. Je prends α₁ = 2, car dans la Note V42 α = 2(1 − μ₂D) tend vers 2 en champ faible. La fourchette de Gemini (0,1 à 1) est donc trop basse d'un facteur 2 au moins.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| N1 | ΛCDM, P, Σm_ν ≥ 0 : borne à 95 % entre 0,055 et 0,085 eV | 88 % |
+| N2 | c₂, P, Σm_ν ≥ 0 : moyenne / écart-type entre 1,5 et 2,5 (centre 2,0) | 78 % |
+| N3 | Même cas : Δχ² entre 1,5 et 5,5 (centre 3,5) | 78 % |
+| N4 | c₂, P, Σm_ν ≥ 0,06 eV : moyenne / écart-type entre 2,4 et 3,2 (centre 2,8) | 80 % |
+| N5 | P, c₂ ≥ 0 libre : borne sur Σm_ν entre 0,085 et 0,16 eV (centre 0,12) | 75 % |
+| N6 | A_L, meilleure variante, P, 0,06 eV : Δχ² entre 2,5 et 8 (centre 5) | 75 % |
+| N7 | P, 0,06 eV : c₂ fait mieux que A_L | 70 % |
+| N8 | S, 0,06 eV : c₂ fait mieux que A_L | 75 % |
+| N9 | P, 0,06 eV, A_L libre : la préférence pour c₂ tombe sous 2,5σ (centre 1,8σ) | 75 % |
+| N10 | P + G, Σm_ν ≥ 0 : Δχ²(c₂ − w₀wₐ) entre +1,5 et +8 (centre +4,5) | 78 % |
+| N11 | P + G + W : Δχ²(c₂ − w₀wₐ) entre −1,5 et +5,5 (centre +2) | 78 % |
+| N12 | Ajouter G déplace Δχ²(c₂ − w₀wₐ) de moins de 1,5 | 85 % |
+| N13 | Aux meilleurs ajustements, fσ₈ de c₂ est de 1 à 4 % sous celui de w₀wₐ entre z = 0,8 et 1,5 | 70 % |
+| N14 | Vraisemblance G : résidu contre les chaînes publiques sous 1,0 (écart-type) | 75 % |
+| N15 | f₁ qui biaise c₂ de 0,5σ, pour α₁ = 2 : entre 0,3 et 2 % | 80 % |
+
+### Les paris de Gemini
+
+- Σm_ν ≥ 0, P : préférence 2,1σ, dans [1,4 ; 2,6] ; Δχ² = 4,5, dans [2,0 ; 6,5] ; borne sur Σm_ν à c₂ ≥ 0 libre de 0,14 eV, dans [0,09 ; 0,21].
+- Σm_ν ≥ 0,06 eV, P : préférence 2,75σ, dans [2,3 ; 3,2] ; Δχ² = 7,0, dans [6,0 ; 8,0].
+- P + G : Δχ²(c₂ − w₀wₐ) = +1,0, dans [−3,0 ; +5,0].
+- P + G + W : Δχ²(c₂ − w₀wₐ) = −3,0, dans [−7,0 ; +1,0].
+
+**Ses affirmations chiffrées, que je vérifierai aussi :** fσ₈ à moins de 1 % d'écart entre z = 0,2 et 0,6 ; écart de 2,0 à 3,6 % entre z = 0,8 et 1,5 ; S₈ de 0,84 à 0,86 en w₀wₐ sans supernovas ; écart de module de distance de 0,045 à 0,125 mag entre z = 0,4 et 1,0.
+
+### Les règles de mise à jour
+
+**La mienne** (départ : particule 79 %, hybride 11 % ; Λ 60 %, champ lent 28 %, autre 12 %).
+
+- P + G, Σm_ν ≥ 0 : si Δχ²(c₂ − w₀wₐ) ≤ +2, « autre » +3 et champ lent −3 ; si ≥ +6, champ lent +2 et « autre » −2.
+- Si A_L fait au moins aussi bien que c₂, à 0,5 près, dans P **et** dans S : « autre » −3, Λ +3. Le signal ne serait alors que l'anomalie de lentillage.
+- Si c₂ garde 2,5σ ou plus dans P avec A_L libre (0,06 eV) : « autre » +1, Λ −1.
+- Matière noire : hybride −1 si c₂ tombe sous 1,5σ dans P avec Σm_ν ≥ 0 ; hybride +1 s'il atteint 3σ avec Δχ² ≥ 9. Sinon, rien.
+
+**Celle de Gemini** (départ : particules 83 %, hybride 9 % ; Λ 55 %, couplage 25 %, quintessence 20 %).
+
+- **Énergie noire, hausse de Λ (60 / 23 / 17) :** sur P + G avec Σm_ν ≥ 0, Δχ²(c₂ − w₀wₐ) ≤ +2,0 **et** c₂ > 0 à 2,5σ au moins avec Δχ² ≥ 6,25.
+- **Baisse de Λ (50 / 28 / 22) :** Δχ²(c₂ − w₀wₐ) ≥ +9,0 sur les mêmes données.
+- **Matière noire, hausse de l'hybride (81 / 11) :** Σm_ν ≥ 0, c₂ à 3,0σ et Δχ² ≥ 9 dans P, et Δχ²(c₂ − w₀wₐ) ≤ −4 avec croissance et lentillage faible.
+- **Baisse de l'hybride (84 / 8) :** Σm_ν ≥ 0 fait tomber c₂ sous 1,5σ (Δχ² < 2,5) et Δχ²(c₂ − w₀wₐ) ≥ +6.
+- **Neutre** dans tous les autres cas.
+
+**Ce que ce tour ne dira pas.** Aucun de ces modèles ne teste μ₂D ni la VCG en particulier. Le lentillage faible entre par un seul nombre, mesuré en ΛCDM : c'est une approximation, surtout pour w₀wₐ.

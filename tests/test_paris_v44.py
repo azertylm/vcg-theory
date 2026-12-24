@@ -36,6 +36,7 @@ ROUND9_RESULTS_SHA256 = "69cc032fa9d7eae7365b2975a60a6af4e3c49658a045803362f92f2
 ROUND10_PREDICTIONS_SHA256 = "ad6b5865e3c5e1981f6c20245c2cc480dd7dc486ccdddc8bca61522d53f53b77"  # section 20, commit 7429f6c
 ROUND10_RESULTS_SHA256 = "742a644ee945e0f8a79c34954c1ec71a9187272a25c9a513c4734555292ad465"  # section 21, commit da76d6b
 ROUND11_PREDICTIONS_SHA256 = "229eaf2da4ec6bc4777b1bf64bd960ed2c3c97f9694ecae3c2937a3a29919416"  # section 22, commit f4f3c61
+ROUND11_RESULTS_SHA256 = "24a5cf155e6e7e8aca7de8a873e913c3f76aee2124ec9cf9e7233be008667471"  # section 23, commit 8371d73
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -100,6 +101,8 @@ def test_rounds_are_frozen():
     assert h(t[i21:i22]) == ROUND10_RESULTS_SHA256
     i23 = t.index("## 23. Tour 11")
     assert h(t[i22:i23]) == ROUND11_PREDICTIONS_SHA256
+    i24 = t.index("## 24. Tour 12")
+    assert h(t[i23:i24]) == ROUND11_RESULTS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -624,7 +627,7 @@ def test_round11_constraints():
 def test_note_quotes_round11():
     with open(NOTE, encoding="utf-8") as f:
         t = f.read()
-    t = t[t.index("## 23. Tour 11"):]
+    t = t[t.index("## 23. Tour 11"):t.index("## 24. Tour 12")]
     fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")
     d = _round11("contraintes_c2")["combos"]
     for k in ("P", "P-L", "P-B", "S", "S-L", "A-L"):
