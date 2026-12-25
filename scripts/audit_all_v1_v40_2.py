@@ -74,6 +74,9 @@ REQUIRED = [
     "scripts/38_tour12_croissance_v44.py", "results/tour12_croissance_v44.json",
     "scripts/39_tour12_duel_v44.py", "results/tour12_duel_v44.json",
     "scripts/40_tour12_robustesse_v44.py", "results/tour12_robustesse_v44.json",
+    "scripts/41_tour13_entrainement_v44.py", "data/literature/mistele2024_vc.csv",
+    "scripts/42_tour13_kids_v44.py", "results/tour13_kids_v44.json",
+    "scripts/43_tour13_tau_v44.py", "results/tour13_tau_v44.json",
 ]
 
 

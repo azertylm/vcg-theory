@@ -8,6 +8,7 @@ import importlib.util
 import json
 import os
 
+import numpy as np
 import pytest
 import yaml
 from numeric_close import assert_close
@@ -39,6 +40,7 @@ ROUND11_PREDICTIONS_SHA256 = "229eaf2da4ec6bc4777b1bf64bd960ed2c3c97f9694ecae3c2
 ROUND11_RESULTS_SHA256 = "24a5cf155e6e7e8aca7de8a873e913c3f76aee2124ec9cf9e7233be008667471"  # section 23, commit 8371d73
 ROUND12_PREDICTIONS_SHA256 = "3f905c73a69b66bf58791bdf80ae8a6aa8644c3cb09b16fe3e83718bf1194d89"  # section 24, commit e70fe5a
 ROUND12_RESULTS_SHA256 = "5274a725d6107cce5a8ddbdec06bb0b90fd3db25ac9cc1e132a6974162398165"  # section 25, commit 7d52815
+ROUND13_PREDICTIONS_SHA256 = "5d9229f6274305778db53f8a50f0f4ea8d50ae01d92be5b5b8f4eb54843e59ad"  # section 26, commit a453acd
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -109,6 +111,8 @@ def test_rounds_are_frozen():
     assert h(t[i24:i25]) == ROUND12_PREDICTIONS_SHA256
     i26 = t.index("## 26. Tour 13")
     assert h(t[i25:i26]) == ROUND12_RESULTS_SHA256
+    i27 = t.index("## 27. Tour 13")
+    assert h(t[i26:i27]) == ROUND13_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -709,3 +713,87 @@ def test_note_quotes_round12():
         assert f"{fr(1e3 * c['upper95_c2_positive'], 1)} |" in t
     for s in ("e70fe5a", "0,175 eV avec c₂ ≥ 0 libre", "| +1,5** |".replace("| +", "**+"), "+7,1", "71 prédictions justes sur 102", "35 sur 51"):
         assert s in t, s
+
+
+@pytest.fixture(scope="module")
+def kids():
+    return json.loads(json.dumps(_module("kids_v44", "42_tour13_kids_v44.py").main()))
+
+
+def _round13(name):
+    with open(os.path.join(BASE, "results", f"tour13_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round13_kids_json_is_current(kids):
+    assert_close(_round13("kids"), kids, "tour13_kids_v44.json")
+
+
+def test_round13_kids_controls(kids):
+    m = _module("kids_v44b", "42_tour13_kids_v44.py")
+    assert abs(m.fade(800.0, 1.0) - 0.82**2) < 1e-12 and m.fade(200.0, 1.0) == 1  # definition of D1 (factor on V^2)
+    r = 300.0                                                                   # the closed law is solved: mu(x) x = g_N / a0
+    x = m.v2_mu2d(np.array([r]), 5e10)[0] / r / m.A0
+    assert abs(x * (1 - (1 + np.sqrt(2 * x)) * np.exp(-np.sqrt(2 * x))) - m.G * 5e10 / r**2 / m.A0) < 1e-9
+    R = np.geomspace(30, 60000, 160)                                            # deprojecting DS_2h gives back the 3D mass
+    v = 4 * m.G * R * (m.deprojection(R) @ (m.dsigma_2halo(R) * 1e6))
+    assert abs(np.interp(800, R, v) / m.v2_2halo(800.0)[0] - 1) < 0.01
+    lo, hi = kids["two_halo_dsigma_b1"]["Msun_pc2"]
+    assert abs(lo - 0.12) < 0.02 and abs(hi - 0.22) < 0.02                      # Gemini's values
+
+
+def test_round13_verdicts_and_rules(kids):
+    s = {k: kids["samples"][k]["R<800"] for k in ("LTG", "All", "ETG")}
+    T = lambda k, a, b: -s[k][a][b]["D1"]["tension_sigma"]  # noqa: E731
+    mine, his = T("LTG", "amplitude_libre", "b_par_tranche_0_1.5"), T("LTG", "decalage_commun_0.10", "b_commun_0_1.5")
+    assert 1.5 < mine < 1.6 and 1.0 < his < 1.1                                 # neutral for both rules
+    assert all(x["chi2_D1_minus_flat"] > 1 for a in s["LTG"].values() for x in a.values())
+    assert s["LTG"]["amplitude_libre"]["b_par_tranche_0_1.5"]["sigma_s"] > 1 / 3  # the test could not reach 3 sigma
+    assert T("All", "amplitude_libre", "b_par_tranche_0_1.5") > 4 and T("ETG", "amplitude_libre", "b_par_tranche_0_1.5") > 4
+    assert kids["samples"]["All"]["halos_R<800"]["LCDM"]["b_par_tranche_0_1.5"]["p_value"] < 0.0027  # symmetric rule: triggered
+    p = kids["samples"]["All"]["apres_coup_R<800"]
+    assert p["R>50"]["b_par_tranche_0_1.5"]["flat"]["p_value"] > 0.1 > 0.0027 > p["R>0"]["b_par_tranche_0_1.5"]["flat"]["p_value"]
+    c = p["LCDM_concentration"]
+    assert c["50-800"]["LCDM_minus_flat"]["1.0"] > 35 and c["50-800"]["LCDM_minus_flat"]["0.5"] < 5 and c["0-800"]["LCDM_minus_flat"]["0.7"] < 0
+    b = {x["m200"]: x for x in kids["bulle_D3_spirale_6.5e10"]}
+    assert 220 < b[1.5e12]["edge_kpc"] < 230 and abs(b[2.0e12]["decline"] + 0.18) < 0.01
+
+
+def test_round13_tau():
+    d, o = _round13("tau"), _round12("duel")["B_best_fits"]["P"]["libre"]
+    B, C, X = d["B_best_fits"], d["C_chains"], d["D_exact"]
+    for m in ("c2", "w0wa"):
+        assert abs(B["P"]["libre"][m]["gain_over_lcdm"] - o[m]["gain_over_lcdm"]) < 0.1                         # O11
+    with open(YAML_ROUND11, encoding="utf-8") as f:
+        t, e = yaml.safe_load(f)["round13"]["published_tau_no_lowE"]["desi_dr2_lya"]
+    assert abs(C["P'J"]["fixe"]["LCDM"]["tau"][0] - t) < 0.3 * e
+    p = C["P'"]["libre"]
+    assert p["LCDM"]["tau"][0] < 0.082 and 0.045 < p["c2"]["tau_c2_positive"][0] < 0.078                        # O1 (false), O2
+    assert 2.1 < p["c2"]["c2_positive"]["mean_over_sigma"] < 2.2                                                # O3 (false)
+    g = X["P' libre"]["exact_gain_over_lcdm"]
+    assert 1.5 < g["c2"] < 3 and 2.5 < g["w0wa"] < 5.5 and g["AL_a"] < 1.5                                      # O4 (false), O5, O6 ; both rules neutral
+    assert -5 < p["c2"]["slope_dtau_dc2"] < -2 and C["P'"]["fixe"]["c2"]["slope_dtau_dc2"] < -6                 # O7 (false)
+    assert 9 < X["P'+SN libre"]["exact_gain_over_lcdm"]["w0wa"] < 10 and 0.10 < p["LCDM"]["mnu_95"] < 0.18      # O8, O10
+    assert abs(p["c2"]["c2_positive"]["mean_over_sigma"] - p["c2"]["floor_0.04"]["mean_over_sigma"]) < 0.1      # O9
+    assert 1.4 < d["E_synthetic_c2_zero"]["c2_positive"]["mean_over_sigma"] < 1.55                              # O12
+    assert B["S'"]["libre"]["c2"]["gain_over_lcdm"] < 1
+    for x in X.values():
+        for z in x.values():
+            assert "exact" not in z or abs(z["exact"] - z["emulator"]) < 0.25
+
+
+def test_note_quotes_round13(kids):
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 27. Tour 13"):]
+    fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")  # noqa: E731
+    s = kids["samples"]["LTG"]["R<800"]
+    for b in ("b=0", "b=1", "b_commun_0_1.5", "b_par_tranche_0_1.5", "b_Mistele"):
+        x, y = (fr(-s[a][b]["D1"]["tension_sigma"], 1) + "σ" for a in ("amplitude_libre", "decalage_commun_0.10"))
+        assert f"| {x} | {y} |" in t.replace("**", ""), (b, x, y)
+    C = _round13("tau")["C_chains"]
+    for a, nu in (("P", "libre"), ("P'", "libre"), ("P'", "fixe"), ("S'", "libre")):
+        c = C[a][nu]["c2"]["c2_positive"]
+        assert f"{fr(1e3 * c['mean'], 2)} ± {fr(1e3 * c['sigma'], 2)}" in t and fr(c["mean_over_sigma"], 2) in t
+    for q in ("a453acd", "79 prédictions justes sur 114", "41 sur 58", "**76 %**", "**13 %**"):
+        assert q in t, q

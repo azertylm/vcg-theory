@@ -224,3 +224,33 @@ round12:
     delta_chi2_w0wa_desi_cmb: -12.5
     w0wa_desi_cmb: {w0: [-0.42, 0.21], wa: [-1.75, 0.58], Omega_m: [0.353, 0.021]}
     sources: "DESI DR2 results II (arXiv:2503.14738), tables V and VI; neutrinos: arXiv:2503.14744"
+
+# Round 13, part B: weak lensing around isolated KiDS galaxies (docs/NOTE_V44_PARIS_CHIFFRES.md, section 26).
+round13:
+  mistele2024:
+    file: data/literature/mistele2024_vc.csv
+    source: "Mistele, McGaugh, Lelli, Schombert and Li 2024, ApJL 969, L3 (arXiv:2406.09685), table 1 ; copy github.com/robertmonjo/weak_lensing_flat_rotation, commit a608d8c0"
+    # log10 of the effective baryonic mass (Msun) of each bin, table 2, R < 300 kpc. null: bin not published.
+    log10_mb:
+      All: [10.10, 10.66, 10.96, 11.29]
+      LTG: [10.08, 10.66, 10.95, 11.23]
+      ETG: [null, 10.68, 10.97, 11.30]
+    # Cold gas (LTG): Mg/M* = (11550 M*^-0.46 + 0.07)/X, X = 0.75 - 38.2 (M*/1.5e24)^0.22 ; hot gas (ETG): 10^-5.414 M*^0.47.
+    two_halo_bias: [0.30, 0.57, 0.95, 1.25]      # appendix C, calibrated on isolated galaxies in LCDM simulations
+    isolation_mpc_h70: 4.0
+  brouwer2021:
+    source: "Brouwer et al. 2021, A&A 650, A113 (arXiv:2106.11677), Fig. 9 ; copy Zenodo 24202463 (v2.0.0), sha256 8327656bf4bcc4cb859ea36d1d47e096b725deb1e4e8148e90779e665db7db14"
+    isolation_mpc_h70: 3.0
+  two_halo:
+    z: 0.2
+    omega_m: 0.315
+    omega_b_h2: 0.02237
+    h: 0.674
+    sigma8: 0.811
+    n_s: 0.965
+    source: "Planck 2018 values proposed by Gemini ; linear P(k), no halo exclusion"
+  # LCDM, no low-l EE, sum m_nu = 0.06 eV
+  published_tau_no_lowE:
+    sailer2025: [0.090, 0.012]
+    desi_dr2_lya: [0.0905, 0.0096]
+    source: "arXiv:2504.16932 (PRL 136, 081002) ; arXiv:2607.27410"
