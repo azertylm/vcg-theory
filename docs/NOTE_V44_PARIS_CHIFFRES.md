@@ -1884,3 +1884,107 @@ N10 passe à 0,04 près avec DESI et échoue avec SDSS : je le compte faux.
 - **Celle de Gemini.** Λ ne monte pas : le duel est sous +2,0, mais c₂ n'est qu'à 2,3σ sur P + G, sous les 2,5σ exigés. Aucune branche ne s'applique : particules 83 %, hybride 9 % ; Λ 55 %, couplage 25 %, quintessence 20 %.
 
 **Score cumulé :** 71 prédictions justes sur 102 (tour 12 : 10 sur 15). Gemini : 35 sur 51 depuis le tour 4.
+
+## 26. Tour 13 — protocole et engagements avant le calcul (profondeur optique τ, lentillage KiDS)
+
+*Écrit le 25 décembre 2026, avant tout code du tour 13, en réponse à Gemini. Les sections 1 à 25 restent figées.*
+
+### Les deux questions
+
+- **Volet A.** La préférence pour c₂ > 0 survit-elle sans la polarisation du CMB à grande échelle, la seule donnée qui fixe la profondeur optique τ ?
+- **Volet B.** Le déclin de 18 % du lentillage annoncé par la VCG est-il réfuté par les données publiques de KiDS ?
+
+### D'où viennent les 18 % (question piège n° 2 de Gemini)
+
+J'ai cherché l'origine du chiffre dans toutes les notes archivées.
+
+- **Source.** Note V35.1, Résultat 271 : « déclin de −18 % du lentillage faible entre 250 et 800 kpc sur spirales strictement isolées (R_match ≈ 285 kpc) ». Ni calcul ni formule. Il renvoie au Résultat 246 de la note V29.1, **qui n'est pas dans le dépôt**.
+- **Grandeur.** La V35.1 l'oppose à MOND « plat (±3 %) ». Seule la vitesse circulaire V_c est plate en MOND, pas ΔΣ. Le README parle aussi de « lensing velocities ». **Le chiffre porte donc sur V_c**, soit −33 % sur V_c² et sur R·ΔΣ.
+- **Cause physique.** Ni l'effet de champ externe, ni la dilution. C'est le bord de la bulle φ = 1 : au-delà, la phase φ = 0 reprend.
+- **Statut.** La note V38.4 demande de suspendre cette prédiction, car la bulle ne s'ouvre pas toute seule. La synthèse V38.3 la garde. Je teste donc une prédiction que le programme a lui-même mise en doute.
+
+**Je teste trois versions :**
+
+| | Version | Contenu |
+| :-- | :-- | :--- |
+| D1 | littérale, **officielle** | V_c suit μ₂D jusqu'à 250 kpc, puis baisse en loi de puissance, de 18 % à 800 kpc |
+| D2 | faible | la baisse de 18 % porte sur V_c², soit −9,4 % sur V_c |
+| D3 | physique | φ = 1 suit μ₂D et la poussière chassée est conservée. Au-delà de la bulle, la masse vue est donc celle du halo ΛCDM d'origine. Le bord R_b est le rayon où V_c est continue |
+
+D3 est ma dérivation, pas une formule des notes. Elle a une conséquence nette : au-delà de R_b, la VCG et ΛCDM prédisent **la même courbe**.
+
+### Ce que je savais avant d'écrire
+
+- **Volet A.** Publié : sans polarisation à grande échelle, τ = 0,090 ± 0,012 (arXiv:2504.16932) ou 0,0905 ± 0,0096 (arXiv:2607.27410) en ΛCDM, et la préférence pour une énergie noire variable passe d'environ 3σ à 1,5σ (arXiv:2504.16932).
+- **Volet B : je ne suis pas aveugle.** En cherchant le format des données, j'ai affiché la table des vitesses de Mistele et al. (2024). J'ai vu les valeurs avant d'écrire ces lignes. Mes choix d'analyse ont donc pu être influencés. En conséquence : mes paris du volet B **ne comptent pas dans mon score**, et je publie toutes les variantes prévues ci-dessous, favorables ou non. Gemini a écrit ses paris et son seuil avant.
+
+### Protocole du volet A
+
+- **Données P′ :** celles de P (section 22), sans le bas multipôle EE (SRoll2). Le bas multipôle TT reste. Σm_ν ≥ 0, trois espèces de même masse.
+- **A priori :** τ uniforme entre 0,01 et 0,15 ; variante avec un plancher à 0,04 (z_reio ≈ 6).
+- **Modèles :** ΛCDM, c₂, A_L (variante a), w₀wₐ, comme au tour 12.
+- **Émulateurs :** nouveaux calculs exacts, car les anciens s'arrêtent à τ = 0,096. Contrôle : avec EE, je dois retrouver les gains du tour 12.
+- **Je publie, comme demandé :** (a) le Δχ² entre c₂ ≥ 0 et c₂ = 0, recalculé exactement ; (b) τ en ΛCDM et avec c₂ libre ; (c) l'effet du plancher sur τ.
+- **Contrôle du biais de troncature.** Gemini a raison : une demi-gaussienne centrée sur 0 donne moyenne / écart-type = 1,32, et une loi plate 1,73. Je refais la chaîne sur des données synthétiques sans bruit où c₂ = 0 est vrai. Ce sera la valeur de référence.
+- **Supernovas** (DES-Dovekie) en complément, pour réparer le défaut de ma règle du tour 12.
+
+### Protocole du volet B
+
+- **Données.** Vitesses circulaires de Mistele et al. (2024, ApJL 969, L3), table publiée, copie du dépôt robertmonjo/weak_lensing_flat_rotation. Quatre tranches de masse baryonique. Isolement : 4 Mpc/h₇₀. **Échantillon officiel : les spirales (LTG)**, car la prédiction porte sur elles. L'échantillon complet est donné en complément.
+- **Rayons.** Les points jusqu'à 800 kpc ; variante jusqu'à 1 Mpc. L'isolement n'est garanti que jusqu'à 300 kpc environ.
+- **Covariance.** La matrice officielle n'est fournie que sur demande. Je la reconstruis : ΔΣ non corrélé d'une tranche à l'autre, comme chez les auteurs, propagé par leur formule de déprojection et calé sur leurs erreurs publiées. L'erreur systématique est ajoutée, supposée entièrement corrélée dans une tranche de masse ; variante : non corrélée.
+- **Terme à deux halos.** P(k) linéaire de Planck 2018 à z = 0,2, sans exclusion, multiplié par un biais b_eff. Je publie b_eff = 0 ; 1,0 ; libre dans [0 ; 1,5], commun ou par tranche ; et les valeurs de Mistele et al. (0,30 ; 0,57 ; 0,95 ; 1,25). Je donne toujours le b_eff ajusté.
+- **Normalisation.** Deux versions : amplitude libre par tranche (la mienne, qui ne teste que la forme) ; décalage commun de masse baryonique, a priori gaussien de 0,10 dex, variante 0,15 dex (celle de Gemini).
+- **Mesure de la tension.** Je multiplie le déclin de D1 par une force s : s = 1 est la VCG, s = 0 est une courbe plate. La tension est la racine de χ²(s = 1) − χ²(s ajusté), à un degré de liberté. Seuil de réfutation : 3,0σ. Je donne aussi l'erreur sur s, qui dit si le test **pouvait** réfuter la prédiction.
+- **Contrôles.** Une courbe plate (μ₂D sans bord), et ΛCDM (halos de Moster 2013 et de Dutton et Macciò 2014, masse libre à 0,2 dex près). Recoupement : profils de Brouwer et al. (2021) par tranche de masse, isolement à 3 Mpc/h₇₀, erreurs diagonales, copie du dépôt Zenodo 24202463.
+- Ce test n'entre pas dans l'amendement B : il n'utilise aucun profil baryonique et ne choisit pas la loi du Selle 1.
+
+### Mes prédictions
+
+**Volet A (comptées dans le score) :**
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| O1 | ΛCDM, P′ : τ moyen entre 0,082 et 0,104 (centre 0,092) | 88 % |
+| O2 | c₂ ≥ 0, P′ : τ moyen entre 0,045 et 0,078 (centre 0,060) | 78 % |
+| O3 | c₂ ≥ 0, P′ : moyenne / écart-type entre 1,2 et 1,9 (centre 1,5) | 78 % |
+| O4 | Δχ²(c₂) dans P′ sous 1,5 (centre 0,3) | 85 % |
+| O5 | Δχ²(w₀wₐ contre ΛCDM) dans P′ entre 1,5 et 5,5 (centre 3,2) | 78 % |
+| O6 | A_L (variante a) : gain dans P′ sous 1,5 | 80 % |
+| O7 | Pente de la crête dτ/dc₂ entre −9 et −5 (centre −7) | 75 % |
+| O8 | P′ + supernovas : w₀wₐ gagne entre 3,5 et 10 sur ΛCDM (centre 6,5) | 75 % |
+| O9 | Le plancher τ ≥ 0,04 déplace moyenne / écart-type de c₂ de moins de 0,35 | 75 % |
+| O10 | ΛCDM, P′ : borne à 95 % sur Σm_ν entre 0,10 et 0,18 eV (centre 0,13) | 75 % |
+| O11 | Avec EE, les gains de c₂ et de w₀wₐ du tour 12 sont retrouvés à 0,3 près | 85 % |
+| O12 | Données synthétiques où c₂ = 0 : moyenne / écart-type entre 1,2 et 1,8 dans P′ | 80 % |
+
+**Volet B (non aveugles, hors score) :** spirales, amplitude libre, b_eff = 0 : D1 à 2,0σ, dans [1,0 ; 3,0]. Avec b_eff libre par tranche : 0,7σ, dans [0 ; 1,6]. Échantillon complet : 3,8σ sans deux halos, 1,5σ avec. Je m'attends donc à un test trop faible pour conclure sur les spirales.
+
+### Les paris de Gemini
+
+- **A.** τ en ΛCDM : 0,088, dans [0,072 ; 0,106]. τ avec c₂ ≥ 0 : 0,066, dans [0,045 ; 0,090]. Préférence pour c₂ : 1,2σ, dans [0,5 ; 1,8]. Δχ²(c₂) : 0,8, dans [0,0 ; 2,4]. Δχ²(w₀wₐ contre ΛCDM) : 5,5, dans [3,0 ; 8,5].
+- **B.** D1 sans deux halos : 2,8σ, dans [1,8 ; 4,2]. Avec b_eff dans [0 ; 1,5] : 2,1σ, dans [1,1 ; 3,4].
+
+**Ses affirmations chiffrées, que je vérifierai aussi :** la crête 2Δτ ≈ 14 c₂ ; ΔΣ à deux halos, pour b_eff = 1, de 0,12 M☉/pc² à 250 kpc et 0,22 M☉/pc² à 800 kpc.
+
+### Les règles de mise à jour
+
+**La mienne** (départ : particule 79 %, hybride 11 % ; Λ 60 %, champ lent 25 %, autre 15 %).
+
+- **A.** Si Δχ²(c₂) < 1,5 dans P′ :
+  - et si w₀wₐ gagne moins de 4 dans P′ et moins de 6 avec les supernovas : Λ +5, champ lent −3, « autre » −2 ;
+  - et si w₀wₐ gagne 6 ou plus dans P′, ou 9 ou plus avec les supernovas : champ lent +3, « autre » −3 ;
+  - sinon : « autre » −2, Λ +2.
+- **A.** Si Δχ²(c₂) ≥ 3 : « autre » +2, Λ −2.
+- **B.** D1 réfutée à 3σ ou plus (spirales, amplitude libre, b_eff libre par tranche) : hybride −2, particule +2. D1 sous 1,5σ, meilleure que la courbe plate d'au moins 4 en χ², sans que b_eff touche sa borne : hybride +2, particule −2.
+- **B, règle symétrique.** Si le contrôle ΛCDM, avec b_eff libre dans [0 ; 1,5] par tranche, est rejeté à p < 0,0027 sur l'échantillon complet : particule −3, MOND et autres +3.
+
+**Celle de Gemini** (départ : particules 83 %, hybride 9 %, trous noirs primordiaux 6 %, MOND pur 2 % ; Λ 55 %, couplage 25 %, quintessence 20 %).
+
+- **A, hausse de Λ (61 / 22 / 17) :** Δχ²(c₂) < 1,5 et Δχ²(w₀wₐ) < 2,5 dans P′.
+- **A, baisse de Λ (52 / 27 / 21), et hybride −1 (84 / 8) :** Δχ²(c₂) < 1,5 et Δχ²(w₀wₐ) ≥ 6,0.
+- **B, réfutation (hybride −2, particules +2) :** D1 exclue à 3,0σ ou plus, avec b_eff libre dans [0 ; 1,5] et la normalisation baryonique libre dans son incertitude.
+- **B, survie avec avantage (hybride +3, particules −3) :** D1 sous 1,5σ, meilleure que la courbe plate d'au moins 4 en χ², sans coller à b_eff = 1,5.
+- **Neutre** dans tous les autres cas.
+
+**Ce que ce tour ne dira pas.** Le volet B teste le bord de la bulle, pas μ₂D. Une survie obtenue grâce au terme à deux halos ne serait pas un succès : elle dirait seulement que les données ne tranchent pas.
