@@ -363,3 +363,23 @@ round16:
     bound_fraction_source: "Han et al. 2016, MNRAS 457, 1208 (arXiv:1509.02175), table 1, Aquarius"
     m31_m200: 1.5e+12
     m31_m200_variants: [1.0e+12, 2.5e+12]
+
+# Round 17 (docs/NOTE_V44_PARIS_CHIFFRES.md, section 34): full dark-matter model against mu_2D on Milky Way satellites.
+round17:
+  blind_file: data/literature/lvdb_mw_satellites_blind_v1.1.3.csv
+  file: data/literature/lvdb_mw_satellites_v1.1.3.csv
+  source: "Local Volume Database, Pace 2025, OJAp 8, 142 (arXiv:2411.07424), v1.1.3"
+  log_lv_main: 4.0
+  log_lv_extended: 3.0
+  seen_in_round16: [Eridanus II]
+  mw_m200: 1.0e+12
+  mw_m200_variants: [0.7e+12, 1.5e+12]
+  tracks_gamma: [0.0, 0.5, 1.0]      # Penarrubia et al. 2010, as compiled in Jiang et al. 2021 (arXiv:2005.05974, table B1)
+  tracks_vmax: [[0.4, 0.37], [0.4, 0.35], [0.4, 0.30]]
+  tracks_rmax: [[-1.3, 0.05], [-0.4, 0.27], [-0.3, 0.40]]
+  binaries: {max_inflation: 0.30, below_log_lv: 4.0, source: "Minor et al. 2010, ApJ 721, 1142 (arXiv:1001.1160): at most 30 % between 4 and 10 km/s ; uniform prior: choice of section 34"}
+  pericentres_kpc:   # with the LMC
+    source: "Pace, Erkal and Li 2022 (arXiv:2205.05699), table 3 ; Centaurus I not in the table"
+    values: {Antlia II: 38.2, Bootes I: 37.9, Bootes III: 7.8, Canes Venatici I: 84.5, Canes Venatici II: 47.5, Carina: 77.9, Eridanus II: 114.4, Hercules: 67.4, Leo I: 47.5, Leo II: 61.4}
+  explained_below_kpc: 50.0
+  n_mock: 1000
