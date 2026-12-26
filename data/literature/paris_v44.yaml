@@ -415,3 +415,17 @@ round18:
     kupferberg2026: {alpha: 0.138, up: 0.070, down: 0.060, data: DR4, reviewed: false, source: "github.com/connerkup/gaia-dr4-wide-binaries, commit 2552eaf, 200 pc"}
     devine2026: {alpha: 0.128, up: 0.100, down: 0.100, data: DR4, reviewed: false, source: "Zenodo 24904470, fiducial tier"}
     eckert2026: {alpha: -0.015, up: 0.116, down: 0.116, data: DR4, reviewed: false, source: "alphaXiv 2612, corrected analysis, statistical and systematic errors in quadrature"}
+round19:
+  mandelbaum2016:
+    source: Mandelbaum et al. 2016, MNRAS 457, 3200 (arXiv:1509.06762), table B1 ; log10 M200m in Msun/h, stellar masses in Msun (VAGC, Chabrier), Planck 2014 cosmology ; rows used by the round-19 script only
+    log10_mstar: [10.28, 10.58, 10.86, 11.10, 11.29]
+    red: [12.17, 12.14, 12.50, 12.89, 13.25]
+    blue: [11.80, 11.73, 12.15, 12.61, 12.69]
+    omega_m: 0.315
+  gemini_red_blue_dex: [0.28, 0.38, 0.48]
+  red_blue_prior_dex: [0.15, 0.15, 0.18]
+  common_mass_prior_dex: 0.20
+  concentration_prior_dex: 0.15
+  mass_mixing_dex: 0.20
+  baryon_prior_dex: 0.10
+  two_halo_max: 1.5

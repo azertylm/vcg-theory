@@ -3209,3 +3209,92 @@ Aucune tranche ne s'écarte de Newton.
 **Limites.** Tri des couples DR4 fait par un autre, non relu. Force moyennée sur les angles. Masse totale traitée comme un point. Vitesses d'étoiles cachées supposées indépendantes de la séparation. Chaînes plus courtes que l'idéal pour certains paramètres. Test non aveugle.
 
 **Score cumulé :** 116 prédictions justes sur 171 (tour 18 : 6 sur 12). Gemini : 78 sur 107 depuis le tour 4.
+
+## 38. Tour 19 — protocole et engagements avant le calcul (lentillage faible, galaxies rouges contre bleues à masse égale)
+
+*Écrit le 26 décembre 2026, avant tout code du tour 19, en réponse à Gemini. Les sections 1 à 37 restent figées.*
+
+**La question.** Autour de galaxies isolées de même masse baryonique, le lentillage des rouges et des bleues suit-il une loi unique (MOND), deux halos (ΛCDM), ou une phase différente pour chaque type (VCG) ?
+
+**Ce que je savais avant d'écrire.**
+
+- **Ce test n'est pas aveugle.** Ces données ont servi aux tours 13 et 14, et j'ai la table sous les yeux. Mistele et al. (2024) ne trouvent pas d'écart significatif entre les types. Je sors donc de mon score les deux nombres que la table permet d'estimer à l'œil.
+- Valentin a demandé d'étudier aussi les trous noirs dont la masse grandirait avec l'Univers. Ce sera le tour 20 : Gemini a donné ses paris sur le lentillage avant d'avoir reçu cette proposition.
+
+### Quatre précisions sur les chiffres de Gemini, vérifiées à la source
+
+1. **Rapport de masse des halos.** Gemini donne 1,9, 2,4 puis 3,0. La table B1 de Mandelbaum et al. (2016) donne, pour log M★ = 10,58, 10,86 et 11,10 : 0,41, 0,35 et 0,28 dex, soit 2,6, 2,2 et 1,9. Le rapport ne croît pas dans cette plage. J'utilise la table, avec les largeurs de Gemini (0,15, 0,15 et 0,18 dex). Ses rapports serviront de contrôle.
+2. **Masse stellaire.** Gemini écrit que M★ ≈ M_bar pour les rouges. Ce n'est pas la convention de Mistele et al., qui ajoutent le gaz chaud : M★ est plus bas de 0,13, 0,17 et 0,21 dex pour les rouges, et de 0,12, 0,10 et 0,09 dex pour les bleues. À masse baryonique égale, les rouges ont donc un peu moins d'étoiles que les bleues.
+3. **Terme à deux halos.** Aux tours 13 et 14, la version officielle n'était pas « à un halo pur » : elle avait déjà un terme à deux halos, d'amplitude libre entre 0 et 1,5.
+4. **Les « types » sont une coupe en couleur** (u − r = 2,5), pas une forme. Des disques rouges sont donc comptés avec les elliptiques. La VCG n'a pas de règle de phase (tours 14 à 16) : « rouge = φ 0, bleu = φ 1 » est une hypothèse de ce test.
+
+### Les données
+
+- Vitesses circulaires de Mistele et al. (2024), tranches 2, 3 et 4, bleues et rouges : log M_bar = 10,66/10,68, 10,95/10,97, 11,23/11,30. Chaque type garde sa propre masse.
+- **Plage officielle : 50 à 800 kpc**, soit 9 rayons × 6 courbes = 54 points. Covariance reconstruite du tour 13, erreurs systématiques corrélées dans chaque courbe.
+- Contrôles : 50 à 300 kpc (isolement jugé sûr), et 50 à 1 000 kpc.
+
+### Les trois modèles
+
+- **MOND :** loi de McGaugh avec 1,2 × 10⁻¹⁰ m/s², la même pour les deux types, sans champ externe.
+- **ΛCDM :** deux halos NFW. Masses moyennes de Mandelbaum et al., converties en M₂₀₀c. Un décalage commun (a priori 0,20 dex, pour l'isolement et l'échelle des masses stellaires), un écart rouge–bleu par paire (0,15, 0,15 et 0,18 dex), un décalage commun de concentration (0,15 dex, comme au tour 14), et un mélange de masses de 0,20 dex.
+- **VCG :** bleues en φ = 1 (μ₂D à a₀ = 0,77 × 10⁻¹⁰, plate jusqu'à 250 kpc, puis −18 % à 800 kpc). Rouges en φ = 0, avec exactement le halo de ΛCDM.
+- **Commun aux trois :** un décalage de masse baryonique par type (0,10 dex), et un terme à deux halos par type, d'amplitude uniforme entre 0 et 1,5.
+- **Évidence intégrée** sur tous ces paramètres, recoupée par échantillonnage emboîté sur les données.
+- **Version officielle : avec terme à deux halos.** L'isolement n'est pas garanti au-delà de 300 kpc, et l'oublier pénaliserait ΛCDM sans raison. La version à un halo pur est publiée en contrôle. **Les paris de Gemini sur les modèles sont jugés sur la version à un halo pur**, celle qu'il nomme. Les règles de mise à jour s'appliquent à la version officielle.
+- **Témoins, calculés avant la comparaison aux données :** 40 faux jeux par modèle, pour savoir si ce test peut trancher.
+- **Autres contrôles :** rapports de Gemini, bleues sans déclin, bord de bulle D3 du tour 13, concentration fixe.
+
+### Mes prédictions
+
+Hors score, car lisibles dans la table : rapport moyen des vitesses 1,12 [1,06 ; 1,18], variation radiale 0,00 [−0,10 ; +0,10].
+
+| | Prédiction (version officielle, sauf mention) | Confiance |
+| :--- | :--- | --: |
+| X1 | MOND : χ²/N entre 0,95 et 1,35 | 70 % |
+| X2 | ΛCDM : χ²/N entre 0,95 et 1,45 | 70 % |
+| X3 | VCG : χ²/N entre 1,0 et 1,6 | 70 % |
+| X4 | ln Z(VCG) − ln Z(ΛCDM) entre −7 et +2 (centre −1,5) | 75 % |
+| X5 | ln Z(VCG) − ln Z(MOND) entre −10 et +0,5 (centre −3,5) | 75 % |
+| X6 | ln Z(ΛCDM) − ln Z(MOND) entre −8 et +3 (centre −2) | 75 % |
+| X7 | Un halo pur : ln Z(ΛCDM) − ln Z(MOND) entre −30 et −4 (centre −12) | 75 % |
+| X8 | Concentration ajustée en ΛCDM : 0,45 à 0,85 fois la valeur standard | 75 % |
+| X9 | ΛCDM à un halo : le rapport rouge/bleu prévu monte de 3 à 12 % entre R < 200 et R > 250 kpc | 65 % |
+| X10 | VCG à un halo : ce rapport prévu baisse, donc tendance opposée à ΛCDM | 70 % |
+| X11 | Témoins VCG : avance médiane de la VCG sur ΛCDM sous 5 en ln Z | 70 % |
+| X12 | MOND arrive premier | 60 % |
+
+**Notre désaccord :** Gemini voit la VCG légèrement devant ΛCDM et MOND. Je la vois derrière. Avec a₀ = 0,77, ses vitesses pour les bleues sont environ 10 % sous celles de MOND.
+
+### Les paris de Gemini (intervalles à 80 %)
+
+- Rapport moyen des vitesses : 1,12 [0,98 ; 1,30]. Variation radiale entre R < 200 et R > 250 kpc : +0,02 [−0,12 ; +0,18].
+- χ²/N : ΛCDM 1,8 [0,9 ; 3,5], VCG 1,5 [0,8 ; 3,0], MOND 1,6 [0,8 ; 3,4].
+- Évidences : VCG − ΛCDM +1,5 [−4,5 ; +8,0], VCG − MOND +0,5 [−5,0 ; +7,0], ΛCDM − MOND −1,0 [−8,0 ; +6,0].
+
+Cela fait huit paris.
+
+### Les règles de mise à jour
+
+**Celle de Gemini** (départ 90,5 / 2,5 / 6 / 1 pour particules, hybride, trous noirs primordiaux, MOND pur). Δ est l'écart entre le premier et le deuxième modèle en ln Z. J'ai vérifié que les lignes couvrent tous les cas et que chacune somme à 100.
+
+| Cas | Condition | Nouveau partage |
+| :--- | :--- | :--- |
+| 1 | χ²/N du premier au-dessus de 3 | inchangé |
+| 2a | Δ < 2 entre VCG et ΛCDM, MOND à 5 ou plus derrière les deux | 90,9 / 2,6 / 6 / 0,5 |
+| 2b | Δ < 2, autres cas | inchangé |
+| 3a, 3b | ΛCDM premier, Δ de 2 à 5, puis ≥ 5 | 91,2 / 2,1 / 6 / 0,7, puis 91,8 / 1,7 / 6 / 0,5 |
+| 4a, 4b | VCG première, Δ de 2 à 5, puis ≥ 5 | 89,5 / 4 / 6 / 0,5, puis 88 / 5,5 / 6 / 0,5 |
+| 5a, 5b | MOND premier, Δ de 2 à 5, puis ≥ 5 | 89 / 2 / 6 / 3, puis 87 / 1,5 / 6 / 5,5 |
+
+**La mienne** (départ : particule 87, hybride 6,5, MOND et autres 6,5), sur la version officielle. Elle couvre aussi tous les cas.
+
+| Cas | Condition | Effet |
+| :--- | :--- | :--- |
+| A | Le premier modèle décrit mal les données (p < 0,001), ou Δ < 3 | rien |
+| B | Δ ≥ 3, mais un autre modèle est premier entre 50 et 300 kpc | rien |
+| C | Δ ≥ 3, même premier : ΛCDM | particule +1, hybride −0,5, MOND et autres −0,5 |
+| D | Δ ≥ 3, même premier : VCG | hybride +2, particule −2 |
+| E | Δ ≥ 3, même premier : MOND | MOND et autres +2, particule −2 |
+
+**Ce que ce tour ne dira pas.** VCG et ΛCDM utilisent le même halo pour les rouges : seules les bleues les séparent. Un écart entre rouges et bleues peut aussi venir de l'échelle des masses stellaires, d'où le décalage libre par type.
