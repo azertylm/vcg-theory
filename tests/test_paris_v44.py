@@ -1079,3 +1079,63 @@ def test_note_quotes_round17():
     for q in (sg(d["extended"]["binaries"]["A_minus_B"]), sg(d["extended"]["binaries_and_limits"]["A_minus_B"]), fr(c["model_A_isolated"]["A_minus_R1"]), "a66fd7f", "f11efc5",
               "110 prédictions justes sur 159", "73 sur 101"):
         assert q in t, q
+
+
+def _round18(name):
+    with open(os.path.join(BASE, "results", f"tour18_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round18_data_and_light_checks():
+    """Pair lists, and the C orbit code against a direct integration (needs gcc). The fits are not redone."""
+    import hashlib as _h
+    import shutil
+    lit = os.path.join(BASE, "data", "literature")
+    with open(os.path.join(lit, "kadlec2026_gaia_dr4_pairs.npz"), "rb") as f:
+        assert _h.sha256(f.read()).hexdigest() == "112d2635c16c27b5c20ee61f064a0444b2f71b3a4c0ade1bc72a3fb99abf241c"
+    q = _round18("catalogue_dr3")
+    z = np.load(os.path.join(lit, "elbadry2021_dr3_pairs.npz"))
+    assert len(z["s_kAU"]) == q["cut_flow"]["velocity_error"] and int(((z["s_kAU"] >= 5) & (z["s_kAU"] < 20)).sum()) == q["n_5_20"]
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not available")
+    m = _mod16("binaires56", "56_tour18_binaires_modele_v44.py")
+    c = m.leapfrog_check()
+    assert c["energy_drift"] < 1e-5 and c["mean_r"][0] == pytest.approx(c["mean_r"][1], rel=1e-4) and c["mean_v2r"][0] == pytest.approx(c["mean_v2r"][1], rel=1e-4)
+    d = m.select(m.load_dr4(), m.OFFICIAL)
+    assert "v" not in d and len(d["s"]) == _round18("temoins")["n_pairs"] == 17293
+    h = m._template((np.ones((1, len(m.LR)))[0], 0.0, 60000, 1))                        # Kepler: u = v sqrt(s / GM) never exceeds sqrt(2)
+    assert h[..., int(2**0.5 / m.DU) + 1:].sum() < 1e-9
+
+
+def test_round18_verdicts():
+    m, d, c = _round18("temoins"), _round18("binaires"), _round18("controles")
+    F = d["fits"]
+    a, v = F["dr4_simple"], F["dr4_9.5"]
+    assert abs(m["mocks"]["newton"]["simple"]["A_mean"]) < 0.05 and abs(m["mocks"]["simple"]["simple"]["A_mean"] - 1) < 0.05 and m["mocks"]["9.5"]["9.5"]["rejects_1_at_3sigma"] == 0
+    assert a["m2dlnL_at_0"] > 4 and a["m2dlnL_at_1"] > 25 and v["m2dlnL_at_1"] > 9                                       # no line of the update rules applies ; V4 false, V5 true
+    assert a["A"] < -0.10 and 0.04 < a["sigma"] < 0.10 and v["A"] < -0.7                                                 # V1, V3 false ; V2 true
+    assert (F["dr3_simple"]["A"] - a["A"]) / np.hypot(F["dr3_simple"]["sigma"], a["sigma"]) > 2                            # V6 false
+    assert 0.05 < c["fits"]["mcmc_dr4_simple"]["f_triple"][2] < 0.35 and F["dr4_rigid_simple"]["sigma"] > 0.75 * a["sigma"]    # V7 true, V8 false
+    assert all(x["m2dlnL_theory"] > 4 for x in d["xi_scan"].values()) and -0.015 < F["excess_7_20"]["A"] < 0.035          # V9 false, V10 true
+    assert abs(d["catalogue_comparison"]["all"]["median_dr4_minus_dr3"]) < 0.02 and c["literature"]["gap_chae_banik_sigma"] > 5   # V11, V12
+    assert 1 < c["fits"]["mcmc_dr4_9.5"]["lnZ_newton_minus_theory"] < 22 and abs(d["drift"]["dr4"]["z"]) < 3
+    assert c["goodness"]["5_20"]["fraction_of_mocks_worse"] == 0 and F["dr3_9.5"]["m2dlnL_at_1"] < 1 and c["fits"]["plain_common_dr3_9.5"]["m2dlnL_at_1"] < 9
+    assert all(abs(c["literature"][k]["sigma_to_vcg_9.5"]) < 2 and c["literature"][k]["sigma_to_mond"] > 5 for k in ("kupferberg2026", "devine2026", "eckert2026"))
+
+
+def test_note_quotes_round18():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 37. Tour 18"):].replace("**", "")
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    sg = lambda v, n=2: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
+    s = lambda x: fr(max(x, 0) ** 0.5)  # noqa: E731
+    F, C = _round18("binaires")["fits"], _round18("controles")["fits"]
+    for src, keys in ((F, ("dr4", "dr4_full", "dr4_200pc", "dr4_perspective", "dr3", "dr3_full")), (C, ("window_dr4", "plain_common_dr4", "plain_common_dr3"))):
+        for k in keys:
+            a, b = src[k + "_simple"], src[k + "_9.5"]
+            assert f"| {sg(a['A'])} ± {fr(a['sigma'], 2)} | {s(a['m2dlnL_at_0'])}σ | {s(a['m2dlnL_at_1'])}σ | {sg(b['A'])} ± {fr(b['sigma'], 2)} | {s(b['m2dlnL_at_0'])}σ | {s(b['m2dlnL_at_1'])}σ |" in t, k
+    for k in ("2_5", "5_7", "7_10", "10_14", "14_20", "20_30", "7_20"):
+        assert f"{sg(100 * F['excess_' + k]['A'], 1)} ± {fr(100 * F['excess_' + k]['sigma'], 1)} %" in t, k
+    for q in ("073ddf8", "7662644", "116 prédictions justes sur 171", "78 sur 107"):
+        assert q in t, q

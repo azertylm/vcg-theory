@@ -89,6 +89,10 @@ REQUIRED = [
     "scripts/53_tour17_modeles_v44.py", "results/tour17_temoins_v44.json", "data/literature/lvdb_mw_satellites_blind_v1.1.3.csv",
     "scripts/54_tour17_duel_v44.py", "results/tour17_duel_v44.json", "data/literature/lvdb_mw_satellites_v1.1.3.csv",
     "scripts/55_tour17_controles_v44.py", "results/tour17_controles_v44.json",
+    "scripts/wb_templates.c", "scripts/56_tour18_binaires_modele_v44.py", "results/tour18_temoins_v44.json", "data/literature/kadlec2026_gaia_dr4_pairs.npz",
+    "scripts/57_tour18_catalogue_dr3_v44.py", "results/tour18_catalogue_dr3_v44.json", "data/literature/elbadry2021_dr3_pairs.npz",
+    "scripts/58_tour18_binaires_mesure_v44.py", "results/tour18_binaires_v44.json",
+    "scripts/59_tour18_controles_v44.py", "results/tour18_controles_v44.json",
 ]
 
 
