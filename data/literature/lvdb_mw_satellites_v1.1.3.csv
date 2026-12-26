@@ -1,0 +1,37 @@
+# Milky Way satellites with L_V >= 1e3 Lsun and a stellar dispersion or an upper limit, without the six dwarfs of round 14, Sagittarius, LMC and SMC, from the Local Volume Database v1.1.3, dwarf_mw.csv (CC0) ; no value changed. rhalf in pc, distance_gc in kpc, sigma in km/s.
+key,name,host,M_V,rhalf_sph_physical,distance_gc,mass_HI_ul,vlos_sigma,vlos_sigma_em,vlos_sigma_ep,vlos_sigma_ul,ref_vlos
+antlia_2,Antlia II,mw,-9.73,2379.32,125.15,1.99,5.98,0.36,0.37,,Ji2021ApJ...921...32J
+aquarius_2,Aquarius II,mw,-4.36,123.69,105.13,3.26,4.7,1.2,1.8,,Bruce2023ApJ...950..167B
+bootes_1,Bootes I,mw,-6.02,214.95,64.0,2.41,4.0,0.3,0.4,,Sandford2026ApJ...998...47S
+bootes_2,Bootes II,mw,-2.94,33.0,39.51,1.57,1.92,0.6,0.77,,Geha2026ApJ...999..140G
+bootes_3,Bootes III,mw,-5.83,466.6,47.48,2.07,1.69,0.85,1.03,,Li2026arXiv260707803L
+bootes_5,Bootes V,mw,-3.2,19.93,100.68,,,,,2.7,Cerny2026arXiv261007182C
+canes_venatici_1,Canes Venatici I,mw,-8.73,326.44,210.63,3.04,7.66,0.41,0.44,,Geha2026ApJ...999..140G
+canes_venatici_2,Canes Venatici II,mw,-5.17,54.04,160.57,3.38,5.28,0.96,1.25,,Geha2026ApJ...999..140G
+carina_1,Carina,mw,-9.39,243.67,105.3,3.03,6.6,1.2,1.2,,Walker2009AJ....137.3100W
+carina_2,Carina II,lmc,-4.57,76.52,38.27,2.38,3.4,0.8,1.2,,Li2018ApJ...857..145L
+centaurus_1,Centaurus I,mw,-5.35,70.97,114.13,,4.2,0.5,0.6,,Heiger2024ApJ...961..234H
+columba_1,Columba I,mw,-4.2,97.34,187.35,3.72,5.96,1.81,2.78,,Geha2026ApJ...999..140G
+coma_berenices_1,Coma Berenices,mw,-4.29,54.94,43.46,1.77,3.33,0.46,0.58,,Geha2026ApJ...999..140G
+eridanus_2,Eridanus II,mw,-7.12,178.95,371.65,3.46,6.9,0.9,1.2,,Li2017ApJ...838....8L
+eridanus_4,Eridanus IV,mw,-3.55,56.18,76.25,,6.1,0.9,1.2,,Heiger2024ApJ...961..234H
+grus_1,Grus I,mw,-4.13,113.42,122.7,3.39,2.5,0.8,1.3,,Chiti2022ApJ...939...41C
+grus_2,Grus II,mw,-4.19,94.21,50.67,2.63,,,,2.0,Simon2020ApJ...892..137S
+hercules_1,Hercules,mw,-5.81,118.55,125.05,3.17,2.25,0.61,0.67,,Geha2026ApJ...999..140G
+horologium_1,Horologium I,lmc,-3.38,31.67,79.73,2.88,4.9,0.9,2.8,,Koposov2015ApJ...811...62K
+hydra_2,Hydra II,mw,-5.1,77.79,148.52,3.51,,,,4.11,Geha2026ApJ...999..140G
+hydrus_1,Hydrus I,lmc,-4.71,52.42,25.68,2.08,2.7,0.43,0.51,,Koposov2018MNRAS.479.5343K
+leo_1,Leo I,mw,-11.82,229.1,262.02,3.56,9.29,0.26,0.26,,Geha2026ApJ...999..140G
+leo_2,Leo II,mw,-9.48,147.66,211.47,3.19,7.53,0.36,0.39,,Geha2026ApJ...999..140G
+leo_4,Leo IV,mw,-4.95,101.11,151.93,3.37,3.29,0.66,0.89,,Geha2026ApJ...999..140G
+leo_5,Leo V,mw,-4.4,35.23,169.84,2.56,3.37,1.04,1.72,,Geha2026ApJ...999..140G
+leo_6,Leo VI,mw,-3.56,86.86,113.69,,2.85,1.31,1.57,,Tan2025ApJ...979..176T
+pegasus_3,Pegasus III,mw,-4.17,82.12,212.84,3.53,2.76,0.91,1.24,,Geha2026ApJ...999..140G
+pegasus_4,Pegasus IV,mw,-4.25,41.63,89.1,,3.33,0.86,1.19,,Geha2026ApJ...999..140G
+pisces_2,Pisces II,mw,-4.28,56.31,181.95,3.2,3.72,1.33,1.98,,Geha2026ApJ...999..140G
+reticulum_2,Reticulum II,lmc,-3.1,36.46,32.98,2.15,3.6,0.7,1.0,,Walker2015ApJ...808..108W
+reticulum_3,Reticulum III,mw,-3.3,62.18,91.6,3.0,,,,8.3,Fritz2019A&A...623A.129F
+tucana_2,Tucana II,mw,-3.75,161.67,52.48,2.3,3.8,0.7,1.1,,Chiti2023AJ....165...55C
+tucana_4,Tucana IV,mw,-3.0,98.11,44.45,2.36,4.3,1.0,1.7,,Simon2020ApJ...892..137S
+ursa_major_1,Ursa Major I,mw,-5.14,150.14,101.92,3.84,7.16,1.04,1.21,,Geha2026ApJ...999..140G
+ursa_major_2,Ursa Major II,mw,-4.42,92.06,40.8,1.94,6.3,0.95,1.06,,Geha2026ApJ...999..140G

@@ -86,6 +86,9 @@ REQUIRED = [
     "scripts/50_tour16_naines_isolees_v44.py", "results/tour16_naines_isolees_v44.json", "data/literature/lvdb_isolated_v1.1.3.csv",
     "scripts/51_tour16_marees_v44.py", "results/tour16_marees_v44.json",
     "scripts/52_tour16_controles_v44.py", "results/tour16_controles_v44.json",
+    "scripts/53_tour17_modeles_v44.py", "results/tour17_temoins_v44.json", "data/literature/lvdb_mw_satellites_blind_v1.1.3.csv",
+    "scripts/54_tour17_duel_v44.py", "results/tour17_duel_v44.json", "data/literature/lvdb_mw_satellites_v1.1.3.csv",
+    "scripts/55_tour17_controles_v44.py", "results/tour17_controles_v44.json",
 ]
 
 

@@ -2860,3 +2860,112 @@ Cela fait neuf paris.
 - A échoue : hybride +2, MOND et autres +2, particule −4.
 
 **Ce que ce tour ne dira pas.** Un succès de A ne réfute pas la VCG : elle a aussi une phase φ = 0, qui se comporte comme de la matière noire froide. Il dirait seulement que la phase φ = 1 n'est pas utile pour ces satellites. L'appui principal de φ = 1 reste les courbes de rotation des spirales.
+
+## 35. Tour 17 — résultats
+
+*Calculé le 26 décembre 2026, après l'enregistrement de la section 34 (commit a66fd7f).*
+
+- Modèles et témoins : `scripts/53_tour17_modeles_v44.py` → [`results/tour17_temoins_v44.json`](../results/tour17_temoins_v44.json), publiés au commit f11efc5, avant la lecture des dispersions.
+- Duel : `scripts/54_tour17_duel_v44.py` → [`results/tour17_duel_v44.json`](../results/tour17_duel_v44.json).
+- Contrôles ajoutés après coup : `scripts/55_tour17_controles_v44.py` → [`results/tour17_controles_v44.json`](../results/tour17_controles_v44.json).
+
+**En bref.**
+
+- **La matière noire gagne nettement** sur les onze satellites : +38,1 en ln Z. χ²/N vaut 2,09 pour elle et 9,57 pour μ₂D.
+- **Gemini a ses neuf paris justes.** J'avais prévu un échec de μ₂D trois fois trop fort.
+- **Ce sont les marées qui comptent, pas les cœurs.** Le cœur de Di Cintio n'apporte rien ici (−0,4).
+- **Mais ce même modèle, sans rien changer, efface aussi l'avance de μ₂D sur les naines isolées à gaz du tour 16** (contrôle ajouté après coup).
+
+### Le duel
+
+Dispersions en km/s. Dernière colonne : ln Z de A moins ln Z de B.
+
+| Satellite | σ observée | σ en A | Tension | σ en B | Tension | Écart |
+| :--- | --: | --: | --: | --: | --: | --: |
+| Antlia II | 5,98 | 13,0 | 2,0σ | 1,6 | 4,7σ | +9,4 |
+| Boötes I | 4,00 | 6,0 | 1,4σ | 0,7 | 6,1σ | +19,0 |
+| Boötes III | 1,69 | 6,1 | 2,3σ | 0,4 | 1,5σ | −2,0 |
+| Canes Venatici I | 7,66 | 9,5 | 1,0σ | 3,4 | 4,4σ | +10,1 |
+| Canes Venatici II | 5,28 | 4,2 | 0,8σ | 1,5 | 3,7σ | +6,4 |
+| Carina | 6,60 | 7,6 | 0,5σ | 4,0 | 1,7σ | +1,1 |
+| Centaurus I | 4,20 | 4,6 | 0,4σ | 1,2 | 4,6σ | +10,9 |
+| Eridanus II | 6,90 | 7,5 | 0,2σ | 2,6 | 4,1σ | +8,1 |
+| Hercules | 2,25 | 5,8 | 2,8σ | 1,2 | 1,5σ | −2,9 |
+| Leo I | 9,29 | 6,7 | 1,1σ | 9,3 | 0,1σ | −1,7 |
+| Leo II | 7,53 | 6,4 | 0,8σ | 5,1 | 2,4σ | +2,2 |
+
+- **A surestime 8 satellites sur 11**, mais aucun n'est à 3σ. Les pires sont Hercules et Boötes III.
+- **B sous-estime 10 satellites sur 11**, dont 6 à plus de 3σ. Pour limiter les dégâts, l'ajustement voudrait une vitesse de la Voie lactée de 56 km/s au lieu de 175.
+- **μ₂D fait mieux que A sur trois satellites :** Boötes III, Hercules et Leo I. Pour Leo I, sa prédiction est presque exacte.
+- **McGaugh à 1,20 échoue aussi** (χ²/N = 8,07). Cet échec n'est pas propre à μ₂D.
+- **Aucun satellite ne décide seul :** en retirant n'importe lequel, l'écart reste d'au moins +30,3.
+
+### Les variantes de A
+
+| Modèle | χ²/N | Surestimés (sur 11) | Écart avec B (ln Z) |
+| :--- | --: | --: | --: |
+| **A, principal** | 2,09 | 8 | +38,1 |
+| NFW avec marées, sans cœur | 2,25 | 10 | +38,5 |
+| Cœur de Di Cintio, sans marées | 6,68 | 8 | +14,1 |
+| Voie lactée à 0,7 × 10¹² M☉ | 2,25 | 8 | +37,3 |
+| Voie lactée à 1,5 × 10¹² M☉ | 1,92 | 8 | +39,0 |
+| 0,4 dex sur la masse du halo | 1,40 | 8 | +39,5 |
+
+- **Sans marées, A serait mauvais.** Les marées apportent 24 en ln Z.
+- **Le cœur ne change presque rien.** Il aide un peu Carina, Antlia II et Canes Venatici I. Il abîme Leo I et Leo II.
+
+**Les témoins, calculés avant de lire les dispersions.** Si A est vrai, l'écart attendu est de 156 ± 51. Si B est vrai, de −55 ± 8. Les données donnent +38.
+
+- B est donc exclu dans ce cadre, sous ses propres hypothèses.
+- **A n'est pas parfait non plus.** L'écart est plus petit que ce qu'il annonce, en partie parce que Boötes III et Hercules ont des dispersions très basses. En qualité absolue, 2,7 % seulement des témoins de A font pire que les données.
+
+### Les contrôles prévus, hors verdict
+
+- **Péricentre :** corrélation de +0,32 sur dix satellites, non significative (p = 0,37). Le signe est celui attendu par Gemini.
+- **Échantillon étendu (31 satellites) :** +99,8 avec le terme des étoiles binaires, +116,5 sans. Avec les quatre limites supérieures en plus : +91,0. Les ultra-faibles confirment le verdict. Sans le terme des binaires, χ²/N vaut 1,35 pour A et 9,43 pour B.
+
+### Contrôles ajoutés après coup
+
+- **La piste du tour 16 : un cœur partout.** Sur ces satellites, il ne gagne que +1,5 sur A. Il aide les plus diffus et abîme les plus denses (Canes Venatici II, Centaurus I, Leo II). Pas de quoi remplacer Di Cintio.
+- **Le modèle A, sans rien changer, sur Andromède :** χ²/N passe de 2,07 à 1,63. Le cœur y apporte +5,4.
+- **Le modèle A sans marées, sur les 13 naines isolées du tour 16.** C'est le contrôle le plus important pour la VCG.
+  - Avec gaz, φ = 1 battait le halo sans cœur de 8,9. Face à A, elle perd de 5,4.
+  - Cette avance de A vient de Phoenix et d'IC 1613. Sur les huit autres naines à gaz, c'est l'égalité (+0,8 pour φ = 1).
+  - Sur les 13 naines, A bat « tout en φ = 1 » de 12,2 et la règle R1 de 8,5, sans aucune règle de phase.
+- **Réserve.** Ces deux jeux étaient déjà connus. A n'y a pas été ajusté, mais ce ne sont pas des tests neufs.
+
+### Verdicts : 8 sur 12
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| U1 | A : χ²/N entre 0,8 et 2,6 | 2,09 | ✓ |
+| U2 | B : χ²/N entre 12 et 50 | 9,57 | ✗ |
+| U3 | A moins B : 60 à 260 | +38,1 | ✗ |
+| U4 | A gagne nettement | oui | ✓ |
+| U5 | Gain de DC14 : −0,5 à +6 | −0,42 | ✓ |
+| U6 | A surestime 4 à 8 satellites | 8 | ✓ |
+| U7 | B sous-estime au moins 10 satellites | 10 | ✓ |
+| U8 | Pire satellite pour A : Antlia II ou Boötes III | Hercules | ✗ |
+| U9 | Pire satellite pour B : Boötes I, Boötes III ou Antlia II | Boötes I | ✓ |
+| U10 | Corrélation non significative | p = 0,37 | ✓ |
+| U11 | Échantillon étendu : 100 à 400 | +99,8 | ✗ |
+| U12 | Au moins 1 % des témoins font pire | 2,7 % | ✓ |
+
+**Paris de Gemini : neuf justes sur neuf.** Plusieurs sont tout près du centre : χ²/N de A (1,9 annoncé), corrélation (+0,35 annoncé), nombre de satellites (11).
+
+**Pourquoi je me suis trompé.** Je citais de mémoire des dispersions trop anciennes. Le catalogue donne maintenant 1,69 km/s pour Boötes III et 2,25 pour Hercules, bien moins que mes souvenirs. Ces deux naines auraient pesé lourd contre μ₂D.
+
+### Mises à jour, selon les règles écrites d'avance
+
+- **Gemini :** particules 88 → **90,5 %**, hybride 4 → **2,5 %**, trous noirs primordiaux 6 %, MOND pur 2 → **1 %**.
+- **Moi :** particule 86 → **87 %**, hybride 7 → **6,5 %**, MOND et autres 7 → **6,5 %**. Énergie noire inchangée des deux côtés.
+
+**Ce qu'il faut retenir pour la VCG.**
+
+- Sur les satellites, la phase φ = 1 n'est pas utile. Ce n'est pas une réfutation : la VCG peut les mettre en φ = 0.
+- Sur les naines isolées à gaz, son avance du tour 16 dépendait d'un halo sans cœur. Face à un cœur publié, il n'en reste rien.
+- L'appui de φ = 1 repose donc surtout sur les spirales de SPARC, et sur la régularité de leurs courbes. Là aussi, les halos de Di Cintio faisaient mieux ou jeu égal, selon le modèle de bruit (tours 2 à 10).
+
+**Limites.** Équilibre supposé. Étoiles arrachées par les marées non modélisées. Masse de la Voie lactée fixée, avec deux variantes. Dispersions connues, à peu près, avant les paris. Eridanus II avait servi au tour 16.
+
+**Score cumulé :** 110 prédictions justes sur 159 (tour 17 : 8 sur 12). Gemini : 73 sur 101 depuis le tour 4.

@@ -1022,3 +1022,55 @@ def test_note_quotes_round16():
         assert f"| {fr(v['chi2_per_n'], 2)} | {v['n_overestimated']} | {sg(v['gain_vs_bare'])} | {sg(v['minus_phi1'])} |" in t
     for q in (sg(c["core_halo_sums"]["gas_phi1_minus_core"]), "ff3cd5f", "850caa6", "102 prédictions justes sur 147", "64 sur 92"):
         assert q in t, q
+
+
+def _round17(name):
+    with open(os.path.join(BASE, "results", f"tour17_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round17_models_and_blind_file():
+    m = _mod16("modeles53", "53_tour17_modeles_v44.py")
+    d, R = _round17("temoins"), m.R17
+    W, F = m.satellites(R["blind_file"], 4.0), m.satellites(R["file"], 4.0)
+    assert len(W) == 11 and list(W) == list(d["satellites"]) == list(F) and not any("s" in w for w in W.values())
+    assert all(F[k][x] == W[k][x] for k in W for x in ("L", "a", "d", "e"))
+    c = m.checks(W)
+    assert abs(c["nfw_tides_mean_dispersion_vs_script_51"]) < 1e-3 and abs(c["nfw_no_tides_vs_script_47"]) < 1e-3
+    assert m.dc14_shape(-4.1) == (1.0, 3.0, 1.0) and abs(m.dc14_shape(-4.09)[2] - 1) < 0.03
+    n = m.grid_a(F["Leo I"], float(R["mw_m200"]))[3]
+    assert n["sigma"] == pytest.approx(d["satellites"]["Leo I"]["A"]["sigma"], rel=1e-6) and n["gamma"] < 0.5
+    a, b = d["mocks"]["A_true"]["A_minus_B"], d["mocks"]["B_true"]["A_minus_B"]
+    assert b["max"] < 0 < a["min"]
+
+
+def test_round17_verdicts():
+    d, c = _round17("duel"), _round17("controles")
+    a, m = d["main"], d["models"]
+    assert a["verdict"] == "A strong" and a["unexplained_above_4sigma"] == [] and min(a["leave_one_out"].values()) > 25          # U4
+    assert 0.8 < a["chi2_per_n_A"] < 2.5 and 3.5 < a["chi2_per_n_B"] < 12 and 10 < a["A_minus_B"] < 60 and -0.5 < a["dc14_gain"] < 6   # U1, U5 true ; U2, U3 false
+    assert m["dc14_tides"]["n_overestimated"] == 8 and m["mu2D_0.77"]["n_underestimated"] == 10 and m["dc14_tides"]["n_above_3sigma"] == 0   # U6, U7
+    s = d["satellites"]
+    assert max(s, key=lambda k: s[k]["A"]["tension"]) == "Hercules" and max(s, key=lambda k: s[k]["mu2D_0.77"]["tension"]) == "Bootes I"       # U8 false, U9 true
+    assert d["pericentre"]["n"] == 10 and d["pericentre"]["p"] > 0.05 and 99 < d["extended"]["binaries"]["A_minus_B"] < 100                    # U10 true, U11 false
+    assert a["fraction_of_A_mocks_below_data"] >= 0.01                                                                                           # U12
+    i = c["model_A_isolated"]
+    assert i["gas_phi1_minus_A"] < 0 < i["gas_phi1_minus_A_without_IC1613_Phoenix"] and i["A_minus_R1"] > 0
+    assert c["model_A_m31"]["nfw_tides_chi2_per_n"] == pytest.approx(c["model_A_m31"]["nfw_tides_chi2_per_n_script_51"], rel=1e-3)
+
+
+def test_note_quotes_round17():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 35. Tour 17"):].replace("**", "")
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    sg = lambda v, n=1: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
+    d, c = _round17("duel"), _round17("controles")
+    for k, v in d["satellites"].items():
+        assert f"| {fr(v['sigma_obs'], 2)} | {fr(v['A']['sigma'])} | {fr(v['A']['tension'])}σ | {fr(v['mu2D_0.77']['sigma'])} | {fr(v['mu2D_0.77']['tension'])}σ | {sg(v['delta_lnZ_A_minus_B'])} |" in t, k
+    for k in ("dc14_tides", "nfw_tides", "dc14_no_tides", "mw_0.7e12", "mw_1.5e12", "0.4dex"):
+        v = d["models"][k]
+        assert f"| {fr(v['chi2_per_n'], 2)} | {v['n_overestimated']} | {sg(v['minus_B'])} |" in t, k
+    for q in (sg(d["extended"]["binaries"]["A_minus_B"]), sg(d["extended"]["binaries_and_limits"]["A_minus_B"]), fr(c["model_A_isolated"]["A_minus_R1"]), "a66fd7f", "f11efc5",
+              "110 prédictions justes sur 159", "73 sur 101"):
+        assert q in t, q
