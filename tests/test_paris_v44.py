@@ -946,3 +946,74 @@ def test_note_quotes_round15():
     for q in (f"{fr(m['phi1_true']['mean'], 0)} ± {fr(m['phi1_true']['std'], 0)}", f"+{fr(m['phi0_true']['mean'], 0)} ± {fr(m['phi0_true']['std'], 0)}", "6f52fbc", "89d31fd", "106b5a4",
               "93 prédictions justes sur 135", "55 sur 77"):
         assert q in t, q
+
+
+def _round16(name):
+    with open(os.path.join(BASE, "results", f"tour16_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _mod16(name, file):
+    import sys
+    m = _module(name, file)
+    sys.modules[name] = m
+    return m
+
+
+def test_round16_blind_file_and_power():
+    m = _mod16("puissance49", "49_tour16_puissance_v44.py")
+    W, d = m.dwarfs(m.I16["blind_file"]), _round16("puissance")
+    assert not any("s" in w for w in W.values()) and list(W) == list(d["dwarfs"])
+    F = m.dwarfs(m.I16["file"])
+    for k, w in W.items():
+        assert w["phase"] == d["dwarfs"][k]["phase_R1"] == int(w["gas"]) and all(F[k][x] == w[x] for x in ("L", "a", "e", "g", "mhi"))
+    c = m.checks(W)
+    assert max(abs(v) for v in c.values()) < 1e-5
+    p = d["power"]["published"]["main"]
+    assert d["go"] and min(p["r1"], p["gas"], p["no_gas"]) > 0.98 and max(p["false_positive_phi0_true"], p["false_positive_phi1_true"]) <= 0.01     # T1, T4 true; T2, T3 false
+    s = float(np.median([m.sigma1([(2 * W["Cetus"]["L"], W["Cetus"]["a"])], W["Cetus"]["a"], W["Cetus"]["g"])]))
+    assert s == pytest.approx(d["dwarfs"]["Cetus"]["sigma_phi1"], rel=2e-3)
+
+
+def test_round16_isolated_verdicts():
+    d, c = _round16("naines_isolees"), _round16("controles")
+    x = d["results"]["published"]["main"]
+    assert x["verdict"] == "no update" and x["jackknife_worst"] == "Andromeda XVIII" and x["jackknife_min"] < 0 < min(x["R1_minus_all_phi0"], x["R1_minus_all_phi1"])   # T9
+    assert 0 < x["R1_minus_all_phi0"] < 18 and -1 < x["R1_minus_all_phi1"] < 9 and 1.8 < x["chi2_per_n"]["phi1"]["phi1_branch"] < 4.2     # T5, T6, T7
+    q = {k: v["published"]["delta_lnZ_phi1_minus_phi0"] for k, v in d["dwarfs"].items()}
+    assert q["Cetus"] + q["Tucana"] > 0 and sum(q[k] > 0 for k, v in d["dwarfs"].items() if v["gas"] and k != "Antlia B") == 9                # T8
+    assert x["R1_minus_all_phi0"] == pytest.approx(sum(q[k] for k, v in d["dwarfs"].items() if v["gas"] and k != "Antlia B"))
+    e = d["results"]["published"]["extended"]
+    assert e["jackknife_min"] > 2 and 2.5 < e["chi2_per_n"]["phi1"]["phi1_branch"] < 2.6
+    assert c["core_halo_sums"]["gas_phi1_minus_core"] < 0 < c["core_halo_sums"]["no_gas_core_minus_phi1"]
+
+
+def test_round16_tides():
+    m = _mod16("marees51", "51_tour16_marees_v44.py")
+    d = _round16("marees")
+    assert abs(m.CUSP5[0] * (2 / 3 + 7**0.5 / 3) - 1) < 1e-3 and m.track(1.0, [0.4, 0.3]) == 1.0
+    W, _ = m.T.satellites()
+    k = next(k for k, w in W.items() if w["name"] == "Andromeda XXV")
+    s = m.score(W[k], float(m.R["m31_m200"]))
+    assert s["tension"] == pytest.approx(d["satellites"]["Andromeda XXV"]["tension"], rel=1e-3) and s["sigma_nominal"] == pytest.approx(d["satellites"]["Andromeda XXV"]["sigma_nominal"], rel=1e-3)
+    v = d["variants"]["main"]
+    assert 1.8 < v["chi2_per_n"] < 3.0 and 18 <= v["n_overestimated"] <= 23 and 35 < v["gain_vs_bare"] < 38 and 18 < v["minus_phi1"] < 55 and v["n_above_3sigma"] == 0   # T10, T11 true, T12 false
+
+
+def test_note_quotes_round16():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 33. Tour 16"):].replace("**", "")
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    sg = lambda v, n=1: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
+    p, d, m, c = (_round16(n) for n in ("puissance", "naines_isolees", "marees", "controles"))
+    for k, v in d["dwarfs"].items():
+        a, q = p["dwarfs"][k], v["published"]
+        assert f"| {fr(v['sigma_obs'])} | {fr(a['sigma_phi1'])} | {fr(q['tension_phi1'])}σ | {fr(a['sigma_phi0'])} | {fr(q['tension_phi0'])}σ | {sg(q['delta_lnZ_phi1_minus_phi0'])} |" in t, k
+    for md, s in (("published", "main"), ("0.4dex", "main"), ("McGaugh_1.20", "main"), ("published", "extended"), ("published", "never_seen")):
+        x = d["results"][md][s]
+        assert f"| {sg(x['R1_minus_all_phi0'])} | {sg(x['R1_minus_all_phi1'])} | {sg(x['jackknife_min'])} |" in t
+    for v in m["variants"].values():
+        assert f"| {fr(v['chi2_per_n'], 2)} | {v['n_overestimated']} | {sg(v['gain_vs_bare'])} | {sg(v['minus_phi1'])} |" in t
+    for q in (sg(c["core_halo_sums"]["gas_phi1_minus_core"]), "ff3cd5f", "850caa6", "102 prédictions justes sur 147", "64 sur 92"):
+        assert q in t, q

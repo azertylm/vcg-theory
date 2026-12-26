@@ -1,0 +1,661 @@
+{
+ "script": "scripts/50_tour16_naines_isolees_v44.py",
+ "dwarfs": {
+  "Antlia B": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 8.0,
+   "err": [
+    1.4,
+    1.6
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 0.06984414903226588,
+    "tension_phi0": 0.9762631083508726,
+    "tension_phi1": 1.1273762009254382
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 0.05685408809238446,
+    "tension_phi0": 0.8653781409667199,
+    "tension_phi1": 1.1273762009254382
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 0.2801490983512809,
+    "tension_phi0": 0.9762631083508726,
+    "tension_phi1": 0.9184433935488944
+   }
+  },
+  "Aquarius": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 7.8,
+   "err": [
+    1.1,
+    1.8
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 1.502926984902457,
+    "tension_phi0": 1.6025132205438626,
+    "tension_phi1": 0.31353667035424515
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 1.3125969753717204,
+    "tension_phi0": 1.4690469971095441,
+    "tension_phi1": 0.31353667035424515
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 1.4226830148724,
+    "tension_phi0": 1.6025132205438626,
+    "tension_phi1": 0.49035061369596017
+   }
+  },
+  "Cetus": {
+   "gas": false,
+   "phase_R1": 0,
+   "sigma_obs": 8.3,
+   "err": [
+    1.0,
+    1.0
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 3.5748671523343383,
+    "tension_phi0": 2.6795797264679795,
+    "tension_phi1": 0.6386489031449394
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 2.5220593242244655,
+    "tension_phi0": 2.225912677065927,
+    "tension_phi1": 0.6386489031449394
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 3.740140409418591,
+    "tension_phi0": 2.6795797264679795,
+    "tension_phi1": 0.3089906459568021
+   }
+  },
+  "IC 1613": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 10.8,
+   "err": [
+    0.9,
+    1.0
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 2.94684238730669,
+    "tension_phi0": 4.368911257939153,
+    "tension_phi1": 3.72518159194331
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 0.2968879453945821,
+    "tension_phi0": 3.734989873954302,
+    "tension_phi1": 3.72518159194331
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 2.2518784698399514,
+    "tension_phi0": 4.368911257939153,
+    "tension_phi1": 3.8976271388643235
+   }
+  },
+  "Leo A": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 9.0,
+   "err": [
+    0.6,
+    0.8
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 2.1530155024362427,
+    "tension_phi0": 2.429735435543611,
+    "tension_phi1": 1.454786143083784
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 1.4993612245126218,
+    "tension_phi0": 2.1247809438104377,
+    "tension_phi1": 1.454786143083784
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 1.7876246228950112,
+    "tension_phi0": 2.429735435543611,
+    "tension_phi1": 1.6760920640877972
+   }
+  },
+  "Leo T": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 6.05,
+   "err": [
+    0.86,
+    1.07
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 0.4371324036573627,
+    "tension_phi0": 1.111995407775986,
+    "tension_phi1": 0.964478957287596
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 0.3946830664372001,
+    "tension_phi0": 1.0021652491224589,
+    "tension_phi1": 0.964478957287596
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 0.6505612592972414,
+    "tension_phi0": 1.111995407775986,
+    "tension_phi1": 0.7020931522762087
+   }
+  },
+  "NGC 6822": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 23.2,
+   "err": [
+    1.2,
+    1.2
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 1.1733226926262748,
+    "tension_phi0": 1.4837370816428463,
+    "tension_phi1": 0.5437359815859631
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 0.9312193848015968,
+    "tension_phi0": 1.1610859723352438,
+    "tension_phi1": 0.5437359815859631
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 1.014352469308788,
+    "tension_phi0": 1.4837370816428463,
+    "tension_phi1": 0.7694372521785571
+   }
+  },
+  "Pegasus dIrr": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 12.3,
+   "err": [
+    1.1,
+    1.2
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 1.3968588710521654,
+    "tension_phi0": 1.6062685066609153,
+    "tension_phi1": 0.5913313758745224
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 1.1221396791688756,
+    "tension_phi0": 1.3197322130053548,
+    "tension_phi1": 0.5913313758745224
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 1.5252244615267008,
+    "tension_phi0": 1.6062685066609153,
+    "tension_phi1": 0.29020102093071065
+   }
+  },
+  "Phoenix": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 9.3,
+   "err": [
+    0.7,
+    0.7
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": -3.72129878928519,
+    "tension_phi0": 0.5766638757814624,
+    "tension_phi1": 2.876946791205586
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": -3.6258074438166705,
+    "tension_phi0": 0.5685358332547275,
+    "tension_phi1": 2.876946791205586
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": -2.836097013964105,
+    "tension_phi0": 0.5766638757814624,
+    "tension_phi1": 2.56469669624911
+   }
+  },
+  "Sagittarius dIrr": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 9.4,
+   "err": [
+    1.1,
+    1.5
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 0.8667354530348415,
+    "tension_phi0": 1.248593925251906,
+    "tension_phi1": 0.5222004577929799
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 0.7911282789554561,
+    "tension_phi0": 1.15810479963875,
+    "tension_phi1": 0.5222004577929799
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 0.7609054842701835,
+    "tension_phi0": 1.248593925251906,
+    "tension_phi1": 0.679711458226823
+   }
+  },
+  "Tucana": {
+   "gas": false,
+   "phase_R1": 0,
+   "sigma_obs": 6.2,
+   "err": [
+    1.3,
+    1.6
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 1.0016560429881027,
+    "tension_phi0": 1.45147793775473,
+    "tension_phi1": 0.6889547017442479
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 0.8796559343427253,
+    "tension_phi0": 1.3459890696206962,
+    "tension_phi1": 0.6889547017442479
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 1.124857477923305,
+    "tension_phi0": 1.45147793775473,
+    "tension_phi1": 0.4853946662668568
+   }
+  },
+  "UGC 4879": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 9.6,
+   "err": [
+    1.2,
+    1.3
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 1.2791457271489204,
+    "tension_phi0": 1.5260046507384664,
+    "tension_phi1": 0.46771197368462125
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 1.1153483824201489,
+    "tension_phi0": 1.3867247402229124,
+    "tension_phi1": 0.46771197368462125
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 1.1802025585818854,
+    "tension_phi0": 1.5260046507384664,
+    "tension_phi1": 0.6389936235580056
+   }
+  },
+  "WLM": {
+   "gas": true,
+   "phase_R1": 1,
+   "sigma_obs": 17.5,
+   "err": [
+    2.0,
+    2.0
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": 0.8251882602893228,
+    "tension_phi0": 1.1701915866495178,
+    "tension_phi1": 0.35079978303797904
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": 0.7519918522209839,
+    "tension_phi0": 1.0106074538985839,
+    "tension_phi1": 0.35079978303797904
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": 0.7405652696670288,
+    "tension_phi0": 1.1701915866495178,
+    "tension_phi1": 0.5224500502848904
+   }
+  },
+  "Eridanus II": {
+   "gas": false,
+   "phase_R1": 0,
+   "sigma_obs": 6.9,
+   "err": [
+    0.9,
+    1.2
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": -8.352863203373888,
+    "tension_phi0": 0.5386142985966802,
+    "tension_phi1": 4.119212491433001
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": -8.266485745434121,
+    "tension_phi0": 0.538614296158837,
+    "tension_phi1": 4.119212491433001
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": -7.218451541938653,
+    "tension_phi0": 0.5386142985966802,
+    "tension_phi1": 3.829071971295321
+   }
+  },
+  "Andromeda XVIII": {
+   "gas": false,
+   "phase_R1": 0,
+   "sigma_obs": 9.9,
+   "err": [
+    1.0,
+    1.1
+   ],
+   "published": {
+    "delta_lnZ_phi1_minus_phi0": -8.223384511047602,
+    "tension_phi0": 0.0014893834064429812,
+    "tension_phi1": 4.063610761505872
+   },
+   "0.4dex": {
+    "delta_lnZ_phi1_minus_phi0": -8.06891737764905,
+    "tension_phi0": 0.0014894065590579167,
+    "tension_phi1": 4.063610761505872
+   },
+   "McGaugh_1.20": {
+    "delta_lnZ_phi1_minus_phi0": -7.04152513127408,
+    "tension_phi0": 0.0014893834064429812,
+    "tension_phi1": 3.78172785245163
+   }
+  }
+ },
+ "results": {
+  "published": {
+   "main": {
+    "n": 13,
+    "n_phi1": 10,
+    "n_phi0": 3,
+    "R1_minus_all_phi0": 8.859869493169088,
+    "R1_minus_all_phi1": 3.646861315725161,
+    "phi1_minus_phi0": 5.2130081774439265,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 3.916672307769724,
+      "phi0_branch": 3.095645977516622,
+      "all": 3.7272046930959317
+     },
+     "phi1": {
+      "phi1_branch": 2.655855826718896,
+      "phi0_branch": 5.7984878078566915,
+      "all": 3.381078591596849
+     },
+     "R1": 2.7573458615183712
+    },
+    "jackknife_min": -4.576523195322441,
+    "jackknife_worst": "Andromeda XVIII",
+    "verdict": "no update"
+   },
+   "extended": {
+    "n": 15,
+    "n_phi1": 11,
+    "n_phi0": 4,
+    "R1_minus_all_phi0": 8.929713642201353,
+    "R1_minus_all_phi1": 11.999724519099049,
+    "phi1_minus_phi0": -3.0700108768976957,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 3.6472557031294683,
+      "phi0_branch": 2.394260823800665,
+      "all": 3.3131237353084537
+     },
+     "phi1": {
+      "phi1_branch": 2.5299577605092756,
+      "phi0_branch": 8.590843743286937,
+      "all": 4.146194022583319
+     },
+     "R1": 2.4937719107203127
+    },
+    "jackknife_min": 3.646861315725161,
+    "jackknife_worst": "Eridanus II",
+    "verdict": "R1 moderate"
+   },
+   "never_seen": {
+    "n": 12,
+    "n_phi1": 10,
+    "n_phi0": 2,
+    "R1_minus_all_phi0": 8.859869493169088,
+    "R1_minus_all_phi1": -4.576523195322441,
+    "phi1_minus_phi0": 13.436392688491528,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 3.916672307769724,
+      "phi0_branch": 4.6434678571434675,
+      "all": 4.0378048993320155
+     },
+     "phi1": {
+      "phi1_branch": 2.655855826718896,
+      "phi0_branch": 0.44126550127186986,
+      "all": 2.2867574391443912
+     },
+     "R1": 2.9871244984563243
+    },
+    "jackknife_min": -4.576523195322441,
+    "jackknife_worst": "Aquarius",
+    "verdict": "no update"
+   },
+   "without_large_irregulars": {
+    "n": 10,
+    "n_phi1": 7,
+    "n_phi0": 3,
+    "R1_minus_all_phi0": 3.9145161529467996,
+    "R1_minus_all_phi1": 3.646861315725161,
+    "phi1_minus_phi0": 0.2676548372216385,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 2.358359060148917,
+      "phi0_branch": 3.095645977516622,
+      "all": 2.5795451353592287
+     },
+     "phi1": {
+      "phi1_branch": 1.7518387241121316,
+      "phi0_branch": 5.7984878078566915,
+      "all": 2.9658334492354994
+     },
+     "R1": 2.1549809001334785
+    },
+    "jackknife_min": -4.576523195322441,
+    "jackknife_worst": "Andromeda XVIII",
+    "verdict": "no update"
+   }
+  },
+  "0.4dex": {
+   "main": {
+    "n": 13,
+    "n_phi1": 10,
+    "n_phi0": 3,
+    "R1_minus_all_phi0": 4.589549345466515,
+    "R1_minus_all_phi1": 4.66720211908186,
+    "phi1_minus_phi0": -0.07765277361534473,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 2.9325864084846724,
+      "phi0_branch": 2.255458679931029,
+      "all": 2.776326163433832
+     },
+     "phi1": {
+      "phi1_branch": 2.655855826718896,
+      "phi0_branch": 5.7984878078566915,
+      "all": 3.381078591596849
+     },
+     "R1": 2.563456485152465
+    },
+    "jackknife_min": -3.401715258567191,
+    "jackknife_worst": "Andromeda XVIII",
+    "verdict": "no update"
+   },
+   "extended": {
+    "n": 15,
+    "n_phi1": 11,
+    "n_phi0": 4,
+    "R1_minus_all_phi0": 4.646403433558899,
+    "R1_minus_all_phi1": 12.933687864515981,
+    "phi1_minus_phi0": -8.287284430957083,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 2.7340675828827035,
+      "phi0_branch": 1.7641203499549418,
+      "all": 2.4754149874353004
+     },
+     "phi1": {
+      "phi1_branch": 2.5299577605092756,
+      "phi0_branch": 8.590843743286937,
+      "all": 4.146194022583319
+     },
+     "R1": 2.32573445102812
+    },
+    "jackknife_min": 3.147042209046278,
+    "jackknife_worst": "Leo A",
+    "verdict": "R1 moderate"
+   },
+   "never_seen": {
+    "n": 12,
+    "n_phi1": 10,
+    "n_phi0": 2,
+    "R1_minus_all_phi0": 4.589549345466515,
+    "R1_minus_all_phi1": -3.401715258567191,
+    "phi1_minus_phi0": 7.991264604033706,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 2.9325864084846724,
+      "phi0_branch": 3.3831869107305947,
+      "all": 3.007686492192326
+     },
+     "phi1": {
+      "phi1_branch": 2.655855826718896,
+      "phi0_branch": 0.44126550127186986,
+      "all": 2.2867574391443912
+     },
+     "R1": 2.7770776740541785
+    },
+    "jackknife_min": -3.401715258567191,
+    "jackknife_worst": "Aquarius",
+    "verdict": "no update"
+   },
+   "without_large_irregulars": {
+    "n": 10,
+    "n_phi1": 7,
+    "n_phi0": 3,
+    "R1_minus_all_phi0": 2.6094501630493525,
+    "R1_minus_all_phi1": 4.66720211908186,
+    "phi1_minus_phi0": -2.057751956032507,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 1.858038095039499,
+      "phi0_branch": 2.255458679931029,
+      "all": 1.9772642705069583
+     },
+     "phi1": {
+      "phi1_branch": 1.7518387241121316,
+      "phi0_branch": 5.7984878078566915,
+      "all": 2.9658334492354994
+     },
+     "R1": 1.902924710857801
+    },
+    "jackknife_min": -3.401715258567191,
+    "jackknife_worst": "Andromeda XVIII",
+    "verdict": "no update"
+   }
+  },
+  "McGaugh_1.20": {
+   "main": {
+    "n": 13,
+    "n_phi1": 10,
+    "n_phi0": 3,
+    "R1_minus_all_phi0": 8.497900596295086,
+    "R1_minus_all_phi1": 2.176527243932184,
+    "phi1_minus_phi0": 6.321373352362902,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 3.916672307769724,
+      "phi0_branch": 3.095645977516622,
+      "all": 3.7272046930959317
+     },
+     "phi1": {
+      "phi1_branch": 2.713135447351066,
+      "phi0_branch": 4.877516250445843,
+      "all": 3.2126079403729375
+     },
+     "R1": 2.801407108158502
+    },
+    "jackknife_min": -4.864997887341896,
+    "jackknife_worst": "Andromeda XVIII",
+    "verdict": "no update"
+   },
+   "extended": {
+    "n": 15,
+    "n_phi1": 11,
+    "n_phi0": 4,
+    "R1_minus_all_phi0": 8.778049694646366,
+    "R1_minus_all_phi1": 9.394978785870837,
+    "phi1_minus_phi0": -0.6169290912244705,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 3.6472557031294683,
+      "phi0_branch": 2.394260823800665,
+      "all": 3.3131237353084537
+     },
+     "phi1": {
+      "phi1_branch": 2.5431720673331153,
+      "phi0_branch": 7.323585228174241,
+      "all": 3.8179489102240822
+     },
+     "R1": 2.5034624023911287
+    },
+    "jackknife_min": 2.176527243932184,
+    "jackknife_worst": "Eridanus II",
+    "verdict": "R1 moderate"
+   },
+   "never_seen": {
+    "n": 12,
+    "n_phi1": 10,
+    "n_phi0": 2,
+    "R1_minus_all_phi0": 8.497900596295086,
+    "R1_minus_all_phi1": -4.864997887341896,
+    "phi1_minus_phi0": 13.362898483636982,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 3.916672307769724,
+      "phi0_branch": 4.6434678571434675,
+      "all": 4.0378048993320155
+     },
+     "phi1": {
+      "phi1_branch": 2.713135447351066,
+      "phi0_branch": 0.16554160066455753,
+      "all": 2.2885364729033144
+     },
+     "R1": 3.0348575156497994
+    },
+    "jackknife_min": -4.864997887341896,
+    "jackknife_worst": "Aquarius",
+    "verdict": "no update"
+   },
+   "without_large_irregulars": {
+    "n": 10,
+    "n_phi1": 7,
+    "n_phi0": 3,
+    "R1_minus_all_phi0": 4.491104387479317,
+    "R1_minus_all_phi1": 2.176527243932184,
+    "phi1_minus_phi0": 2.314577143547133,
+    "chi2_per_n": {
+     "phi0": {
+      "phi1_branch": 2.358359060148917,
+      "phi0_branch": 3.095645977516622,
+      "all": 2.5795451353592287
+     },
+     "phi1": {
+      "phi1_branch": 1.5821242028308846,
+      "phi0_branch": 4.877516250445843,
+      "all": 2.5707418171153718
+     },
+     "R1": 2.0361807352366057
+    },
+    "jackknife_min": -4.864997887341896,
+    "jackknife_worst": "Andromeda XVIII",
+    "verdict": "no update"
+   }
+  }
+ }
+}

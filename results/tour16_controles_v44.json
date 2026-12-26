@@ -1,0 +1,141 @@
+{
+ "script": "scripts/52_tour16_controles_v44.py",
+ "status": "added after the results of scripts 50 and 51",
+ "observed_vs_expected": {
+  "gas_phi1_minus_phi0": {
+   "data": 8.859869493169088,
+   "z_if_phi1": -1.154583898691701,
+   "z_if_phi0": 2.9654102660748296
+  },
+  "no_gas_phi0_minus_phi1": {
+   "data": 3.646861315725161,
+   "z_if_phi0": -1.6777352589268728,
+   "z_if_phi1": 4.169664997209224
+  }
+ },
+ "absolute": {
+  "gas_phi0": {
+   "lnZ_data": -38.19235217202401,
+   "mock_mean": -25.713128564541083,
+   "mock_std": 2.2404402547818654,
+   "z": -5.569987229450996,
+   "fraction_below": 0.0
+  },
+  "gas_phi1": {
+   "lnZ_data": -29.332482678854923,
+   "mock_mean": -21.234393901209387,
+   "mock_std": 2.2790978052732767,
+   "z": -3.5531993225163627,
+   "fraction_below": 0.005
+  },
+  "no_gas_phi0": {
+   "lnZ_data": -9.730626609004002,
+   "mock_mean": -7.042715308110798,
+   "mock_std": 1.2682567901199817,
+   "z": -2.1193746580603112,
+   "fraction_below": 0.039
+  },
+  "no_gas_phi1": {
+   "lnZ_data": -13.377487924729163,
+   "mock_mean": -5.5941935863241605,
+   "mock_std": 1.1912778447010224,
+   "z": -6.533567608116134,
+   "fraction_below": 0.0
+  },
+  "gas_without_IC1613_Phoenix_phi1": {
+   "lnZ_data": -15.193078025946704,
+   "mock_mean": -17.11994103382434,
+   "mock_std": 1.9609164106525236,
+   "z": 0.9826339345267877,
+   "fraction_below": 0.853
+  }
+ },
+ "core_halo": {
+  "Antlia B": {
+   "sigma": 7.879809300926099,
+   "phi1_minus_core": -0.3755511900468902,
+   "core_minus_nfw": 0.44539533907915607
+  },
+  "Aquarius": {
+   "sigma": 9.677619455369111,
+   "phi1_minus_core": 0.4498693376191194,
+   "core_minus_nfw": 1.0530576472833375
+  },
+  "Cetus": {
+   "sigma": 12.802794610714093,
+   "phi1_minus_core": 1.5462691638430168,
+   "core_minus_nfw": 2.0285979884913217
+  },
+  "IC 1613": {
+   "sigma": 24.402860705836208,
+   "phi1_minus_core": 0.14429284844709223,
+   "core_minus_nfw": 2.802549538859598
+  },
+  "Leo A": {
+   "sigma": 11.898190590712677,
+   "phi1_minus_core": -0.008966275646324462,
+   "core_minus_nfw": 2.161981778082567
+  },
+  "Leo T": {
+   "sigma": 5.980006804810058,
+   "phi1_minus_core": -0.12568992284716285,
+   "core_minus_nfw": 0.5628223265045256
+  },
+  "NGC 6822": {
+   "sigma": 27.14177854961828,
+   "phi1_minus_core": 0.4431843749583222,
+   "core_minus_nfw": 0.7301383176679526
+  },
+  "Pegasus dIrr": {
+   "sigma": 14.491211792878598,
+   "phi1_minus_core": 0.44568454866668006,
+   "core_minus_nfw": 0.9511743223854854
+  },
+  "Phoenix": {
+   "sigma": 7.962134349007232,
+   "phi1_minus_core": -3.573339873903044,
+   "core_minus_nfw": -0.1479589153821459
+  },
+  "Sagittarius dIrr": {
+   "sigma": 9.583082440092156,
+   "phi1_minus_core": 0.08024187288150197,
+   "core_minus_nfw": 0.7864935801533395
+  },
+  "Tucana": {
+   "sigma": 7.12556712545072,
+   "phi1_minus_core": 0.018905749302765784,
+   "core_minus_nfw": 0.982750293685337
+  },
+  "UGC 4879": {
+   "sigma": 10.343545453959669,
+   "phi1_minus_core": 0.15186739827004825,
+   "core_minus_nfw": 1.1272783288788721
+  },
+  "WLM": {
+   "sigma": 18.790362009778526,
+   "phi1_minus_core": 0.20921532477951477,
+   "core_minus_nfw": 0.615972935509808
+  },
+  "Eridanus II": {
+   "sigma": 6.133602891479723,
+   "phi1_minus_core": -8.30640434305125,
+   "core_minus_nfw": -0.04645886032263724
+  },
+  "Andromeda XVIII": {
+   "sigma": 7.592485136541851,
+   "phi1_minus_core": -7.583957038935331,
+   "core_minus_nfw": -0.6394274721122708
+  }
+ },
+ "core_halo_sums": {
+  "gas_phi1_minus_core": -1.7836403667742524,
+  "no_gas_core_minus_phi1": 6.018782125789548
+ },
+ "tides_without_four_dE": {
+  "lnZ_data": -84.41178961645753,
+  "lnZ_mock_mean": -74.9043507451718,
+  "lnZ_mock_std": 3.765851485122211,
+  "fraction_of_mocks_below_data": 0.014,
+  "n": 1000
+ }
+}

@@ -82,6 +82,10 @@ REQUIRED = [
     "scripts/46_tour15_regles_v44.py", "results/tour15_calage_v44.json", "data/literature/lvdb_gc_harris_v1.1.3.csv",
     "scripts/47_tour15_andromede_v44.py", "results/tour15_andromede_v44.json", "data/literature/lvdb_m31_v1.1.3.csv",
     "scripts/48_tour15_controles_v44.py", "results/tour15_controles_v44.json",
+    "scripts/49_tour16_puissance_v44.py", "results/tour16_puissance_v44.json", "data/literature/lvdb_isolated_blind_v1.1.3.csv",
+    "scripts/50_tour16_naines_isolees_v44.py", "results/tour16_naines_isolees_v44.json", "data/literature/lvdb_isolated_v1.1.3.csv",
+    "scripts/51_tour16_marees_v44.py", "results/tour16_marees_v44.json",
+    "scripts/52_tour16_controles_v44.py", "results/tour16_controles_v44.json",
 ]
 
 

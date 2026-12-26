@@ -1,0 +1,17 @@
+# Isolated dwarfs (no host in the catalogue, stellar dispersion, size and magnitude available) plus Antlia B and Eridanus II, from the Local Volume Database v1.1.3, dwarf_local_field.csv, dwarf_mw.csv, dwarf_m31.csv (CC0) ; no value changed. rhalf in pc, distances in kpc, masses in log10 Msun, sigma in km/s.
+key,name,host,confirmed_galaxy,M_V,rhalf_sph_physical,distance,distance_gc,distance_m31,mass_HI,mass_HI_ul,vlos_sigma,vlos_sigma_em,vlos_sigma_ep,ref_vlos
+antlia_b,Antlia B,ngc_3109,1,-9.79,235.7,1348.96,1350.38,2013.65,5.49,,8.0,1.4,1.6,Zoutendijk2021arXiv211209374Z
+aquarius_1,Aquarius,,1,-10.47,319.63,986.28,980.55,1105.17,6.54,,7.8,1.1,1.8,Kirby2017ApJ...834....9K
+cetus_1,Cetus,,1,-11.19,574.47,755.09,755.61,676.95,,3.91,8.3,1.0,1.0,Kirby2014MNRAS.439.1015K
+ic_1613,IC 1613,,1,-15.12,1439.78,731.14,733.73,510.67,7.79,,10.8,0.9,1.0,Kirby2014MNRAS.439.1015K
+leo_a,Leo A,,1,-12.11,405.75,797.99,802.76,1194.67,7.04,,9.0,0.6,0.8,Kirby2017ApJ...834....9K
+leo_t,Leo T,,1,-7.98,155.06,413.05,417.92,981.66,5.6,,6.05,0.86,1.07,Geha2026ApJ...999..140G
+ngc_6822,NGC 6822,,1,-15.68,1673.36,570.16,563.21,950.89,8.3,,23.2,1.2,1.2,Kirby2014MNRAS.439.1015K
+pegasus_dirr,Pegasus dIrr,,1,-12.14,651.91,887.16,887.68,457.35,6.74,,12.3,1.1,1.2,Kirby2014MNRAS.439.1015K
+phoenix_1,Phoenix,,1,-9.87,241.99,409.26,409.23,858.83,5.07,,9.3,0.7,0.7,Kacharov2017MNRAS.466.2006K
+sagittarius_dirr,Sagittarius dIrr,,1,-11.79,258.43,1196.74,1189.47,1461.01,7.04,,9.4,1.1,1.5,Kirby2017ApJ...834....9K
+tucana_1,Tucana,,1,-9.54,203.62,887.16,882.79,1350.09,,4.93,6.2,1.3,1.6,Taibi2020A&A...635A.152T
+ugc_04879,UGC 4879,,1,-12.23,301.47,1218.99,1224.74,1275.38,5.88,,9.6,1.2,1.3,Kirby2014MNRAS.439.1015K
+wlm,WLM,,1,-14.38,799.13,989.46,988.94,869.7,7.84,,17.5,2.0,2.0,Leaman2012ApJ...750...33L
+eridanus_2,Eridanus II,mw,1,-7.12,178.95,369.83,371.65,883.45,,3.46,6.9,0.9,1.2,Li2017ApJ...838....8L
+andromeda_18,Andromeda XVIII,,1,-9.16,235.44,1180.32,1183.49,427.19,,5.32,9.9,1.0,1.1,Kvasova2024ApJ...972..180K
