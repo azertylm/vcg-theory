@@ -2097,3 +2097,108 @@ Je retrouve donc le résultat de Mistele et al. : les vitesses sont plates, et u
 **Score cumulé :** 79 prédictions justes sur 114 (tour 13 : 8 sur 12). Gemini : 41 sur 58 depuis le tour 4.
 
 **Limites.** La covariance officielle de KiDS n'est pas publique : j'en ai reconstruit une. Les halos et le terme à deux halos sont calculés à z = 0 et z = 0,2, alors que les lentilles sont plutôt vers z = 0,2 à 0,4. L'effet de champ externe est ignoré, ce qui avantage la VCG.
+
+## 28. Tour 14 — protocole et engagements avant le calcul (naines sphéroïdales, contrôle ΛCDM sur KiDS)
+
+*Écrit le 26 décembre 2026, avant tout code du tour 14, en réponse à Gemini. Les sections 1 à 27 restent figées.*
+
+### Quelle phase pour les naines ? (question piège n° 1 de Gemini)
+
+J'ai relu toutes les notes archivées. **Une règle existait. Elle a été suspendue, et rien ne la remplace.**
+
+| Note | Texte, mot pour mot |
+| :-- | :--- |
+| V28 bis, Résultat 235 | « En dessous de M∗ ≲ 10⁶ M☉, le contenu baryonique est trop faible pour déclencher la transition (Rpol ≪ 1) » |
+| V30.4, Résultat 266 | « Le rapport énergétique statique Rpol = Epol/ECDM sépare nettement » les deux phases ; « les satellites classiques à sous-halo intact restent sur φ = 0 (expliquant leurs dispersions de 9,1–9,5 km/s au-dessus de MOND/EFE) » |
+| V38.4, corrections | « E_pol est 5 fois trop grand pour la Voie lactée. Avec l'énergie disponible, R_pol = 0,21 » ; « Phases tirées de R_pol, plans de satellites en φ = 1 : À suspendre » |
+| V38.8, Résultat 330 | « VCG expulsion (φ : 0 → 1) […] 0/145 SPARC ne basculent […] FERMÉ » |
+
+**Ce que la règle donnait, naine par naine (φ = 1 si R_pol > 1) :**
+
+| Naine | V28 bis | V30.4, halo intact | V30.4, halo dépouillé à 90 % | σ prédite en φ = 1 (V30.4) |
+| :--- | --: | --: | --: | --: |
+| Draco | 0,026 (φ = 0) | 0,039 (φ = 0) | 0,801 (φ = 0) | 2,36 km/s |
+| Ursa Minor | — | 0,039 (φ = 0) | 0,814 (φ = 0) | 2,36 km/s |
+| Sculptor | — | 0,243 (φ = 0) | 4,900 (φ = 1) | 5,58 km/s |
+| Fornax | 2,20 (φ = 1) | 0,652 (φ = 0) | 12,20 (φ = 1) | — |
+| Crater II | — | 0,173 (φ = 0) | 3,115 (φ = 1) | 1,34 km/s |
+| Sextans | — | — | — | — |
+
+**Trois constats, que j'acte ici :**
+
+1. **La frontière entre les deux phases n'a actuellement aucune loi physique opérationnelle dans la VCG.** R_pol est suspendu, et les quatre architectures essayées depuis sont fermées (V38.8).
+2. **Les phases des naines ont été choisies en connaissant leurs dispersions.** La V30.4 le dit elle-même : φ = 0 est retenu parce qu'il « explique » les 9 km/s. La V18.0, avec un autre critère, plaçait Sculptor, Fornax et Crater II en φ = 1. Ce n'est pas une prédiction.
+3. Le seuil de 10⁶ M☉ que Gemini interdit d'inventer **était déjà écrit** dans la V28 bis. Il tombe avec R_pol.
+
+**Test retenu, comme Gemini le demande :** les six naines en φ = 1, avec μ₂D, a₀ = 0,77 × 10⁻¹⁰ m/s² et le champ externe de la Voie lactée.
+
+**Lecture d'avance de la règle de Gemini.** Sa branche de réfutation se déclenche aussi « si le critère gelé du dépôt renvoie les 6 naines classiques en φ = 0 ». Je lis : non, à la lettre. Le critère est suspendu, Sextans n'y figure pas, et Fornax et Crater II dépendent du dépouillement. C'est donc le calcul qui décide.
+
+### Ce que je savais avant d'écrire
+
+- **Naines.** Le résultat est en partie connu. La V30.4 donnait déjà 2,36 km/s pour Draco en φ = 1, contre 9,1 observés. Des articles montrent depuis longtemps que MOND sous-estime Draco et Sextans, et réussit Fornax et Sculptor (Angus 2008, arXiv:0804.3812 ; Lüghausen et al. 2014, arXiv:1404.4049). Je n'ai rien calculé avec le traitement ci-dessous. Mes paris comptent, mais ils sont faciles.
+- **KiDS.** Je ne suis pas aveugle. J'ai publié au tour 13 l'écart pour trois concentrations. J'avais aussi essayé, sans le publier, un mélange de masses de 0,3 dex : il changeait peu le résultat. Mes paris sur ce volet sont **hors score**.
+
+### Protocole du volet 1 : les naines
+
+- **Données.** Local Volume Database (Pace 2024), version v1.1.3 : dispersion, magnitude V, rayon de demi-lumière moyen (corrigé de l'aplatissement), distance au centre galactique. Je prends les valeurs de la base, sans choisir. Contrôle : les dispersions citées dans la V30.4, plus 7,9 ± 1,3 km/s pour Sextans (Walker et al. 2009).
+- **Prédiction.** Le solveur du tour 10 (script 32) : sphère de Plummer, champ externe uniforme, équation QUMOND exacte, dispersion globale par le théorème du viriel. Elle ne dépend pas de l'anisotropie. Contrôle : la formule AQUAL quand le champ externe domine.
+- **Filtre.** ξ = 0 en principal ; 9,5 kau et 40 pc en contrôle. Gemini affirme que le filtre est « totalement transparent » : je le vérifie.
+- **Nuisances, a priori de Gemini.** log₁₀ Υ_V ~ N(log₁₀ 2 ; 0,15), borné à [0,8 ; 5,0] ; facteur d'anisotropie ~ N(1 ; 0,12) ; V_MW commune ~ N(175 ; 25) km/s ; distance à 10 % près dans le champ externe.
+- **Score.** χ² = résidu + a priori, minimisé sur les nuisances. Pour chaque naine seule, la tension est la racine de χ². Pour l'ensemble, V_MW est commune, et le χ² est converti en écarts-types avec 5 degrés de liberté (6 avec Crater II).
+- **Échantillon principal :** Fornax, Sculptor, Draco, Ursa Minor, Sextans. Crater II est ajoutée en second.
+- **Contrôles.** McGaugh et μ₂D à a₀ = 1,20 × 10⁻¹⁰. Halo φ = 0 : la masse M₂₀₀ d'un NFW (concentration de Dutton et Macciò) qu'il faut pour chaque naine, pour voir si l'autre phase est plausible.
+- **Seuil de Gemini :** χ² ≥ 26,0 à 5 degrés de liberté et au moins 2 naines à 3σ. Détail : 26,0 vaut 3,9σ ; 4,0σ demande 26,8. Je garde 26,0.
+
+### Protocole du volet 2 : le contrôle ΛCDM sur KiDS
+
+**Réponse à la question piège n° 2 :** au tour 13, j'ai ajusté **un seul halo NFW par tranche**, sans mélange de masses. Gemini a raison de demander l'autre version.
+
+- **Configuration :** celle du tour 13. Échantillon complet, points de 50 à 800 kpc, masse de halo libre par tranche, b_eff par tranche dans [0 ; 1,5], face à la courbe plate. Je donne aussi les spirales seules, et tous les points sous 800 kpc.
+- **Concentration :** un seul décalage commun δ_logc, a priori N(0 ; 0,15 dex), puis N(0 ; 0,11 dex). Le coût de l'a priori est compris dans le Δχ².
+- **Mélange de masses :** profil moyenné sur une loi log-normale de M₂₀₀ de largeur 0,20 dex. Variante : avec, en plus, la dispersion de concentration de 0,11 dex entre halos.
+
+### Mes prédictions
+
+**Volet 1 (comptées) :**
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| R1 | Fornax sous 1,5σ | 90 % |
+| R2 | Sculptor entre 1,2 et 3,0σ (centre 2,0) | 78 % |
+| R3 | Draco entre 3,2 et 5,2σ (centre 4,1) | 80 % |
+| R4 | Ursa Minor entre 3,3 et 5,4σ (centre 4,4) | 80 % |
+| R5 | Sextans entre 3,0 et 5,0σ (centre 4,0) | 78 % |
+| R6 | Crater II entre 1,8 et 3,8σ (centre 2,8) | 78 % |
+| R7 | Ensemble de 5 naines : χ² entre 34 et 66 (centre 48) | 78 % |
+| R8 | McGaugh à a₀ = 1,20 dépasse aussi χ² = 26 | 82 % |
+| R9 | V_MW ajustée à 162 km/s ou moins | 80 % |
+| R10 | À ξ = 40 pc, la dispersion de Draco baisse de 1 à 8 % : le filtre n'est pas « totalement transparent » | 75 % |
+| R11 | φ = 0 : les cinq naines demandent un halo entre 10⁸ et 10¹¹ M☉ | 80 % |
+
+**Volet 2 (hors score) :** Δχ² = 8 avec 0,15 dex, 11 avec 0,11 dex. Le mélange de masses change ces nombres de moins de 2.
+
+### Les paris de Gemini
+
+- **Naines :** Fornax 0,5σ, dans [0 ; 1,5]. Sculptor 1,4σ, dans [0,5 ; 2,6]. Draco 4,1σ, dans [2,8 ; 5,5]. Ursa Minor 4,2σ, dans [2,9 ; 5,6]. Sextans 3,9σ, dans [2,5 ; 5,3]. Crater II 3,0σ, dans [1,8 ; 4,4]. Cinq naines : χ² = 52, dans [30 ; 78]. Six naines : 61, dans [36 ; 90].
+- **KiDS, échantillon complet :** 0,11 dex : 11,5, dans [6 ; 19], c/c_DM14 = 0,55, dans [0,42 ; 0,72]. 0,15 dex : 8,0, dans [3,5 ; 15], c/c_DM14 = 0,50, dans [0,38 ; 0,68]. Avec mélange et 0,15 dex : 5,0, dans [1,5 ; 11].
+
+Cela fait 11 paris : les huit sur les naines, et trois Δχ² sur KiDS. Je donne aussi les deux rapports de concentration.
+
+### Les règles de mise à jour
+
+**La mienne** (départ : particule 76 %, hybride 11 %, MOND et autres 13 %). L'énergie noire ne bouge pas.
+
+- **Naines, réfutation :** χ² ≥ 26 sur les cinq, et au moins deux à 3σ : hybride −2, particule +2. Si McGaugh à 1,20 échoue au même critère : MOND et autres −2, particule +2 de plus.
+- **Naines, survie :** moins de 2σ sur les cinq : hybride +3, MOND et autres +1, particule −4.
+- **Contrôle φ = 0 :** si deux naines ou plus sur cinq demandent un halo hors de [10⁸ ; 10¹¹] M☉ : particule −2, MOND et autres +2.
+- **KiDS, réparation de ma règle du tour 13.** Avec 0,15 dex et le mélange de masses, sur l'échantillon complet : Δχ² sous 10, j'annule la baisse du tour 13 (particule +3, MOND et autres −3) ; 20 ou plus, je la confirme et j'ajoute particule −2, MOND et autres +2 ; entre les deux, rien.
+
+**Celle de Gemini** (départ : particules 83 %, hybride 9 %, trous noirs primordiaux 6 %, MOND pur 2 %).
+
+- **Naines, réfutation (85 / 7) :** les cinq à χ² ≥ 26,0 avec au moins deux à 3,0σ, ou la clause sur le critère lue plus haut.
+- **Naines, survie (79 / 13) :** χ² ≤ 11,1 avec Υ_V ≤ 3,0, sans mettre aucune des cinq en φ = 0.
+- **KiDS, tension (particules −2, hybride +1, MOND pur +1) :** Δχ² ≥ 20 sur l'échantillon complet, ou ≥ 12 sur les spirales, avec 0,15 dex et le mélange de masses.
+- **Neutre** dans les autres cas.
+
+**Ce que ce tour ne dira pas.** Un échec en φ = 1 ne réfute pas la VCG à lui seul : elle peut mettre ces naines en φ = 0. Mais elle n'a plus de règle pour le dire d'avance. Le coût est là : sans règle, φ = 1 ne prédit rien hors des disques.
