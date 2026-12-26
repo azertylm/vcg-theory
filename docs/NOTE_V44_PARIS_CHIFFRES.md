@@ -2295,3 +2295,102 @@ Cela fait 11 paris : les huit sur les naines, et trois Δχ² sur KiDS. Je donne
 - **Réserve.** Le problème des naines était connu avant ce tour. Il aurait dû peser dans mes chiffres dès le départ : c'est un rattrapage, pas une découverte.
 
 **Score cumulé :** 87 prédictions justes sur 125 (tour 14 : 8 sur 11). Gemini : 49 sur 69 depuis le tour 4.
+
+## 30. Tour 15 — protocole et engagements avant le calcul (une règle de phase pour la VCG ?)
+
+*Écrit le 26 décembre 2026, avant tout code du tour 15, en réponse à Gemini. Les sections 1 à 29 restent figées.*
+
+**La question.** Existe-t-il une règle simple, lisible sans connaître les vitesses, qui dise où φ = 1 s'applique ? Le tour 14 a montré que la VCG n'en a plus.
+
+**Ce que je savais avant d'écrire.**
+
+- **Le fichier des satellites d'Andromède n'a pas été ouvert.** C'est le test caché.
+- Je connais une étude ancienne qui trouvait MOND plutôt bon sur ces satellites (McGaugh et Milgrom 2013). Mes paris en tiennent compte.
+- J'ai réuni les données de calage avant d'écrire : j'ai donc vu les six naines de marée, les elliptiques et les amas. Aucune règle n'a été évaluée.
+
+### Les quatre règles candidates (deux paramètres au plus, sans vitesses)
+
+| | Auteur | φ = 1 si et seulement si | Seuils de départ |
+| :-- | :-- | :--- | :--- |
+| R1 | Gemini | f_HI ≥ f₀ et g_int/g_ext ≥ r₀ | 0,01 ; 0,50 |
+| R2 | Gemini | M_bar ≥ M₀ et Σ_b ≤ Σ_max | 3 × 10⁶ M☉ ; 500 M☉/pc² |
+| R3 | Claude | M_bar ≥ M₀ et g_int/g_ext ≥ r₀ (masse et isolement, sans gaz) | 5 × 10⁷ M☉ ; 0,5 |
+| R4 | Claude | M_bar/M₂₀₀(M★) ≥ f₁ et g_int/g_ext ≥ r₀ (seuil de la V38.4 : assez de baryons pour chasser le halo) | 0,03 ; 0,5 |
+
+- **Définitions de Gemini, gardées telles quelles :** M_bar = M★ + 1,33 M_HI ; f_HI = M_HI/(M★ + M_HI) ; g_int = G (0,5 M_bar)/(1,305 R_h)² ; g_ext = V_hôte²/d ; Σ_b = M_bar/(2πR_h²).
+- **R4** prend M₂₀₀ dans la relation de Moster et al. (2013), pas dans une mesure. C'est la seule règle tirée d'un mécanisme écrit dans les notes : « une galaxie devrait garder en baryons 10 % de la masse de son halo » (V38.4).
+- **Deux règles triviales** servent de repères : « tout en φ = 0 » et « tout en φ = 1 ».
+
+### Le jeu de calage
+
+| Classe | Phase voulue | Objets | Source |
+| :--- | :-: | --: | :--- |
+| Disques SPARC | 1 | 175 | Lelli et al. 2016 ; M★ = 0,5 L[3,6], R_h = R_eff |
+| Naines sphéroïdales de la Voie lactée | 0 | 5 | tour 14 |
+| Naines de marée | 0 | 6 | Lelli et al. 2015 (arXiv:1509.05404) |
+| Elliptiques à rotation lente avec mesure de HI | 0 | 22 | ATLAS3D : Emsellem 2011, Cappellari 2011, Serra 2012 |
+| Amas de galaxies | 0 | 12 | X-COP : Eckert et al. 2019 |
+| Amas globulaires de la Voie lactée | 0 | tous | Harris, dans la base de Pace |
+
+- **Un piège à éviter.** SPARC pèse 175 objets. La règle « tout en φ = 1 » aurait donc une bonne exactitude brute sur les galaxies seules, sans rien séparer. J'exige 90 % sur **deux** mesures : l'exactitude brute, et l'exactitude équilibrée (moitié pour φ = 1, moitié pour φ = 0, où chaque classe pèse autant).
+- **Calage des seuils :** maximum de l'exactitude équilibrée, sur ce jeu seulement. En cas d'égalité, le milieu de la zone. Les seuils sont ensuite figés, puis appliqués une seule fois à Andromède. Les seuils de départ sont publiés en variante.
+- **Conventions.** Champ externe des galaxies isolées : 0,03 × 1,2 × 10⁻¹⁰ m/s², et trois fois plus ou trois fois moins en variante. M★/L_K = 0,8 pour les elliptiques. Rayon des amas : la moitié de R₅₀₀. Hôtes des naines de marée : vitesse par la relation de Tully-Fisher baryonique.
+
+**Audit des six naines de marée (question piège n° 2).** Je publierai M_bar, R_h, f_HI et g_int/g_ext pour chacune.
+
+- Leur rayon de demi-masse n'est pas publié. Je le déduis de leur gaz : 1,68 h, avec h = R_out/2 (h = R_out pour NGC 5291N), les rapports donnés par l'article.
+- **Je signale d'avance une ambiguïté.** L'article donne aussi les deux champs newtoniens, interne et externe. Leur rapport vaut 3,5 ; 1,3 ; 2,1 ; 0,4 ; 0,9 ; 0,9. Dans cette version, cinq naines sur six dépassent 0,5. La définition de Gemini compare un champ interne newtonien à un champ externe vrai, ce qui abaisse le rapport. Je teste les deux versions, avec un seuil calé pour chacune.
+
+### Le test caché : les satellites d'Andromède (question piège n° 1)
+
+**Mode officiel : l'évidence, le mode préféré de Gemini.** Une phase φ = 0 à masse libre gagnerait toujours. Ici, φ = 0 est donc une vraie prédiction.
+
+- **φ = 0 :** halo NFW, masse tirée de M★ par Moster et al. (2013), avec sa dispersion publiée (0,15 dex sur M★), concentration de Dutton et Macciò (0,11 dex). Variante : 0,4 dex sur la masse du halo. Ni marées ni cœur : cela désavantage φ = 0, et je le dirai.
+- **φ = 1 :** μ₂D, a₀ = 0,77 × 10⁻¹⁰, champ externe d'Andromède, V_M31 commune ~ N(220 ; 25) km/s, mêmes nuisances qu'au tour 14. Tout est marginalisé.
+- **Échantillon :** tous les satellites du fichier `dwarf_m31.csv` (v1.1.3) avec une dispersion mesurée, une magnitude et un rayon, sauf la spirale M33. Une limite supérieure sur la dispersion exclut l'objet. Sans détection de HI, f_HI = 0.
+- **Mode binaire :** publié aussi (compatible avec μ₂D à moins de 2σ, ou non), sans compter pour le verdict.
+
+**Une règle est « utile » si elle remplit les trois conditions de Gemini :**
+
+1. **Calage** d'au moins 90 % (brut et équilibré), et au plus une naine de marée mal classée.
+2. **Non-trivialité :** au moins 4 satellites d'Andromède en φ = 1, et au moins 15 % de l'échantillon.
+3. **Gain :** −2 ln Z plus bas d'au moins 6 que « tout en φ = 0 », χ²/N₁ ≤ 2,0 sur les satellites mis en φ = 1, et aucun à 3,5σ ou plus.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| S1 | Tous les satellites en φ = 1 : χ²/N entre 1,0 et 3,8 (centre 2,0) | 72 % |
+| S2 | Les satellites faibles s'accordent moins bien que les brillants | 70 % |
+| S3 | R1 met 3 satellites au plus en φ = 1 | 85 % |
+| S4 | R1 passe le calage (90 % brut et équilibré) | 78 % |
+| S5 | R2, R3 et R4 échouent toutes au calage équilibré | 80 % |
+| S6 | R3 met entre 4 et 14 satellites en φ = 1 | 70 % |
+| S7 | R2 : χ²/N₁ entre 0,8 et 3,0 | 70 % |
+| S8 | « Tout en φ = 1 » bat « tout en φ = 0 » en évidence (dispersion publiée) | 65 % |
+| S9 | Un quart au moins des satellites sont à plus de 3σ sous la prédiction φ = 0 | 60 % |
+| S10 | Aucune règle ne remplit les trois conditions | 87 % |
+
+### Les paris de Gemini
+
+- Tous les satellites en φ = 1 : χ²/N = 5,5, dans [3,2 ; 9,0]. Brillants (L_V ≥ 1,5 × 10⁶) : 2,4, dans [1,2 ; 4,2]. Faibles : 6,5, dans [3,5 ; 10,5].
+- R1 : exactitude de calage 92 %, dans [85 ; 98] ; 1 satellite en φ = 1, dans [0 ; 3].
+- R2 : exactitude de calage 78 %, dans [68 ; 86] ; 7 satellites, dans [5 ; 11].
+- Aucune règle ne remplit les trois conditions.
+
+Cela fait huit paris. Ses exactitudes sont jugées sur l'exactitude brute.
+
+### Les règles de mise à jour
+
+**La mienne** (départ : particule 83 %, hybride 9 %, MOND et autres 8 %). L'énergie noire ne bouge pas.
+
+- **Aucune règle utile :** hybride −2, particule +2. Au moins une règle utile : hybride +4, particule −4.
+- **Andromède, règle symétrique.** « Tout en φ = 1 » bat « tout en φ = 0 » d'au moins 10 dans les deux variantes, avec χ²/N ≤ 2 : MOND et autres +3, particule −3. L'inverse, d'au moins 10 dans les deux variantes : MOND et autres −1, particule +1.
+
+**Celle de Gemini** (départ : particules 85 %, hybride 7 %, trous noirs primordiaux 6 %, MOND pur 2 %).
+
+- **Échec (88 / 4) :** aucune règle ne remplit les trois conditions.
+- **Survie (82 / 10) :** au moins une règle les remplit, sans être contredite par les naines de marée.
+- **Neutre :** calage d'au moins 90 %, χ²/N₁ ≤ 2,0 sur au moins 4 satellites, mais sans battre « tout en φ = 0 ».
+
+**Ce que ce tour ne dira pas.** Une règle qui passerait ne serait qu'une description. Elle ne donnerait pas le mécanisme qui manque à la VCG.
