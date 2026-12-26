@@ -383,3 +383,35 @@ round17:
     values: {Antlia II: 38.2, Bootes I: 37.9, Bootes III: 7.8, Canes Venatici I: 84.5, Canes Venatici II: 47.5, Carina: 77.9, Eridanus II: 114.4, Hercules: 67.4, Leo I: 47.5, Leo II: 61.4}
   explained_below_kpc: 50.0
   n_mock: 1000
+
+# Round 18 (docs/NOTE_V44_PARIS_CHIFFRES.md, section 36): wide binaries, Gaia DR4 and DR3.
+round18:
+  dr4_pairs:
+    file: data/literature/kadlec2026_gaia_dr4_pairs.npz
+    source: "R. Kadlec 2026, Zenodo 10.5281/zenodo.25632632 (v6.0.0, CC-BY-4.0, not peer-reviewed), inputs/study7_tier3_disjoint_frozen.npz, copied unchanged ; velocities from ESA Gaia DR4, pairs from El-Badry et al. 2021"
+  dr3_catalogue:
+    source: "El-Badry, Rix and Heintz 2021, MNRAS 506, 2269, Zenodo 10.5281/zenodo.4435257 (CC-BY-4.0), all_columns_catalog.fits.gz, md5 9644d53f056758fb2ab1d3d04a45e25d ; not in the repository (1.4 GB)"
+    cuts: {ruwe: 1.2, ipd_frac_multi_peak: 2, ipd_gof_harmonic_amplitude: 0.1, r_chance_align: 0.01, main_sequence_excess_mag: 0.15, distance_pc: 200.0, sigma_vtilde: 0.25}
+  model:
+    calibration_kau: [0.5, 2.0]
+    test_kau: [5.0, 20.0]
+    full_kau: [0.5, 30.0]
+    kick_widths_kms: [0.05, 0.1, 0.2, 0.4, 0.8]
+    axis_slope: 1.6
+    axis_range_kau: [0.1, 300.0]
+    chance_slope: 2.6
+    eta0_range: [0.0, 2.5]
+    eta1_sigma: 0.3
+    velocity_scale_range: [0.9, 1.1]
+    mass_slope_sigma: 0.05
+    chance_max_at_10kau: 0.5
+    selection_ceiling_msun: 5.0            # El-Badry et al. 2021, eq. 7 : dv < sqrt(5 G Msun / s) + 2 sigma(EDR3)
+    edr3_over_dr4_error: 2.70              # (66/34)^1.5, proper-motion precision with the observing time
+  xi_kau: [6.0, 8.3, 9.5, 11.0, 14.0, 20.0]
+  alpha_vcg_g1.917: {"6.0": null, "8.3": 0.212, "9.5": 0.176, "11.0": 0.142, "14.0": 0.097, "20.0": 0.051}
+  published:   # G_eff/G or alpha ; not peer-reviewed unless stated
+    banik2024: {alpha: -0.021, up: 0.065, down: 0.045, data: DR3, reviewed: true, source: "Banik et al. 2024, MNRAS 527, 4573 (arXiv:2311.03436)"}
+    chae2023: {gamma_g: 1.43, err: 0.06, data: DR3, reviewed: true, source: "Chae 2023, ApJ 952, 128, as quoted in arXiv:2603.11015"}
+    kupferberg2026: {alpha: 0.138, up: 0.070, down: 0.060, data: DR4, reviewed: false, source: "github.com/connerkup/gaia-dr4-wide-binaries, commit 2552eaf, 200 pc"}
+    devine2026: {alpha: 0.128, up: 0.100, down: 0.100, data: DR4, reviewed: false, source: "Zenodo 24904470, fiducial tier"}
+    eckert2026: {alpha: -0.015, up: 0.116, down: 0.116, data: DR4, reviewed: false, source: "alphaXiv 2612, corrected analysis, statistical and systematic errors in quadrature"}

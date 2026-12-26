@@ -1,0 +1,19 @@
+{
+ "script": "scripts/57_tour18_catalogue_dr3_v44.py",
+ "cut_flow": {
+  "catalogue": 1817594,
+  "msms_near_in_range": 55527,
+  "ruwe": 39229,
+  "image_shape": 36776,
+  "chance_alignment": 35866,
+  "colour_excess": 28828,
+  "main_sequence": 14070,
+  "radial_velocities": 14069,
+  "velocity_error": 12003
+ },
+ "mass_law_rms_msun": 0.011012281069825052,
+ "n_calibration": 7352,
+ "n_5_20": 1575,
+ "fraction_with_radial_velocity": 0.4833791552111972,
+ "median_sigma_vtilde_5_20": 0.09255175789471819
+}
