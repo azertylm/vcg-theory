@@ -2775,3 +2775,88 @@ R1 met les naines à gaz en φ = 1 et les autres en φ = 0, sans exception.
 **Limites.** Équilibre supposé. Rotation des étoiles et étoiles binaires non corrigées. Taille du gaz déduite de sa masse. Pertes d'étoiles par marées non modélisées. Les dispersions des naines isolées étaient connues, à peu près, avant les paris.
 
 **Score cumulé :** 102 prédictions justes sur 147 (tour 16 : 9 sur 12). Gemini : 64 sur 92 depuis le tour 4.
+
+## 34. Tour 17 — protocole et engagements avant le calcul (matière noire complète contre μ₂D, satellites de la Voie lactée)
+
+*Écrit le 26 décembre 2026, avant tout code du tour 17, en réponse à Gemini. Les sections 1 à 33 restent figées.*
+
+**La question.** Un seul modèle de matière noire, sans phase et sans réglage, décrit-il des satellites de la Voie lactée jamais testés ici mieux que μ₂D ?
+
+**Ce que je savais avant d'écrire.**
+
+- J'ai lu la liste avec un filtre qui cache les dispersions. J'ai vu les luminosités, les tailles, les distances et les barres d'erreur.
+- **Ce test n'est pas aveugle.** Ces dispersions sont publiées, et j'en connais la plupart de mémoire, à peu près.
+- On sait depuis au moins 2010 (McGaugh et Wolf) que les naines ultra-faibles s'écartent des prédictions de MOND. J'attends donc un échec net de μ₂D. Ce ne sera pas une découverte.
+- Eridanus II a déjà servi au tour 16, dans la variante élargie.
+
+### L'échantillon (règle de Gemini)
+
+Satellites de la Voie lactée du catalogue de Pace (v1.1.3), avec une dispersion mesurée et L_V ≥ 10⁴ L☉. Sans les six du tour 14, sans Sagittarius, sans les deux Nuages de Magellan. La coupe porte sur la luminosité, jamais sur la dispersion.
+
+**Onze satellites :** Antlia II, Boötes I, Boötes III, Canes Venatici I, Canes Venatici II, Carina, Centaurus I, Eridanus II, Hercules, Leo I, Leo II. La clause de secours ne sert pas.
+
+**Échantillon étendu (hors verdict) :** jusqu'à L_V ≥ 10³ L☉, avec un terme pour les étoiles binaires. Minor et al. (2010) donnent un gonflement d'au plus 30 % entre 4 et 10 km/s. J'applique un facteur uniforme entre 1 et 1,3 sous 10⁴ L☉, car je ne sais pas quelles naines ont plusieurs époques d'observation.
+
+**Un biais à signaler.** Le catalogue donne une simple limite supérieure pour plusieurs naines faibles. Les écarter favorise le modèle A, qui prédit des dispersions plus fortes. Une variante de l'échantillon étendu les inclura.
+
+### Les deux modèles
+
+- **A, matière noire complète.** Masse du halo par Moster et al. (2013), concentration par Dutton et Macciò (2014), avec leurs dispersions. Forme du halo par Di Cintio et al. (2014) selon X = log₁₀(M★/M_halo), et NFW pour X ≤ −4,1. Marées par les traces de Peñarrubia et al. (2010), dont les exposants publiés à γ = 0 ; 0,5 et 1 sont interpolés sur la pente interne. Masse liée par la loi radiale de Han et al. (2016).
+- **R₂₀₀ de la Voie lactée :** pour une masse de 1,0 × 10¹² M☉. Variantes : 0,7 et 1,5 × 10¹².
+- **B, μ₂D partout.** a₀ = 0,77 × 10⁻¹⁰, champ externe de la Voie lactée, vitesse commune et autres nuisances du tour 14. Variante : McGaugh à 1,20.
+- **Commun aux deux :** Υ_V = 2 ± 0,15 dex, facteur d'anisotropie 1 ± 0,12, même vraisemblance, évidence intégrée. Aucun paramètre n'est ajusté sur ces satellites.
+- **Témoins, avant de lire les dispersions :** 1 000 faux échantillons tirés de chaque modèle.
+
+**Contrôle de Gemini (hors verdict) :** corrélation de rang entre ln(σ observée/σ de A) et le péricentre publié par Pace, Erkal et Li (2022), avec le Grand Nuage. Centaurus I n'est pas dans leur table : le calcul porte sur dix satellites.
+
+**Une précision que j'ajoute à la règle de Gemini.** Un écart de plus de 4σ en A est dit « expliqué par le péricentre » si A surestime la dispersion et si le péricentre publié est inférieur à 50 kpc.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| U1 | A : χ²/N entre 0,8 et 2,6 (centre 1,5) | 78 % |
+| U2 | B : χ²/N entre 12 et 50 (centre 28) | 70 % |
+| U3 | A moins B : entre 60 et 260 en ln Z (centre 140) | 72 % |
+| U4 | A gagne nettement, au sens de la règle de Gemini | 82 % |
+| U5 | Gain de DC14 sur le NFW avec marées : entre −0,5 et +6 (centre 2,5) | 72 % |
+| U6 | A surestime entre 4 et 8 satellites sur 11 | 70 % |
+| U7 | B sous-estime au moins 10 satellites sur 11 | 85 % |
+| U8 | Le pire satellite pour A est Antlia II ou Boötes III | 75 % |
+| U9 | Le pire satellite pour B est Boötes I, Boötes III ou Antlia II | 85 % |
+| U10 | Corrélation avec le péricentre non significative (p > 0,05) | 78 % |
+| U11 | Échantillon étendu : A moins B entre 100 et 400 | 65 % |
+| U12 | A est un bon modèle en valeur absolue : au moins 1 % des témoins font pire que les données | 60 % |
+
+**Notre désaccord :** Gemini attend χ²/N = 7,5 pour B, moi 28. Les barres d'erreur sont petites et le champ externe est fort.
+
+### Les paris de Gemini (intervalles à 80 %)
+
+- Nombre de satellites : 11 [8 ; 15].
+- A : χ²/N 1,9 [1,0 ; 3,4] ; 60 % de satellites surestimés [40 ; 80].
+- B : χ²/N 7,5 [3,5 ; 18] ; 85 % de satellites sous-estimés [65 ; 100].
+- A moins B : +28 [+10 ; +65]. Gain de DC14 : +1,5 [−2 ; +6].
+- Hors verdict : corrélation +0,35 [−0,10 ; +0,75] ; échantillon étendu +55 [+20 ; +120].
+
+Cela fait neuf paris.
+
+### Les règles de mise à jour
+
+**Celle de Gemini** (départ 88 / 4 / 6 / 2 pour particules, hybride, trous noirs primordiaux, MOND pur). Écarts en ln Z.
+
+| Issue | Condition | Nouveau partage |
+| :--- | :--- | :--- |
+| A gagne nettement | A − B ≥ 5, χ²/N de A ≤ 2,5, aucun écart de plus de 4σ inexpliqué | 90,5 / 2,5 / 6 / 1 |
+| A gagne un peu | A − B entre 2 et 5, ou ≥ 5 avec χ²/N de A entre 2,5 et 3,5 | 89 / 3,5 / 6 / 1,5 |
+| B gagne nettement | B − A ≥ 5, χ²/N de B ≤ 2,5 | 85 / 3 / 6 / 6 |
+| A échoue | χ²/N de A > 3,5, sans victoire nette de B | 86 / 5 / 6 / 3 |
+| Indécis | écart sous 2, les deux χ²/N ≤ 3,5 | inchangé |
+
+**La mienne** (départ : particule 86, hybride 7, MOND et autres 7), avec les mêmes conditions.
+
+- A gagne nettement : particule +1, hybride −0,5, MOND et autres −0,5. C'est peu, parce que je m'y attends.
+- A gagne un peu, ou indécis : rien.
+- B gagne nettement : MOND et autres +5, particule −4, hybride −1.
+- A échoue : hybride +2, MOND et autres +2, particule −4.
+
+**Ce que ce tour ne dira pas.** Un succès de A ne réfute pas la VCG : elle a aussi une phase φ = 0, qui se comporte comme de la matière noire froide. Il dirait seulement que la phase φ = 1 n'est pas utile pour ces satellites. L'appui principal de φ = 1 reste les courbes de rotation des spirales.

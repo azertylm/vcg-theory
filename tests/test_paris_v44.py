@@ -46,6 +46,8 @@ ROUND14_PREDICTIONS_SHA256 = "6d8b5b793c71019628875d16771cb4d144a09fbba5a29a04b9
 ROUND14_RESULTS_SHA256 = "8808424da86371af5cdffa9e2d5e9968e79f206795f0c9528790471e51121fb7"  # section 29, commit 93972eb
 ROUND15_PREDICTIONS_SHA256 = "23b550f445e568c0a7e2ace3558caabca5ad74551e659e8ed97f8dda5b2eac83"  # section 30, commit 6f52fbc
 ROUND15_RESULTS_SHA256 = "02f374b9b10bfbadaf4bdfa96695573df9fcc0f43c119fe0e1e1e44dd8e02540"  # section 31, commit 68b6713
+ROUND16_PREDICTIONS_SHA256 = "e4840448c5caa31d554e95842df5aa922b261f65198b26b60f4e4e7c89da7040"  # section 32, commit ff3cd5f
+ROUND16_RESULTS_SHA256 = "34e775f662874ece2e5350db626d189e9a4b52f756c68539db4889b0763cb49e"  # section 33, commit 60525e7
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -127,6 +129,9 @@ def test_rounds_are_frozen():
     i31, i32 = t.index("## 31. Tour 15"), t.index("## 32. Tour 16")
     assert h(t[i30:i31]) == ROUND15_PREDICTIONS_SHA256
     assert h(t[i31:i32]) == ROUND15_RESULTS_SHA256
+    i33, i34 = t.index("## 33. Tour 16"), t.index("## 34. Tour 17")
+    assert h(t[i32:i33]) == ROUND16_PREDICTIONS_SHA256
+    assert h(t[i33:i34]) == ROUND16_RESULTS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
