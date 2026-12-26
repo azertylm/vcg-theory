@@ -275,3 +275,64 @@ round14:
   kids_mass_scatter_dex: 0.20
   halo_concentration_scatter_dex: 0.11
   mcgaugh_a0: 1.2e-10
+
+# Round 15 (docs/NOTE_V44_PARIS_CHIFFRES.md, section 30): phase rules. Calibration objects.
+round15:
+  tidal_dwarfs:
+    source: "Lelli et al. 2015, A&A 584, A113 (arXiv:1509.05404), tables 1, 7, 8 and 9 ; m_host: L_K x 0.6 (computed from table 1). Masses in Msun, lengths in kpc ; g in units of a0 = 1.2e-10 m/s^2, both Newtonian"
+    # h_over_rout: HI scale length over R_out (0.5, except NGC 5291N where R_out is about h)
+    objects:
+      NGC5291N:  {mstar: 1.1e+8, mhi: 1.23e+9, mbar_published: 1.56e+9, r_out: 4.8, h_over_rout: 1.0, d_host: 65, m_host: 8.0e+10, g_ne: 0.021, g_ni: 0.073}
+      NGC5291S:  {mstar: 0.8e+8, mhi: 1.18e+9, mbar_published: 1.59e+9, r_out: 7.2, h_over_rout: 0.5, d_host: 60, m_host: 8.0e+10, g_ne: 0.025, g_ni: 0.033}
+      NGC5291SW: {mstar: 0.3e+8, mhi: 4.9e+8, mbar_published: 7.1e+8, r_out: 4.8, h_over_rout: 0.5, d_host: 75, m_host: 8.0e+10, g_ne: 0.016, g_ni: 0.033}
+      NGC7252E:  {mstar: 0.85e+8, mhi: 2.9e+8, mbar_published: 3.9e+8, r_out: 4.5, h_over_rout: 0.5, d_host: 50, m_host: 1.0e+11, g_ne: 0.044, g_ni: 0.019}
+      NGC7252NW: {mstar: 0.94e+8, mhi: 7.0e+8, mbar_published: 8.2e+8, r_out: 7.7, h_over_rout: 0.5, d_host: 80, m_host: 1.0e+11, g_ne: 0.017, g_ni: 0.015}
+      VCC2062:   {mstar: 0.47e+8, mhi: 7.5e+7, mbar_published: 1.4e+8, r_out: 2.6, h_over_rout: 0.5, d_host: 20, m_host: 9.0e+9, g_ne: 0.024, g_ni: 0.022}
+  slow_rotators:
+    source: "ATLAS3D: Emsellem et al. 2011 table B1 (slow rotators), Cappellari et al. 2011 table 3 (D in Mpc, M_K, log Re in arcsec), Serra et al. 2012 table B1 (log M_HI ; upper: upper limit ; log M_HI/L_K). The 14 slow rotators without HI data are left out"
+    mstar_over_lk: 0.8
+    mk_sun: 3.28
+    objects:   # D, M_K, log Re, log M_HI, upper limit, log M_HI/L_K
+      NGC0661: [30.6, -23.19, 1.12, 7.37, true, -3.22]
+      NGC3414: [24.5, -23.98, 1.38, 8.28, false, -2.63]
+      NGC3522: [25.5, -21.67, 1.01, 8.47, false, -1.51]
+      NGC3608: [22.3, -23.65, 1.47, 7.16, false, -3.61]
+      NGC3796: [22.7, -21.84, 1.06, 7.10, true, -2.95]
+      NGC4168: [30.9, -24.03, 1.48, 7.46, true, -3.46]
+      NGC4374: [18.5, -25.12, 1.72, 7.26, true, -4.10]
+      NGC4406: [16.8, -25.04, 1.97, 8.00, false, -3.33]
+      NGC4458: [16.4, -21.76, 1.37, 6.91, true, -3.10]
+      NGC4528: [15.8, -22.05, 1.15, 7.18, true, -2.95]
+      NGC4550: [15.5, -22.27, 1.19, 6.89, true, -3.33]
+      NGC4552: [15.8, -24.29, 1.53, 6.87, true, -4.16]
+      NGC5198: [39.6, -24.10, 1.38, 8.49, false, -2.46]
+      NGC5322: [30.3, -25.26, 1.60, 7.34, true, -4.08]
+      NGC5481: [25.8, -22.68, 1.35, 7.21, true, -3.18]
+      NGC5557: [38.8, -24.87, 1.46, 8.57, false, -2.69]
+      NGC5631: [27.0, -23.70, 1.32, 8.89, false, -1.90]
+      NGC6703: [25.9, -23.85, 1.34, 7.18, true, -3.67]
+      NGC7454: [23.2, -23.00, 1.41, 7.16, true, -3.35]
+      PGC028887: [41.0, -22.26, 1.08, 7.65, false, -2.57]
+      PGC050395: [37.2, -21.92, 1.04, 7.51, true, -2.57]
+      UGC03960: [33.2, -21.89, 1.24, 7.79, false, -2.28]
+  clusters:
+    source: "X-COP: Eckert et al. 2019, A&A 621, A40, table 2 (M_HSE,500 in 1e14 Msun, f_gas,500, f_gas,200) ; R500 (kpc): table 1 of arXiv:2408.08102, after Eckert et al. 2022"
+    objects:   # M500, fgas500, fgas200, R500
+      A1644: [3.48, 0.128, 0.126, 1031]
+      A1795: [4.63, 0.139, 0.144, 1160]
+      A2029: [8.65, 0.141, 0.152, 1340]
+      A2142: [8.95, 0.158, 0.168, 1453]
+      A2255: [5.26, 0.153, 0.146, 1202]
+      A2319: [7.31, 0.189, 0.237, 1424]
+      A3158: [4.26, 0.145, 0.155, 1146]
+      A3266: [8.80, 0.132, 0.108, 1381]
+      A644: [5.66, 0.132, 0.139, 1398]
+      A85: [5.65, 0.150, 0.159, 1214]
+      RXC1825: [4.08, 0.133, 0.155, 1109]
+      ZwCl1215: [7.66, 0.106, 0.092, 1346]
+  globular_clusters: {file: data/literature/lvdb_gc_harris_v1.1.3.csv, upsilon_v: 2.0}
+  andromeda: {file: data/literature/lvdb_m31_v1.1.3.csv, v_m31_kms: [220.0, 25.0], excluded: [triangulum, m33]}
+  field_external_a0: 0.03          # in units of 1.2e-10 m/s^2, isolated galaxies and clusters
+  start_thresholds: {R1: [0.01, 0.5], R2: [3.0e+6, 500.0], R3: [5.0e+7, 0.5], R4: [0.03, 0.5]}
+  criteria: {accuracy: 0.90, n1_min: 4, n1_fraction: 0.15, delta_2lnz: -6.0, chi2_per_n1: 2.0, max_tension: 3.5, max_tdg_errors: 1}
+  bright_lv: 1.5e+6
