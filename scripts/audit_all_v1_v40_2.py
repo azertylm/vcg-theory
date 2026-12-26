@@ -93,6 +93,9 @@ REQUIRED = [
     "scripts/57_tour18_catalogue_dr3_v44.py", "results/tour18_catalogue_dr3_v44.json", "data/literature/elbadry2021_dr3_pairs.npz",
     "scripts/58_tour18_binaires_mesure_v44.py", "results/tour18_binaires_v44.json",
     "scripts/59_tour18_controles_v44.py", "results/tour18_controles_v44.json",
+    "scripts/60_tour19_rouges_bleues_v44.py", "results/tour19_temoins_v44.json", "results/tour19_rouges_bleues_v44.json",
+    "scripts/61_tour20_trous_noirs_couples_v44.py", "results/tour20_trous_noirs_v44.json",
+    "scripts/62_tour19_controles_v44.py", "results/tour19_controles_v44.json",
 ]
 
 

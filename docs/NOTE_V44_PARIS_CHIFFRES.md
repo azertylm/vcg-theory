@@ -3392,3 +3392,213 @@ Parts dans l'ordre Λ / énergie noire variable / autre / trous noirs couplés. 
 | 5b | aucun ne passe | ≥ +6 | 64,5 / 22,3 / 13 / 0,2 | 62 / 25,5 / 12 / 0,5 |
 
 **Ce que ce tour ne dira pas.** Il ne teste pas la VCG, qui ajoute Λ à la main. Une croissance avec k = 3 donnerait de l'énergie noire, pas de la matière noire. Et une masse minimale à la naissance reste une hypothèse : les défenseurs du modèle la contestent pour des trous noirs sans singularité.
+
+## 40. Tour 19 — résultats
+
+*Calculé le 26 décembre 2026, après l'enregistrement de la section 38 (commit db795ad).*
+
+- Modèles et témoins : `scripts/60_tour19_rouges_bleues_v44.py mocks` → [`results/tour19_temoins_v44.json`](../results/tour19_temoins_v44.json), publiés au commit 3a2c8ba, avant la comparaison aux données.
+- Données : même script → [`results/tour19_rouges_bleues_v44.json`](../results/tour19_rouges_bleues_v44.json).
+- Contrôles ajoutés après coup : `scripts/62_tour19_controles_v44.py` → [`results/tour19_controles_v44.json`](../results/tour19_controles_v44.json).
+
+**En bref.**
+
+- **MOND arrive premier, nettement :** 11,5 devant la VCG et 16,8 devant ΛCDM, en ln Z.
+- **La VCG bat ΛCDM de 5,4**, grâce aux galaxies bleues. Elle perd sur les rouges, où elle utilise un halo.
+- **Placer aussi les rouges en φ = 1, sans déclin, fait mieux que les deux phases** (+8,1 en ln Z). C'est un contrôle, mais il va contre l'hypothèse « rouge = φ 0 ».
+- Je le dis sans détour : ce résultat va contre mes 87 % pour une particule. Ce n'est pas une réfutation de ΛCDM, pour les raisons données plus bas.
+
+### Les témoins : ce test peut trancher
+
+| Vérité du faux jeu | Arrive premier | Avance médiane sur les deux autres |
+| :--- | --: | :--- |
+| ΛCDM | 95 % | VCG 6,8, MOND 44,8 |
+| VCG | 95 % | ΛCDM 6,6, MOND 29,6 |
+| MOND | 100 % | ΛCDM 19,4, VCG 10,7 |
+
+Quand ΛCDM ou la VCG est vraie, MOND n'arrive jamais devant de plus de 3 dans les 40 témoins.
+
+**La signature annoncée par Gemini est juste.** Entre R < 200 et R > 250 kpc, le rapport des vitesses rouge/bleu prévu monte de 7,1 % en ΛCDM et baisse de 5,0 % en VCG. Il est plus faible que ses 10 à 20 %.
+
+### Les vitesses, sans modèle
+
+- Rapport moyen rouge/bleu : **1,12 ± 0,06**. Corrigé de la petite différence de masse : 1,09, soit 1,7σ au-dessus de 1.
+- Variation radiale : +0,07 ± 0,08. Elle ne départage pas les modèles.
+
+### Le duel
+
+| Version | χ²/N MOND | χ²/N VCG | χ²/N ΛCDM | VCG − MOND | ΛCDM − MOND | VCG − ΛCDM |
+| :--- | --: | --: | --: | --: | --: | --: |
+| **Officielle (50–800 kpc, deux halos)** | 1,21 | 1,45 | 1,63 | −11,5 | −16,8 | +5,4 |
+| Un halo pur | 1,28 | 1,59 | 1,75 | −13,9 | −18,9 | +4,9 |
+| 50–300 kpc | 1,40 | 1,58 | 1,86 | −6,1 | −12,3 | +6,2 |
+| 50–1 000 kpc | 1,18 | 1,39 | 1,54 | −10,9 | −15,8 | +4,9 |
+| Rapports de masse de Gemini | 1,21 | 1,49 | 1,64 | −13,6 | −18,9 | +5,3 |
+| Concentration standard imposée | 1,21 | 1,84 | 2,27 | −20,8 | −32,9 | +12,1 |
+| Masses baryoniques à 0,20 dex | 1,20 | 1,42 | 1,57 | −11,2 | −16,0 | +4,8 |
+
+- **Qualité absolue** (54 points) : MOND p = 0,14, VCG p = 0,017, ΛCDM p = 0,0024.
+- **L'échantillonnage emboîté confirme** les trois évidences à 0,12 près.
+- **ΛCDM demande des halos peu concentrés :** 0,45 fois la valeur standard, comme au tour 14 (0,49). Le terme à deux halos bute sur son plafond.
+- **MOND demande des rouges plus massives** de 0,13 dex. Or Mistele et al. ont déjà multiplié leurs masses d'étoiles par 1,4.
+- Bleues sans déclin de 18 % : +1,1 pour la VCG. Bord de bulle D3 : −1,0. Le déclin n'est ni demandé ni exclu.
+
+### Contrôles ajoutés après coup
+
+| Contrôle | VCG − MOND | ΛCDM − MOND | p MOND | p VCG | p ΛCDM |
+| :--- | --: | --: | --: | --: | --: |
+| Masses de halo libres (0,5 dex) | −12,5 | −19,2 | 0,1433 | 0,0234 | 0,0029 |
+| Concentration plus libre (0,30 dex) | −10,3 | −15,1 | 0,1433 | 0,0202 | 0,0029 |
+| Terme à deux halos jusqu'à 3 | −9,0 | −14,5 | 0,1541 | 0,0348 | 0,0050 |
+| Les trois à la fois | −9,6 | −15,7 | 0,1541 | 0,0466 | 0,0074 |
+| Bleues seules | −1,5 | −5,5 | 0,2875 | 0,1746 | 0,1945 |
+| Rouges seules | −10,0 | −10,0 | 0,1522 | 0,0181 | 0,0181 |
+| Avec les points sous 50 kpc | −1,8 | −4,8 | 0,0003 | 0,0018 | 0,0005 |
+| Erreurs systématiques non corrélées | −11,3 | −18,9 | 0,5238 | 0,1504 | 0,0133 |
+
+- **Relâcher ΛCDM ne le sauve pas.** Même avec les trois libertés à la fois, il reste à −15,7.
+- **Tout se joue sur les rouges.** Sur les bleues seules, les trois modèles décrivent bien les données, et la VCG est à 1,5 de MOND.
+- **Le verdict dépend de la coupe à 50 kpc.** Avec les deux points internes, l'avance de MOND tombe à 1,8 sur la VCG et 4,8 sur ΛCDM, et les trois modèles échouent. J'avais fixé la coupe d'avance, comme Mistele et al.
+
+### Pourquoi ce n'est pas une réfutation de ΛCDM
+
+- Mon modèle est simple : un halo NFW moyen. Il n'y a ni effet des baryons sur le halo, ni sélection des halos par le critère d'isolement, ni bord extérieur.
+- La covariance officielle n'est pas publique. J'en ai reconstruit une.
+- L'isolement des rouges est moins sûr, selon les auteurs eux-mêmes.
+- Le résultat était en partie connu : Mistele et al. ont publié des vitesses plates jusqu'à 1 Mpc. Je ne l'ai pas découvert.
+- MOND échoue ailleurs dans cette note : naines sphéroïdales (tour 14), satellites de la Voie lactée (tour 17), étoiles binaires (tour 18).
+
+### Verdicts : 6 sur 12
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| X1 | MOND : χ²/N entre 0,95 et 1,35 | 1,21 | ✓ |
+| X2 | ΛCDM : χ²/N entre 0,95 et 1,45 | 1,63 | ✗ |
+| X3 | VCG : χ²/N entre 1,0 et 1,6 | 1,45 | ✓ |
+| X4 | VCG − ΛCDM entre −7 et +2 | +5,4 | ✗ |
+| X5 | VCG − MOND entre −10 et +0,5 | −11,5 | ✗ |
+| X6 | ΛCDM − MOND entre −8 et +3 | −16,8 | ✗ |
+| X7 | Un halo pur : ΛCDM − MOND entre −30 et −4 | −18,9 | ✓ |
+| X8 | Concentration entre 0,45 et 0,85 | 0,447 | ✗ |
+| X9 | ΛCDM à un halo : le rapport monte de 3 à 12 % | +7,1 % | ✓ |
+| X10 | VCG à un halo : le rapport baisse | −5,0 % | ✓ |
+| X11 | Témoins VCG : avance médiane sur ΛCDM sous 5 | 6,6 | ✗ |
+| X12 | MOND premier | oui | ✓ |
+
+Hors score, mes deux fourchettes sur le rapport des vitesses tiennent. **Une erreur à corriger :** j'avais écrit que les vitesses de la VCG pour les bleues sont environ 10 % sous celles de MOND. C'est 5 à 7 %.
+
+**Paris de Gemini : six justes sur huit**, jugés sur la version à un halo pur.
+
+- Justes : le rapport moyen, la variation radiale, les trois χ²/N (1,75, 1,59 et 1,28) et VCG − ΛCDM (+4,9).
+- Faux : VCG − MOND (−13,9) et ΛCDM − MOND (−18,9). Nous avons tous les deux sous-estimé MOND.
+
+### Mises à jour, selon les règles écrites d'avance
+
+- **La mienne, cas E** (MOND premier, avance de 11,5, premier aussi entre 50 et 300 kpc, p = 0,14) : particule 87 → **85 %**, MOND et autres 6,5 → **8,5 %**, hybride 6,5 %.
+- **Celle de Gemini, cas 5b :** particules **87 %**, hybride **1,5 %**, trous noirs primordiaux 6 %, MOND pur **5,5 %**.
+
+**Ce que cela veut dire pour la VCG.**
+
+- Sur les bleues, sa loi tient à grande distance, presque aussi bien que MOND.
+- Sur les rouges, une phase φ = 0 avec un halo ordinaire décrit mal les données (p = 0,018). Soit ces galaxies sont aussi en φ = 1, soit leur halo n'a pas la forme supposée.
+- Mais les tours 15 et 16 ont calé leurs règles en plaçant les elliptiques en φ = 0. Les mettre en φ = 1 ici serait incohérent. C'est une tension nouvelle, à résoudre par l'auteur.
+
+**Limites.** Test non aveugle. Types définis par la couleur. Pas de champ externe pour MOND. Un seul jeu de données.
+
+**Score cumulé :** 122 prédictions justes sur 183 (tour 19 : 6 sur 12). Gemini : 84 sur 115 depuis le tour 4.
+
+## 41. Tour 20 — résultats
+
+*Calculé le 26 décembre 2026, après l'enregistrement de la section 39 (commit 3a2c8ba).*
+
+- `scripts/61_tour20_trous_noirs_couples_v44.py` → [`results/tour20_trous_noirs_v44.json`](../results/tour20_trous_noirs_v44.json).
+
+**En bref.**
+
+- **L'expansion ne rejette pas l'idée.** Dans le meilleur cas, elle fait aussi bien que Λ (−2,1 en χ²).
+- **Le budget est trop lourd.** Il faut convertir 26 à 56 % de la matière ordinaire en trous noirs.
+- **Les vieux trous noirs sont le mur principal.** Si k = 3, Gaia BH3 serait né à 0,3 M☉, et k ne peut pas dépasser 0,85 (à 95 %) si un trou noir naît toujours au-dessus de 2,2 M☉.
+- L'idée de Valentin a donc une version cohérente, mais elle demande des trous noirs nés bien plus légers que ce que l'on sait produire.
+
+### Volet B : l'expansion
+
+**Contrôle réussi.** Je trouve Δχ² = −8,1 pour w₀wₐ, contre −8,0 publié, avec w₀ = −0,44, w_a = −1,65 et H₀ = 63,7 (publié : −0,43, −1,72 et 63,7).
+
+**Une erreur corrigée en route, et je la signale.** Ma première version échouait à ce contrôle (−13,9). Le code CLASS compte la réionisation dans la définition de θ★, pas DESI. J'ai corrigé l'échelle sonore, sans toucher aux modèles. Avant correction, les trois histoires battaient Λ de 3,4 à 4,9 : c'était un artefact.
+
+| Histoire des étoiles | η | Baryons convertis | H₀ | Δχ² face à Λ | Δχ² face à w₀wₐ | Face à Λ, neutrinos libres |
+| :--- | --: | --: | --: | --: | --: | --: |
+| S1, Madau et Dickinson | 6,44 | 53 % | 70,1 | +1,4 | +9,5 | +3,8 |
+| S2, Madau et Fragos | 5,97 | 56 % | 70,2 | +2,4 | +10,5 | +4,6 |
+| S3, haute à grand z | 1,54 | 26 % | 69,2 | −2,1 | +6,0 | −0,3 |
+
+- **Accord avec le calcul complet de DESI :** H₀ = 69,4 ± 0,4 (Trinca) et 70,0 ± 0,4 (Madau), et la moitié des baryons convertis avec Madau. Mon calcul simplifié donne la même chose.
+- **Mais je suis plus indulgent que DESI pour Madau :** +1,4 ici, contre environ 2σ chez eux. Le CMB compressé ne voit ni le lentillage ni les grandes échelles.
+- **Pourquoi cela marche :** convertir des baryons fait baisser la densité de matière aujourd'hui, comme DESI le préfère. L'explication de Gemini est juste.
+- **La densité monte puis se fige :** 76 % de sa valeur actuelle à z = 2 avec S1, 95 % à z = 1. Elle ne peut pas baisser, alors que w₀wₐ préfère une énergie noire qui s'affaiblit.
+- **Avec des supernovas**, DESI trouve +5 à +22 en faveur de Λ (publié, non recalculé).
+
+### Volet A : le budget
+
+- Sans croissance, il manquerait un facteur de plusieurs milliers. Avec k = 3, il faut encore **6,4 M☉ de trous noirs par M☉ d'étoiles** avec S1, et 1,54 avec S3. Les étoiles massives en donnent 0,03 à 0,06, et 0,21 si toute étoile de plus de 8 M☉ s'effondrait en entier.
+- Mon premier chiffre, 5,6, ignorait la perte de matière et prenait une énergie noire un peu plus faible. Le bon est 6,4.
+- **S3 demande beaucoup d'étoiles très tôt :** 22 fois le dernier comptage du JWST à z = 12 (jusqu'à M_UV = −16). Les galaxies plus faibles doublent à peu près ce comptage, selon les mêmes auteurs. S1 n'est qu'à 1,7 fois.
+- Réserve : S3 est ma reconstruction, pas la courbe de Trinca.
+
+**A échoue** : aucune histoire n'atteint à la fois 25 % des baryons et η ≤ 0,5.
+
+### Volet C : les vieux trous noirs
+
+| Trou noir | Masse à la naissance si k = 3 (M☉, médiane) | Intervalle à 95 % | k à 95 %, seul |
+| :--- | --: | :-: | --: |
+| Gaia BH1 | 1,59 | 0,19 à 4,03 | 3,2 |
+| Gaia BH2 | 2,82 | 0,43 à 7,83 | 3,7 |
+| Gaia BH3 | 0,26 | 0,01 à 0,82 | 1,8 |
+| NGC 3201, 4,53 M☉ | 0,10 | 0,03 à 0,40 | 1,1 |
+| NGC 3201, 7,68 M☉ | 0,17 | 0,05 à 0,70 | 1,4 |
+
+Les bornes proches de 4 viennent surtout de l'a priori (k entre 0 et 4) : BH1 et BH2 seuls ne disent presque rien.
+
+| Masse minimale à la naissance | k à 95 %, les cinq | Probabilité si k = 3 |
+| :--- | --: | --: |
+| **2,2 M☉ (officiel)** | **0,85** | < 10⁻⁵ |
+| 1,2 M☉ | 1,21 | < 10⁻⁵ |
+| 0,5 M☉ | 1,77 | 0,0002 |
+| 0,1 M☉ | 2,82 | 0,30 |
+
+- **C échoue**, même sans NGC 3201 (k ≤ 1,72).
+- **Gaia BH2 est le moins contraignant des cinq**, et non l'un des plus forts : son étoile a environ 5 milliards d'années, pas 9 à 11.
+- **Si l'on accepte des naissances à 0,1 M☉, k = 3 redevient possible.** Tout repose donc sur cette masse minimale. Gemini donne de bonnes raisons d'y croire : sous 2,2 M☉, une étoile s'arrête en naine blanche ou en étoile à neutrons.
+- **Sans masse minimale**, seul le pulsar J0514−4002E borne k : moins de 3,9 à 95 %, avec k ≥ 0 (d'après la valeur publiée).
+
+### Verdicts : 10 sur 12
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| Z1 | w₀wₐ à 1 près de −8,0 | −8,1 | ✓ |
+| Z2 | S1 : Δχ² entre +2 et +9 | +1,4 | ✗ |
+| Z3 | S3 : Δχ² entre −2,5 et +2,5 | −2,1 | ✓ |
+| Z4 | S2 : 50 à 65 % des baryons | 56 % | ✓ |
+| Z5 | S3 : 3 à 15 fois le JWST à z = 12 | 22 | ✗ |
+| Z6 | k à 95 % entre 0,6 et 1,4 | 0,85 | ✓ |
+| Z7 | Le plus contraignant : 4,53 M☉ dans NGC 3201 | oui | ✓ |
+| Z8 | Avec 0,1 M☉ : k entre 2,3 et 3,3 | 2,82 | ✓ |
+| Z9 | Probabilité sous 10⁻³ si k = 3 | < 10⁻⁵ | ✓ |
+| Z10 | A et C échouent | oui | ✓ |
+| Z11 | Cas 4b | oui | ✓ |
+| Z12 | H₀ avec S3 entre 69,0 et 70,2 | 69,2 | ✓ |
+
+**Paris de Gemini : huit justes sur huit.** η : 6,4 et 1,54. Baryons : 53 et 26 %. Δχ² : −2,1 à +2,4 face à Λ, +6,0 à +10,5 face à w₀wₐ. k : 0,85 et 3,9. Deux réserves : les 26 % de S3 sont imposés par ma reconstruction, et la dernière borne vient d'une valeur publiée.
+
+### Mises à jour, selon les règles écrites d'avance
+
+A et C échouent, B est neutre : **cas 4b** pour les deux.
+
+- **Moi :** Λ **61 %**, énergie noire variable **26 %**, autre 12 %, trous noirs couplés 3 → **1 %**.
+- **Gemini :** Λ **63 %**, énergie noire variable **23,5 %**, autre 13 %, trous noirs couplés 2 → **0,5 %**.
+
+**Ce qui pourrait relancer l'idée :** la preuve qu'un trou noir peut naître sous 1 M☉, une mesure directe de k (les auteurs du test sur J0514−4002E l'annoncent vers 2031), ou un trou noir jeune et un vieux de même origine avec des masses très différentes.
+
+**Limites.** CMB compressé. S3 reconstruite. Âge de Gaia BH3 posé entre 11 et 13,5 milliards d'années. Âge de l'étoile pris pour âge du trou noir. Orientations de NGC 3201 tirées au hasard. Test non aveugle.
+
+**Score cumulé :** 132 prédictions justes sur 195 (tour 20 : 10 sur 12). Gemini : 92 sur 123 depuis le tour 4.

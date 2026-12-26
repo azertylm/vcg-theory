@@ -6,6 +6,7 @@ is frozen here so that they cannot be edited afterwards.
 import hashlib
 import importlib.util
 import json
+import math
 import os
 
 import numpy as np
@@ -52,6 +53,9 @@ ROUND17_PREDICTIONS_SHA256 = "37e65e9f11cd84be6fcd2403b3f489cb05ffdae9481920b457
 ROUND17_RESULTS_SHA256 = "1950a4971bbabaef4c3f5c8031536c2abf18e7a8882827b880e3ffdb997231e6"  # section 35, commit 7db2e44
 ROUND18_PREDICTIONS_SHA256 = "2481baf07863ebad6c7f92f2bed16b01dde926cdcf2f4ad1143b0f120ed4bae7"  # section 36, commit 073ddf8
 ROUND18_RESULTS_SHA256 = "35db9b920dc203a5bd7c0a1a873566849a77c637a05de749ac13e32695faba39"  # section 37, commit 1890c08
+ROUND19_PREDICTIONS_SHA256 = "51348590ddd5e94aa4ad687eecbdfeb2af3ed234add937b2a14715ba95b87204"  # section 38, commit db795ad
+ROUND20_PREDICTIONS_SHA256 = "c6155aed113507ef5d1480aa5e4fcf6453be94491b06ab16e3a0c76f89a7e34c"  # section 39, commit 3a2c8ba
+ROUND19_RESULTS_SHA256 = "7f4b5484650aa75fba201355d85131b9e43ab8379719dbf1fc5dcd25898f0ce3"  # section 40
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -142,6 +146,10 @@ def test_rounds_are_frozen():
     i37, i38 = t.index("## 37. Tour 18"), t.index("## 38. Tour 19")
     assert h(t[i36:i37]) == ROUND18_PREDICTIONS_SHA256
     assert h(t[i37:i38]) == ROUND18_RESULTS_SHA256
+    i39, i40, i41 = t.index("## 39. Tour 20"), t.index("## 40. Tour 19"), t.index("## 41. Tour 20")
+    assert h(t[i38:i39]) == ROUND19_PREDICTIONS_SHA256
+    assert h(t[i39:i40]) == ROUND20_PREDICTIONS_SHA256
+    assert h(t[i40:i41]) == ROUND19_RESULTS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1144,3 +1152,69 @@ def test_note_quotes_round18():
         assert f"{sg(100 * F['excess_' + k]['A'], 1)} ± {fr(100 * F['excess_' + k]['sigma'], 1)} %" in t, k
     for q in ("073ddf8", "7662644", "116 prédictions justes sur 171", "78 sur 107"):
         assert q in t, q
+
+
+def _result(name):
+    with open(os.path.join(BASE, "results", name + "_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round19_models_and_verdicts():
+    """The importance-sampling evidences are recomputed (about 5 s); mocks and controls are read."""
+    m = _mod16("rb60t", "60_tour19_rouges_bleues_v44.py")
+    d, r, k = m.Data(), _result("tour19_rouges_bleues"), _result("tour19_temoins")
+    assert d.n == r["n_points"] == 54
+    z = {n: m.Model(n, d).fit(6000) for n in m.NAMES}
+    for n in m.NAMES:
+        x = r["official"]["fits"][n]
+        assert z[n]["lnZ"] == pytest.approx(x["lnZ"], abs=0.08) and z[n]["chi2"] == pytest.approx(x["chi2"], abs=0.3)
+        assert r["nested_check"][n]["lnZ"] == pytest.approx(x["lnZ"], abs=0.4)
+    o, f = r["official"], r["official"]["fits"]
+    assert o["order"] == ["MOND", "VCG", "LCDM"] and r["50-300"]["order"][0] == "MOND" and o["lead"] > 5 and f["MOND"]["p_value"] > 0.001    # case E (mine), 5b (Gemini)
+    assert 0.95 < f["MOND"]["chi2_per_n"] < 1.35 and f["LCDM"]["chi2_per_n"] > 1.45 and 1.0 < f["VCG"]["chi2_per_n"] < 1.6                    # X1 true, X2 false, X3 true
+    assert o["VCG-LCDM"] > 2 and o["VCG-MOND"] < -10 and o["LCDM-MOND"] < -8 and -30 < r["one_halo"]["LCDM-MOND"] < -4                       # X4-X6 false, X7 true
+    assert f["LCDM"]["c_ratio"][0] < 0.45 and k["predictions"]["LCDM"]["b=0"]["radial_change_ln"] > 0.03 > k["predictions"]["VCG"]["b=0"]["radial_change_ln"]    # X8 false, X9, X10 true
+    assert k["truth"]["VCG"]["lead_over_LCDM"]["median"] > 5 and k["truth"]["LCDM"]["lead_over_MOND"]["fraction_below_-3"] == 0                 # X11 false
+    c = _result("tour19_controles")
+    assert c["all_three_relaxed"]["LCDM-MOND"] < -10 and c["blue_only"]["VCG-MOND"] > -3 and c["red_only"]["VCG-MOND"] < -8 and c["with_points_under_50"]["VCG-MOND"] > -3
+
+
+def test_round20_black_holes():
+    """Budget and birth masses recomputed; the DESI fits are read (their data are outside the repository)."""
+    m = _mod16("bh61t", "61_tour20_trous_noirs_couples_v44.py")
+    r = _result("tour20_trous_noirs")
+    H = r["ccbh"]
+    q = H["S1_madau_dickinson"]["params"]
+    hl, _, b, d = m.background(m.s1, q)
+    assert hl[0] == pytest.approx(H["S1_madau_dickinson"]["H0"], rel=1e-4) and 1 - b[0] / q[0] == pytest.approx(H["S1_madau_dickinson"]["baryons_converted"], rel=1e-4)
+    assert m.ccbh(m.s1, q[0], q[1] - q[0], q[2])[1][0] == pytest.approx(d[0]) and np.all(np.diff(d) <= 1e-12)       # the density only grows towards today
+    lz = np.linspace(0, math.log(21), 40000)
+    zz, om = np.expm1(lz), 0.315
+    lb = np.r_[0, np.cumsum(977.7922 / 67.4 / np.sqrt(om * np.exp(3 * lz) + 1 - om))[:-1] * (lz[1] - lz[0])]
+    o = m.old_holes(["gaia_bh1", "gaia_bh2", "gaia_bh3", "ngc3201_12560", "ngc3201_21859"], lambda t: np.interp(t, lb, zz), n=20000)
+    assert o["limits"]["2.2"]["k95"] == pytest.approx(r["old_holes"]["limits"]["2.2"]["k95"], abs=0.06)
+    assert abs(r["w0wa"]["delta_chi2"] - r["w0wa"]["published"]) < 1                                                            # Z1, the validation
+    D = {k: x["minus_LCDM"] for k, x in H.items()}
+    assert D["S1_madau_dickinson"] < 2 and abs(D["S3_haute"]) < 2.5 and 0.5 < H["S2_madau_fragos"]["baryons_converted"] < 0.65     # Z2 false, Z3, Z4 true
+    assert r["S3_over_JWST"]["12"] > 15 and 69.0 < H["S3_haute"]["H0"] < 70.2                                                  # Z5 false, Z12 true
+    L = r["old_holes"]["limits"]
+    assert 0.6 < L["2.2"]["k95"] < 1.4 and min(L["2.2"]["k95_single"], key=L["2.2"]["k95_single"].get) == "ngc3201_12560" and 2.3 < L["0.1"]["k95"] < 3.3 and L["2.2"]["probability_k3"] < 1e-3
+    assert r["criteria"]["A_passes"] is False and r["criteria"]["C_passes"] is False and r["criteria"]["B_zone"] == "neutral"       # case 4b
+
+
+def test_note_quotes_rounds_19_20():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    a, b = t[t.index("## 40. Tour 19"):t.index("## 41. Tour 20")], t[t.index("## 41. Tour 20"):]
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    sg = lambda v, n=1: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
+    r, h = _result("tour19_rouges_bleues"), _result("tour20_trous_noirs")
+    for k in ("official", "one_halo", "50-300", "50-1000", "gemini_ratios", "fixed_concentration", "baryons_0.20_dex"):
+        x, q = r[k], r[k]["fits"]
+        assert f"| {fr(q['MOND']['chi2_per_n'], 2)} | {fr(q['VCG']['chi2_per_n'], 2)} | {fr(q['LCDM']['chi2_per_n'], 2)} | {sg(x['VCG-MOND'])} | {sg(x['LCDM-MOND'])} | {sg(x['VCG-LCDM'])} |" in a, k
+    for k, x in h["ccbh"].items():
+        assert f"| {fr(x['eta'], 2)} | {fr(100 * x['baryons_converted'], 0)} % | {fr(x['H0'])} | {sg(x['minus_LCDM'])} | {sg(x['minus_w0wa'])} |" in b, k
+    for q in ("122 prédictions justes sur 183", "84 sur 115"):
+        assert q in a
+    for q in ("132 prédictions justes sur 195", "92 sur 123", fr(h["old_holes"]["limits"]["2.2"]["k95"], 2)):
+        assert q in b
