@@ -429,3 +429,27 @@ round19:
   mass_mixing_dex: 0.20
   baryon_prior_dex: 0.10
   two_halo_max: 1.5
+round20:
+  sfr:
+    madau_dickinson2014: {source: "Madau and Dickinson 2014, ARA&A 52, 415, eq. 15 (Salpeter), times 0.63 for Chabrier", norm: 0.015, a: 2.7, z0: 2.9, b: 5.6, imf_factor: 0.63}
+    madau_fragos2017: {source: "Madau and Fragos 2017, ApJ 840, 39, eq. 1 (Kroupa)", norm: 0.01, a: 2.6, z0: 3.2, b: 6.2, imf_factor: 1.0}
+    glimpse2025: {source: "arXiv:2509.24881 : rho_SFR = 2.40 (1+z)^-2.94, z = 9 to 13, integrated to M_UV = -16", norm: 2.40, slope: -2.94}
+  z_start: 20.0
+  desi_ccbh:
+    source: Ahlen et al. 2025, PRL 135, 081003 (arXiv:2504.20338v2), tables 1 and 2, Planck PR4 + DESI DR2 (full CLASS calculation, not recomputed)
+    surviving_baryons: {trinca: 0.74, madau: 0.50}
+    h0: {trinca: [69.37, 0.36], madau: [70.03, 0.40]}
+    delta_chi2_with_sn: {trinca: {union3: 5.14, pantheonplus: 6.28, desy5: 9.65}, madau: {union3: 14.3, pantheonplus: 16.4, desy5: 21.8}}
+  compressed_cmb:
+    source: DESI DR2 results II, arXiv:2503.14738, appendix A ; theta_*, omega_b, omega_bc ; covariance in units of 1e-9
+    mean: [0.01041, 0.02223, 0.14208]
+    cov_1e-9: [[0.006621, 0.12444, -1.1929], [0.12444, 21.344, -94.001], [-1.1929, -94.001, 1488.4]]
+    published_w0wa_delta_chi2: -8.0
+  black_holes:
+    gaia_bh1: {mass: [9.62, 0.18], age_quantiles: {p: [0.0015, 0.0225, 0.1585, 0.5, 0.8415, 0.9775, 0.9985], gyr: [2.3, 3.8, 5.4, 7.1, 9.1, 11.4, 12.8]}, source: "Andrae and El-Badry 2023, A&A 673, L10 (arXiv:2305.01307)"}
+    gaia_bh2: {mass: [8.94, 0.34], age_split: [5.03, 2.58, 3.05], source: "mass El-Badry et al. 2023 ; age Hey et al. 2025 (arXiv:2503.09690)"}
+    gaia_bh2_andrae: {mass: [8.94, 0.34], age_quantiles: {p: [0.0015, 0.0225, 0.1585, 0.5, 0.8415, 0.9775, 0.9985], gyr: [2.5, 3.5, 5.2, 7.9, 11.1, 12.8, 13.5]}, source: "age Andrae and El-Badry 2023"}
+    gaia_bh3: {mass: [32.70, 0.82], age_uniform: [11.0, 13.5], source: "Gaia Collaboration, Panuzzo et al. 2024, A&A 686, L2 ; ED-2 stream, Balbinot et al. 2024 (arXiv:2404.11604) ; age range adopted here"}
+    ngc3201_12560: {msini: [4.53, 0.21], age_normal: [11.5, 0.5], source: "Rodriguez 2023 (arXiv:2302.12386), masses Giesers et al. 2019"}
+    ngc3201_21859: {msini: [7.68, 0.50], age_normal: [11.5, 0.5], source: "Rodriguez 2023 (arXiv:2302.12386), masses Giesers et al. 2019"}
+  pulsar_j0514: {k: [0.82, 1.67], upper_95: 3.95, source: "arXiv:2611.24949, published, not recomputed"}
