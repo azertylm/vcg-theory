@@ -336,3 +336,30 @@ round15:
   start_thresholds: {R1: [0.01, 0.5], R2: [3.0e+6, 500.0], R3: [5.0e+7, 0.5], R4: [0.03, 0.5]}
   criteria: {accuracy: 0.90, n1_min: 4, n1_fraction: 0.15, delta_2lnz: -6.0, chi2_per_n1: 2.0, max_tension: 3.5, max_tdg_errors: 1}
   bright_lv: 1.5e+6
+
+# Round 16 (docs/NOTE_V44_PARIS_CHIFFRES.md, section 32): rule R1 on isolated dwarfs, tides at Andromeda.
+round16:
+  isolated:
+    blind_file: data/literature/lvdb_isolated_blind_v1.1.3.csv
+    file: data/literature/lvdb_isolated_v1.1.3.csv
+    source: "Local Volume Database, Pace 2025, OJAp 8, 142 (arXiv:2411.07424), v1.1.3"
+    extended_only: [Antlia B, Eridanus II]
+    seen_in_round15: [Andromeda XVIII]
+    large_irregulars: [IC 1613, NGC 6822, WLM]
+    g_ext_scatter_dex: 0.3
+  hi_size:   # log10 D_HI (kpc) = a log10 M_HI + b, D_HI at 1 Msun/pc^2 ; half-mass radius of an exponential disc with that relation: 0.645 R_HI
+    a: 0.506
+    b: -3.293
+    rhalf_over_rhi: 0.645
+    source: "Wang et al. 2016, MNRAS 460, 2143 (arXiv:1605.01489)"
+  power_thresholds: {r1: 0.70, no_gas: 0.60, gas: 0.70, false_positive: 0.05, delta_r1: 3.0, delta_no_gas: 2.0, delta_gas: 3.0, delta_false_positive: 3.0, n_mock: 1000}
+  tides:
+    tracks:   # g(x) = 2^mu x^eta / (1 + x)^mu, x: bound mass fraction ; [mu, eta]
+      cusp: {vmax: [0.4, 0.30], rmax: [-0.3, 0.40]}
+      core: {vmax: [0.4, 0.37], rmax: [-1.3, 0.05]}
+    tracks_source: "Penarrubia et al. 2010, MNRAS 406, 1290 (arXiv:1002.3376) ; numbers as compiled in Jiang et al. 2021 (arXiv:2005.05974, table B1) and Drakos et al. 2020 (arXiv:2003.09452, appendix B2)"
+    outer_slope_5_below: 0.9
+    bound_fraction: {median_at_r200: 0.42, slope: 1.4, sigma_ln: 1.1}
+    bound_fraction_source: "Han et al. 2016, MNRAS 457, 1208 (arXiv:1509.02175), table 1, Aquarius"
+    m31_m200: 1.5e+12
+    m31_m200_variants: [1.0e+12, 2.5e+12]
