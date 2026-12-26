@@ -77,6 +77,8 @@ REQUIRED = [
     "scripts/41_tour13_entrainement_v44.py", "data/literature/mistele2024_vc.csv",
     "scripts/42_tour13_kids_v44.py", "results/tour13_kids_v44.json",
     "scripts/43_tour13_tau_v44.py", "results/tour13_tau_v44.json",
+    "scripts/44_tour14_naines_v44.py", "results/tour14_naines_v44.json", "data/literature/lvdb_dsph_v1.1.3.csv",
+    "scripts/45_tour14_kids_concentration_v44.py", "results/tour14_kids_v44.json",
 ]
 
 

@@ -1,0 +1,9 @@
+# Six classical Milky Way satellites. Local Volume Database (Pace 2024, arXiv:2411.07424), release v1.1.3, commit 8f4f4b4d, data/dwarf_mw.csv (CC0). No value changed.
+# rhalf_sph_physical: azimuthally averaged half-light radius (pc); distances in kpc; vlos_sigma in km/s.
+key,name,M_V,M_V_em,M_V_ep,rhalf_sph_physical,rhalf_sph_physical_em,rhalf_sph_physical_ep,distance_gc,distance,distance_em,distance_ep,vlos_sigma,vlos_sigma_em,vlos_sigma_ep,ref_structure,ref_distance,ref_m_v,ref_vlos
+draco_1,Draco,-8.87,0.05,0.05,220.25,4.61,4.63,81.53,81.55,1.49,1.52,9.55,0.25,0.26,Sato2026arXiv260916476S,Bhardwaj2024AJ....167..247B,Munoz2018ApJ...860...66M,Geha2026ApJ...999..140G
+ursa_minor_1,Ursa Minor,-8.86,0.05,0.05,250.41,13.14,13.43,72.08,70.15,3.46,3.64,8.86,0.24,0.27,Munoz2018ApJ...860...66M,Garofalo2025A&A...695A..88G,Munoz2018ApJ...860...66M,Geha2026ApJ...999..140G
+sculptor_1,Sculptor,-10.77,0.14,0.14,223.23,4.55,4.65,84.04,83.95,1.53,1.56,9.2,1.1,1.1,Munoz2018ApJ...860...66M,MartinezVazquez2015MNRAS.454.1509M,Munoz2018ApJ...860...66M,Walker2009AJ....137.3100W
+fornax_1,Fornax,-13.39,0.2,0.2,695.33,15.62,15.82,144.59,142.56,3.12,3.19,12.1,0.2,0.2,Wang2019ApJ...881..118W,Oakes2022ApJ...929..116O,Munoz2018ApJ...860...66M,Walker2009AJ....137.3100W
+sextans_1,Sextans,-8.72,0.06,0.06,485.89,28.18,29.35,88.91,85.9,3.87,4.05,7.9,1.3,1.3,Cicuendez2018A&A...609A..53C,Lee2009ApJ...703..692L,Munoz2018ApJ...860...66M,Walker2009AJ....137.3100W
+crater_2,Crater II,-8.18,0.1,0.1,1054.19,88.77,92.14,115.5,116.57,3.59,3.71,2.34,0.3,0.42,Torrealba2016MNRAS.459.2370T,Vivas2020MNRAS.492.1061V,Torrealba2016MNRAS.459.2370T,Ji2021ApJ...921...32J

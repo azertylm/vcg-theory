@@ -254,3 +254,24 @@ round13:
     sailer2025: [0.090, 0.012]
     desi_dr2_lya: [0.0905, 0.0096]
     source: "arXiv:2504.16932 (PRL 136, 081002) ; arXiv:2607.27410"
+
+# Round 14 (docs/NOTE_V44_PARIS_CHIFFRES.md, section 28): six classical dwarf spheroidals. Priors proposed by Gemini.
+round14:
+  dwarfs:
+    file: data/literature/lvdb_dsph_v1.1.3.csv
+    source: "Local Volume Database, Pace 2025, OJAp 8, 142 (arXiv:2411.07424), v1.1.3, data/dwarf_mw.csv (sha256 e1869e62549bd52d2cb19972c1102d046f6655f1b6a838aa6005ecc9d157a2e0)"
+    main_sample: [fornax_1, sculptor_1, draco_1, ursa_minor_1, sextans_1]
+    secondary: [crater_2]
+    sun_mv: 4.83
+    upsilon_v: {median: 2.0, sigma_dex: 0.15, bounds: [0.8, 5.0]}
+    anisotropy_factor: [1.0, 0.12]
+    v_mw_kms: [175.0, 25.0]
+    distance_relative_error: 0.10
+    # sigma and errors (km/s) quoted in note V30.4 (Sextans: Walker et al. 2009, through the database)
+    sigma_v304: {draco_1: [9.1, 1.2], ursa_minor_1: [9.5, 1.2], sculptor_1: [9.2, 1.1], fornax_1: [11.7, 0.9], crater_2: [2.7, 0.3], sextans_1: [7.9, 1.3]}
+    sigma_phi1_v304: {draco_1: 2.36, ursa_minor_1: 2.36, sculptor_1: 5.58, crater_2: 1.34}
+  thresholds_gemini: {chi2_refute_5: 26.0, chi2_refute_6: 28.0, chi2_survive_5: 11.1, n_dwarfs_3sigma: 2}
+  kids_concentration_prior_dex: [0.15, 0.11]
+  kids_mass_scatter_dex: 0.20
+  halo_concentration_scatter_dex: 0.11
+  mcgaugh_a0: 1.2e-10

@@ -42,6 +42,7 @@ ROUND12_PREDICTIONS_SHA256 = "3f905c73a69b66bf58791bdf80ae8a6aa8644c3cb09b16fe3e
 ROUND12_RESULTS_SHA256 = "5274a725d6107cce5a8ddbdec06bb0b90fd3db25ac9cc1e132a6974162398165"  # section 25, commit 7d52815
 ROUND13_PREDICTIONS_SHA256 = "5d9229f6274305778db53f8a50f0f4ea8d50ae01d92be5b5b8f4eb54843e59ad"  # section 26, commit a453acd
 ROUND13_RESULTS_SHA256 = "7c5079aeb47df1d57d15c0a819df8607c7844cd6b1d58e20ea2748debc4dbbca"  # section 27, commit f41e148
+ROUND14_PREDICTIONS_SHA256 = "6d8b5b793c71019628875d16771cb4d144a09fbba5a29a04b99971d14b66264a"  # section 28, commit 08a9d9d
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -116,6 +117,8 @@ def test_rounds_are_frozen():
     assert h(t[i26:i27]) == ROUND13_PREDICTIONS_SHA256
     i28 = t.index("## 28. Tour 14")
     assert h(t[i27:i28]) == ROUND13_RESULTS_SHA256
+    i29 = t.index("## 29. Tour 14")
+    assert h(t[i28:i29]) == ROUND14_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -799,4 +802,71 @@ def test_note_quotes_round13(kids):
         c = C[a][nu]["c2"]["c2_positive"]
         assert f"{fr(1e3 * c['mean'], 2)} ± {fr(1e3 * c['sigma'], 2)}" in t and fr(c["mean_over_sigma"], 2) in t
     for q in ("a453acd", "79 prédictions justes sur 114", "41 sur 58", "**76 %**", "**13 %**"):
+        assert q in t, q
+
+
+def _round14(name):
+    with open(os.path.join(BASE, "results", f"tour14_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round14_dwarfs_json_is_current():
+    """Recomputes the nominal dispersions and the no-field case; the full script takes 30 s and is compared through them."""
+    m = _module("naines_v44", "44_tour14_naines_v44.py")
+    d = _round14("naines")
+    W = m.dwarfs()
+    for k, w in W.items():
+        x = d["scores"]["mu2D_0.77"]["dwarfs"][k]["sigma_nominal"]
+        assert abs(m.sigma(2 * w["L"], w["a"], m.g_ext(175, w["d"])) / x - 1) < 1e-3
+        n = m.sigma(2 * w["L"], w["a"], 1e-15, newton=True) * 1e3                                 # Newtonian virial limit
+        assert abs(n / np.sqrt(np.pi * 2 * w["L"] * m.F.GMSUN / (32 * w["a"])) - 1) < 1e-3
+    y = 0.03                                                                                      # McGaugh external field solved
+    g = y * float(m.nu_mcgaugh(y)) * 1.2e-10
+    assert abs(m.external(m.nu_mcgaugh)(g, 1.2e-10)[0] / y - 1) < 1e-9
+    assert m.AU.nu2d is m.NU2D                                                                    # the law is restored after each call
+
+
+def test_round14_verdicts_and_rules():
+    d = _round14("naines")
+    s = d["scores"]["mu2D_0.77"]
+    T = {k: v["tension"] for k, v in s["dwarfs"].items()}
+    assert T["fornax_1"] < 1.5 and 1.2 < T["sculptor_1"] < 2.6 and 3 < T["sextans_1"] < 5 and 1.8 < T["crater_2"] < 3.8  # R1, R2, R5, R6
+    assert min(T["draco_1"], T["ursa_minor_1"]) > 5.6 and s["five"]["chi2"] > 78 and s["six"]["chi2"] < 90                # R3, R4, R7 (false for both)
+    assert s["five"]["V_MW"] <= 162 and d["scores"]["McGaugh_1.20"]["five"]["chi2"] > 26                                  # R8, R9
+    assert -0.08 < d["filter"]["draco_1"]["change_40_pc"] < -0.01 and abs(d["filter"]["draco_1"]["change_9.5_kau"]) < 1e-4  # R10
+    assert d["rules"] == {"refuted": True, "survives": False, "mcgaugh_refuted": True, "phi0_halos_outside_1e8_1e11": 0}  # R11
+    assert d["scores"]["mu2D_0.77_sigma_V30.4"]["five"]["chi2"] > 26 and d["no_external_field"]["mu2D_0.77"]["chi2_five"] > 26
+    k = _round14("kids")
+    a, b = (k["results"]["All"]["50-800"][x] for x in ("single", "mass_mixing"))
+    assert 6 < a["prior_0.11"]["delta_chi2"] < 19 and 3.5 < a["prior_0.15"]["delta_chi2"] < 15 and 1.5 < b["prior_0.15"]["delta_chi2"] < 10
+    assert abs(a["prior_0.15"]["c_ratio"] - b["prior_0.15"]["c_ratio"]) < 0.02
+    old = _round13("kids")["samples"]["All"]["apres_coup_R<800"]["LCDM_concentration"]["50-800"]["LCDM_minus_flat"]["1.0"]
+    assert abs(a["standard_concentration"] - old) < 0.05                                                                  # same control as in round 13
+    assert k["rules"]["mine_repair_below_10"] and not k["rules"]["gemini_tension"]
+
+
+def test_round14_kids_one_bin():
+    m = _module("kids45", "45_tour14_kids_concentration_v44.py")
+    r = np.array([60.0, 300.0])
+    assert np.allclose(m.mass(r, 12.0, 0.0, 0, 0), m.K.m_nfw(r, 12.0))
+    assert abs(m.mass(np.array([5000.0]), 12.0, 0.0, 0.2, 0)[0] / m.K.m_nfw(5000.0, 12.0) - 1) < 0.15   # mean of a 0.2 dex lognormal: +11 %
+
+
+def test_note_quotes_round14():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 29. Tour 14"):]
+    fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")  # noqa: E731
+    d, k = _round14("naines"), _round14("kids")["results"]
+    for q, v in d["scores"]["mu2D_0.77"]["dwarfs"].items():
+        g = d["scores"]["McGaugh_1.20"]["dwarfs"][q]["tension"]
+        assert f"| {fr(v['sigma_nominal'], 1)} | {fr(v['tension'], 1)}σ | {fr(g, 1)}σ |" in t.replace("**", ""), q
+    for q in ("five", "six"):
+        assert f"{fr(d['scores']['mu2D_0.77'][q]['chi2'], 1)}" in t and f"{fr(d['scores']['McGaugh_1.20'][q]['chi2'], 1)}" in t
+    for s in ("All", "LTG"):
+        for m in ("single", "mass_mixing"):
+            x = k[s]["50-800"][m]
+            row = f"| {fr(x['standard_concentration'], 1)} | {fr(x['prior_0.15']['delta_chi2'], 1)} (c × {fr(x['prior_0.15']['c_ratio'], 2)}) | {fr(x['prior_0.11']['delta_chi2'], 1)} (c × {fr(x['prior_0.11']['c_ratio'], 2)}) |"
+            assert row in t.replace("**", ""), row
+    for q in ("08a9d9d", "87 prédictions justes sur 125", "49 sur 69"):
         assert q in t, q

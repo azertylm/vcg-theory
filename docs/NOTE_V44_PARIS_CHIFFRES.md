@@ -2202,3 +2202,96 @@ Cela fait 11 paris : les huit sur les naines, et trois Δχ² sur KiDS. Je donne
 - **Neutre** dans les autres cas.
 
 **Ce que ce tour ne dira pas.** Un échec en φ = 1 ne réfute pas la VCG à lui seul : elle peut mettre ces naines en φ = 0. Mais elle n'a plus de règle pour le dire d'avance. Le coût est là : sans règle, φ = 1 ne prédit rien hors des disques.
+
+## 29. Tour 14 — résultats
+
+*Calculé le 26 décembre 2026, après l'enregistrement de la section 28 (commit 08a9d9d).*
+
+- Volet 1 : `scripts/44_tour14_naines_v44.py` → [`results/tour14_naines_v44.json`](../results/tour14_naines_v44.json). Données : [`lvdb_dsph_v1.1.3.csv`](../data/literature/lvdb_dsph_v1.1.3.csv).
+- Volet 2 : `scripts/45_tour14_kids_concentration_v44.py` → [`results/tour14_kids_v44.json`](../results/tour14_kids_v44.json).
+
+**En bref.**
+
+- **En phase φ = 1, μ₂D échoue sur les naines sphéroïdales :** χ² = 89,8 pour cinq naines, soit 8,6σ. Fornax et Sculptor passent. Draco, Ursa Minor et Sextans échouent.
+- Cet échec n'est pas propre à la VCG : la loi de McGaugh échoue aussi (χ² = 74,6).
+- **Le contrôle ΛCDM sur KiDS est réparé.** Avec la concentration en nuisance, l'écart avec la courbe plate passe de 39 à 7. Ma règle du tour 13 était trop sévère, et je l'annule.
+
+### Volet 1 : les six naines en φ = 1
+
+| Naine | σ observée (km/s) | σ prédite (Υ_V = 2, V_MW = 175) | Tension μ₂D | Tension McGaugh (1,20) | Υ_V qu'il faudrait |
+| :--- | --: | --: | --: | --: | --: |
+| Fornax | 12,1 ± 0,2 | 12,8 | 0,3σ | 0,6σ | 1,7 |
+| Sculptor | 9,2 ± 1,1 | 6,6 | 1,6σ | 1,4σ | 5,4 |
+| Draco | 9,55 ± 0,26 | 3,0 | **6,8σ** | 6,2σ | 35 |
+| Ursa Minor | 8,86 ± 0,27 | 2,7 | **6,3σ** | 5,7σ | 31 |
+| Sextans | 7,9 ± 1,3 | 1,9 | **4,1σ** | 3,9σ | 36 |
+| Crater II | 2,34 (+0,42 / −0,30) | 1,2 | 2,5σ | 2,1σ | 8,3 |
+
+| Ensemble | χ² μ₂D | Écarts-types | χ² McGaugh (1,20) | χ² μ₂D (1,20) |
+| :--- | --: | --: | --: | --: |
+| Cinq naines | **89,8** | 8,6σ | 74,6 | 63,3 |
+| Six, avec Crater II | 89,9 | 8,4σ | 74,6 | 63,4 |
+
+- **Le seuil de Gemini est franchi :** χ² au-dessus de 26, et trois naines au-delà de 3σ.
+- **Les nuisances sont poussées à bout.** L'ajustement veut Υ_V = 5 (la borne) pour Draco et Ursa Minor, et une Voie lactée à 86 km/s au lieu de 175.
+- **La faute n'est pas au champ externe seul.** Sans aucun champ externe, le cas le plus favorable, χ² vaut encore 70,6 (contrôle ajouté après coup).
+- **Passer de a₀ = 0,77 à 1,20 aide, sans suffire** (89,8 contre 63,3).
+- **Le choix des dispersions change la taille de l'échec, pas le verdict.** Avec celles de la V30.4, moins précises, χ² = 48,1 (5,9σ). Les mesures de Geha et al. (2026) ont réduit l'erreur de Draco et d'Ursa Minor d'un facteur 4 à 5. C'est ce que Gemini et moi avions manqué.
+
+**Contrôles.** Grille numérique : 4 × 10⁻⁷. QUMOND et AQUAL, quand le champ externe domine : 2 % d'écart.
+
+**Le filtre ξ.** À 9,5 kau, il est invisible. À 40 pc, il abaisse la dispersion de Draco de 6,3 %, celle d'Ursa Minor de 5,1 %, celle de Sculptor de 4,2 %. Il n'est donc pas « totalement transparent » dans la Branche A, et il aggrave un peu l'échec.
+
+**L'autre phase (φ = 0).** Il faudrait des halos de 5 × 10⁸ à 4,4 × 10⁹ M☉ pour les cinq naines, ce qui est plausible. Mais ce n'est pas un test : la masse est libre pour chaque naine. Crater II demanderait 10⁷ M☉, bien trop peu, sauf si les marées l'ont dépouillée.
+
+**Ce que cela change pour la VCG.**
+
+- La VCG peut encore mettre ces naines en φ = 0. C'est même ce que disait la V30.4. Mais elle le disait parce que φ = 1 échouait.
+- Avec les elliptiques, les amas et les naines ultra-faibles, φ = 1 ne couvre alors plus que les disques en rotation.
+- **La priorité théorique est claire :** écrire une règle de phase qui dise d'avance où φ = 1 s'applique. Sans elle, chaque échec peut être rangé en φ = 0.
+
+**Limites.** Équilibre supposé, pas de marées, une seule dispersion par naine. Les étoiles binaires ne sont pas corrigées ; elles pèsent peu à 9 km/s. Le résultat était en partie connu : la littérature signale depuis 2008 que MOND peine sur Draco et Sextans.
+
+### Volet 2 : ΛCDM face à KiDS, avec la concentration en nuisance
+
+Δχ² entre ΛCDM et la courbe plate (positif : la courbe plate gagne), points de 50 à 800 kpc, coût de l'a priori compris :
+
+| | Concentration standard | A priori 0,15 dex | A priori 0,11 dex |
+| :--- | --: | --: | --: |
+| Échantillon complet, un halo par tranche | 39,3 | 7,8 (c × 0,49) | 11,3 (c × 0,51) |
+| **Échantillon complet, mélange de 0,20 dex** | 36,2 | **7,1** (c × 0,49) | 10,3 (c × 0,54) |
+| Spirales, un halo par tranche | 9,1 | 1,5 (c × 0,55) | 3,5 (c × 0,63) |
+| Spirales, mélange de 0,20 dex | 8,3 | 1,1 (c × 0,55) | 3,0 (c × 0,63) |
+
+- **Un décalage commun suffit.** ΛCDM décrit alors les données correctement (p = 0,12 sur l'échantillon complet).
+- **Le mélange de masses n'explique pas le facteur 2.** Il change le Δχ² de 3 environ à concentration standard, et de moins de 1 avec l'a priori de 0,15 dex. La concentration ajustée reste la même : 0,49. L'idée de Gemini était à vérifier, mais l'effet est faible à 0,20 dex.
+- **Il reste une question ouverte.** Des halos deux fois moins concentrés que prévu, c'est beaucoup : 0,31 dex. L'isolement, le décentrage ou les baryons peuvent l'expliquer, mais je ne l'ai pas calculé.
+- Avec les points sous 50 kpc, ΛCDM à concentration réduite bat même la courbe plate de 25. Ces points sont peu sûrs, je ne m'en sers pas.
+
+### Verdicts : 8 sur 11 (volet 1)
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| R1 | Fornax sous 1,5σ | 0,3σ | ✓ |
+| R2 | Sculptor entre 1,2 et 3,0σ | 1,6σ | ✓ |
+| R3 | Draco entre 3,2 et 5,2σ | 6,8σ | ✗ |
+| R4 | Ursa Minor entre 3,3 et 5,4σ | 6,3σ | ✗ |
+| R5 | Sextans entre 3,0 et 5,0σ | 4,1σ | ✓ |
+| R6 | Crater II entre 1,8 et 3,8σ | 2,5σ | ✓ |
+| R7 | Cinq naines : χ² entre 34 et 66 | 89,8 | ✗ |
+| R8 | McGaugh dépasse aussi 26 | 74,6 | ✓ |
+| R9 | V_MW à 162 km/s ou moins | 86 | ✓ |
+| R10 | Filtre de 40 pc : Draco baisse de 1 à 8 % | 6,3 % | ✓ |
+| R11 | φ = 0 : cinq halos entre 10⁸ et 10¹¹ M☉ | 5 × 10⁸ à 4,4 × 10⁹ | ✓ |
+
+**Volet 2, hors score :** 7,8 et 11,3, pour 8 et 11 annoncés ; effet du mélange sous 2, comme prévu.
+
+**Paris de Gemini : huit justes sur onze.** Faux : Draco, Ursa Minor et le χ² des cinq naines (89,8, au-dessus de 78). Justes : Fornax, Sculptor, Sextans, Crater II, les six naines (89,9, juste sous 90) et ses trois Δχ² sur KiDS. Ses deux rapports de concentration sont justes aussi.
+
+### Mises à jour, selon les règles écrites d'avance
+
+- **La mienne.** Réfutation en φ = 1 : hybride 11 → **9 %**, particule +2. McGaugh échoue aussi : MOND et autres −2, particule +2. Réparation de KiDS : particule +3, MOND et autres −3. Au total : particule **83 %**, hybride **9 %**, MOND et autres **8 %**. Énergie noire inchangée : Λ 60 %, champ lent 25 %, autre 15 %.
+- **Celle de Gemini.** Réfutation : particules **85 %**, hybride **7 %**, trous noirs primordiaux 6 %, MOND pur 2 %. KiDS : neutre (7,1 et 1,1, loin de 20 et 12). Énergie noire inchangée : Λ 55 %, couplage 25 %, quintessence 20 %.
+- **Réserve.** Le problème des naines était connu avant ce tour. Il aurait dû peser dans mes chiffres dès le départ : c'est un rattrapage, pas une découverte.
+
+**Score cumulé :** 87 prédictions justes sur 125 (tour 14 : 8 sur 11). Gemini : 49 sur 69 depuis le tour 4.
