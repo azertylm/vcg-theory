@@ -1,0 +1,193 @@
+{
+ "script": "scripts/48_tour15_controles_v44.py",
+ "status": "added after the results of script 47",
+ "n": 34,
+ "phi0_chi2": {
+  "published": {
+   "chi2": 142.4334035965728,
+   "per_n": 4.189217752840376,
+   "n_above_3sigma": 7
+  },
+  "0.4dex": {
+   "chi2": 102.45957688372506,
+   "per_n": 3.013516967168384,
+   "n_above_3sigma": 3
+  }
+ },
+ "phi1_direction": {
+  "tension_above_3": [
+   "Andromeda I",
+   "Andromeda III",
+   "Andromeda V",
+   "Andromeda IX",
+   "Andromeda X",
+   "Andromeda XVIII",
+   "Andromeda XIX",
+   "Andromeda XXI",
+   "Andromeda XXIII",
+   "Andromeda XXVI",
+   "Andromeda XXVII",
+   "NGC 147"
+  ],
+  "V_M31_best": 78.0,
+  "chi2_from_V_prior": 32.2624
+ },
+ "no_external_field": {
+  "mu2D_0.77": {
+   "chi2": 128.69829478491286,
+   "per_n": 3.785243964262143,
+   "n_above_3sigma": 5
+  },
+  "McGaugh_1.20": {
+   "chi2": 115.09228147348003,
+   "per_n": 3.385067102161177,
+   "n_above_3sigma": 5
+  }
+ },
+ "without_four_dE": {
+  "n": 30,
+  "phi1_per_n": 5.090279135294723,
+  "delta_published": 15.916884518306034,
+  "delta_0.4dex": 49.463048085886385
+ },
+ "calibration_without_globulars": {
+  "R1": {
+   "thresholds": [
+    0.008793651168905734,
+    0.23263050671536262
+   ],
+   "zone_1": [
+    0.0070034683619298555,
+    0.011041429315329815
+   ],
+   "zone_2": [
+    0.1467799267622069,
+    0.3981071705534973
+   ],
+   "raw": 0.990909090909091,
+   "balanced": 0.9886363636363636,
+   "sparc": 1.0,
+   "dsph": 1.0,
+   "tdg": 1.0,
+   "elliptical": 0.9090909090909091,
+   "cluster": 1.0,
+   "tdg_errors": 0,
+   "start_raw": 0.9818181818181818,
+   "m31_phi1": []
+  },
+  "R2": {
+   "thresholds": [
+    158489319.2461111,
+    681.2920690579608
+   ],
+   "zone_1": [
+    158489319.2461111,
+    177827941.00389227
+   ],
+   "zone_2": [
+    681.2920690579608,
+    681.2920690579608
+   ],
+   "raw": 0.759090909090909,
+   "balanced": 0.6425541125541125,
+   "sparc": 0.8457142857142858,
+   "dsph": 1.0,
+   "tdg": 0.16666666666666666,
+   "elliptical": 0.5909090909090909,
+   "cluster": 0.0,
+   "tdg_errors": 5,
+   "start_raw": 0.7318181818181818,
+   "m31_phi1": [
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ]
+  },
+  "R3": {
+   "thresholds": [
+    39810717.055349775,
+    0.23263050671536262
+   ],
+   "zone_1": [
+    39810717.055349775,
+    44668359.21509635
+   ],
+   "zone_2": [
+    0.1467799267622069,
+    0.3981071705534973
+   ],
+   "raw": 0.8454545454545455,
+   "balanced": 0.75,
+   "sparc": 1.0,
+   "dsph": 1.0,
+   "tdg": 1.0,
+   "elliptical": 0.0,
+   "cluster": 0.0,
+   "tdg_errors": 0,
+   "start_raw": 0.8318181818181818,
+   "m31_phi1": [
+    "M 32",
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ]
+  },
+  "R4": {
+   "thresholds": [
+    0.0018478497974222907,
+    0.23263050671536262
+   ],
+   "zone_1": [
+    0.001584893192461114,
+    0.0021544346900318843
+   ],
+   "zone_2": [
+    0.1467799267622069,
+    0.3981071705534973
+   ],
+   "raw": 0.8454545454545455,
+   "balanced": 0.75,
+   "sparc": 1.0,
+   "dsph": 1.0,
+   "tdg": 1.0,
+   "elliptical": 0.0,
+   "cluster": 0.0,
+   "tdg_errors": 0,
+   "start_raw": 0.41818181818181815,
+   "m31_phi1": [
+    "M 32",
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ]
+  }
+ },
+ "left_out": {
+  "Andromeda XII": "upper limit",
+  "Andromeda XXIV": "upper limit",
+  "Andromeda XXXV": "no dispersion",
+  "Andromeda XXXVI": "no dispersion",
+  "IC 10": "no dispersion",
+  "Pegasus V": "no dispersion",
+  "Pegasus VII": "no dispersion",
+  "Pisces VII": "no dispersion",
+  "Triangulum IV": "no dispersion"
+ },
+ "mocks": {
+  "data": 14.988415864763112,
+  "phi1_true": {
+   "mean": -330.13143440436795,
+   "std": 28.646385380001494,
+   "min": -402.76646127814587,
+   "max": -245.19295963863993,
+   "n": 200
+  },
+  "phi0_true": {
+   "mean": 570.4473442012111,
+   "std": 85.74520487502198,
+   "min": 378.3739168920086,
+   "max": 814.1684941011882,
+   "n": 200
+  }
+ }
+}

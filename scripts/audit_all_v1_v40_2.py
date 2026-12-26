@@ -79,6 +79,9 @@ REQUIRED = [
     "scripts/43_tour13_tau_v44.py", "results/tour13_tau_v44.json",
     "scripts/44_tour14_naines_v44.py", "results/tour14_naines_v44.json", "data/literature/lvdb_dsph_v1.1.3.csv",
     "scripts/45_tour14_kids_concentration_v44.py", "results/tour14_kids_v44.json",
+    "scripts/46_tour15_regles_v44.py", "results/tour15_calage_v44.json", "data/literature/lvdb_gc_harris_v1.1.3.csv",
+    "scripts/47_tour15_andromede_v44.py", "results/tour15_andromede_v44.json", "data/literature/lvdb_m31_v1.1.3.csv",
+    "scripts/48_tour15_controles_v44.py", "results/tour15_controles_v44.json",
 ]
 
 

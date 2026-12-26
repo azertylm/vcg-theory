@@ -28,7 +28,7 @@ _s.loader.exec_module(C)
 N, K, P, R15 = C.N, C.K, C.N.P, C.R15
 A = R15["andromeda"]
 V0, SV = A["v_m31_kms"]
-N.VG = VG = np.arange(100.0, 340.1, 2.0)
+N.VG = VG = np.arange(20.0, 340.1, 2.0)      # first pass: from 100 km/s, the lower edge was reached (see section 31)
 N.PV = PV = ((VG - V0) / SV) ** 2
 UG, DG = N.UG, N.DG
 SA = P["anisotropy_factor"][1]
@@ -59,7 +59,7 @@ def satellites():
 def _surface(arg):
     """ln sigma(ln Upsilon, ln g_ext) of one satellite, on its own range of external field."""
     w, law = arg
-    g = np.geomspace(N.g_ext(VG[0], w["d"] * 1.4), N.g_ext(VG[-1], w["d"] * 0.6), 13)
+    g = np.geomspace(N.g_ext(VG[0], w["d"] * 1.4), N.g_ext(VG[-1], w["d"] * 0.6), 19)
     return np.log(g), [[math.log(N.sigma(u * w["L"], w["a"], x, law)) for x in g] for u in N.UPS]
 
 

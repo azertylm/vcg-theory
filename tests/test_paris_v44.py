@@ -873,3 +873,71 @@ def test_note_quotes_round14():
             assert row in t.replace("**", ""), row
     for q in ("08a9d9d", "87 prédictions justes sur 125", "49 sur 69"):
         assert q in t, q
+
+
+def _round15(name):
+    with open(os.path.join(BASE, "results", f"tour15_{name}_v44.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_round15_calibration_json_is_current():
+    """Accuracy at the frozen thresholds is recomputed (the threshold search itself is not redone)."""
+    m = _module("regles46", "46_tour15_regles_v44.py")
+    d = _round15("calage")
+    objs = m.calibration()
+    assert d["counts"] == {"sparc": 175, "dsph": 5, "tdg": 6, "elliptical": 22, "cluster": 12, "globular": 155}
+    for r in m.RULES:
+        a = m.accuracy(m.apply(r, d["rules"][r]["thresholds"], objs), objs)
+        assert a == pytest.approx(d["rules"][r]["calibrated"])
+    assert [d["rules"][r]["passes_calibration"] for r in ("R1", "R2", "R3", "R4")] == [True, False, False, False]
+    t = [o for o in objs if o["class"] == "tdg"]
+    assert max(o["ratio"] for o in t) < 0.5 and sum(o["ratio_newtonian_published"] >= 0.5 for o in t) == 5
+    assert all(-0.05 < o["mbar"] / o["mbar_published"] - 1 < 0.26 for o in t)   # helium counted here, molecular gas left out
+
+
+def test_round15_andromeda_json_is_current():
+    import sys
+    m = _module("andromede47", "47_tour15_andromede_v44.py")
+    sys.modules["andromede47"] = m
+    d = _round15("andromede")
+    W, n = m.satellites()
+    assert (n, len(W)) == (43, 34) == (d["rows"], d["n"])
+    for k, w in W.items():
+        s = d["satellites"][k]
+        if s["name"] in ("Andromeda V", "Cassiopeia III"):
+            assert m.N.sigma(2 * w["L"], w["a"], s["g_ext"]) == pytest.approx(s["sigma_phi1"], rel=2e-3)
+            assert m.phase0(w, "published")["sigma_nominal"] == pytest.approx(s["sigma_phi0"], rel=1e-3)
+
+
+def test_round15_verdicts_and_rules():
+    d, x = _round15("andromede"), _round15("controles")
+    a = d["all_phi1"]["mu2D_0.77"]
+    assert 3.8 < a["all"]["per_n"] < 9.0 and 1.2 < a["bright"]["per_n"] < 4.2 and 3.5 < a["faint"]["per_n"] < 10.5   # S1 false, Gemini right
+    assert a["faint"]["per_n"] > a["bright"]["per_n"]                                                                   # S2
+    r = d["rules"]
+    assert [r[q]["n1"] for q in ("R1", "R2", "R3", "R4")] == [0, 3, 4, 4] and r["R2"]["chi2_n1"] > 3.0                   # S3, S6, S7 (false)
+    assert not any(v["useful"] or v["start_thresholds"]["useful"] or v.get("newtonian_ratio", {}).get("useful") for v in r.values())   # S10
+    e = d["evidence"]["all_phi1_minus_all_phi0"]["mu2D_0.77"]
+    assert min(e.values()) >= 10 and d["below_phi0_3sigma"]["published"] < 34 / 4                                       # S8, S9 false; update rule
+    assert all(20 < a[q]["V_M31"] < 340 for q in ("all", "bright", "faint"))                                            # not on the edge of the grid
+    w = x["calibration_without_globulars"]
+    assert w["R1"]["raw"] > 0.98 and 0.68 < w["R2"]["raw"] < 0.86
+    assert x["mocks"]["phi1_true"]["max"] < x["mocks"]["data"] < x["mocks"]["phi0_true"]["min"]
+
+
+def test_note_quotes_round15():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 31. Tour 15"):].replace("**", "")
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    c, d, x = (_round15(n) for n in ("calage", "andromede", "controles"))
+    for r, v in c["rules"].items():
+        assert f"| {fr(100 * v['calibrated']['raw'])} % | {fr(100 * v['calibrated']['balanced'])} % | {v['calibrated']['tdg_errors']} | {d['rules'][r]['n1']} |" in t, r
+    for o in c["tidal_dwarfs"]:
+        assert f"| {fr(o['ratio'], 3)} | {fr(o['ratio_newtonian_published'], 2)} |" in t, o["name"]
+    for k in ("all", "bright", "faint"):
+        assert f"| {fr(d['all_phi1']['mu2D_0.77'][k]['per_n'], 2)} | {fr(d['all_phi1']['McGaugh_1.20'][k]['per_n'], 2)} |" in t
+    m = x["mocks"]
+    for q in (f"{fr(m['phi1_true']['mean'], 0)} ± {fr(m['phi1_true']['std'], 0)}", f"+{fr(m['phi0_true']['mean'], 0)} ± {fr(m['phi0_true']['std'], 0)}", "6f52fbc", "89d31fd", "106b5a4",
+              "93 prédictions justes sur 135", "55 sur 77"):
+        assert q in t, q
