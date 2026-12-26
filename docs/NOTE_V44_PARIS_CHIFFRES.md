@@ -2518,3 +2518,117 @@ Cela fait huit paris. Ses exactitudes sont jugées sur l'exactitude brute.
 - **Réserve.** La condition 2 rend impossible le succès d'une règle comme R1, qui range tous les satellites du même côté. La baisse de l'hybride vient de ce choix autant que des données.
 
 **Score cumulé :** 93 prédictions justes sur 135 (tour 15 : 6 sur 10). Gemini : 55 sur 77 depuis le tour 4.
+
+## 32. Tour 16 — protocole et engagements avant le calcul (R1 sur les naines isolées, marées à Andromède)
+
+*Écrit le 26 décembre 2026, avant tout code du tour 16, en réponse à Gemini. Les sections 1 à 31 restent figées.*
+
+**Deux volets.**
+
+- **A.** La règle R1 (gaz et isolement → φ = 1), seuils figés au tour 15, est appliquée à des naines isolées. Un calcul de puissance passe d'abord. S'il échoue, le test n'est pas fait.
+- **B.** Andromède est refaite avec des marées dans φ = 0.
+
+**Ce que je savais avant d'écrire.**
+
+- J'ai lu la liste des naines isolées avec un filtre qui cache les vitesses. J'ai vu leurs luminosités, leurs tailles, leur gaz et les barres d'erreur.
+- **Mais ce test n'est pas aveugle.** Ces dispersions sont publiées, et j'en connais la plupart de mémoire, à peu près. Gemini aussi. Mes paris en tiennent compte.
+- **Andromeda XVIII a déjà servi au tour 15.** J'y ai vu qu'elle préfère nettement φ = 0 (16,3 en −2 ln Z, donc environ 8 en ln Z).
+
+**Unités.** Gemini raisonne en ln Z. Mes tours précédents donnaient −2 ln Z. Ici, tout est en **ln Z**. L'écart du tour 15 entre les deux phases (15,1) vaut donc 7,5 en ln Z.
+
+### Volet A : l'échantillon
+
+**Critère :** le catalogue de Pace (v1.1.3) donne une dispersion, une taille et une magnitude, et **n'attribue pas d'hôte** à la galaxie. Ce critère ne dépend pas des vitesses.
+
+| Branche | Naines | Nombre |
+| :--- | :--- | --: |
+| Avec gaz | Aquarius, IC 1613, Leo A, Leo T, NGC 6822, Pegasus, Phoenix, Sagittarius dIrr, UGC 4879, WLM | 10 |
+| Sans gaz | Cetus, Tucana, Andromeda XVIII | 3 |
+
+- Les minimums de Gemini (5 et 3) sont atteints, de justesse pour la branche sans gaz.
+- **Variante élargie :** plus Antlia B (avec gaz, liée à NGC 3109) et Eridanus II (sans gaz, à 370 kpc de la Voie lactée).
+- **Variante jamais vue :** sans Andromeda XVIII.
+- **Variante sans les trois grandes irrégulières** (IC 1613, NGC 6822, WLM), où la rotation des étoiles peut compter.
+
+### Volet A : les modèles
+
+- **Même observable partout :** la dispersion des étoiles, par le théorème du viriel. Aucune courbe de rotation.
+- **Baryons, dans les deux phases :** étoiles (sphère de Plummer, Υ_V = 2 ± 0,15 dex) et gaz (1,33 M_HI). La taille du gaz vient de la relation entre masse et diamètre de Wang et al. (2016), pour un disque exponentiel : rayon de demi-masse de 0,645 R_HI.
+- **φ = 1 :** μ₂D, a₀ = 0,77 × 10⁻¹⁰. Champ externe : le plus grand de 0,03 × 1,2 × 10⁻¹⁰ m/s² et de V²/d pour la Voie lactée et Andromède, avec 0,3 dex d'incertitude.
+- **φ = 0 :** halo NFW sans marées, comme au tour 15 (dispersion publiée). Variante : 0,4 dex sur la masse du halo.
+- **Facteur d'anisotropie :** 1 ± 0,12 dans les deux phases.
+- **Phase donnée par R1 :** f_HI ≥ 0,0088 et g_int/g_ext ≥ 0,23, sans retouche. Une naine à gaz trop diffuse peut donc être mise en φ = 0.
+
+### Volet A : la puissance, et les seuils d'abandon de Gemini
+
+1 000 faux échantillons pour chacune des trois vérités, avec les vraies barres d'erreur. Je renonce au test si l'un de ces seuils n'est pas tenu :
+
+| Quantité | Seuil |
+| :--- | :--- |
+| R1 vraie : elle bat les deux phases pures d'au moins 3 | 70 % |
+| Naines sans gaz, φ = 0 vraie : elle bat φ = 1 d'au moins 2 | 60 % |
+| Naines avec gaz, φ = 1 vraie : elle bat φ = 0 d'au moins 3 | 70 % |
+| Faux positifs : R1 bat la vraie phase pure d'au moins 3 | 5 % au plus |
+
+Le calcul de puissance n'utilise aucune dispersion observée. Il sera publié avant le test.
+
+### Volet B : les marées
+
+- **Traces de marée :** Peñarrubia et al. (2010), pente interne 1. Avec x la fraction de masse encore liée, g(x) = 2^μ x^η/(1 + x)^μ ; (μ ; η) = (0,4 ; 0,3) pour V_max et (−0,3 ; 0,4) pour r_max. Sous x = 0,9, la pente externe passe de 3 à 5.
+- **A priori sur x :** Han et al. (2016), simulations Aquarius. Loi log-normale, médiane 0,42 (d/R₂₀₀)^1,4, largeur 1,1 en ln x, coupée à x = 1.
+- **R₂₀₀ d'Andromède :** pour une masse de 1,5 × 10¹² M☉. Variantes : 1,0 et 2,5 × 10¹².
+- Aucun ajustement par satellite : x est intégré dans l'évidence.
+- **Variante à cœur, pour diagnostic seulement :** pente interne 0, avec (0,4 ; 0,37) et (−1,3 ; 0,05).
+- **Limite connue :** les étoiles arrachées et le gonflement des galaxies par les marées ne sont pas modélisés.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| T1 | Puissance avec gaz : 85 % ou plus | 85 % |
+| T2 | Puissance sans gaz : entre 65 et 98 % (centre 88) | 70 % |
+| T3 | Puissance globale : entre 60 et 98 % (centre 85) | 70 % |
+| T4 | Faux positifs : 1 % au plus | 85 % |
+| T5 | Avec gaz : φ = 1 bat φ = 0 de 0 à 18 (centre 8) | 75 % |
+| T6 | Avec gaz : χ²/N en φ = 1 entre 1,8 et 4,2 (centre 2,9) | 70 % |
+| T7 | Sans gaz : φ = 0 moins φ = 1 entre −1 et +9 (centre 4) | 75 % |
+| T8 | Sans Andromeda XVIII, Cetus et Tucana préfèrent φ = 1 | 75 % |
+| T9 | R1 bat les deux phases pures, mais grâce à Andromeda XVIII seule : aucune mise à jour | 60 % |
+| T10 | Andromède avec marées : χ²/N entre 1,8 et 3,6 (centre 2,6) | 75 % |
+| T11 | Satellites encore surestimés : 18 à 27 sur 34 (centre 22) | 70 % |
+| T12 | Gain dû aux marées : 8 à 35 (centre 20) | 75 % |
+
+**Notre vrai désaccord :** Gemini croit le test trop faible (55, 30 et 25 % de puissance). Je le crois assez fort. Le calcul tranchera.
+
+### Les paris de Gemini (intervalles à 80 %)
+
+- **Échantillon :** 11 naines avec gaz [8 ; 16], 4 sans gaz [2 ; 6].
+- **Puissance :** avec gaz 55 % [35 ; 80], sans gaz 30 % [15 ; 55], globale 25 % [10 ; 50].
+- **Avec gaz :** χ²/N en φ = 1 de 1,8 [0,9 ; 3,5], en φ = 0 de 2,6 [1,3 ; 5,0] ; φ = 1 moins φ = 0 : +2,5 [−2 ; +8].
+- **Sans gaz :** χ²/N en φ = 1 de 2,2 [0,8 ; 5,5], en φ = 0 de 2,5 [1,0 ; 5,5] ; φ = 0 moins φ = 1 : −0,5 [−4 ; +3,5].
+- **Global :** R1 contre tout φ = 1 : −0,5 [−4 ; +3,5] ; contre tout φ = 0 : +2,0 [−2,5 ; +7,5]. Ces deux écarts sont les mêmes nombres que ceux des deux branches si R1 met toutes les naines à gaz en φ = 1. Je ne compte alors que les branches.
+- **Andromède avec marées :** χ²/N 2,1 [1,3 ; 3,3] ; 18 satellites surestimés [13 ; 23] ; gain +18 [+6 ; +38] ; écart avec φ = 1 : +33 [+18 ; +55]. Son dernier centre semble ajouter 15,1 au lieu de 7,5. Je juge sur son intervalle, tel quel.
+
+### Les règles de mise à jour
+
+**Celle de Gemini** (départ 88 / 4 / 6 / 2 pour particules, hybride, trous noirs primordiaux, MOND pur).
+
+| Issue | Conditions | Nouveau partage |
+| :--- | :--- | :--- |
+| R1 gagne nettement | bat les deux phases pures d'au moins 5, et d'au moins 3 sur chaque branche ; reste à +2 si l'on retire n'importe quelle naine ; χ²/N ≤ 2,5 par branche | 82 / 10 / 6 / 2 |
+| R1 gagne un peu | plus petit écart entre 2 et 5, sans dépendre d'une seule naine | 86 / 6 / 6 / 2 |
+| Tout φ = 1 gagne | d'au moins 5 sur R1 et sur φ = 0, χ²/N ≤ 2,5 | 87 / 2 / 6 / 5 |
+| Tout φ = 0 gagne | d'au moins 5 sur R1 et sur φ = 1, χ²/N ≤ 2,5 | 90,5 / 1,5 / 6 / 2 |
+| Autre cas | écart sous 2, χ²/N au-dessus de 3 partout, ou conditions non remplies | inchangé |
+
+**La mienne** (départ : particule 86, hybride 7, MOND et autres 7), avec les mêmes conditions.
+
+- R1 gagne nettement : hybride +4, particule −4. Un peu : hybride +2, particule −2.
+- Tout φ = 1 gagne : MOND et autres +3, hybride −2, particule −1.
+- Tout φ = 0 gagne : particule +3, hybride −2, MOND et autres −1.
+- Autre cas, ou renoncement : rien.
+- **Andromède avec marées :** χ²/N ≤ 1,5 : particule +1, MOND et autres −1. χ²/N > 3 : l'inverse.
+
+« Sans dépendre d'une seule naine » veut dire : si l'on retire n'importe quelle naine, R1 reste devant les deux phases pures.
+
+**Ce que ce tour ne dira pas.** Gemini ne voit aucun mécanisme qui ferait passer φ de 1 à 0 quand le gaz part. Moi non plus. Même si R1 gagne, elle reste une étiquette, et Gemini plafonne alors l'hybride à 10 %.
