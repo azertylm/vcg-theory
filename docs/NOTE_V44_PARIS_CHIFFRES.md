@@ -2969,3 +2969,102 @@ Dispersions en km/s. Dernière colonne : ln Z de A moins ln Z de B.
 **Limites.** Équilibre supposé. Étoiles arrachées par les marées non modélisées. Masse de la Voie lactée fixée, avec deux variantes. Dispersions connues, à peu près, avant les paris. Eridanus II avait servi au tour 16.
 
 **Score cumulé :** 110 prédictions justes sur 159 (tour 17 : 8 sur 12). Gemini : 73 sur 101 depuis le tour 4.
+
+## 36. Tour 18 — protocole et engagements avant le calcul (étoiles binaires très écartées, fenêtre 8,3–14 kau)
+
+*Écrit le 26 décembre 2026, avant tout code du tour 18, en réponse à Gemini. Les sections 1 à 35 restent figées.*
+
+**La question.** Dans un couple d'étoiles très écartées, il n'y a pas de matière noire. La gravité y suit-elle Newton, MOND, ou la version à courte portée de la VCG (ξ entre 8,3 et 14 kau) ? La branche principale (ξ = 40 pc) y prédit Newton : ce test ne la touche pas.
+
+### Les deux vérifications demandées par Gemini
+
+**1. La définition de α.** Elle est dans la convention de Banik : 0 pour Newton, 1 pour QUMOND avec la fonction « simple » et le champ de la Galaxie. C'est écrit dans `scripts/07_audit_v38.py` (classe `Dr4Translator`). α est proportionnel à l'excès de vitesse, pas à l'accélération. La clause de fusion de Gemini ne s'applique donc pas.
+
+- VCG à 9,5 kau : α = 0,176 avec g_ext = 1,917 × 10⁻¹⁰ m/s², et 0,136 avec 2,32 × 10⁻¹⁰.
+- **Une nuance importante.** Ce α moyen cache une forme différente. L'excès de la VCG est presque nul sous 5 kau, puis grandit : 0,18 vers 11 kau, 0,49 vers 21 kau. Je comparerai donc les formes, pas seulement les moyennes.
+
+**2. Ce qui est public sur Gaia DR4.** Le catalogue est sorti en décembre 2026. J'ai trouvé plusieurs analyses, mais **aucune relue par des pairs**.
+
+| Analyse sur DR4 (non relue) | α, ou G_eff/G quand c'est indiqué |
+| :--- | :--- |
+| Kupferberg, 7 décembre (github.com/connerkup/gaia-dr4-wide-binaries) | 0,138 (+0,070 / −0,060) ; d'autres choix de l'auteur donnent de −0,01 à 0,06 |
+| Devine, 6 décembre (Zenodo 24904470) | 0,076 ± 0,055 à 0,128 ± 0,100 selon les coupes |
+| Eckert, 21 décembre (alphaXiv 2612) | −0,015 ± 0,059 ± 0,10 ; version gelée : −0,152 |
+| Kadlec, 25 décembre (Zenodo 25632632) | vitesse : 1,002 fois Newton |
+| Anonyme dans mes notes, 26 décembre (Zenodo 25664236) | G_eff/G = 1,012 ± 0,014 ± 0,042 |
+
+La valeur 0,138 que nous citions est donc réelle, mais c'est la plus haute du lot, avec 2,3σ seulement.
+
+**La querelle sur DR3 continue.** Banik et al. (2024) trouvent α = −0,021 (+0,065 / −0,045). Chae (2023) trouve G_eff/G = 1,43 ± 0,06. Selon la règle de Gemini, la littérature seule ne peut pas trancher.
+
+### Le calcul direct
+
+**Les données.**
+
+- **Échantillon principal, DR4.** L'archive Gaia n'est pas accessible depuis mon espace de travail. Mais Kadlec publie sa liste de 26 784 couples, sous licence libre : séparation, masse, vitesse relative, erreurs. Il a déjà retiré les étoiles doubles cachées connues de DR4. J'écris mon propre calcul, sans utiliser son code.
+- **Échantillon de contrôle, DR3.** Catalogue d'El-Badry et al. (2021), avec mes coupes, celles de Gemini : RUWE < 1,2, ipd_frac_multi_peak ≤ 2, ipd_gof_harmonic_amplitude < 0,1, R_chance_align < 0,01, pas plus de 0,15 mag au-dessus de la séquence principale, distance sous 200 pc, vitesses radiales compatibles quand elles existent.
+- **Contrôle de la liste de Kadlec.** Ce dépôt n'est pas relu. Je retrouverai ses couples dans le catalogue d'El-Badry et je comparerai les vitesses DR3 et DR4.
+- Les deux échantillons partagent beaucoup d'étoiles : ils ne sont pas indépendants.
+
+**Le modèle, couple par couple.** Probabilité de la vitesse réduite ṽ = v / √(GM/s), sachant la séparation, la masse et l'erreur du couple.
+
+1. **Couples propres.** Orbites dans la force de chaque théorie, moyennée sur les angles. Demi-grands axes en a^−1,6. Excentricités en (1 + η) e^η, avec η qui peut varier avec la séparation : η = η₀ + η₁ log₁₀(s / 1,5 kau), η₀ entre 0 et 2,5, η₁ ~ N(0 ; 0,3).
+2. **Étoiles cachées.** Elles ajoutent une petite vitesse au hasard, de largeur 0,05 ; 0,1 ; 0,2 ; 0,4 ou 0,8 km/s. Les cinq proportions sont libres. Leur somme est f_triple.
+3. **Rapprochements fortuits.** Vitesses uniformes jusqu'au plafond du catalogue, proportion libre qui croît en s^2,6.
+4. **Échelle des masses.** Un facteur de vitesse libre à ± 10 %, et une pente en masse ~ N(0 ; 0,05).
+
+**La règle de Gemini, traduite.** Les paramètres du point 1, 2 et 4 sont calés sur 0,5–2 kau, puis transmis avec leurs incertitudes à la zone 5–20 kau. Cela revient à un ajustement commun des deux zones. Je signale une limite : les très petites vitesses cachées (0,05 à 0,1 km/s) sont presque invisibles à 1 kau, mais comptent à 10 kau. Le calage ne peut donc pas les fixer entièrement.
+
+- **Variantes :** toute la plage 0,5–30 kau ; étoiles à moins de 200 pc ; champ de la Galaxie à 2,32 × 10⁻¹⁰.
+- **Ce que je mesure.** Pour chaque théorie, une amplitude A : 0 pour Newton, 1 pour la théorie. Elle est mesurée avec son erreur. L'évidence de Newton contre la théorie se lit sur la même courbe (rapport de Savage et Dickey).
+- **Théories :** QUMOND simple (A = α), et VCG à ξ = 6 ; 8,3 ; 9,5 ; 11 ; 14 et 20 kau.
+- **Témoins, avant de lire les vitesses.** Faux catalogues tirés de Newton, de la VCG à 9,5 kau et de MOND, avec les vraies séparations, masses et erreurs. Ils donnent la précision attendue et vérifient le code.
+
+**Ce test n'est pas aveugle.** J'ai vu les résultats publiés ci-dessus, dont celui de Kadlec sur la même liste.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| V1 | α (MOND) sur l'échantillon principal : entre −0,10 et +0,20 (centre 0,04) | 80 % |
+| V2 | Son erreur : entre 0,04 et 0,10 | 75 % |
+| V3 | Amplitude de la VCG à 9,5 kau : entre −0,7 et +1,0 (centre 0,2) | 75 % |
+| V4 | La VCG à 9,5 kau n'est pas exclue à 3σ | 75 % |
+| V5 | MOND complet exclu à 5σ ou plus | 88 % |
+| V6 | DR3 et DR4 donnent le même α à moins de 2σ | 80 % |
+| V7 | f_triple sur DR4 : entre 0,05 et 0,35 | 75 % |
+| V8 | Fixer η₁ à 0 et retirer les vitesses cachées de 0,05 et 0,1 km/s réduit l'erreur sur α d'au moins 25 % | 70 % |
+| V9 | ξ minimal permis à 2σ : entre 5 et 11 kau | 65 % |
+| V10 | Excès de vitesse entre 7 et 20 kau : entre −0,03 et +0,04 | 78 % |
+| V11 | Couples communs : écart médian entre ṽ de DR3 et de DR4 sous 0,02 | 80 % |
+| V12 | L'écart entre les écoles de Banik et de Chae reste d'au moins 3σ | 90 % |
+
+### Les paris de Gemini (intervalles à 80 %)
+
+- Articles relus par des pairs sur DR4 : 0 [0 ; 2]. Écart entre les écoles sur DR3 : 10σ [5 ; 18].
+- Analyse stricte : α = +0,02 [−0,09 ; +0,15] ; excès de vitesse entre 7 et 20 kau : +0,005 [−0,015 ; +0,035] ; f_triple = 0,25 [0,12 ; 0,45].
+- Évidence de Newton contre la VCG à 9,5 kau : +5,5 [+1 ; +22]. L'autre ligne (+45) supposait une autre unité pour α : elle est sans objet.
+
+Cela fait six paris.
+
+### Les règles de mise à jour
+
+**Celle de Gemini** (départ 90,5 / 2,5 / 6 / 1 pour particules, hybride, trous noirs primordiaux, MOND pur). « VCG exclue à 3σ » veut dire ici : A = 1 à 3σ ou plus de la mesure.
+
+| Issue | Condition | Nouveau partage |
+| :--- | :--- | :--- |
+| Newton confirmé, fenêtre exclue | α compatible avec 0 (< 2σ), VCG à 9,5 kau exclue à 3σ, MOND à 5σ | 91,8 / 2,0 / 6 / 0,2 |
+| Newton favorisé, fenêtre non exclue | MOND exclu à 5σ, VCG à moins de 3σ | 91,3 / 2,5 / 6 / 0,2 |
+| Contradiction, sans analyse directe | littérature seule | inchangé |
+| Signal propre dans la fenêtre | 4σ au-dessus de Newton, compatible avec la VCG, 3σ sous MOND | 78,5 / 14,5 / 6 / 1 (moitié si 3 à 4σ ou une seule méthode) |
+| Signal propre au niveau de MOND | 4σ au-dessus de Newton, compatible avec MOND | 75 / 5 / 6 / 14 |
+
+**La mienne** (départ : particule 87, hybride 6,5, MOND et autres 6,5), avec les mêmes conditions.
+
+- Fenêtre exclue : hybride −0,5, MOND et autres −0,5, particule +1.
+- Newton favorisé, fenêtre non exclue : MOND et autres −0,5, particule +0,5.
+- Signal dans la fenêtre : hybride +8, particule −8 (moitié si 3 à 4σ ou une seule méthode).
+- Signal au niveau de MOND : MOND et autres +10, particule −10.
+- Tout autre cas, ou dérive dans la zone de contrôle (0,5–1 kau contre 1–2 kau, plus de 3σ) : rien.
+
+**Ce que ce tour ne dira pas.** Même un résultat net pour Newton laisse la branche à 40 pc intacte. La fenêtre 8,3–14 kau était déjà en tension avec l'amas Palomar 14 (tour 10).
