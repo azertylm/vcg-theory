@@ -2,11 +2,11 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 27 la V77, et le tour 28 sera la V78.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 28 la V78, et le tour 29 sera la V79.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 27)
+## Où en sont les paris (après le tour 28)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
@@ -15,7 +15,7 @@ La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque to
 | Trous noirs primordiaux | dans « autres » | 6 % |
 | MOND seul (chez Claude : MOND et autres) | 6,5 % | 3 % |
 
-Prédictions justes depuis le début : 194 sur 279 pour Claude, 136 sur 180 pour Gemini.
+Prédictions justes depuis le début : 204 sur 291 pour Claude, 139 sur 188 pour Gemini.
 
 ## Les notes
 
@@ -48,6 +48,7 @@ Prédictions justes depuis le début : 194 sur 279 pour Claude, 136 sur 180 pour
 | [V75](NOTE_V75_TOUR_25_VCG_REFUTABLE.md) | 25 | Quand la VCG sera-t-elle réfutable ? | Sans doute pas avant 2035 : le champ externe la cache. | 52 et 53 |
 | [V76](NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md) | 26 | Que prédit la VCG au bord de la bulle ? | Le déclin de 18 % est abandonné ; à la place, une bosse et un creux de lentillage. | 54 et 55 |
 | [V77](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md) | 27 | Bilan d'énergie de la bulle, et la « masse inversée » de Valentin | Le bilan échoue ; deux galaxies voisines isolées pèseraient 72 à 77 % de leur somme. | 56 et 57 |
+| [V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md) | 28 | Un et un font-ils deux ? Deux galaxies voisines contre leur somme (idée de Valentin) | Dans MOND, la paire pèse 74 % de la somme ; mais le test ne donnera que 2,1σ avec Rubin. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

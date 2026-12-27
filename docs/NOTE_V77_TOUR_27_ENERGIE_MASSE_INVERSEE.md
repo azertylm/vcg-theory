@@ -1,6 +1,6 @@
 # Note V77 — Tour 27 : bilan d'énergie de la bulle, et la « masse inversée » de Valentin
 
-[← V76](NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V76](NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V78 →](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md)
 
 **En une phrase :** Le bilan échoue ; deux galaxies voisines isolées pèseraient 72 à 77 % de leur somme.
 

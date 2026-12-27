@@ -2,7 +2,7 @@
 """Note V78, tour 28 : un et un font-ils deux ? Lentillage de deux spirales voisines contre la somme de deux spirales seules.
 
     python scripts/78_tour28_paires_v78.py checks    # contrôles, sans les rapports Q du protocole
-    python scripts/78_tour28_paires_v78.py           # environ 5 min
+    python scripts/78_tour28_paires_v78.py           # environ 15 s
 Sorties : results/tour28_controles_v78.json et results/tour28_paires_v78.json
 
 Q(R) = Delta Sigma autour du milieu de la paire / somme des Delta Sigma des deux galaxies seules, décentrées de d/2. Moyenne sur les orientations :

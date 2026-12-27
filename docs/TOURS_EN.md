@@ -109,3 +109,7 @@ Round 26 conserves the dust expelled from the φ = 1 bubble: the lensing signal 
 ## Round 27 — [Note V77](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md)
 
 Round 27 tries to derive the bubble edge from a local energy balance: it fails, mainly on ellipticals (best score 67%, the same as putting every object in φ = 0). It also quantifies an idea of Valentin Richaud, the negative apparent mass known since Milgrom (1986): two isolated neighbouring spirals should weigh only 72 to 77% of their sum, a possible lensing test.
+
+## Round 28 — [Note V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md)
+
+Round 28 turns Valentin Richaud's idea into a lensing test: do two neighbouring spirals weigh as much as the sum of two single ones? In MOND the ratio is 0.74 at 300 kpc (200 kpc apart); with one common ΛCDM halo it is 0.92; the VCG gives rings, partly washed out in a realistic sample. This is a forecast, not a measurement: 0.6σ with present data, 2.1σ with Rubin, because MOND can hide behind the external field. A better comparison, found after the calculation and not yet a test: the pair against one single galaxy twice as heavy (MOND 0.99 whatever the external field, ΛCDM about 0.64).
