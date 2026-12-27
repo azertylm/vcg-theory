@@ -63,6 +63,7 @@ ROUND21B_PREDICTIONS_SHA256 = "93d4ee40e0169508f38b391f83a4034e740b24ba98107598e
 ROUND21B_RESULTS_SHA256 = "1e5a06bc1fc0e457e394bc8a183489696d56898b21b379273a192dc91b6f8351"  # section 45, commit fe5c992
 ROUND22_PREDICTIONS_SHA256 = "c3442a5fcf8e2460d4c876b0e18a3e8f43d7d7346042cfa3e02887e8e39a8f74"  # section 46, commit 4f416da
 ROUND22_RESULTS_SHA256 = "e418fa8c07e2f5f65ec271a44e41047d63decc334db0c5e3ec749ba381c515cf"  # section 47, commit 01e58ae
+ROUND23_PREDICTIONS_SHA256 = "f2185863e2b0554655791b71792808ed71647cd1e7748620491f95f45690a44a"  # section 48, commit 9336d5a
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -165,6 +166,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 45. Tour 21"):t.index("## 46. Tour 22")]) == ROUND21B_RESULTS_SHA256
     assert h(t[t.index("## 46. Tour 22"):t.index("## 47. Tour 22")]) == ROUND22_PREDICTIONS_SHA256
     assert h(t[t.index("## 47. Tour 22"):t.index("## 48. Tour 23")]) == ROUND22_RESULTS_SHA256
+    assert h(t[t.index("## 48. Tour 23"):t.index("## 49. Tour 23")]) == ROUND23_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1346,3 +1348,31 @@ def test_round22_external_field():
         assert f"| {sg(x['LCDM-MOND'])} | {sg(x['VCG-LCDM'])} | {sg(x['VCG-MOND'])} |" in t
     for s, x in c["round21_exact"].items():
         assert f"| {sg(x['LCDM-1D'])} | **{sg(x['LCDM-exact'])}** |" in t, s
+
+
+def test_round23_particles():
+    """Excluded share of each family: closed forms recovered, public haloscope compilation matched, every number of the note recomputed (about 5 s)."""
+    m = _mod16("pa68t", "68_tour23_particules_v44.py")
+    r, c = _result("tour23_particules"), _result("tour23_controles")
+    L = m.Limits()
+    assert m.above(np.array([-np.inf, 0.0, 0.5, np.inf]), 0, 1) == pytest.approx([1, 1, 0.5, 0])
+    assert L.ultralight(which=0) == pytest.approx(np.log10(2e-20 / 1e-23) / 5) and L.ultralight(which=1) == pytest.approx(np.log10(3e-19 / 1e-23) / 5)
+    assert L.dark("claude", part="e2") == pytest.approx((1 - np.log10(0.13)) / 4)
+    assert L.axion(halo=False, cast=False) == pytest.approx(np.log10(0.1 / 0.015) / 10, abs=1e-4)
+    k = m.checks(L)
+    assert k["haloscope_share_from_files"] == pytest.approx(k["haloscope_share_from_published_combination"], rel=0.05) and k["lz_at_40gev"] == pytest.approx(2.2e-48, rel=0.01)
+    assert k["gemini_formula"]["with_his_fractions"][:2] == pytest.approx([27, 36], abs=0.5)                      # his formula, lost in the paste, gives back his own bets
+    for v in ("gemini", "claude"):
+        q = r["versions"][v]
+        f = L.fractions(v)
+        assert list(q["fractions"].values()) == pytest.approx(f) and list(q["posterior"].values()) == pytest.approx(m.update(m.R["prior"][v], m.R["kappa"][v], f))
+        assert sum(q["posterior"].values()) == pytest.approx(100) and max(q["posterior"], key=q["posterior"].get) == "axion"
+    assert r["random"]["claude_boxes_and_prior"]["first"]["axion"] < 0.8 < r["random"]["claude_boxes_only"]["first"]["axion"]                # "no clear winner" rule of section 48
+    assert max(c["axion_as_tested_as_wimp"], key=c["axion_as_tested_as_wimp"].get) == "dark_sector"
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("## 49. Tour 23"):]
+    for i, n in enumerate(m.FAM):
+        a, b = r["versions"]["gemini"], r["versions"]["claude"]
+        assert (f"| {100 * a['fractions'][n]:.0f} % | {m.R['prior']['gemini'][i]} → **{a['posterior'][n]:.0f}** | {100 * b['fractions'][n]:.0f} % | "
+                f"{m.R['prior']['claude'][i]} → **{b['posterior'][n]:.0f}** |") in t, n

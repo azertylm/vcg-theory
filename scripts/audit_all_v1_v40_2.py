@@ -102,6 +102,8 @@ REQUIRED = [
     "scripts/65_tour21_covariance_v44.py", "results/tour21_covariance_v44.json", "data/literature/brouwer2021_cov.npz",
     "scripts/66_tour22_champ_externe_v44.py", "scripts/67_tour22_controles_v44.py", "data/literature/li2026_cross_correlation.npz",
     "results/tour22_champ_externe_v44.json", "results/tour22_temoins_v44.json", "results/tour22_controles_v44.json",
+    "scripts/68_tour23_particules_v44.py", "scripts/69_tour23_controles_v44.py", "data/literature/particles_2026.npz",
+    "results/tour23_particules_v44.json", "results/tour23_controles_v44.json",
 ]
 
 
