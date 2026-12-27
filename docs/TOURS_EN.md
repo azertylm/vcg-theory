@@ -117,3 +117,7 @@ Round 28 turns Valentin Richaud's idea into a lensing test: do two neighbouring 
 ## Round 29 — [Note V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md)
 
 Round 29 compares a pair of spirals with one single spiral twice as heavy. MOND predicts a ratio of 0.99 at 300 kpc, but the ΛCDM value depends on the adopted stellar-to-halo relation: 0.50, 0.70 or 0.99, so this ratio alone is not a safe test (this corrects the "about 0.64" of round 28). Using three stacks together (pairs, two singles, one heavy galaxy) closes both loopholes. It is a forecast, not a measurement: with Rubin, 2.9σ at best and 2.4σ for a realistic sample; the external field remains the main obstacle.
+
+## Round 30 — [Note V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md)
+
+Round 30 applies the energy-balance phase rule of round 27, with k = 141 frozen, to 57 dwarf galaxies. The list of phases was pushed before any comparison with the observed dispersions (which were already known from rounds 15 to 17, so this is not a blind test). The rule fails: it does slightly worse than "dark matter everywhere" (−2.5 in ln Z, +3 was required), mostly because of NGC 147 and IC 1613. Mock samples show that a correct rule would have passed 75% of the time. No value of k works. The mechanism is dropped, and no phase rule is validated to date.

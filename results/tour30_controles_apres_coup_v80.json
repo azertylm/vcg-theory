@@ -1,0 +1,105 @@
+{
+ "script": "scripts/84_tour30_controles_v80.py",
+ "observed_d0": -2.4507242428134077,
+ "power": {
+  "rule_true": {
+   "mean": 5.716142335832022,
+   "std": 2.8823556984560414,
+   "p05_p50_p95": [
+    0.9047404737996922,
+    5.808481771739804,
+    10.288889683195801
+   ],
+   "chance_d0_above_3": 0.826,
+   "chance_success": 0.749,
+   "share_of_draws_below_observed": 0.00475
+  },
+  "phi0_true": {
+   "mean": -6.373793091184252,
+   "std": 3.8525026025866045,
+   "p05_p50_p95": [
+    -12.569379993530893,
+    -6.432169664548063,
+    0.1285936231073983
+   ],
+   "chance_d0_above_3": 0.00675,
+   "chance_success": 0.00375,
+   "share_of_draws_below_observed": 0.84
+  }
+ },
+ "d0_from_these_tables": -2.434821553221461,
+ "faint_dwarfs": {
+  "names": [
+   "Andromeda II",
+   "Andromeda IX",
+   "Andromeda XV",
+   "Andromeda XVIII",
+   "Andromeda XXI",
+   "Andromeda XXIII",
+   "Antlia II",
+   "Centaurus I",
+   "Hercules",
+   "Leo A"
+  ],
+  "phi1_true": {
+   "mean": 43.69629482657065,
+   "std": 6.733699273356653,
+   "p05_p50_p95": [
+    32.003746270237194,
+    44.163983370338684,
+    54.070643085421295
+   ],
+   "chance_d0_above_3": 1.0,
+   "chance_success": 1.0
+  },
+  "phi0_true": {
+   "mean": -129.11248235214256,
+   "std": 41.49060393973631,
+   "p05_p50_p95": [
+    -207.09953377960315,
+    -123.39420362902064,
+    -73.50296351418892
+   ],
+   "chance_d0_above_3": 0.0,
+   "chance_success": 0.0
+  }
+ },
+ "median_gap_between_phases_ln_sigma": {
+  "phi1_dwarfs": 0.2063356601742926,
+  "phi0_dwarfs": 1.0433194685850764
+ },
+ "baryons_over_dust_at_reading_radius": {
+  "M 32": 67.31530360421142,
+  "NGC 147": 0.7082576993198297,
+  "NGC 185": 1.341754668145161,
+  "NGC 205": 3.364274989122329,
+  "Leo I": 0.24486695206331333,
+  "IC 1613": 0.1538194299278778,
+  "NGC 6822": 0.22009468021093617,
+  "Sagittarius dIrr": 0.37000877216058237,
+  "UGC 4879": 0.21283256662695693,
+  "WLM": 0.3020685477952804
+ },
+ "ic1613": {
+  "k_critical": 139.602795147262,
+  "its_share_of_d0": -2.4465906968996824,
+  "d0_without_it_in_phi1": -0.004133545913725278,
+  "share_phi1_without_it": 0.15789473684210525
+ },
+ "ngc147_share_of_d0": -4.145558715701086,
+ "h0_67.4": {
+  "phases_changed": [],
+  "k_critical_near_141": {
+   "IC 1613": 130.55625897990575,
+   "Leo A": 143.44850056836142,
+   "UGC 4879": 119.18614502294562
+  }
+ },
+ "best_k_after_the_fact": {
+  "k": 3.3666999001880735,
+  "n_phi1": 3,
+  "d0": 1.9495403463266143,
+  "d1": 93.69453806054705,
+  "jackknife_min": 0.6427950205990953
+ }
+}

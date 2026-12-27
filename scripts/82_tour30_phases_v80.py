@@ -2,7 +2,7 @@
 """Note V80, tour 30, étape 1 : la règle k = 141 appliquée à 57 naines, sans aucune dispersion observée.
 
     python scripts/82_tour30_phases_v80.py checks    # contrôles, sans aucune phase de naine
-    python scripts/82_tour30_phases_v80.py           # environ 15 s
+    python scripts/82_tour30_phases_v80.py           # environ 5 s
 Sorties : results/tour30_controles_v80.json et results/tour30_phases_v80.json
 
 phi = 1 si k g_bar^2 / (8 pi G) >= P, au rayon de lecture ; P : équation de Jeans isotrope de la poussière (script 76).
