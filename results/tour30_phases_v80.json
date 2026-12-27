@@ -1,0 +1,1307 @@
+{
+ "script": "scripts/82_tour30_phases_v80.py",
+ "k": 141.0,
+ "n": {
+  "m31": 34,
+  "mw": 11,
+  "isolated": 12
+ },
+ "dwarfs": {
+  "m31/andromeda_01": {
+   "name": "Andromeda I",
+   "gas": false,
+   "mstar": 5929662.779048691,
+   "re_kpc": 0.74665,
+   "k_critical": {
+    "official": 9738.274929438787,
+    "radius_3d": 11118.505194197836,
+    "gas_as_stars": 9738.274929438787,
+    "behroozi": 10449.142542301937,
+    "dc14_tides": 406.473812926457
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_02": {
+   "name": "Andromeda II",
+   "gas": false,
+   "mstar": 8337387.669406727,
+   "re_kpc": 0.9415700000000001,
+   "k_critical": {
+    "official": 10895.02482108219,
+    "radius_3d": 12110.750753442666,
+    "gas_as_stars": 10895.02482108219,
+    "behroozi": 12034.626754235553,
+    "dc14_tides": 1999.8977489151478
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_03": {
+   "name": "Andromeda III",
+   "gas": false,
+   "mstar": 1069128.718793945,
+   "re_kpc": 0.26768000000000003,
+   "k_critical": {
+    "official": 7227.353784180671,
+    "radius_3d": 9041.058756129714,
+    "gas_as_stars": 7227.353784180671,
+    "behroozi": 6904.528824678564,
+    "dc14_tides": 1621.7176860305203
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_05": {
+   "name": "Andromeda V",
+   "gas": false,
+   "mstar": 897490.7798662664,
+   "re_kpc": 0.3025,
+   "k_critical": {
+    "official": 14423.590224176623,
+    "radius_3d": 17738.687844047483,
+    "gas_as_stars": 14423.590224176623,
+    "behroozi": 13605.069411461172,
+    "dc14_tides": 4321.0346450436955
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_06": {
+   "name": "Andromeda VI",
+   "gas": false,
+   "mstar": 5662783.991598781,
+   "re_kpc": 0.39915,
+   "k_critical": {
+    "official": 1526.5081740061446,
+    "radius_3d": 1890.0633160879015,
+    "gas_as_stars": 1526.5081740061446,
+    "behroozi": 1617.4824008229205,
+    "dc14_tides": 271.01352983305594
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_07": {
+   "name": "Andromeda VII",
+   "gas": false,
+   "mstar": 22132475.679553352,
+   "re_kpc": 0.7751000000000001,
+   "k_critical": {
+    "official": 1220.5219858670032,
+    "radius_3d": 1435.2802010410005,
+    "gas_as_stars": 1220.5219858670032,
+    "behroozi": 1428.5282572086105,
+    "dc14_tides": 175.6343821469203
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_09": {
+   "name": "Andromeda IX",
+   "gas": false,
+   "mstar": 484205.809347236,
+   "re_kpc": 0.39339999999999997,
+   "k_critical": {
+    "official": 92402.29623640793,
+    "radius_3d": 108344.67844254199,
+    "gas_as_stars": 92402.29623640793,
+    "behroozi": 83022.51924358025,
+    "dc14_tides": 27569.067947316344
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_10": {
+   "name": "Andromeda X",
+   "gas": false,
+   "mstar": 142242.70273066591,
+   "re_kpc": 0.17537,
+   "k_critical": {
+    "official": 57710.28338321016,
+    "radius_3d": 72600.95757544051,
+    "gas_as_stars": 57710.28338321016,
+    "behroozi": 48768.29600896466,
+    "dc14_tides": 34316.80559518704
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_11": {
+   "name": "Andromeda XI",
+   "gas": false,
+   "mstar": 60957.89979255979,
+   "re_kpc": 0.10884999999999999,
+   "k_critical": {
+    "official": 51310.489538178546,
+    "radius_3d": 66530.32315431468,
+    "gas_as_stars": 51310.489538178546,
+    "behroozi": 41741.05188886255,
+    "dc14_tides": 25443.290378521295
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_13": {
+   "name": "Andromeda XIII",
+   "gas": false,
+   "mstar": 87303.16644803312,
+   "re_kpc": 0.11327000000000001,
+   "k_critical": {
+    "official": 31481.07912815458,
+    "radius_3d": 40908.77233642673,
+    "gas_as_stars": 31481.07912815458,
+    "behroozi": 26167.559778186747,
+    "dc14_tides": 17708.150859607074
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_14": {
+   "name": "Andromeda XIV",
+   "gas": false,
+   "mstar": 488686.11053879524,
+   "re_kpc": 0.29631,
+   "k_critical": {
+    "official": 37875.42231000179,
+    "radius_3d": 46086.813676377744,
+    "gas_as_stars": 37875.42231000179,
+    "behroozi": 34296.21873586088,
+    "dc14_tides": 19595.008235644116
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_15": {
+   "name": "Andromeda XV",
+   "gas": false,
+   "mstar": 381092.14359264966,
+   "re_kpc": 0.24539,
+   "k_critical": {
+    "official": 31735.666695582735,
+    "radius_3d": 39263.3776445491,
+    "gas_as_stars": 31735.666695582735,
+    "behroozi": 28379.044901820136,
+    "dc14_tides": 13660.86741350933
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_16": {
+   "name": "Andromeda XVI",
+   "gas": false,
+   "mstar": 166352.75422053452,
+   "re_kpc": 0.1263,
+   "k_critical": {
+    "official": 14856.61886461288,
+    "radius_3d": 19320.321549832017,
+    "gas_as_stars": 14856.61886461288,
+    "behroozi": 12815.127378650486,
+    "dc14_tides": 10819.853795659841
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_17": {
+   "name": "Andromeda XVII",
+   "gas": false,
+   "mstar": 225439.49123510186,
+   "re_kpc": 0.21541,
+   "k_critical": {
+    "official": 51103.687136141845,
+    "radius_3d": 63466.33144735277,
+    "gas_as_stars": 51103.687136141845,
+    "behroozi": 44254.33689741827,
+    "dc14_tides": 9707.672406741853
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_18": {
+   "name": "Andromeda XVIII",
+   "gas": false,
+   "mstar": 788914.604150557,
+   "re_kpc": 0.23543999999999998,
+   "k_critical": {
+    "official": 8009.752893748538,
+    "radius_3d": 10095.63942495823,
+    "gas_as_stars": 8009.752893748538,
+    "behroozi": 7517.43334460107,
+    "dc14_tides": 4020.004130153693
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_19": {
+   "name": "Andromeda XIX",
+   "gas": false,
+   "mstar": 1790729.5310991912,
+   "re_kpc": 2.15039,
+   "k_critical": {
+    "official": 981895.4723709469,
+    "radius_3d": 880157.5788997092,
+    "gas_as_stars": 981895.4723709469,
+    "behroozi": 958973.1653342596,
+    "dc14_tides": 120232.20159795308
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_20": {
+   "name": "Andromeda XX",
+   "gas": false,
+   "mstar": 59296.627790486906,
+   "re_kpc": 0.07248,
+   "k_critical": {
+    "official": 13482.329759335524,
+    "radius_3d": 18025.867676874615,
+    "gas_as_stars": 13482.329759335524,
+    "behroozi": 11107.891457349799,
+    "dc14_tides": 8015.5853556349075
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_21": {
+   "name": "Andromeda XXI",
+   "gas": false,
+   "mstar": 644213.758256687,
+   "re_kpc": 0.7302000000000001,
+   "k_critical": {
+    "official": 345192.8743180457,
+    "radius_3d": 369948.4687881752,
+    "gas_as_stars": 345192.8743180457,
+    "behroozi": 311929.18307373236,
+    "dc14_tides": 121163.49617410864
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_22": {
+   "name": "Andromeda XXII",
+   "gas": false,
+   "mstar": 61521.9362948141,
+   "re_kpc": 0.11968000000000001,
+   "k_critical": {
+    "official": 69329.1064240306,
+    "radius_3d": 89161.0199035563,
+    "gas_as_stars": 69329.1064240306,
+    "behroozi": 56216.6786785434,
+    "dc14_tides": 48225.32810015014
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_23": {
+   "name": "Andromeda XXIII",
+   "gas": false,
+   "mstar": 1370976.452905324,
+   "re_kpc": 0.8957300000000001,
+   "k_critical": {
+    "official": 177833.53046475377,
+    "radius_3d": 188331.30221785326,
+    "gas_as_stars": 177833.53046475377,
+    "behroozi": 170736.1096883397,
+    "dc14_tides": 50895.16088091289
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_25": {
+   "name": "Andromeda XXV",
+   "gas": false,
+   "mstar": 732875.1492956666,
+   "re_kpc": 0.56155,
+   "k_critical": {
+    "official": 133434.93752671368,
+    "radius_3d": 150059.16197429056,
+    "gas_as_stars": 133434.93752671368,
+    "behroozi": 122688.84962307739,
+    "dc14_tides": 31966.476682790482
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_26": {
+   "name": "Andromeda XXVI",
+   "gas": false,
+   "mstar": 42172.56299866586,
+   "re_kpc": 0.16468000000000002,
+   "k_critical": {
+    "official": 376036.6288696383,
+    "radius_3d": 465047.2737956726,
+    "gas_as_stars": 376036.6288696383,
+    "behroozi": 292330.04653299035,
+    "dc14_tides": 165059.9308443155
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_27": {
+   "name": "Andromeda XXVII",
+   "gas": false,
+   "mstar": 247189.4866889024,
+   "re_kpc": 0.32568,
+   "k_critical": {
+    "official": 160190.31860577548,
+    "radius_3d": 189537.46364782003,
+    "gas_as_stars": 160190.31860577548,
+    "behroozi": 137648.25311558385,
+    "dc14_tides": 49689.58076125274
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_28": {
+   "name": "Andromeda XXVIII",
+   "gas": false,
+   "mstar": 433540.82096393924,
+   "re_kpc": 0.22723,
+   "k_critical": {
+    "official": 19881.054367420125,
+    "radius_3d": 24867.080587976947,
+    "gas_as_stars": 19881.054367420125,
+    "behroozi": 17964.26457974959,
+    "dc14_tides": 13576.576054149069
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/andromeda_29": {
+   "name": "Andromeda XXIX",
+   "gas": false,
+   "mstar": 316978.6384922228,
+   "re_kpc": 0.24187000000000003,
+   "k_critical": {
+    "official": 41462.19226724185,
+    "radius_3d": 51186.336154555866,
+    "gas_as_stars": 41462.19226724185,
+    "behroozi": 36627.90154494507,
+    "dc14_tides": 27943.143781331368
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/cassiopeia_2": {
+   "name": "Cassiopeia II",
+   "gas": false,
+   "mstar": 213319.2242460518,
+   "re_kpc": 0.1824,
+   "k_critical": {
+    "official": 32752.84270115106,
+    "radius_3d": 41349.757728790384,
+    "gas_as_stars": 32752.84270115106,
+    "behroozi": 28403.32468411438,
+    "dc14_tides": 22650.676663718466
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/cassiopeia_3": {
+   "name": "Cassiopeia III",
+   "gas": false,
+   "mstar": 15596602.210465187,
+   "re_kpc": 0.9223500000000001,
+   "k_critical": {
+    "official": 3666.954257205994,
+    "radius_3d": 4164.716276189255,
+    "gas_as_stars": 3666.954257205994,
+    "behroozi": 4224.915949245173,
+    "dc14_tides": 517.2890960771931
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/lacerta_1": {
+   "name": "Lacerta I",
+   "gas": false,
+   "mstar": 5212307.099997795,
+   "re_kpc": 0.5204700000000001,
+   "k_critical": {
+    "official": 4055.702027666431,
+    "radius_3d": 4855.200582426271,
+    "gas_as_stars": 4055.702027666431,
+    "behroozi": 4290.083436909454,
+    "dc14_tides": 826.805945085443
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/lgs_3": {
+   "name": "LGS 3",
+   "gas": true,
+   "mstar": 1194070.5731676733,
+   "re_kpc": 0.32955,
+   "k_critical": {
+    "official": 8793.150425575157,
+    "radius_3d": 11178.20739799652,
+    "gas_as_stars": 7333.094551958542,
+    "behroozi": 8443.84770909884,
+    "dc14_tides": 3721.2040626953462
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "m31/m_032": {
+   "name": "M 32",
+   "gas": false,
+   "mstar": 587529930.3923085,
+   "re_kpc": 0.09119000000000001,
+   "k_critical": {
+    "official": 0.0026420402481882187,
+    "radius_3d": 0.0037790220190594926,
+    "gas_as_stars": 0.0026420402481882187,
+    "behroozi": 0.0033927954883268326,
+    "dc14_tides": 2.525447935306351e-06
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 1.0
+  },
+  "m31/ngc_0147": {
+   "name": "NGC 147",
+   "gas": false,
+   "mstar": 726156109.5402036,
+   "re_kpc": 1.05131,
+   "k_critical": {
+    "official": 9.005627056071324,
+    "radius_3d": 11.05919684854475,
+    "gas_as_stars": 9.005627056071324,
+    "behroozi": 12.90082443098862,
+    "dc14_tides": 0.83243638042909
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 1.0
+  },
+  "m31/ngc_0185": {
+   "name": "NGC 185",
+   "gas": true,
+   "mstar": 297187128.4574018,
+   "re_kpc": 0.48972000000000004,
+   "k_critical": {
+    "official": 3.3666999001880735,
+    "radius_3d": 4.385146170951861,
+    "gas_as_stars": 3.3651469417664006,
+    "behroozi": 4.429846420323387,
+    "dc14_tides": 0.20461595871276894
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 1.0
+  },
+  "m31/ngc_0205": {
+   "name": "NGC 205",
+   "gas": true,
+   "mstar": 687115895.7997514,
+   "re_kpc": 0.45056999999999997,
+   "k_critical": {
+    "official": 0.5966895833655429,
+    "radius_3d": 0.7918629090934471,
+    "gas_as_stars": 0.5962955082859597,
+    "behroozi": 0.8101006300088407,
+    "dc14_tides": 0.019108552674316468
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 1.0
+  },
+  "m31/perseus_1": {
+   "name": "Perseus I",
+   "gas": false,
+   "mstar": 603990.3440804038,
+   "re_kpc": 0.27222,
+   "k_critical": {
+    "official": 20199.385999312108,
+    "radius_3d": 24935.785479018683,
+    "gas_as_stars": 20199.385999312108,
+    "behroozi": 18589.219022928435,
+    "dc14_tides": 11875.041166224202
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Antlia II": {
+   "name": "Antlia II",
+   "gas": false,
+   "mstar": 1333613.5384272465,
+   "re_kpc": 2.37932,
+   "k_critical": {
+    "official": 1883256.9858007845,
+    "radius_3d": 1632895.626805679,
+    "gas_as_stars": 1883256.9858007845,
+    "behroozi": 1779544.7575344641,
+    "dc14_tides": 373824.4422751398
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Bootes I": {
+   "name": "Bootes I",
+   "gas": false,
+   "mstar": 43755.232478991034,
+   "re_kpc": 0.21495,
+   "k_critical": {
+    "official": 818383.5418603473,
+    "radius_3d": 981020.5563284393,
+    "gas_as_stars": 818383.5418603473,
+    "behroozi": 627687.0672541582,
+    "dc14_tides": 224341.3414837032
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Bootes III": {
+   "name": "Bootes III",
+   "gas": false,
+   "mstar": 36730.76686696695,
+   "re_kpc": 0.4666,
+   "k_critical": {
+    "official": 10422239.416800559,
+    "radius_3d": 11018295.117373256,
+    "gas_as_stars": 10422239.416800559,
+    "behroozi": 7385556.9262545435,
+    "dc14_tides": 1088798.2972453162
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Canes Venatici I": {
+   "name": "Canes Venatici I",
+   "gas": false,
+   "mstar": 530921.1123951083,
+   "re_kpc": 0.32643999999999995,
+   "k_critical": {
+    "official": 44599.9024045753,
+    "radius_3d": 53725.31845377221,
+    "gas_as_stars": 44599.9024045753,
+    "behroozi": 40530.15745173437,
+    "dc14_tides": 26756.11603923613
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Canes Venatici II": {
+   "name": "Canes Venatici II",
+   "gas": false,
+   "mstar": 20000.0,
+   "re_kpc": 0.054040000000000005,
+   "k_critical": {
+    "official": 32740.95480618703,
+    "radius_3d": 44049.83097635533,
+    "gas_as_stars": 32740.95480618703,
+    "behroozi": 25550.468869930508,
+    "dc14_tides": 22607.59337114793
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Carina": {
+   "name": "Carina",
+   "gas": false,
+   "mstar": 975056.980206774,
+   "re_kpc": 0.24367,
+   "k_critical": {
+    "official": 6232.94725485273,
+    "radius_3d": 7859.604519549221,
+    "gas_as_stars": 6232.94725485273,
+    "behroozi": 5925.774958929127,
+    "dc14_tides": 1959.3015270467797
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Centaurus I": {
+   "name": "Centaurus I",
+   "gas": false,
+   "mstar": 23606.412713034595,
+   "re_kpc": 0.07096999999999999,
+   "k_critical": {
+    "official": 62665.30641492685,
+    "radius_3d": 82913.92541560874,
+    "gas_as_stars": 62665.30641492685,
+    "behroozi": 48848.28789897253,
+    "dc14_tides": 36725.01942463454
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Eridanus II": {
+   "name": "Eridanus II",
+   "gas": false,
+   "mstar": 120511.91721487162,
+   "re_kpc": 0.17894999999999997,
+   "k_critical": {
+    "official": 81849.74596331827,
+    "radius_3d": 102429.18842621113,
+    "gas_as_stars": 81849.74596331827,
+    "behroozi": 68334.06165904064,
+    "dc14_tides": 60700.31105778474
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Hercules": {
+   "name": "Hercules",
+   "gas": false,
+   "mstar": 36060.3548171914,
+   "re_kpc": 0.11855,
+   "k_critical": {
+    "official": 168787.62732788228,
+    "radius_3d": 215307.2415376099,
+    "gas_as_stars": 168787.62732788228,
+    "behroozi": 132070.40433232556,
+    "dc14_tides": 100615.63560142776
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "mw/Leo I": {
+   "name": "Leo I",
+   "gas": false,
+   "mstar": 9141763.792297503,
+   "re_kpc": 0.2291,
+   "k_critical": {
+    "official": 106.7272254358787,
+    "radius_3d": 140.33617231154406,
+    "gas_as_stars": 106.7272254358787,
+    "behroozi": 115.33823002921466,
+    "dc14_tides": 11.121832867653062
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 0.9424158750615377
+  },
+  "mw/Leo II": {
+   "name": "Leo II",
+   "gas": false,
+   "mstar": 1059326.8877833162,
+   "re_kpc": 0.14766,
+   "k_critical": {
+    "official": 1013.3272801652366,
+    "radius_3d": 1337.030500351348,
+    "gas_as_stars": 1013.3272801652366,
+    "behroozi": 972.3449847256333,
+    "dc14_tides": 348.5991951676734
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "isolated/Aquarius": {
+   "name": "Aquarius",
+   "gas": true,
+   "mstar": 2636513.4771128204,
+   "re_kpc": 0.31962999999999997,
+   "k_critical": {
+    "official": 675.8373497729178,
+    "radius_3d": 976.4934053854239,
+    "gas_as_stars": 363.4193648992439,
+    "behroozi": 682.5186878319378,
+    "dc14_tides": 308.78308938148757
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "isolated/Cetus": {
+   "name": "Cetus",
+   "gas": false,
+   "mstar": 5117171.773811296,
+   "re_kpc": 0.57447,
+   "k_critical": {
+    "official": 5667.220414623284,
+    "radius_3d": 6693.228905940036,
+    "gas_as_stars": 5667.220414623284,
+    "behroozi": 5995.596041799509,
+    "dc14_tides": 2651.7461673393145
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "isolated/IC 1613": {
+   "name": "IC 1613",
+   "gas": true,
+   "mstar": 190998517.20428738,
+   "re_kpc": 1.43978,
+   "k_critical": {
+    "official": 139.602795147262,
+    "radius_3d": 168.13448066974308,
+    "gas_as_stars": 106.66028970561207,
+    "behroozi": 192.44702480940873,
+    "dc14_tides": 50.00146226528897
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 0,
+    "gas_as_stars": 1,
+    "behroozi": 0,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 0.5298974530995917
+  },
+  "isolated/Leo A": {
+   "name": "Leo A",
+   "gas": true,
+   "mstar": 11940705.731676731,
+   "re_kpc": 0.40575000000000006,
+   "k_critical": {
+    "official": 154.3861429357487,
+    "radius_3d": 218.10933844254973,
+    "gas_as_stars": 91.42467352172261,
+    "behroozi": 170.94894462193295,
+    "dc14_tides": 42.499557265804484
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 1,
+    "behroozi": 0,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 0.19074456356868846
+  },
+  "isolated/Leo T": {
+   "name": "Leo T",
+   "gas": true,
+   "mstar": 266090.88359561854,
+   "re_kpc": 0.15506,
+   "k_critical": {
+    "official": 2819.1316690188405,
+    "radius_3d": 4237.043616717193,
+    "gas_as_stars": 1465.6044431446694,
+    "behroozi": 2490.677228156066,
+    "dc14_tides": 2615.3825999016335
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "isolated/NGC 6822": {
+   "name": "NGC 6822",
+   "gas": true,
+   "mstar": 319911605.72293293,
+   "re_kpc": 1.67336,
+   "k_critical": {
+    "official": 66.046316768761,
+    "radius_3d": 81.78813015792146,
+    "gas_as_stars": 43.32708191756744,
+    "behroozi": 94.82717766773969,
+    "dc14_tides": 26.96754031256467
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 1.0
+  },
+  "isolated/Pegasus dIrr": {
+   "name": "Pegasus dIrr",
+   "gas": true,
+   "mstar": 12275240.10329589,
+   "re_kpc": 0.6519099999999999,
+   "k_critical": {
+    "official": 1064.5096588703907,
+    "radius_3d": 1358.3564796202973,
+    "gas_as_stars": 757.5030502083667,
+    "behroozi": 1194.3539596738826,
+    "dc14_tides": 389.31764386342394
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "isolated/Phoenix": {
+   "name": "Phoenix",
+   "gas": true,
+   "mstar": 1517155.150058367,
+   "re_kpc": 0.24199,
+   "k_critical": {
+    "official": 2540.570697419568,
+    "radius_3d": 3282.8818380616867,
+    "gas_as_stars": 2345.5781616509776,
+    "behroozi": 2481.948002434165,
+    "dc14_tides": 1329.203165975252
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "isolated/Sagittarius dIrr": {
+   "name": "Sagittarius dIrr",
+   "gas": true,
+   "mstar": 8892625.349382168,
+   "re_kpc": 0.25843000000000005,
+   "k_critical": {
+    "official": 44.1438143475588,
+    "radius_3d": 66.13748548555715,
+    "gas_as_stars": 24.147674565549906,
+    "behroozi": 47.71277742562093,
+    "dc14_tides": 10.619839765395502
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 1.0
+  },
+  "isolated/Tucana": {
+   "name": "Tucana",
+   "gas": false,
+   "mstar": 1119515.2029902209,
+   "re_kpc": 0.20362000000000002,
+   "k_critical": {
+    "official": 2719.2795407544554,
+    "radius_3d": 3496.811692795097,
+    "gas_as_stars": 2719.2795407544554,
+    "behroozi": 2611.419558773261,
+    "dc14_tides": 1545.6005356771886
+   },
+   "phase": {
+    "official": 0,
+    "radius_3d": 0,
+    "gas_as_stars": 0,
+    "behroozi": 0,
+    "dc14_tides": 0
+   },
+   "probability_phi1": 0.0
+  },
+  "isolated/UGC 4879": {
+   "name": "UGC 4879",
+   "gas": true,
+   "mstar": 13336135.384272492,
+   "re_kpc": 0.30147000000000007,
+   "k_critical": {
+    "official": 128.53958964551782,
+    "radius_3d": 168.15067024865115,
+    "gas_as_stars": 121.07234777618568,
+    "behroozi": 142.35908046695693,
+    "dc14_tides": 28.594516866488977
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 0,
+    "gas_as_stars": 1,
+    "behroozi": 0,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 0.835264130965653
+  },
+  "isolated/WLM": {
+   "name": "WLM",
+   "gas": true,
+   "mstar": 96611760.40795477,
+   "re_kpc": 0.7991300000000001,
+   "k_critical": {
+    "official": 46.90624152934452,
+    "radius_3d": 62.99895656225047,
+    "gas_as_stars": 29.68492892298636,
+    "behroozi": 59.862755355757585,
+    "dc14_tides": 11.425294737619483
+   },
+   "phase": {
+    "official": 1,
+    "radius_3d": 1,
+    "gas_as_stars": 1,
+    "behroozi": 1,
+    "dc14_tides": 1
+   },
+   "probability_phi1": 1.0
+  }
+ },
+ "phi1": {
+  "official": {
+   "m31": [
+    "M 32",
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ],
+   "mw": [
+    "Leo I"
+   ],
+   "isolated": [
+    "IC 1613",
+    "NGC 6822",
+    "Sagittarius dIrr",
+    "UGC 4879",
+    "WLM"
+   ]
+  },
+  "radius_3d": {
+   "m31": [
+    "M 32",
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ],
+   "mw": [
+    "Leo I"
+   ],
+   "isolated": [
+    "NGC 6822",
+    "Sagittarius dIrr",
+    "WLM"
+   ]
+  },
+  "gas_as_stars": {
+   "m31": [
+    "M 32",
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ],
+   "mw": [
+    "Leo I"
+   ],
+   "isolated": [
+    "IC 1613",
+    "Leo A",
+    "NGC 6822",
+    "Sagittarius dIrr",
+    "UGC 4879",
+    "WLM"
+   ]
+  },
+  "behroozi": {
+   "m31": [
+    "M 32",
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ],
+   "mw": [
+    "Leo I"
+   ],
+   "isolated": [
+    "NGC 6822",
+    "Sagittarius dIrr",
+    "WLM"
+   ]
+  },
+  "dc14_tides": {
+   "m31": [
+    "M 32",
+    "NGC 147",
+    "NGC 185",
+    "NGC 205"
+   ],
+   "mw": [
+    "Leo I"
+   ],
+   "isolated": [
+    "IC 1613",
+    "Leo A",
+    "NGC 6822",
+    "Sagittarius dIrr",
+    "UGC 4879",
+    "WLM"
+   ]
+  }
+ },
+ "ellipticals": {
+  "n": 22,
+  "median_kpc": 45.84426490984552,
+  "share_below_60_kpc": 0.7272727272727273,
+  "range_kpc": [
+   30.884439051142962,
+   84.43306639033634
+  ]
+ }
+}
