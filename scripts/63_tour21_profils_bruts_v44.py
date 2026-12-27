@@ -71,6 +71,10 @@ def convert(bdir, lizip):
         t = z.read("wlrotation-data/" + a).decode().strip().split("\n")[1:]
         o[k] = np.array([[float(x) for x in ln.split(",")[:3]] for ln in t])
         o[k + "_cov"] = np.load(io.BytesIO(z.read("wlrotation-data/" + b)), allow_pickle=False)
+    for k in ("clean1", "low30", "middle40", "high30"):              # deprojected V^2, used only to reproduce the published table (script 64)
+        t = z.read(f"wlrotation-data/rotation/{k}_v2.csv").decode().strip().split("\n")[1:]
+        o[k + "_v2"] = np.array([[float(x) for x in ln.split(",")[:3]] for ln in t])
+        o[k + "_v2_cov"] = np.load(io.BytesIO(z.read(f"wlrotation-data/rotation/{k}_v2_covariance.npy")), allow_pickle=False)
     np.savez_compressed(FB, **o)
 
 

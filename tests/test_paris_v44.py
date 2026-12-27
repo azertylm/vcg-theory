@@ -57,6 +57,7 @@ ROUND19_PREDICTIONS_SHA256 = "51348590ddd5e94aa4ad687eecbdfeb2af3ed234add937b2a1
 ROUND20_PREDICTIONS_SHA256 = "c6155aed113507ef5d1480aa5e4fcf6453be94491b06ab16e3a0c76f89a7e34c"  # section 39, commit 3a2c8ba
 ROUND19_RESULTS_SHA256 = "7f4b5484650aa75fba201355d85131b9e43ab8379719dbf1fc5dcd25898f0ce3"  # section 40
 ROUND20_RESULTS_SHA256 = "c8246a4d1564f6376583d14dec0b6aa2d6778f342def8ebe8f2fc7d5ad662fbb"  # section 41, commit a1f56ba
+ROUND21_PREDICTIONS_SHA256 = "2da9519889af1dc2f59064cfabf3ab6d93191495d8975e8a9d5d3334d8e79f05"  # section 42, commit d6dd0ed
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -153,6 +154,7 @@ def test_rounds_are_frozen():
     assert h(t[i40:i41]) == ROUND19_RESULTS_SHA256
     i42 = t.index("## 42. Tour 21")
     assert h(t[i41:i42]) == ROUND20_RESULTS_SHA256
+    assert h(t[i42:t.index("## 43. Tour 21")]) == ROUND21_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1208,7 +1210,7 @@ def test_round20_black_holes():
 def test_note_quotes_rounds_19_20():
     with open(NOTE, encoding="utf-8") as f:
         t = f.read()
-    a, b = t[t.index("## 40. Tour 19"):t.index("## 41. Tour 20")], t[t.index("## 41. Tour 20"):]
+    a, b = t[t.index("## 40. Tour 19"):t.index("## 41. Tour 20")], t[t.index("## 41. Tour 20"):t.index("## 42. Tour 21")]
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     sg = lambda v, n=1: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
     r, h = _result("tour19_rouges_bleues"), _result("tour20_trous_noirs")
@@ -1221,3 +1223,55 @@ def test_note_quotes_rounds_19_20():
         assert q in a
     for q in ("132 prédictions justes sur 195", "92 sur 123", fr(h["old_holes"]["limits"]["2.2"]["k95"], 2)):
         assert q in b
+
+
+def test_round21_projection_and_verdicts():
+    """Projection against the analytic flat curve and NFW, main evidences recomputed (about 20 s); mocks and controls are read."""
+    m = _mod16("pb63t", "63_tour21_profils_bruts_v44.py")
+    R = np.array([50.0, 200.0, 800.0])
+    A = m.operator(R)
+    assert A @ (200.0**2 * m.RG / m.G) == pytest.approx(200.0**2 / (4 * m.G * R) / 1e6, rel=1e-3)
+    r2, c = (3 * 10**12.5 / (800 * math.pi * m.RHOC)) ** (1 / 3), 8.0
+    mu = lambda x: np.log1p(x) - x / (1 + x)  # noqa: E731
+    x, rs = R / (r2 / c), r2 / c
+    F = np.where(x < 1, np.arccosh(1 / np.minimum(x, 1)), np.arccos(1 / np.maximum(x, 1))) / np.sqrt(np.abs(1 - x * x))
+    k = 10**12.5 / (4 * math.pi * rs**3 * mu(c)) * rs
+    assert A @ (10**12.5 * mu(m.RG / rs) / mu(c)) == pytest.approx((4 * k * (np.log(x / 2) + F) / x**2 - 2 * k * (1 - F) / (x * x - 1)) / 1e6, rel=1e-3)
+    r, q, w = _result("tour21_profils_bruts"), _result("tour21_controles"), _result("tour21_temoins")
+    O, B = r["A"]["official"], r["B"]["samples"]
+    for d, ref in ((m.data_a(), O), (m.data_b("clean1"), B["clean1"])):
+        for n in ("LCDM", "MOND"):
+            f = m.Model(n, d).fit(6000)
+            assert f["lnZ"] == pytest.approx(ref["fits"][n]["lnZ"], abs=0.25) and f["chi2"] == pytest.approx(ref["fits"][n]["chi2"], abs=0.5)
+    for s, y in q["nested"].items():
+        for n, v in y.items():
+            assert v["lnZ"] == pytest.approx((O if s == "A" else B[s])["fits"][n]["lnZ"], abs=0.6), (s, n)
+    f = O["fits"]
+    assert O["lead"] < 2 and O["fits"][O["order"][0]]["chi2_per_n"] <= 3 and set(O["order"][:2]) == {"MOND", "LCDM"}                       # Gemini, case 2b
+    assert B["clean1"]["LCDM-MONDmix"] >= 3 > B["low30"]["LCDM-MONDmix"] > -3                                                              # mine, case C
+    assert 0 < B["clean1"]["LCDM-MOND"] < 14 and 0 < B["low30"]["LCDM-MOND"] < 16 and -8 < B["high30"]["LCDM-MOND"] < 4                     # U1-U3 true
+    assert B["clean1"]["EFE-MOND"] < 1 and -10 < B["kids_photometric"]["LCDM-MOND"] < 0 and 0.9 < f["MOND"]["chi2_per_n"] < 3.5            # U4 false, U5, U6 true
+    assert O["LCDM-MOND"] < 0 and -4 < O["VCG-LCDM"] < 5 and f["MOND"]["posterior"]["baryon_red_dex"][0] > 0.20                             # U7 false, U8, U9 true
+    assert -5 < B["clean1"]["VCG-LCDM"] < 2 and w["samples"]["clean1"]["MOND"]["LCDM-MOND"]["median"] < -3 and B["low30"]["fits"]["LCDM"]["environment"][0] > 0.5    # U10, U11 true, U12 false
+    assert 0 < f["LCDM"]["lnZ"] - r["A"]["simple_NFW"]["lnZ"] < 0.5                                                                       # Gemini's only miss
+    for s in ("low30", "middle40", "high30", "clean1"):                                                                                     # published table = V^2 fit without the Hartlap factor
+        x = q["table1"][s]
+        assert x["V2_R<1Mpc"]["delta"] / x["published"] == pytest.approx(49 / 63, abs=0.02) and abs(x["DS_R<1Mpc"]["delta"]) < 0.5 * abs(x["published"])
+    assert q["A_vs_red_mass"]["0.0"]["LCDM-MOND"] > 30 and q["A_vs_red_mass"]["0.35"]["LCDM-MOND"] < 0 and q["round19_vs_red_mass"]["0.35"]["LCDM-MOND"] < -5
+
+
+def test_note_quotes_round21():
+    with open(NOTE, encoding="utf-8") as f:
+        t = f.read()
+    t = t[t.index("## 43. Tour 21"):]
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    sg = lambda v: ("+" if v >= 0 else "") + fr(v, 2 if abs(v) < 1 else 1)  # noqa: E731
+    r = _result("tour21_profils_bruts")
+    for k in ("official", "sersic", "50-300", "with_inner_points", "correlated_errors"):
+        x, q = r["A"][k], r["A"][k]["fits"]
+        assert f"| {fr(q['LCDM']['chi2_per_n'], 2)} | {fr(q['VCG']['chi2_per_n'], 2)} | {fr(q['MOND']['chi2_per_n'], 2)} | {sg(x['LCDM-MOND'])} | {sg(x['VCG-LCDM'])} |" in t, k
+    for k in ("clean1", "low30", "clean2", "middle40", "high30", "kids_photometric", "injection_spec", "injection_noisy"):
+        x = r["B"]["samples"][k]
+        assert f"| {sg(x['LCDM-MOND'])} | {sg(x['EFE-MOND'])} | {sg(x['VCG-LCDM'])} |" in t, k
+    for q in ("d6dd0ed", "0142473", "141 prédictions justes sur 207", "100 sur 132"):
+        assert q in t, q

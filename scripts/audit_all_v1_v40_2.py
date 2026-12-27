@@ -96,6 +96,9 @@ REQUIRED = [
     "scripts/60_tour19_rouges_bleues_v44.py", "results/tour19_temoins_v44.json", "results/tour19_rouges_bleues_v44.json",
     "scripts/61_tour20_trous_noirs_couples_v44.py", "results/tour20_trous_noirs_v44.json",
     "scripts/62_tour19_controles_v44.py", "results/tour19_controles_v44.json",
+    "scripts/63_tour21_profils_bruts_v44.py", "results/tour21_temoins_v44.json", "results/tour21_profils_bruts_v44.json",
+    "data/literature/brouwer2021_types.npz", "data/literature/li2026_delta_sigma.npz",
+    "scripts/64_tour21_controles_v44.py", "results/tour21_controles_v44.json",
 ]
 
 
