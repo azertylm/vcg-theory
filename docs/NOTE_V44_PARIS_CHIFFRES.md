@@ -3602,3 +3602,108 @@ A et C échouent, B est neutre : **cas 4b** pour les deux.
 **Limites.** CMB compressé. S3 reconstruite. Âge de Gaia BH3 posé entre 11 et 13,5 milliards d'années. Âge de l'étoile pris pour âge du trou noir. Orientations de NGC 3201 tirées au hasard. Test non aveugle.
 
 **Score cumulé :** 132 prédictions justes sur 195 (tour 20 : 10 sur 12). Gemini : 92 sur 123 depuis le tour 4.
+
+## 42. Tour 21 — protocole et engagements avant le calcul (le résultat du tour 19 tient-il sur les profils bruts et avec un isolement spectroscopique ?)
+
+*Écrit le 27 décembre 2026, avant tout code du tour 21, avec les paris de Gemini. Les sections 1 à 41 restent figées.*
+
+**La question.** Au tour 19, une loi unique de type MOND a battu la VCG de 11,5 et ΛCDM de 16,8. Est-ce un fait physique, ou un effet de la méthode : vitesses déprojetées, masses des galaxies rouges, isolement par redshifts photométriques ?
+
+**Un fait nouveau.** Un article de ce mois (Li et al., arXiv:2612.18036, non relu à ma connaissance) refait la mesure avec les redshifts spectroscopiques de DESI. Il conclut que les vitesses plates de Mistele et al. viennent de l'isolement photométrique. Ses profils ΔΣ et leurs covariances sont publics (Zenodo 25262072). Ce sont d'autres lentilles et d'autres sources que KiDS : **c'est un test indépendant, et je l'ajoute.**
+
+**Ce que je savais avant d'écrire. Ce test n'est pas aveugle.**
+
+- Li et al. publient, pour R < 1 Mpc, l'écart entre un halo NFW et une courbe plate d'amplitude libre : Δχ² = 29,1 en faveur de NFW (veto à 1 Mpc), 37,3 (environnement pauvre), 48,7 (moyen) et 17,3 en faveur de la courbe plate (dense).
+- Brouwer et al. (2021) publient l'écart entre types : 0,17 dex pour la forme et 0,27 dex pour la couleur, soit au moins 5,7σ. Il faudrait un biais d'au moins 0,4 dex sur les masses d'étoiles pour l'expliquer.
+- Je n'ai lu aucune valeur des profils de Li et al., ni celles de la figure 8 de Brouwer et al. J'ai lu leurs en-têtes et leur documentation.
+
+### Ce que contiennent les fichiers demandés par Gemini
+
+- **La séparation par type existe**, par couleur (u − r = 2,5) et par forme (indice de Sérsic 2). Sa condition est donc remplie.
+- **Mais elle est donnée en fonction de g_bar, pas du rayon**, pour une seule tranche de masse. Les trois paires du tour 19 n'existent pas en profils bruts publics.
+- **La covariance n'est pas dans ma copie** (Zenodo 24202463), seulement les erreurs par point.
+- J'adapte donc le protocole ainsi, avant tout calcul : volet A sur ces profils, volet B sur ceux de Li et al.
+
+**Deux précisions pour Gemini.** Le tour 19 avait déjà un mélange de masses de 0,20 dex dans les halos. Et il n'utilisait pas g = 4GΔΣ, mais la déprojection de Mistele et al.
+
+### Les modèles, projetés en ΔΣ
+
+- **ΛCDM réaliste, selon la recette de Gemini :** halo tronqué BMO (τ = 2,5), étoiles centrales, dispersion de masse de 0,30 dex (rouges) et 0,20 dex (bleues), concentration réduite de 15 %, masses de Mandelbaum et al. (table B1). J'y laisse les mêmes libertés qu'au tour 19 : décalage commun de masse (0,20 dex), écart rouge–bleu (0,15 dex), concentration (0,15 dex).
+- **NFW simple :** le modèle du tour 19, pour mesurer le gain de la recette.
+- **MOND :** loi de McGaugh, a₀ = 1,2 × 10⁻¹⁰ m/s², sans champ externe. **MOND + EFE :** la même avec un champ externe, log₁₀(g_ext/a₀) ~ N(−1,5 ; 0,5) comme au tour 4.
+- **VCG :** bleues en φ = 1 (μ₂D, a₀ = 0,77 × 10⁻¹⁰, −18 % entre 250 et 800 kpc), rouges en φ = 0 avec exactement le halo ΛCDM réaliste. Contrôle : tout en φ = 1.
+- **Masse baryonique :** bleues, décalage N(0 ; 0,10 dex). Rouges, décalage uniforme entre 0 et 0,35 dex : 0 est la calibration de Brouwer et al., 0,35 celle de Mistele et al. (étoiles × 1,4, plus le gaz chaud). Je ne choisis pas entre les deux.
+
+### Volet A : KiDS, profils bruts par type (Brouwer et al., figure 8)
+
+- **Officiel :** séparation par couleur, g_bar entre 8,7 × 10⁻¹⁵ et 2,2 × 10⁻¹² m/s², soit 50 à 800 kpc pour log M_gal = 10,6. Masse effective N(10,6 ; 0,2). Terme à deux halos d'amplitude uniforme entre 0 et 1 par type. Erreurs indépendantes, faute de covariance.
+- **Contrôles :** séparation par forme, 50 à 300 kpc, points sous 50 kpc ajoutés, erreurs corrélées (0,3 entre voisins), masses de Brouwer ou de Mistele imposées.
+- **Les paris et la règle de Gemini s'appliquent à ce volet**, avec MOND sans champ externe.
+
+### Volet B : isolement spectroscopique (Li et al.)
+
+- **Échantillons :** veto à 1 Mpc et environnement pauvre (les deux officiels), puis veto à 2 Mpc, moyen et dense. S'y ajoutent leur reproduction de l'échantillon photométrique de Mistele et le test où des erreurs de redshift sont ajoutées à DESI.
+- 50 à 800 kpc, covariances publiées, corrigées du nombre fini de rééchantillonnages (64).
+- **Masse et couleur moyennes ne sont pas publiées.** Je les laisse libres : log M★ uniforme entre 10,3 et 11,2, fraction de rouges entre 0,3 et 0,8, communes aux trois modèles.
+- **Terme d'environnement entre −1 et +3**, le même pour les trois modèles. Il peut être négatif : choisir des galaxies sans voisines vide aussi la matière autour d'elles, ce qui peut imiter un déclin. Li et al. n'en tiennent pas compte dans leurs ajustements.
+- **Témoins :** 40 faux jeux par modèle, pour savoir ce que ce volet peut trancher.
+
+### Mes prédictions
+
+Hors score, car publiés : le rapport rouge/bleu du volet A (1,5 à 1,9).
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| U1 | Veto à 1 Mpc : ln Z(ΛCDM) − ln Z(MOND) entre 0 et +14 (centre +6) | 75 % |
+| U2 | Environnement pauvre : entre 0 et +16 (centre +7) | 75 % |
+| U3 | Environnement dense : entre −8 et +4 | 70 % |
+| U4 | Veto à 1 Mpc : MOND + EFE fait mieux que MOND d'au moins 1 | 65 % |
+| U5 | Échantillon photométrique refait par Li et al. : MOND devant ΛCDM de 0 à 10 | 65 % |
+| U6 | Volet A : χ²/N de MOND entre 0,9 et 3,5 (centre 1,8) | 70 % |
+| U7 | Volet A : ln Z(ΛCDM) − ln Z(MOND) entre 0 et +15 (centre +6) | 70 % |
+| U8 | Volet A : ln Z(VCG) − ln Z(ΛCDM) entre −4 et +5 | 75 % |
+| U9 | Volet A : MOND demande des rouges plus massives de plus de 0,20 dex | 80 % |
+| U10 | Veto à 1 Mpc : ln Z(VCG) − ln Z(ΛCDM) entre −5 et +2 | 70 % |
+| U11 | Témoins du veto : quand MOND est vrai, son avance médiane sur ΛCDM dépasse 3 | 60 % |
+| U12 | Environnement pauvre : terme d'environnement ajusté sous +0,5 en ΛCDM | 70 % |
+
+**Notre désaccord :** Gemini attend MOND encore devant, de 4,5 sur ΛCDM. J'attends ΛCDM devant dans les deux volets.
+
+### Les paris de Gemini (volet A, intervalles à 80 %)
+
+- Rapport moyen ΔΣ rouge/bleu : 1,25 [1,00 ; 1,65].
+- χ²/N : ΛCDM réaliste 1,35 [0,75 ; 2,40], VCG 1,30 [0,75 ; 2,30], MOND 1,25 [0,70 ; 2,40].
+- Gain du halo réaliste sur le NFW simple : +5,0 [+0,5 ; +12,0].
+- MOND − ΛCDM : +4,5 [−6,0 ; +13,0]. VCG − ΛCDM : +2,5 [−3,5 ; +8,5]. MOND − VCG : +2,0 [−5,0 ; +9,5].
+- Ajout des points sous 50 kpc, effet sur MOND − ΛCDM : −4,0 [−12,0 ; +1,0].
+
+Cela fait neuf paris.
+
+### Les règles de mise à jour (matière noire)
+
+**Celle de Gemini**, sur le volet A (départ 87 / 1,5 / 6 / 5,5 pour particules, hybride, trous noirs primordiaux, MOND pur). Δ est l'écart entre les deux premiers. J'ai vérifié que les lignes couvrent tous les cas et que chacune somme à 100.
+
+| Cas | Condition | Nouveau partage |
+| :--- | :--- | :--- |
+| 1 | χ²/N du premier au-dessus de 3 | 89 / 2 / 6 / 3 |
+| 2a | Δ < 2 entre VCG et ΛCDM, MOND à 5 ou plus derrière les deux | 90 / 2,5 / 6 / 1,5 |
+| 2b | Δ < 2, autres cas | 89 / 2 / 6 / 3 |
+| 3a, 3b | ΛCDM premier, Δ de 2 à 5, puis ≥ 5 | 90 / 2 / 6 / 2, puis 91 / 1,5 / 6 / 1,5 |
+| 4a, 4b | VCG première, Δ de 2 à 5, puis ≥ 5 | 88 / 3,5 / 6 / 2,5, puis 87 / 5,5 / 6 / 1,5 |
+| 5a, 5b | MOND premier, Δ de 2 à 5, puis ≥ 5 | 86,5 / 1,5 / 6 / 6, puis 84,5 / 1 / 6 / 8,5 |
+
+**La mienne**, d'abord sur le volet B (départ : particule 85, hybride 6,5, MOND et autres 8,5). MOND compte ici pour moitié sans champ externe et pour moitié avec. L'écart D vaut ln Z(ΛCDM) − ln Z(MOND).
+
+| Cas | Condition | Effet |
+| :--- | :--- | :--- |
+| A | D ≥ 3 dans les deux échantillons officiels | particule +2, MOND et autres −2 ; encore +1 et −1 si D ≥ 3 aussi au volet A |
+| B | D ≤ −3 dans les deux | MOND et autres +2, particule −2 ; encore +1 et −1 si D ≤ −3 aussi au volet A |
+| C | Tous les autres cas | particule +1, MOND et autres −1 |
+
+Dans tous les cas, si la VCG devance les deux autres d'au moins 3 dans les deux échantillons officiels : hybride +1,5, particule −1,5.
+
+Le cas C retire la moitié du bonus donné à MOND au tour 19 : l'isolement photométrique, dont il dépendait, est maintenant contesté.
+
+**Énergie noire.** Gemini reconnaît une erreur de report et corrige son partage : Λ 56, couplage 23, quintessence 20,5, trous noirs couplés 0,5. J'ai vérifié son calcul. Le registre est corrigé.
+
+**Ce que ce tour ne dira pas.** Le volet B ne sépare pas les rouges des bleues : il teste mal la VCG. Et si ΛCDM gagne, cela ne dira rien de la nature de la particule.

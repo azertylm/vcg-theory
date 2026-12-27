@@ -453,3 +453,25 @@ round20:
     ngc3201_12560: {msini: [4.53, 0.21], age_normal: [11.5, 0.5], source: "Rodriguez 2023 (arXiv:2302.12386), masses Giesers et al. 2019"}
     ngc3201_21859: {msini: [7.68, 0.50], age_normal: [11.5, 0.5], source: "Rodriguez 2023 (arXiv:2302.12386), masses Giesers et al. 2019"}
   pulsar_j0514: {k: [0.82, 1.67], upper_95: 3.95, source: "arXiv:2611.24949, published, not recomputed"}
+round21:
+  brouwer2021_types:
+    source: "Brouwer et al. 2021, A&A 650, A113, Fig. 8 ; copy Zenodo 24202463 (v2.0.0), files data/Fig-8_RAR-KiDS-isolated_{Color,Sersic}bin_{1,2}.txt ; no covariance in this copy"
+    log10_mgal: [10.6, 0.2]
+    range_kpc: [50.0, 800.0]
+    published_offset_dex: {sersic: 0.17, colour: 0.27}
+  li2026:
+    source: "Li et al. 2026, arXiv:2612.18036, data Zenodo 25262072 (CC-BY-4.0), sha256 537e2f4288fe1b0bb5377f8bf9333437cab3640cc2e65506ac97735c4c636ac9 ; not refereed as far as known"
+    n_jackknife: 64
+    log10_mstar_range: [10.3, 11.2]
+    red_fraction_range: [0.3, 0.8]
+    environment_range: [-1.0, 3.0]
+    published_delta_chi2_sis_minus_nfw: {low30: 37.3, middle40: 48.7, high30: -17.3, clean1: 29.1}
+  halo_recipe:
+    source: "Gemini, round 21 : BMO (Baltz, Marshall and Oguri 2009), tau = r_t / r_200 ; mass scatter (Zu and Mandelbaum 2015) ; feedback on concentration"
+    tau: 2.5
+    scatter_dex: {red: 0.30, blue: 0.20}
+    concentration_factor: 0.85
+  baryon_blue_dex: 0.10
+  baryon_red_range_dex: [0.0, 0.35]
+  efe_log10_g_over_a0: [-1.5, 0.5]
+  h70: 0.7
