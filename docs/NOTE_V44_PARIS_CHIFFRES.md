@@ -3832,3 +3832,38 @@ Rapport ΔΣ rouge/bleu entre 50 et 800 kpc : **1,55 ± 0,12** (0,19 dex). Pour 
 **Limites.** Volet A : pas de covariance, une seule tranche de masse, rayon déduit d'une masse moyenne supposée. Volet B : masse et couleur moyennes inconnues, article non relu, traitement simple du champ externe. Test non aveugle.
 
 **Score cumulé :** 141 prédictions justes sur 207 (tour 21 : 9 sur 12). Gemini : 100 sur 132 depuis le tour 4.
+
+## 44. Tour 21, complément — ce que je vais calculer avec la covariance publiée
+
+*Écrit le 27 décembre 2026, avant tout calcul de ce complément. Les sections 1 à 43 restent figées.*
+
+**Pourquoi.** Au tour 21, il me manquait la covariance des profils de Brouwer et al. (2021). Valentin m'a autorisé à lire un dépôt public qui contient une copie plus complète de leur publication de données (rhovision-org/quantum-logical-framework, commit e1b2c82).
+
+- Les quatre profils par type y sont identiques, octet pour octet, à ceux que j'avais déjà.
+- Le fichier d'explication confirme l'ordre des tranches : la première est la bleue, ou celle des disques.
+- J'y trouve en plus les covariances complètes et les profils par tranche de masse, tous types confondus, avec leur covariance. **Les profils à la fois par type et par tranche de masse n'y sont pas.**
+
+### Ce que je calcule
+
+1. **Contrôle :** retrouver l'écart publié entre les types, χ² = 134,2 (couleur) et 67,8 (forme) sur 15 points.
+2. **Le volet A du tour 21, refait** avec la covariance publiée, y compris entre bleues et rouges. Mêmes modèles, mêmes a priori, mêmes variantes.
+3. **D'où venait le reste de l'avance de MOND au tour 19 ?** Je fais passer les mêmes modèles sur quatre jeux de KiDS :
+   - Mistele, vitesses déprojetées, par type (les 54 points du tour 19) ;
+   - Mistele, vitesses déprojetées, tous types, trois tranches de masse ;
+   - Brouwer, profils bruts, tous types, trois tranches de masse ;
+   - Brouwer, profils bruts, par type.
+
+   Pour les jeux tous types, la fraction de rouges est libre entre 0,2 et 0,8, commune aux tranches. Le terme à deux halos va de 0 à 1.
+
+### Ce que cela peut changer
+
+- **Pour Gemini :** sa règle demandait la covariance publiée. Si le résultat officiel tombe dans une autre ligne de sa table (section 42), je remplace son cas 2b par cette ligne, en repartant du même départ.
+- **Pour moi :** rien. Mon cas C venait du volet B, qui ne change pas.
+- **Les scores ne changent pas**, sauf si un pari du volet A change de verdict. Dans ce cas, je corrige le score.
+
+### Mes attentes (hors score)
+
+- Écarts publiés retrouvés à 10 % près : 75 %.
+- MOND et ΛCDM toujours à moins de 3 l'un de l'autre : 70 %. Cas 2b conservé : 60 %.
+- MOND toujours rejeté de plus de 20 avec les masses de Brouwer : 85 %.
+- Tous types confondus, l'avance de MOND est plus faible d'au moins 3 sur les profils bruts que sur les vitesses déprojetées : 65 %.

@@ -475,3 +475,12 @@ round21:
   baryon_red_range_dex: [0.0, 0.35]
   efe_log10_g_over_a0: [-1.5, 0.5]
   h70: 0.7
+round21b:
+  source: "Brouwer et al. 2021, data release of Figs. 8 and 9 with covariance matrices ; copy github.com/rhovision-org/quantum-logical-framework, commit e1b2c82, data/kids_rar ; ESD and errors divided by (1+K), covariance by its own bias column"
+  sha256:
+    Colorbins_covmatrix: 85573dde45dce3d72a78d249fbf75a5bbda206e6543f7254f3abe2a15dbf9163
+    Sersicbins_covmatrix: e7968e94b0dbabee81ae15f983ebbc47857121f64c56a557b14453b1f5ffbfcc
+    Massbins_covmatrix: c12c6dada0810b054e33672f299691eea5bd22b673bbeb829432d299b7a7fe50
+  log10_mgal_massbins: [10.14, 10.57, 10.78, 10.96]     # section 4 of the paper, Msun / h70^2
+  published_chi2_types: {color: 134.2, sersic: 67.8}
+  red_fraction_range: [0.2, 0.8]
