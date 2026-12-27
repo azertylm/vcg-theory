@@ -60,6 +60,7 @@ ROUND20_RESULTS_SHA256 = "c8246a4d1564f6376583d14dec0b6aa2d6778f342def8ebe8f2fc7
 ROUND21_PREDICTIONS_SHA256 = "2da9519889af1dc2f59064cfabf3ab6d93191495d8975e8a9d5d3334d8e79f05"  # section 42, commit d6dd0ed
 ROUND21_RESULTS_SHA256 = "67cfabac6dec44a40d0e50f1de1ae96358018939f0dc8140fcad6cd01a1da91d"  # section 43, commit ac16b3c
 ROUND21B_PREDICTIONS_SHA256 = "93d4ee40e0169508f38b391f83a4034e740b24ba98107598ec961022cb706aec"  # section 44, commit cce780d
+ROUND21B_RESULTS_SHA256 = "1e5a06bc1fc0e457e394bc8a183489696d56898b21b379273a192dc91b6f8351"  # section 45, commit fe5c992
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -159,6 +160,7 @@ def test_rounds_are_frozen():
     assert h(t[i42:t.index("## 43. Tour 21")]) == ROUND21_PREDICTIONS_SHA256
     assert h(t[t.index("## 43. Tour 21"):t.index("## 44. Tour 21")]) == ROUND21_RESULTS_SHA256
     assert h(t[t.index("## 44. Tour 21"):t.index("## 45. Tour 21")]) == ROUND21B_PREDICTIONS_SHA256
+    assert h(t[t.index("## 45. Tour 21"):t.index("## 46. Tour 22")]) == ROUND21B_RESULTS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1305,6 +1307,6 @@ def test_round21_complement_covariance():
     assert lead["brouwer_all_4_bins"] > 2 * lead["brouwer_all_4_bins_moster"]
     with open(NOTE, encoding="utf-8") as fh:
         t = fh.read()
-    t = t[t.index("## 45. Tour 21"):]
+    t = t[t.index("## 45. Tour 21"):t.index("## 46. Tour 22")]
     for k in ("mistele_types", "mistele_all", "brouwer_all_deprojected", "brouwer_all", "brouwer_types"):
         assert f"**{lead[k]:.1f}**".replace(".", ",") in t, k

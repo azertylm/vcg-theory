@@ -484,3 +484,9 @@ round21b:
   log10_mgal_massbins: [10.14, 10.57, 10.78, 10.96]     # section 4 of the paper, Msun / h70^2
   published_chi2_types: {color: 134.2, sersic: 67.8}
   red_fraction_range: [0.2, 0.8]
+round22:
+  samples: [low30, middle40, high30]
+  efe_gemini: {centre: [0.006, 0.020, 0.070], sigma_dex: 0.30, source: "priors proposed by Gemini, g_ext/a0 with a0 = 1.2e-10 m/s^2"}
+  efe_chae2021: {centre: [0.016, 0.053, 0.103], sigma_dex: 0.30, source: "Chae et al. 2021, ApJ 921, 104 (arXiv:2109.04745) : median fitted values, underdense, full, overdense ; width adopted here"}
+  efe_wide: {centre: [0.02, 0.02, 0.02], sigma_dex: 0.50, source: "same wide prior everywhere, no ordering"}
+  assembly_bias_dense_minus_poor: {log10_m200: [0.05, 0.08], log10_c200: [0.04, 0.04], source: "Gemini, from Gao et al. 2005, Wechsler et al. 2006, Artale et al. 2018, Bose et al. 2019, Xu et al. 2021 ; not checked"}

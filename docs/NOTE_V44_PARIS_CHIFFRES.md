@@ -3935,3 +3935,79 @@ La quatrième ligne est un contrôle ajouté après avoir vu les autres.
 **Mes attentes de la section 44 :** quatre justes sur cinq. J'ai raté l'accord à 10 % sur la couleur.
 
 **Limites.** Test non aveugle. Copie de seconde main, mais identique pour les fichiers que j'ai pu comparer. Rayons déduits d'une masse moyenne par tranche. Pour Mistele, tous types confondus, le partage de la masse entre rouges et bleues est approché.
+
+## 46. Tour 22 — protocole et engagements avant le calcul (le champ externe de MOND dans trois environnements)
+
+*Écrit le 27 décembre 2026, avant tout code du tour 22, avec les paris de Gemini. Les sections 1 à 45 restent figées.*
+
+**La question.** Dans MOND, une galaxie entourée de matière est freinée par le champ de ses voisines. Ses courbes doivent donc baisser plus tôt en milieu dense. Est-ce que l'on voit cela dans les trois échantillons de Li et al. (pauvre, moyen, dense), appariés en masse, redshift, couleur et forme ?
+
+**Ce que je savais avant d'écrire. Ce test n'est pas aveugle.** J'ai ajusté ces trois échantillons séparément au tour 21 (section 43). ΛCDM − MOND y valait +1,1, +6,9 et −0,78. Le terme d'environnement ajusté n'y suivait aucun ordre : +2,6 (pauvre), −1 (moyen) et +3 (dense). C'est absurde physiquement, et je corrige ce point ci-dessous.
+
+### Vérification des sources de Gemini
+
+- **Desmond, Hees et Famaey (2024)** porte sur le quadrupôle du Système solaire, pas sur une carte du champ externe. Ce n'est pas la bonne référence.
+- **Chae et al. (2021)** donne des champs ajustés sur les courbes de rotation : g_ext/a₀ ≈ 0,016 en région vide, 0,053 en médiane et 0,103 en région dense. Les valeurs de Gemini (0,006, 0,020 et 0,070) sont 1,5 à 3 fois plus basses. Je garde les siennes comme a priori officiel et je teste celles de Chae en contrôle.
+- **Sa formule est juste, mais elle n'est pas passée dans le texte collé.** Je l'ai réécrite à partir de sa description : ⟨g_r⟩ = ½ ∫ ν(|y|) (y_N + y_e u) a₀ du, avec |y|² = y_N² + y_e² + 2 y_N y_e u et g_ext/a₀ = y_e ν(y_e). Sa limite, 5/6 ν(y_e) g_N, servira de contrôle.
+
+### Les données et les modèles
+
+- ΔΣ brut des trois échantillons, 50 à 800 kpc, 12 points chacun, covariances publiées. Corrélation entre échantillons supposée nulle ; je la mesurerai avec les rééchantillonnages publiés.
+- **Commun aux trois échantillons :** masse stellaire, fraction de rouges, décalages de masse baryonique, avec les a priori de la section 42.
+- **ΛCDM strict :** le même halo partout (recette du tour 21). **Variante :** entre pauvre et dense, +0,05 ± 0,08 dex sur la masse et +0,04 ± 0,04 dex sur la concentration.
+- **MOND :** loi de McGaugh avec la formule exacte ci-dessus. A priori de Gemini : 0,006, 0,020 et 0,070, à 0,30 dex près, **avec ordre imposé** (pauvre ≤ moyen ≤ dense).
+- **VCG :** rouges en φ = 0, avec le halo de ΛCDM. Bleues en φ = 1 dans les trois milieux, comme Gemini le déduit de R1, avec le même champ externe que MOND. Le déclin de 18 % s'applique tant que le champ interne dépasse le champ externe.
+- **Terme d'environnement :** même forme pour les trois modèles, entre −1 et +3, **avec ordre imposé** lui aussi (pauvre ≤ moyen ≤ dense). Les échantillons sont triés selon leurs voisines : l'inverse n'aurait pas de sens.
+- **Témoins :** 40 faux jeux par modèle, avant la comparaison aux données.
+- **Contrôles :** MOND sans ordre imposé et avec un a priori large et identique dans les trois milieux (log₁₀ e = −1,7 ± 0,5), valeurs de Chae, formule 1D du tour 21, MOND sans champ externe, terme d'environnement sans ordre, 50 à 300 kpc.
+
+### Mes prédictions
+
+| | Prédiction (version officielle, sauf mention) | Confiance |
+| :--- | :--- | --: |
+| Q1 | ΛCDM strict : χ²/N entre 0,8 et 1,7 (centre 1,2) | 75 % |
+| Q2 | MOND : χ²/N entre 1,1 et 2,2 (centre 1,5) | 70 % |
+| Q3 | VCG : χ²/N entre 0,8 et 1,7 | 75 % |
+| Q4 | ln Z(ΛCDM) − ln Z(MOND) entre 0 et +14 (centre +6) | 75 % |
+| Q5 | ln Z(VCG) − ln Z(ΛCDM) entre −4 et +3 | 75 % |
+| Q6 | MOND sans ordre : e_dense/e_pauvre sous 1,5 | 70 % |
+| Q7 | MOND sans champ externe : au moins 5 derrière ΛCDM | 65 % |
+| Q8 | Biais d'assemblage : gain de moins de 1 en valeur absolue | 75 % |
+| Q9 | Formule exacte et formule 1D : moins de 2 d'écart pour MOND | 65 % |
+| Q10 | Témoins ΛCDM : avance médiane sur MOND au-dessus de 5 | 70 % |
+| Q11 | Témoins MOND : avance médiane sur ΛCDM au-dessus de 3 | 65 % |
+| Q12 | ΛCDM ou la VCG premier, avec moins de 2 d'avance sur l'autre | 65 % |
+
+### Les paris de Gemini (intervalles à 80 %)
+
+- χ²/N : ΛCDM 1,15 [0,65 ; 2,10], VCG 1,30 [0,75 ; 2,35], MOND 1,75 [0,95 ; 3,60].
+- ΛCDM − MOND : +7,5 [−1,5 ; +22,0]. ΛCDM − VCG : +1,5 [−2,5 ; +7,0]. VCG − MOND : +6,0 [−1,0 ; +18,0].
+- MOND sans ordre : e_dense/e_pauvre = 1,4 [0,3 ; 6,0]. Gain du biais d'assemblage : +0,3 [−1,5 ; +3,0].
+
+Cela fait huit paris. Nous attendons presque la même chose.
+
+### Les règles de mise à jour (matière noire)
+
+**Celle de Gemini** (départ 89 / 2 / 6 / 3 pour particules, hybride, trous noirs primordiaux, MOND pur). Δ est l'écart entre les deux premiers. J'ai vérifié que les lignes couvrent tous les cas et que chacune somme à 100.
+
+| Cas | Condition | Nouveau partage |
+| :--- | :--- | :--- |
+| 1 | χ²/N du premier au-dessus de 3 | inchangé |
+| 2a | Δ < 2 entre VCG et ΛCDM, MOND à 5 ou plus derrière les deux | 90,2 / 2,3 / 6 / 1,5 |
+| 2b | Δ < 2, autres cas | inchangé |
+| 3a, 3b | ΛCDM premier, Δ de 2 à 5, puis ≥ 5 | 90,2 / 1,8 / 6 / 2, puis 91,2 / 1,6 / 6 / 1,2 |
+| 4a, 4b | VCG première, Δ de 2 à 5, puis ≥ 5 | 88 / 3,5 / 6 / 2,5, puis 87 / 5 / 6 / 2 |
+| 5a, 5b | MOND premier, Δ de 2 à 5, puis ≥ 5 | 87,5 / 1,5 / 6 / 5, puis 85 / 1,5 / 6 / 7,5 |
+
+**La mienne** (départ : particule 86, hybride 6,5, MOND et autres 7,5). D vaut ln Z(ΛCDM) − ln Z(MOND).
+
+| Cas | Condition | Effet |
+| :--- | :--- | :--- |
+| A | Le premier modèle décrit mal les données (p < 0,001), ou D change de signe avec les valeurs de Chae ou sans ordre sur l'environnement | rien |
+| B | Sinon, D ≥ 5 | particule +1, MOND et autres −1 |
+| C | Sinon, D entre −3 et +5 | rien |
+| D | Sinon, D ≤ −3 | MOND et autres +2, particule −2 |
+
+En plus, hors cas A, si la VCG devance les deux autres d'au moins 3 : hybride +1,5, particule −1,5.
+
+**Ce que ce tour ne dira pas.** Les rouges et les bleues sont mélangées : la VCG reste mal testée. Et le terme d'environnement a la même forme dans les trois modèles, alors que MOND n'en prédit aucune précisément.
