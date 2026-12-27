@@ -5008,3 +5008,98 @@ La note V38.4 trouvait déjà une énergie cinq fois trop faible pour chasser la
 - **Si le rayon reste libre, elle redevient presque invisible.** Et la règle B, où la masse apparente se raccorde exactement au halo, l'est tout à fait.
 
 **Limites.** Règle choisie par Gemini, pas dérivée. Symétrie sphérique. Une bulle à l'équilibre, sans histoire ni retour de la poussière. Halo d'origine moyen, sans dispersion de sa masse à masse stellaire fixée. Données déjà vues. Le premier ajustement ne convergeait pas toujours : je l'ai refait avec 42 départs, et deux tirages différents donnent le même minimum (sauf pour la règle B, dont le bord saute ; j'y garde le meilleur de quatre tirages).
+
+## 56. Tour 27 — protocole et engagements avant le calcul (un bilan d'énergie pour la bulle, et la « masse inversée » de Valentin)
+
+*Écrit le 27 décembre 2026, avant tout code du tour 27, avec la règle et les paris de Gemini. Les sections 1 à 55 restent figées.*
+
+**Deux questions.**
+
+- **Volet A :** un seul nombre peut-il fixer le rayon de la bulle, et dire quels objets sont en φ = 1 ?
+- **Volet B, idée de Valentin :** « la courbure autour du Soleil influence-t-elle aussi les autres endroits ? N'y aurait-il pas une sorte de masse inversée ? »
+
+**Ce que je savais avant d'écrire.** Les objets du tour 15 sont connus : ce test n'est pas aveugle. J'ai fait des estimations à la main, données plus bas. Aucun calcul n'est lancé.
+
+### Volet A : la règle de Gemini
+
+La phase φ = 1 gagne l'énergie ε(r) = k g_bar²/(8πG). La poussière pousse avec sa pression P(r) (équation de Jeans isotrope, halo NFW). La bulle va jusqu'au dernier rayon où ε ≥ P. Un seul nombre : k.
+
+**Il a raison contre moi.** J'avais proposé un ε constant. La pression baisse vers l'extérieur : un ε constant mettrait donc φ = 1 dehors et φ = 0 au centre. Je garde cette forme comme contrôle.
+
+**Ce que je vérifie ou corrige :**
+
+- **Loin du centre, ε ne gagne que de justesse.** La pression d'un halo NFW tend aussi vers 1/r⁴, à un logarithme près. Le rayon de la bulle devrait donc être très sensible à k.
+- **Son score a un plancher.** Mettre tout le monde en φ = 0 donne déjà 0, 100 et 100 %, soit **67 %**. Sa prédiction centrale (62 %) est donc impossible au meilleur k, et le bas de son intervalle aussi.
+- **Ma lecture de la règle, à la main :** φ = 1 là où la masse des baryons dépasse environ 1/√k fois celle de la poussière. Dans une elliptique, les baryons dominent jusqu'à R_e. Elle devrait donc être la première en φ = 1, l'inverse de ce que veut la VCG.
+
+**Les objets :**
+
+| Classe | Nombre | Baryons | Halo | Critère |
+| :--- | --: | :--- | :--- | :--- |
+| Galaxies SPARC | 175 | courbes publiées, Υ = 0,5 et 0,7 | Moster 2013 | φ = 1 : R_b ≥ dernier point |
+| Elliptiques (rotateurs lents, ATLAS³D) | 22 | profil de Hernquist, M★ = 0,8 L_K | Moster 2013 | φ = 0 : R_b ≤ R_e |
+| Amas (X-COP) | 12 | gaz : modèle β (β = 2/3, r_c = 0,15 R₅₀₀) calé sur f_gaz publié ; étoiles : 1,5 % de la masse | M₅₀₀ publié | φ = 0 : R_b ≤ 0,2 R₅₀₀ |
+
+Concentrations de Dutton et Macciò 2014 partout. La forme du gaz et la part d'étoiles des amas sont adoptées.
+
+**Score :** S = moyenne des trois taux de réussite. Je prends le k qui le maximise. Si plusieurs k font aussi bien, je prends le milieu (en logarithme). Si le meilleur score est celui de k → 0, je le dis : la règle ne trie rien.
+
+**Contrôles prévus :** ε constant ; baryons ajoutés dans la pression ; halos selon le type (Mandelbaum 2016) ; critères plus souples (5 R_e, R₅₀₀) ; bilan d'énergie de la galaxie de référence ; SPARC contre amas seuls.
+
+### Volet B : la « masse inversée »
+
+**Réponse courte à la première question : oui.** La gravité du Soleil agit partout. Elle s'affaiblit avec le carré de la distance, sans jamais s'annuler.
+
+**Pour la seconde, cela dépend de la théorie.** Chez Newton et Einstein, une matière ordinaire ne crée aucune masse inversée. Dans les théories de type MOND, donc dans la VCG, la gravité de deux objets ne s'additionne pas simplement. Quand on lit alors le ciel avec les lois de Newton, certaines zones semblent contenir une masse **négative**. Milgrom l'a montré en 1986. Oria et al. (arXiv:2109.10160) ont cartographié ces zones autour des galaxies proches. Bílek (arXiv:2408.02725) les calcule entre deux masses. Le tour 26 en contenait une sans le dire : la bosse vient de là.
+
+**Pourquoi c'est intéressant :** une matière noire faite de particules ne peut pas avoir une densité négative. Une telle zone, bien mesurée, départagerait les deux idées.
+
+**Le calcul,** avec μ₂D en QUMOND : densité apparente ρ = −∇·[(ν − 1) g_N]/(4πG), hors de la matière.
+
+1. **Autour du Soleil,** dans le champ de la Galaxie (1,917 × 10⁻¹⁰ m/s²) : masse négative à moins de 1 parsec, sans le filtre ξ.
+2. **Entre deux galaxies** de 6 × 10¹⁰ M☉ séparées de 100 à 1 000 kpc, isolées ou dans un champ externe de 0,01.
+3. **Avec la bulle du tour 26,** qui coupe l'effet au-delà de 260 kpc.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| W1 | Meilleur score S entre 66 et 72 % | 75 % |
+| W2 | Meilleur k inférieur à 1 | 75 % |
+| W3 | Au k qui sépare le mieux SPARC et les amas : moins de 10 % des elliptiques en φ = 0 | 85 % |
+| W4 | k pour 90 % de SPARC entre 100 et 500 | 65 % |
+| W5 | SPARC contre amas seuls : 65 à 85 % de réussite moyenne | 65 % |
+| W6 | Échec selon le tableau de Gemini (cas 3) | 92 % |
+| W7 | Contrôle ε constant : S au-dessus de 85 % | 60 % |
+| W8 | Exposant d ln R_b / d ln k entre 0,8 et 2,5 vers 100 kpc | 65 % |
+| W9 | Entre deux galaxies à 500 kpc : masse négative de 0,3 à 3 fois leurs baryons | 75 % |
+| W10 | Un champ externe de 0,01 la change de moins de 40 % | 65 % |
+| W11 | Autour du Soleil, moins de 0,2 M☉ négative dans 1 parsec | 70 % |
+| W12 | Avec la bulle, à 500 kpc de séparation, il en reste moins de la moitié | 75 % |
+
+### Les paris de Gemini (intervalles à 80 %)
+
+| | Pari | Intervalle |
+| :--- | :--- | :--- |
+| 1 | Meilleur k | [6 ; 45] |
+| 2 | Exposant de R_b avec M_bar (SPARC, 10⁹ à 10¹¹ M☉) | [0,45 ; 0,90] |
+| 3 | R_b pour 6 × 10¹⁰ M☉ | [25 ; 95] kpc |
+| 4 | SPARC en φ = 1 | [35 ; 70] % |
+| 5 | Amas en φ = 0 | [50 ; 95] % |
+| 6 | Elliptiques en φ = 0 | [35 ; 75] % |
+| 7 | Score maximal S | [48 ; 76] % |
+| 8 | k pour 90 % de SPARC | [80 ; 450] |
+
+Les paris 1 à 6 sont lus au meilleur k.
+
+### Mises à jour prévues
+
+| Cas (tableau de Gemini) | Hybride, Gemini | Hybride, moi |
+| :--- | --: | --: |
+| 1. Succès complet : S_min ≥ 90 % et énergie suffisante | 4,0 % | 15 % |
+| 2. Partiel : S ≥ 75 % et S_min ≥ 60 % | 2,0 % | 8 % |
+| 3. Échec : le reste | 1,0 % | 6,2 % |
+
+**Pourquoi ma baisse est si petite en cas d'échec :** je m'y attends à 92 %. Un résultat attendu doit peu changer un avis. Le volet B et le contrôle ε constant ne changent aucun partage : ils servent à choisir la suite.
+
+**Ce que ce tour ne dira pas.** Un échec fermerait cette règle-là, pas toute idée de phase. Et le volet B dit où chercher une masse inversée, pas si elle existe.

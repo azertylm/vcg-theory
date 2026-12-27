@@ -579,3 +579,16 @@ round26:
   mass_width_dex: 0.2
   scan_rb_kpc: [100.0, 1600.0]
   decline_window: {range: [0.15, 0.21], min_gap_to_lcdm: 0.08}
+round27:
+  source: "Gemini, round 27 (eps = k g_bar^2 / 8 pi G, isotropic Jeans pressure of an NFW halo, no wall tension) ; Valentin Richaud (negative apparent mass)"
+  upsilon: {disk: 0.5, bulge: 0.7}
+  clusters: {gas_beta: 0.6666667, gas_core_over_r500: 0.15, stars_over_total: 0.015, radius_over_r500: 0.2, source: "adopted here ; masses and gas fractions in round15"}
+  mbar_range_exponent: [1.0e+9, 1.0e+11]
+  success: {min_class: 0.90, partial_mean: 0.75, partial_min: 0.60}
+  negative_mass:
+    sun_field_m_s2: 1.917e-10
+    sun_radius_pc: 1.0
+    galaxy_msun: 6.0e+10
+    separations_kpc: [100.0, 200.0, 300.0, 500.0, 700.0, 1000.0]
+    external_field: 0.01
+    source: "Milgrom 1986, ApJ 306, 9 ; Oria et al. 2021, arXiv:2109.10160 ; Bilek 2024, arXiv:2408.02725 (M_neg / M_tot depends only on the mass ratio and on sqrt(G M a0) / a0 d)"
