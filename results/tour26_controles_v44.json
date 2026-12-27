@@ -1,0 +1,28 @@
+{
+ "rb_kpc_a0_1.2e-10": 290.02282423237534,
+ "rb_kpc_a0_vcg": 259.5730183371178,
+ "mass_error_beyond_envelope": 0.0,
+ "dust_never_decreases": {
+  "envelope": true,
+  "uniform": true,
+  "shell": true,
+  "lost": true
+ },
+ "shell_formula_ratio": [
+  0.9977840450306635,
+  0.9971760386667577,
+  0.9972240445124972,
+  0.9999999999999998,
+  1.0000000000000007
+ ],
+ "infinite_bubble_vs_mu2D_table": 0.0018872482418483827,
+ "rule_B_edge_kpc": 5.0,
+ "rule_B_vs_LCDM_beyond_edge": 1.6527504647090296e-06,
+ "single_halo_vs_table_with_scatter": [
+  1.0344974313651527,
+  1.0297145250767517,
+  1.0226311685014469,
+  1.0174443363472858,
+  1.010115041373234
+ ]
+}
