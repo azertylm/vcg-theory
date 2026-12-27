@@ -618,3 +618,18 @@ round28:
     source: "adopted here (blue galaxies, h = 0.7)"
   power: {range_kpc: [150.0, 800.0], floor: 0.03, lcdm_q: [1.02, 0.09], lcdm_sigma_control: 0.03, log10_e_sigma: 0.4, pairs_gain_rubin: 6.0}
   gonzalez2019: {pairs: 388, blue_pairs: 207, max_separation_kpc: 35.7, source: "A&A 621, A90 (arXiv:1811.04940) ; masses not read"}
+round29:
+  source: "Gemini, round 29 (rules and bets) ; three-stack test added by Claude ; note V79"
+  mandelbaum2016_blue:
+    source: "Mandelbaum et al. 2016, arXiv:1509.06762, tables 1 and B1 (VAGC stellar masses, log10 M200m in Msun/h), locally brightest galaxies within 1 Mpc and 1000 km/s, r < 17.7"
+    bin_edges: [10.0, 10.4, 10.7, 11.0, 11.2, 11.4, 11.6]
+    n_blue: [20690, 30842, 33621, 11040, 2626, 325, 96]
+    n_red: [4244, 17542, 44724, 37987, 28008, 12599, 3195]
+    log10_mstar_eff_blue: [10.24, 10.56, 10.85, 11.10, 11.28]
+    log10_m200m_blue: [11.80, 11.73, 12.15, 12.61, 12.69]
+    error_up: [0.16, 0.13, 0.08, 0.10, 0.19]
+    error_down: [0.20, 0.17, 0.10, 0.11, 0.25]
+  mass_bin_dex: 0.2
+  stellar_mass_error_dex: 0.12
+  nuisances: {mass_dex: 0.10, mass_dex_controls: [0.0, 0.05, 0.07, 0.12], halo_dex: 0.11, lcdm_pair: [1.00, 0.05], log10_e_sigma: 0.4, false_sigma: 0.08, floor: 0.03}
+  pairs_control: 6500

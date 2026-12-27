@@ -1,6 +1,6 @@
 # Note V78 — Tour 28 : un et un font-ils deux ? (idée de Valentin)
 
-[← V77](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V77](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V79 →](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md)
 
 **En une phrase :** Dans MOND, deux spirales voisines pèsent 74 % de leur somme, mais ce test ne donnera que 2,1σ avec Rubin.
 
