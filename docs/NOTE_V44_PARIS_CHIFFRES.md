@@ -4332,3 +4332,89 @@ Les lignes marquées * sont des contrôles ajoutés après coup.
 - **Un mot sur la VCG, hors test.** Si la poussière du Selle 0 est un boson ultraléger, et si les naines Segue 1 et 2 sont en φ = 0, la borne de Dalal et Kravtsov s'y applique : au moins 3 × 10⁻¹⁹ eV, au lieu de 2,3 × 10⁻²⁰. Rien n'est recalculé ici.
 
 **Limites.** Test non aveugle. Boîtes et partages de départ choisis par nous. Courbes de LZ, SENSEI et DAMIC-M reconstruites. Conversion du neutrino stérile extrapolée. Chaque limite suppose que la famille forme toute la matière noire, avec la densité locale habituelle.
+
+## 50. Tour 24 — protocole et engagements avant le calcul (qui pourra trancher d'ici 2035 ?)
+
+*Écrit le 27 décembre 2026, avant tout code du tour 24, avec les paris de Gemini. Les sections 1 à 49 restent figées.*
+
+**La question.** Quelle est la chance que la matière noire soit identifiée d'ici fin 2035, et par quelle expérience ?
+
+**Ce que ce tour est, et ce qu'il n'est pas.** C'est une projection. Elle repose sur des sensibilités annoncées, des dates incertaines et des chances estimées à la main. Aucune donnée nouvelle : **aucun partage ne change**, comme Gemini le propose. Ce tour ne teste ni la VCG ni MOND.
+
+**Ce que je savais avant d'écrire.** J'ai lu les projections en vérifiant les sources, et estimé les résultats à la main. Mes prédictions ne sont donc pas aveugles.
+
+### Vérification des dates et des sensibilités de Gemini
+
+- **XLZD :** la collaboration attend le début des mesures vers le milieu des années 2030 (atelier SNOLAB 2025, arXiv:2507.11368). La pleine exposition en 2034–2035 n'est pas réaliste.
+- **DarkSide-20k :** la mise en service est attendue début 2028 (même source), et les 200 tonnes-années demandent dix ans. La pleine exposition arrive donc vers 2038, pas en 2032–2033. D'ici 2035, je compte 100 tonnes-années.
+- **Oscura :** la conception est prête, mais le financement complet n'était pas assuré en 2025 (même source).
+- **ADMX :** il mesure déjà au niveau DFSZ jusqu'à 5,75 µeV, et vise 2 à 4 GHz ensuite (arXiv:2611.28500, sans date de départ).
+- **MADMAX :** encore au stade des prototypes (2026–2028), avant l'aimant final.
+- **DMRadio-m³ :** DFSZ de 30 à 200 MHz, moins bon en dessous (arXiv:2302.14084). La plage de Gemini est juste.
+- **Rubin, matière noire tiède :** 12,9 keV en masse thermique (Nadler et al., cité par l'APS 2026) à 18 keV (livre blanc LSST 2019). Gemini dit 10 à 12.
+- **Rubin, ultralégère :** environ 10⁻²⁰ eV (livre blanc LSST 2019). C'est **sous** la limite Lyman-α actuelle. Rubin et Euclid n'ouvrent donc rien de neuf ici.
+- **Rubin, SIDM en amas :** environ 0,1 cm²/g, à peine mieux que la limite de 0,13.
+
+**Une limite que nous avions tous les deux manquée au tour 23.** May, Dalal et Kravtsov (2025, arXiv:2509.02781) donnent plus de 8 × 10⁻¹⁸ eV pour la famille ultralégère, si Ursa Major III est bien une galaxie. Cela viderait toute la boîte. Mais des mesures plus précises en font plutôt un amas d'étoiles (arXiv:2510.02431). Je garde donc les chiffres du tour 23. Cette voie est aussi la seule qui puisse fermer la boîte : il faut une galaxie minuscule bien confirmée.
+
+### La boîte encore ouverte
+
+C'est ce que les limites « à jour » du tour 23 n'excluent pas : 37 % de la boîte du WIMP, 89 % pour l'axion, 22 % pour l'ultralégère, 2 % pour le neutrino stérile et 56 % pour le secteur sombre. Je l'utilise pour les deux versions, puisque Gemini a accepté ces corrections.
+
+### Les deux versions
+
+| Expérience | Zone testée, version Gemini | p | Zone testée, ma version | p |
+| :--- | :--- | --: | :--- | --: |
+| XLZD | 200 tonnes-années | 45 % | 50 tonnes-années | 10 % |
+| DarkSide-20k | 200 tonnes-années | 75 % | 100 tonnes-années | 60 % |
+| CTAO (onde s, 0,3 à 10 TeV) | seuil thermique | 65 % | pareil | 50 % |
+| ADMX | 2 à 18 µeV, DFSZ | 70 % | jusqu'à 8,3 µeV | 80 % |
+| ADMX-EFR | compris au-dessus | – | 8,3 à 16,5 µeV | 45 % |
+| DMRadio-m³ | 5 à 200 MHz | 45 % | pareil | 20 % |
+| MADMAX | 40 à 400 µeV, DFSZ | 35 % | courbe publiée, 50 à 200 µeV | 10 % |
+| ELT (naines minuscules) | jusqu'à 10⁻¹⁸ eV | 55 % | pareil | 15 % |
+| XRISM | projection publiée | 85 % | pareil | 90 % |
+| Rubin et Euclid (tiède) | 11 keV thermiques | 80 % | 12,9 keV | 70 % |
+| Rubin et Euclid (SIDM) | 0,1 cm²/g | 80 % | pareil | 70 % |
+| DAMIC-M complet | non retenu | – | 1 kg-an | 65 % |
+| Oscura | 30 kg-ans | 40 % | pareil | 15 % |
+| XLZD, signal S2 seul | dix fois mieux que XENONnT | 45 % | pareil | 10 % |
+
+- **p** est la chance d'atteindre la sensibilité d'ici fin 2035.
+- **Chance d'identifier, version Gemini :** 65 % dans la zone d'exclusion d'une expérience propre ou de XRISM, 25 % pour l'astrophysique, avec sa formule.
+- **Ma version :** je remonte d'abord chaque courbe pour passer de l'exclusion à 90 % à la découverte à 5σ : un facteur 2,5 pour les compteurs, 1,2 pour le couplage de l'axion, 3 pour XRISM. À l'intérieur : 80 %. Pour l'astrophysique : 15 %.
+- **Un défaut dans la formule de Gemini :** là où une expérience propre et un canal astrophysique se recouvrent, elle donne 65 % même si seule l'astrophysique a abouti. J'applique sa formule pour ses paris, et je mesure l'écart avec la formule corrigée.
+- **Sensibilités que j'ai dû adopter, à signaler comme telles :** la plage de masse de CTAO, l'ELT (aucune annonce publiée), Oscura et DAMIC-M (courbe de 2025 divisée par le rapport des expositions, 1,3 kg-jour au départ), XLZD en S2 seul.
+
+### Contrôles prévus
+
+- p = 50 % partout ; p = 100 % partout (le plafond, si tout marche à temps).
+- Formule corrigée pour la version Gemini.
+- Retrait d'une expérience à la fois.
+- 2 000 tirages au hasard : chances d'aboutir (bruit de 0,7 en logit), sensibilités (0,3 décade, 0,1 pour le couplage de l'axion) et partages de départ (Dirichlet, concentration 20).
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| S1 | Version Gemini : g_a entre 34 et 46 % | 80 % |
+| S2 | Version Gemini : g_b entre 20 et 31 % | 80 % |
+| S3 | Version Gemini : g_d au-dessus de 55 % | 75 % |
+| S4 | Version Gemini : g_e entre 17 et 29 % | 75 % |
+| S5 | Version Gemini : D_part entre 8 et 13 % | 80 % |
+| S6 | Version Gemini : part du WIMP entre 35 et 52 % | 75 % |
+| S7 | Ma version : D_part entre 2,5 et 6 % | 75 % |
+| S8 | Ma version : chance totale d'identification sous 5 % | 75 % |
+| S9 | Ma version : l'axion est la famille la plus probable à identifier | 70 % |
+| S10 | Formule corrigée : D_part de Gemini change de moins de 2 points | 75 % |
+| S11 | p = 50 % partout : D_part de Gemini entre 7 et 12 % | 75 % |
+| S12 | Tirages au hasard : neuf fois sur dix, ma chance totale reste sous 10 % | 75 % |
+
+### Les paris de Gemini (intervalles à 80 %, resserrés)
+
+- Parts de boîte ouverte couvertes : g_a = 43 % [33 ; 53], g_b = 27 % [19 ; 35], g_c = 50 % [35 ; 65], g_d = 26 % [16 ; 38], g_e = 25 % [17 ; 34].
+- D_part = 10,5 % [7,5 ; 14,0]. Part du WIMP dans les découvertes : 43 % [33 ; 54]. Part de l'axion : 32 % [22 ; 42].
+- **Je signale d'avance un désaccord de définition.** Avec l'ELT jusqu'à 10⁻¹⁸ eV, g_c vaut 100 % par construction, et sans lui 0 %. Ce pari dépend donc de mon choix. Je le compterai, mais en le disant.
+- **Chance totale selon Gemini :** 10 %. Famille identifiée en premier : le WIMP.
+
+**Ce que ce tour ne dira pas.** Une chance calculée à partir de chances estimées reste une estimation. L'intérêt est de voir ce qui pèse : le calendrier, la sensibilité, ou nos partages.

@@ -64,6 +64,7 @@ ROUND21B_RESULTS_SHA256 = "1e5a06bc1fc0e457e394bc8a183489696d56898b21b379273a192
 ROUND22_PREDICTIONS_SHA256 = "c3442a5fcf8e2460d4c876b0e18a3e8f43d7d7346042cfa3e02887e8e39a8f74"  # section 46, commit 4f416da
 ROUND22_RESULTS_SHA256 = "e418fa8c07e2f5f65ec271a44e41047d63decc334db0c5e3ec749ba381c515cf"  # section 47, commit 01e58ae
 ROUND23_PREDICTIONS_SHA256 = "f2185863e2b0554655791b71792808ed71647cd1e7748620491f95f45690a44a"  # section 48, commit 9336d5a
+ROUND23_RESULTS_SHA256 = "25e37760285d6113009eeea710c22242d517a9a6936f3015b0dddaca43a01edf"  # section 49, commit 15d4fc5
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -167,6 +168,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 46. Tour 22"):t.index("## 47. Tour 22")]) == ROUND22_PREDICTIONS_SHA256
     assert h(t[t.index("## 47. Tour 22"):t.index("## 48. Tour 23")]) == ROUND22_RESULTS_SHA256
     assert h(t[t.index("## 48. Tour 23"):t.index("## 49. Tour 23")]) == ROUND23_PREDICTIONS_SHA256
+    assert h(t[t.index("## 49. Tour 23"):t.index("## 50. Tour 24")]) == ROUND23_RESULTS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1371,7 +1373,7 @@ def test_round23_particles():
     assert max(c["axion_as_tested_as_wimp"], key=c["axion_as_tested_as_wimp"].get) == "dark_sector"
     with open(NOTE, encoding="utf-8") as fh:
         t = fh.read()
-    t = t[t.index("## 49. Tour 23"):]
+    t = t[t.index("## 49. Tour 23"):t.index("## 50. Tour 24")]
     for i, n in enumerate(m.FAM):
         a, b = r["versions"]["gemini"], r["versions"]["claude"]
         assert (f"| {100 * a['fractions'][n]:.0f} % | {m.R['prior']['gemini'][i]} → **{a['posterior'][n]:.0f}** | {100 * b['fractions'][n]:.0f} % | "

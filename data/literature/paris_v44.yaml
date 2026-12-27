@@ -528,3 +528,26 @@ round23:
     damicm_points_mev_cm2: {points: [[1, 1.0e-35], [3, 3.0e-37], [10, 1.0e-38], [20, 8.0e-39], [1000, 8.0e-39]], source: "approximate : minimum about 8e-39 (review arXiv:2611.21052, DAMIC-M 2025 arXiv:2503.14617), rise below 10 MeV adopted here"}
     clusters: {andrade: 0.13, sagunski: 0.35, source: "Andrade et al. 2022 (arXiv:2012.06611v2) and Sagunski et al. 2021 (arXiv:2006.12515), 95 %, cm2/g"}
   random_boxes: {n: 2000, edge_sigma_dex: 1.0, coupling_sigma_dex: 0.5, dirichlet: 20}
+round24:
+  horizon: 2035
+  curves: {source: "projections : github.com/cajohare/neutrinofog commit 0df3d0c (DARWIN 200 t yr, DarkSide 200 t yr) and github.com/cajohare/axionlimits commit 7d375f4 (MADMAX arXiv:2003.10894, XRISM arXiv:2305.17160), MIT"}
+  schedule_source: "SNOLAB Future Projects Workshop 2025 (arXiv:2507.11368) : XLZD science operations by the mid-2030s, DarkSide-20k commissioning early 2028 then ten years, Oscura without a clear funding path"
+  admx: {gemini_uev: [2.0, 18.0], g2_uev: [2.0, 8.3], efr_uev: [8.3, 16.5], coupling: 0.75, source: "arXiv:2611.28500 (2 to 4 GHz at DFSZ), arXiv:2203.14923 (G2 up to 2 GHz)"}
+  dmradio: {dfsz_mhz: [30, 200], extended_mhz: [5, 30], extended_g: 1.87e-17, coupling: 0.75, ev_per_mhz: 4.1357e-9, source: "arXiv:2302.14084, table III"}
+  madmax_announced: {mass_uev: [40, 400], coupling: 0.75, source: "arXiv:2306.08978, 40 to 400 micro-eV at DFSZ ; the published curve (axionlimits) covers 50 to 200"}
+  ctao: {mass_gev: [300, 10000], source: "range adopted here ; arXiv:2007.16129 : thermal cross section at the TeV scale, best at a few 100 GeV to a few TeV, Einasto, 525 h"}
+  darkside_100_over_200: {value: 1.7, source: "1.2e-47 against 7.4e-48 at 1 TeV, arXiv:2203.09734"}
+  xlzd_early_over_full: {value: 4.0, source: "50 against 200 t yr, proportional to the exposure, adopted here"}
+  warm_kev: {gemini: 11.0, claude: 12.9, source: "Gemini : 10 to 12 ; Nadler et al. quoted in APS SMT 2026 : 12.9 ; LSST white paper arXiv:1903.04425 : 18"}
+  ultralight_ev: {rubin: 1.0e-20, elt: 1.0e-18, source: "Rubin : arXiv:1903.04425, table 1 ; ELT : adopted here from the method of arXiv:2509.02781 (8e-18 if Ursa Major III is a galaxy, disfavoured by arXiv:2510.02431)"}
+  sidm_cm2_g: {value: 0.1, source: "arXiv:1903.04425"}
+  skipper: {damicm_2025_kg_day: 1.3, damicm_full_kg_yr: 1.0, oscura_kg_yr: 30.0, source: "background-free scaling of the DAMIC-M 2025 points of round 23 ; Oscura exposure arXiv:2202.10518 ; the 1.3 kg day are quoted from memory"}
+  xlzd_s2_gain: {value: 10.0, source: "adopted here"}
+  discovery_shift: {counting: 2.5, coupling: 1.2, xray: 3.0, source: "from a 90 % exclusion to 5 sigma, adopted here"}
+  p_reach:
+    gemini: {xlzd: 0.45, darkside: 0.75, ctao: 0.65, admx: 0.70, dmradio: 0.45, madmax: 0.35, elt: 0.55, xrism: 0.85, warm: 0.80, sidm: 0.80, oscura: 0.40, xlzd_s2: 0.45}
+    claude: {xlzd: 0.10, darkside: 0.60, ctao: 0.50, admx: 0.80, admx_efr: 0.45, dmradio: 0.20, madmax: 0.10, elt: 0.15, xrism: 0.90, warm: 0.70, sidm: 0.70, damicm: 0.65, oscura: 0.15, xlzd_s2: 0.10}
+  p_discovery: {gemini: {clean: 0.65, astro: 0.25}, claude: {clean: 0.80, astro: 0.15}}
+  particle_share: {gemini: 0.89, claude: 0.87}
+  gemini_pbh: 0.007
+  random: {n: 2000, logit_sigma: 0.7, curve_sigma_dex: 0.3, coupling_sigma_dex: 0.1, dirichlet: 20}
