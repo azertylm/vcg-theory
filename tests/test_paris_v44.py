@@ -71,6 +71,7 @@ ROUND25_PREDICTIONS_SHA256 = "56a95f898807e5f2217974bf09bf7430108d3553e0ee831b04
 ROUND25_RESULTS_SHA256 = "c63cbd1c98b3e508a95b5cdf7969f194305cc158d436d3f6e2b67316dc9e77b9"  # section 53, commit 77e2937
 ROUND26_PREDICTIONS_SHA256 = "609cdbd520016e2cf00bc2c0410c42f7f82b38d3d397bc26d3fdb2b93c42b4c3"  # section 54, commit 15da862
 ROUND26_RESULTS_SHA256 = "5b075bb07eb9ed78650c4c15e98d07a62683027de1a55e8740cc4b20e4abda61"  # section 55, commit 36e6a47
+ROUND27_PREDICTIONS_SHA256 = "8dfd1dee3c5699ac6aa5011c00a4584e61a65475291ff9c79febc4ba4a75fcd3"  # section 56, commit e983c45
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -181,6 +182,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 53. Tour 25"):t.index("## 54. Tour 26")]) == ROUND25_RESULTS_SHA256
     assert h(t[t.index("## 54. Tour 26"):t.index("## 55. Tour 26")]) == ROUND26_PREDICTIONS_SHA256
     assert h(t[t.index("## 55. Tour 26"):t.index("## 56. Tour 27")]) == ROUND26_RESULTS_SHA256
+    assert h(t[t.index("## 56. Tour 27"):t.index("## 57. Tour 27")]) == ROUND27_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1497,3 +1499,35 @@ def test_round26_bubble():
         assert f"| {b} | {fr(P['1/official/' + a])}σ | {fr(P['1/floor_10/' + a])}σ |" in t
     for v in k["one_free_parameter"].values():
         assert f"| {fr(v['Z'])}σ |" in t
+
+
+def test_round27_energy_and_negative_mass():
+    """Energy balance of the bubble and negative apparent mass: closed forms, conservation, every score recomputed, tables of the note (about 15 s)."""
+    m = _mod16("en76t", "76_tour27_energie_bulle_v44.py")
+    r, k, c = _result("tour27_energie_bulle"), _result("tour27_controles_apres_coup"), _result("tour27_controles")
+    n = m.checks()
+    assert n["hydrostatic_equation"] == pytest.approx([1] * 4, abs=1e-4) and n["counts"] == {"sparc": 175, "ellipticals": 22, "clusters": 12}
+    for x in ("density_vs_finite_differences", "negative_disc_edge_over_expected", "point_mass_phantom_ratio", "sun_net_mass_over_flux", "pair_net_mass_over_flux", "pair_convergence"):
+        assert n[x] == pytest.approx(1, abs=2e-3) and c[x] == pytest.approx(n[x]), x
+    A, a = r["A"], m.part_a()
+    for x in ("official", "critical_k", "constant_epsilon", "controls", "sparc_vs_clusters", "case", "k_for_90_percent_sparc"):
+        assert a[x] == A[x], x
+    assert A["case"] == 3 and A["official"]["trivial"] and A["official"]["score"] == pytest.approx(2 / 3)                                # the best score is the one of "everything in phi = 0"
+    b = m.pair(500.0)
+    assert b["negative"] == pytest.approx(r["B"]["pairs"]["500.0"]["isolated"]["negative"]) and -0.1 < b["negative"] < -0.07
+    assert m.pair(500.0)["negative"] / m.pair(250.0)["negative"] == pytest.approx(2, rel=0.03)                                          # deep limit: proportional to the separation
+    M2 = (6e10, 6e10)
+    q = m.flux_mass(3e4, M2, ((0, 0, -50.0), (0, 0, 50.0)), (0, 0, 0)) / (2 * m.flux_mass(3e4, (6e10,), ((0, 0, 0),), (0, 0, 0)))
+    assert q == pytest.approx(1 / np.sqrt(2), abs=0.01)                                                                                 # one and one make 1.41
+    one = k["one_plus_one"]
+    assert all(0.70 < one[d]["isolated"]["mass_ratio"]["3"] < 0.74 for d in one) and k["rule_at_test_radius"]["sparc_vs_clusters"]["score"] > 0.95
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("## 57. Tour 27"):]
+    pc = lambda v: f"{100 * v:.0f}"  # noqa: E731
+    fr = lambda v, d=2: f"{v:.{d}f}".replace(".", ",")  # noqa: E731
+    for x in (A["official"], A["at_k"]["gemini_18"], A["at_k"]["sparc_90"]):
+        assert f"| {pc(x['sparc_phi1'])} % | {pc(x['elliptical_phi0'])} % | {pc(x['cluster_phi0'])} % | {pc(x['score'])} % |" in t
+    for d in one:
+        assert f"| {d} kpc | " + " | ".join(fr(one[d][e]["mass_ratio"]["3"]) for e in ("isolated", "field_0.01", "field_0.03")) + " |" in t
+    assert f"+{fr(r['B']['sun_without_filter']['positive_msun_1pc'])} M☉" in t and "Milgrom" in open(NOTE, encoding="utf-8").read()

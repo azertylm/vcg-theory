@@ -108,6 +108,7 @@ REQUIRED = [
     "results/tour24_projections_v44.json", "results/tour24_controles_v44.json",
     "results/tour25_controles_v44.json", "results/tour25_puissance_v44.json", "results/tour25_controles_apres_coup_v44.json",
     "results/tour26_controles_v44.json", "results/tour26_bulle_v44.json", "results/tour26_controles_apres_coup_v44.json",
+    "results/tour27_controles_v44.json", "results/tour27_energie_bulle_v44.json", "results/tour27_controles_apres_coup_v44.json",
 ]
 
 

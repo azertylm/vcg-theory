@@ -5103,3 +5103,134 @@ Les paris 1 à 6 sont lus au meilleur k.
 **Pourquoi ma baisse est si petite en cas d'échec :** je m'y attends à 92 %. Un résultat attendu doit peu changer un avis. Le volet B et le contrôle ε constant ne changent aucun partage : ils servent à choisir la suite.
 
 **Ce que ce tour ne dira pas.** Un échec fermerait cette règle-là, pas toute idée de phase. Et le volet B dit où chercher une masse inversée, pas si elle existe.
+
+## 57. Tour 27 — résultats
+
+*Calculé le 27 décembre 2026, après l'enregistrement de la section 56 (commit e983c45).*
+
+- `scripts/76_tour27_energie_bulle_v44.py` → [`results/tour27_energie_bulle_v44.json`](../results/tour27_energie_bulle_v44.json) et [`results/tour27_controles_v44.json`](../results/tour27_controles_v44.json).
+- `scripts/77_tour27_controles_v44.py` → [`results/tour27_controles_apres_coup_v44.json`](../results/tour27_controles_apres_coup_v44.json) : contrôles ajoutés après avoir vu le résultat.
+
+**En bref.**
+
+- **La règle de Gemini échoue (cas 3).** Son meilleur score, 67 %, est celui d'une règle qui met tout le monde en φ = 0.
+- **Ce sont les elliptiques qui bloquent.** Lue seulement au rayon de test (contrôle après coup), la règle trie bien les spirales et les amas : 97 %, avec k ≈ 141.
+- **L'idée de Valentin est juste pour la VCG :** entre deux galaxies, une zone paraît avoir une masse négative. Elle est petite (8 % des baryons à 500 kpc).
+- **Mais elle mène à un test bien plus fort :** deux galaxies voisines, bien isolées, ne pèsent ensemble que 72 à 77 % de leur somme. Un et un ne font pas deux.
+
+### Volet A : un seul nombre pour la bulle ?
+
+k nécessaire pour que la bulle atteigne le rayon de test :
+
+| Classe | Médiane, dernier rayon (officiel) | Médiane, au rayon de test * | Ce que veut la VCG |
+| :--- | --: | --: | :--- |
+| Elliptiques | 0,6 | 0,6 | φ = 0, donc k grand |
+| Spirales SPARC | 22 | 22 | φ = 1, donc k petit |
+| Amas | 6,5 | 215 | φ = 0, donc k grand |
+
+Les colonnes et lignes marquées * sont des contrôles ajoutés après coup.
+
+- **Les elliptiques sont du mauvais côté.** Au rayon R_e, leurs baryons pèsent 2,7 fois leur poussière, contre 0,23 au bord des spirales. La règle les met donc en φ = 1 les premières.
+- **Les amas sont un cas à part.** Dans la définition officielle, ils échouent à cause du gaz que j'ai supposé jusqu'à 3 R₅₀₀, bien au-delà du rayon testé. Lue au rayon de test, la règle les classe tous bien.
+- **Avec k = 18, le choix de Gemini,** 41 % des spirales sont en φ = 1, et le score tombe à 14 %.
+
+| k | Spirales en φ = 1 | Elliptiques en φ = 0 | Amas en φ = 0 | Score |
+| :--- | --: | --: | --: | --: |
+| Meilleur k officiel (k → 0) | 0 % | 100 % | 100 % | 67 % |
+| k = 18 | 41 % | 0 % | 0 % | 14 % |
+| k = 112 (90 % des spirales) | 90 % | 0 % | 0 % | 30 % |
+| k = 141, au rayon de test * | 94 % | 0 % | 100 % | 65 % |
+
+**Les autres contrôles prévus ne sauvent pas la règle :** baryons dans la pression (67 %), halos selon le type (67 %), critères plus souples (68 %).
+
+**Énergie de la galaxie de référence :** insuffisante à k = 18 (2,3 contre 4,0 × 10⁵⁹ erg), suffisante à k = 112.
+
+**Le rayon de la bulle reste fragile** * : à k = 141, la médiane des spirales massives passe de 89 à 461 kpc selon la table de halos choisie.
+
+### Ma propre idée, ε constant : un faux succès
+
+Mettre φ = 1 là où la pression est assez basse trie les trois classes à 97 %, au rayon de test. Le seuil vaut 1,6 fois a₀²/(8πG). C'est tentant, mais trompeur :
+
+- **Sur toute la zone mesurée des spirales,** le score tombe à 77 % : leur centre serait en φ = 0.
+- **Plus loin du centre** *, tout bascule : à 5 R_e, il ne reste que 32 % des elliptiques en φ = 0 ; à R₅₀₀, 0 % des amas.
+- **La règle sépare surtout les endroits,** pas les objets : la gravité y vaut 0,4 a₀ pour les spirales, 2,5 pour les amas et 4,8 pour les elliptiques.
+
+Gemini avait donc raison de l'écarter.
+
+### Volet B : la masse inversée de Valentin
+
+**Autour du Soleil,** sans le filtre ξ : −0,58 M☉ dans les zones négatives et +0,96 M☉ dans les zones positives, à moins de 1 parsec. Cette version sans filtre est déjà exclue (Cassini, Note V45 ; étoiles binaires, tour 18). Dans la branche principale (ξ = 40 pc), l'effet devrait disparaître à cette échelle (non recalculé).
+
+**Entre deux galaxies** de 6 × 10¹⁰ M☉ : un disque plat, à mi-chemin, perpendiculaire à la ligne qui les joint. Masse négative, en part de leurs baryons :
+
+| Séparation | Isolées | Champ externe de 0,01 | Avec la bulle du tour 26 |
+| :--- | --: | --: | --: |
+| 100 kpc | 1,7 % | 1,7 % | 1,7 % |
+| 200 kpc | 3,3 % | 3,3 % | 3,3 % |
+| 300 kpc | 4,9 % | 4,9 à 5,0 % | 4,9 % |
+| 500 kpc | 8,1 % | 8,3 à 8,4 % | 5,6 % |
+| 1 000 kpc | 16,1 % | 21,3 à 29,5 % | 0,0 % |
+
+**C'est trop peu pour être vu directement.** Mais la même cause a un effet bien plus grand sur l'ensemble de la paire.
+
+### Un et un ne font pas deux *
+
+Masse apparente de deux galaxies voisines, divisée par la somme des deux prises séparément (rayon égal à trois fois leur distance) :
+
+| Séparation | Isolées | Champ 0,01 | Champ 0,03 | Paires pour 5σ, aujourd'hui | Paires pour 5σ, avec Rubin |
+| :--- | --: | --: | --: | --: | --: |
+| 100 kpc | 0,73 | 0,73 | 0,89 | 26 500 | 3 500 |
+| 200 kpc | 0,72 | 0,78 | 0,99 | 45 900 | 6 000 |
+| 300 kpc | 0,72 | 0,91 | 0,99 | 81 500 | 10 600 |
+
+- **La limite théorique est 0,71** (1/√2) : dans ce régime, la gravité grandit comme la racine de la masse.
+- **Avec des particules, les masses s'ajoutent :** on attend un rapport proche de 1, à vérifier avec des simulations. C'est donc un vrai test de MOND, et de la VCG à l'intérieur de sa bulle.
+- **L'idée n'est pas nouvelle chez les spécialistes :** Bílek (arXiv:2408.02725) propose déjà de comparer le halo d'une paire à la somme de deux halos.
+- **Ces nombres de paires sont optimistes :** erreurs statistiques seules (celles de Li et al.), au champ externe de 0,01. Avec un champ de 0,03, il en faut 1,7 à 4,8 fois plus.
+- **Dans la VCG, la poussière chassée rétablit la masse au-delà de la bulle.** Il faudra refaire ce calcul avec elle.
+
+### Bilan des prédictions
+
+| | Prédiction | Résultat | |
+| :--- | :--- | --: | :--: |
+| W1 | Meilleur score entre 66 et 72 % | 66,7 % | ✓ |
+| W2 | Meilleur k inférieur à 1 | k → 0 | ✓ |
+| W3 | Au k spirales–amas, moins de 10 % des elliptiques en φ = 0 | 5 % | ✓ |
+| W4 | k pour 90 % de SPARC entre 100 et 500 | 112 | ✓ |
+| W5 | Spirales contre amas : 65 à 85 % | 52 % | ✗ |
+| W6 | Échec (cas 3) | cas 3 | ✓ |
+| W7 | ε constant : score au-dessus de 85 % | 77 % | ✗ |
+| W8 | Exposant d ln R_b / d ln k entre 0,8 et 2,5 | 0,84 | ✓ |
+| W9 | Paire à 500 kpc : 0,3 à 3 fois les baryons | 0,08 | ✗ |
+| W10 | Champ externe de 0,01 : moins de 40 % d'effet | 3 % | ✓ |
+| W11 | Soleil : moins de 0,2 M☉ négative | 0,58 | ✗ |
+| W12 | Avec la bulle, moins de la moitié | 69 % | ✗ |
+
+**7 justes sur 12.** Pour W7, j'ai pris la lecture stricte du critère de Gemini (φ = 1 jusqu'au dernier point, donc sur toute la zone). Au seul dernier point, le score serait de 97 %. Pour W5, les deux lectures (52 et 97 %) sortent de ma fourchette.
+
+| | Pari de Gemini | Intervalle | Résultat | |
+| :--- | :--- | :--- | --: | :--: |
+| 1 | Meilleur k | [6 ; 45] | k → 0 | ✗ |
+| 2 | Exposant de R_b | [0,45 ; 0,90] | aucune bulle | ✗ |
+| 3 | R_b, 6 × 10¹⁰ M☉ | [25 ; 95] kpc | 0 kpc | ✗ |
+| 4 | SPARC en φ = 1 | [35 ; 70] % | 0 % | ✗ |
+| 5 | Amas en φ = 0 | [50 ; 95] % | 100 % | ✗ |
+| 6 | Elliptiques en φ = 0 | [35 ; 75] % | 100 % | ✗ |
+| 7 | Score maximal | [48 ; 76] % | 66,7 % | ✓ |
+| 8 | k pour 90 % de SPARC | [80 ; 450] | 112 | ✓ |
+
+**2 justes sur 8.** Ses six erreurs ont une seule cause : le plancher de 67 %, signalé avant le calcul. Avec son k = 18, il aurait eu raison sur SPARC (41 %), et presque sur R_b (24 kpc), mais pas sur l'exposant (0,37), les amas ni les elliptiques. Son pronostic de fond était le bon : aucun k ne satisfait les trois classes.
+
+**Cumul depuis le début :** 194 prédictions justes sur 279 pour moi, 136 sur 180 pour Gemini.
+
+### Mise à jour
+
+**Cas 3, prévu à 92 %. L'hybride passe de 6,5 à 6,2 % chez moi,** au profit des particules (87,3 %). MOND et les autres restent à 6,5 %.
+
+### Ce que je retiens
+
+- **Un bilan d'énergie local ne suffit pas à reconnaître une elliptique.** À son centre, elle ressemble trop à une spirale dense.
+- **Mais faut-il vraiment que les elliptiques soient en φ = 0 à R_e ?** Les baryons y dominent : on y voit mal la différence entre les deux phases. La VCG le suppose, sans que ce dépôt le démontre. Si on lève cette exigence, la règle redevient intéressante, et il faudra la tester sur des objets qui n'ont pas servi à la régler.
+- **L'idée de Valentin ouvre un test nouveau pour ce projet :** peser des paires de spirales isolées par lentillage.
+
+**Limites.** Objets déjà vus. Halos moyens, sans dispersion. Gaz et étoiles des amas adoptés. Profil adopté pour la galaxie de référence (échelle de 4 kpc). Volet B : galaxies ponctuelles, μ₂D partout sauf dans la colonne « bulle ». **Une erreur corrigée en route :** mon premier calcul autour du Soleil donnait −2,5 M☉ négatives, parce que je sortais de ma table tout près de lui. Un test de conservation l'a révélé ; les autres chiffres n'ont pas changé.

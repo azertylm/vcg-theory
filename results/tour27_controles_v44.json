@@ -27,6 +27,8 @@
  "cluster_baryon_fraction_at_0.2_r500": 0.08615747025444327,
  "density_vs_finite_differences": 1.0000014658641732,
  "negative_disc_edge_over_expected": 0.999586940023205,
- "point_mass_phantom_ratio": 0.9975188354632729,
+ "point_mass_phantom_ratio": 1.0002130474583892,
+ "sun_net_mass_over_flux": 1.000027072340637,
+ "pair_net_mass_over_flux": 0.9999370697047245,
  "pair_convergence": 1.0000896819525498
 }

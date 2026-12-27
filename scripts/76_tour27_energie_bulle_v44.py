@@ -9,6 +9,7 @@ Volet A : eps = k g_bar^2 / (8 pi G) contre la pression P de la poussière (Jean
 a donc un k critique, le minimum de P / (g_bar^2 / 8 pi G) au-delà de son rayon de test. Unités : kpc, km/s, Msun.
 Volet B : densité apparente rho = -div[(nu - 1) g_N] / (4 pi G), avec mu_2D en QUMOND, pour des masses ponctuelles (tenseur de marée analytique).
 """
+import functools
 import importlib.util
 import json
 import math
@@ -240,11 +241,31 @@ _ly, _lx = np.log(_x * _mu), np.log(_x)
 
 
 def nu(y):
-    """nu(y) and d nu / d y for mu_2D."""
+    """nu(y) and d nu / d y for mu_2D ; nu = 1 above y = 1e4, where nu - 1 is below 1e-58 (first run: table left near the Sun, see section 57)."""
+    far = np.asarray(y) > 1e4
+    y = np.where(far, 1e4, y)
     x = np.exp(np.interp(np.log(y), _ly, _lx))
     s = np.sqrt(2 * x)
     m = -(np.expm1(-s) + s * np.exp(-s))
-    return x / y, (1 / (m + x * np.exp(-s)) - x / y) / y
+    return np.where(far, 1.0, x / y), np.where(far, 0.0, (1 / (m + x * np.exp(-s)) - x / y) / y)
+
+
+@functools.lru_cache(None)
+def _gauss(n):
+    return np.polynomial.legendre.leggauss(n)
+
+
+def flux_mass(r, masses, centres, ge, centre=(0, 0, 0), nt=600):
+    """Phantom mass inside a sphere, from the flux of (nu - 1) g_N through its surface (Gauss), field along the axis."""
+    t, w = _gauss(nt)
+    u = np.stack([np.sqrt(1 - t**2), 0 * t, t], -1)
+    p = r * u + np.asarray(centre, float)
+    g = np.broadcast_to(np.asarray(ge, float), p.shape).copy()
+    for m, c in zip(masses, centres):
+        d = p - np.asarray(c, float)
+        g -= G * m * d / np.sum(d * d, -1)[:, None] ** 1.5
+    n = nu(np.sqrt(np.sum(g * g, -1)) / A0)[0]
+    return -float(np.sum(w * (n - 1) * np.sum(g * u, -1))) * r * r / (2 * G)
 
 
 def density(pos, masses, centres, ge):
@@ -351,6 +372,10 @@ def checks():
     o["negative_disc_edge_over_expected"] = float(x[np.flatnonzero(q < 0)[-1]] / (500 / (2 * math.sqrt(2))))
     p, v = ball((0, 0, 0), 1e-3, 300.0)
     o["point_mass_phantom_ratio"] = float(np.sum(density(p, (6e10,), ((0, 0, 0),), (0, 0, 0))[0] * v) / (6e10 * (nu(np.array([G * 6e10 / 300.0**2 / A0]))[0][0] - nu(np.array([G * 6e10 / 1e-6 / A0]))[0][0])))
+    q = sun()
+    o["sun_net_mass_over_flux"] = (q["negative_msun_1pc"] + q["positive_msun_1pc"]) / flux_mass(1e-3, (1.0,), ((0, 0, 0),), (0, 0, y_ext(R["negative_mass"]["sun_field_m_s2"])))
+    p, v = ball((0, 0, 0), 0.05, 150.0)
+    o["pair_net_mass_over_flux"] = float(np.sum(density(p, M2, Z, (0, 0, 0))[0] * v)) / flux_mass(150.0, M2, Z, (0, 0, 0))
     a, b = pair(500.0), pair(500.0, nr=900, nt=500)
     o["pair_convergence"] = a["negative"] / b["negative"]
     return o
