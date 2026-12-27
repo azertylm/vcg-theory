@@ -2,7 +2,7 @@
 """Note V44, tour 25 : quand la VCG sera-t-elle réfutable ? Puissance attendue de quatre signatures d'ici 2035 (section 52).
 
     python scripts/72_tour25_puissance_v44.py checks    # contrôles, sans aucune signification
-    python scripts/72_tour25_puissance_v44.py           # environ 2 min
+    python scripts/72_tour25_puissance_v44.py           # environ 10 min
 Sorties : results/tour25_controles_v44.json et results/tour25_puissance_v44.json
 
 Prévision, pas une mesure. Données « Asimov » : le modèle vrai, sans bruit, à ses valeurs centrales. On ajuste le modèle faux avec toutes ses
@@ -95,15 +95,18 @@ class Lensing:
             C[i * self.k:(i + 1) * self.k, i * self.k:(i + 1) * self.k] += c
         return C
 
-    def fit(self, name, y, W):
+    def fit(self, name, y, W, starts=49):
         """Minimum of chi2 + Gaussian penalties; W whitens the residuals."""
         lo, hi = self.env
         a, z = np.r_[-5.0, -5, 0, -5, -5, -5, -5, lo - 1e-9, lo - 1e-9], np.r_[5.0, 5, 1, 5, 5, 5, 5, hi + 1e-9, hi + 1e-9]
         f = lambda p: np.r_[W @ (y - self.signal(name, p)), p[GAUSS]]  # noqa: E731
-        best = None
-        for s in ([0, 0, 0.5, 0, 0, 0, 0, 0, 0], [0.7, 0.5, 0.8, -0.7, 0, -0.7, 1, 0.5, 0.5], [-0.7, -0.5, 0.2, 0.7, 0, 0.7, -1, -0.5, -0.5], [0.5, -0.5, 0.9, 1.5, 0.5, 1, 1.5, -0.9, 0.9]):
-            x0 = np.clip(np.array(s, float), a + 1e-6 * (z - a), z - 1e-6 * (z - a))
-            r = least_squares(f, x0, bounds=(a, z), diff_step=2e-3, x_scale=np.r_[1.0, 1, 0.3, 1, 1, 1, 1, 0.5, 0.5], xtol=1e-10, ftol=1e-10)
+        rng, sc = np.random.default_rng(72), np.r_[1.0, 1, 0.3, 1, 1, 1, 1, 0.5, 0.5]
+        X = [[0, 0, 0.5, 0, 0, 0, 0, 0, 0], [0.7, 0.5, 0.8, -0.7, 0, -0.7, 1, 0.5, 0.5], [-0.7, -0.5, 0.2, 0.7, 0, 0.7, -1, -0.5, -0.5], [0.5, -0.5, 0.9, 1.5, 0.5, 1, 1.5, -0.9, 0.9]]
+        X += [np.r_[0.8 * rng.standard_normal(2), rng.uniform(0.05, 0.95), rng.standard_normal(3), e, rng.uniform(lo, hi, 2)] for e in np.linspace(-3, 3, starts)]
+        best = None                                                  # several local minima along the external field: one start for each value of log e
+        for x in X:
+            x0 = np.clip(np.array(x, float), a + 1e-6 * (z - a), z - 1e-6 * (z - a))
+            r = least_squares(f, x0, bounds=(a, z), diff_step=2e-3, x_scale=sc, xtol=1e-10, ftol=1e-10)
             if best is None or r.cost < best.cost:
                 best = r
         return 2 * best.cost, best.x
@@ -122,7 +125,7 @@ class Lensing:
         d = []
         for _ in range(n):
             y = y0 + L @ rng.standard_normal(len(y0))
-            d.append(self.fit(wrong, y, W)[0] - self.fit(truth, y, W)[0])
+            d.append(self.fit(wrong, y, W, 13)[0] - self.fit(truth, y, W, 13)[0])
         return {"n": n, "mean_delta_chi2": float(np.mean(d)), "sqrt_mean": float(math.sqrt(max(np.mean(d), 0))), "std_delta_chi2": float(np.std(d))}
 
 

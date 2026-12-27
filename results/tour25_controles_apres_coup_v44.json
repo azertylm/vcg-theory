@@ -1,0 +1,143 @@
+{
+ "script": "scripts/73_tour25_controles_v44.py",
+ "what_hides_it": {
+  "official": {
+   "1/VCG_true_MOND_rejected": 2.491595221386692,
+   "1/LCDM_true_VCG_rejected": 3.475842594422101,
+   "1/VCG_true_LCDM_rejected": 2.8647961437397873,
+   "2/VCG_true_MOND_rejected": 5.50726309301256,
+   "2/LCDM_true_VCG_rejected": 3.476778178652178,
+   "2/VCG_true_LCDM_rejected": 3.6249597244835328,
+   "1/VCG_true_mu2D_rejected": 1.7847640688688564,
+   "1/mu2D_true_VCG_rejected": 3.037378384070705
+  },
+  "e_known_0.2": {
+   "1/VCG_true_MOND_rejected": 2.8682004438919226,
+   "1/LCDM_true_VCG_rejected": 4.069836194871085,
+   "1/VCG_true_LCDM_rejected": 2.8647961437397873,
+   "2/VCG_true_MOND_rejected": 5.715783955238999,
+   "2/LCDM_true_VCG_rejected": 4.074217852926008,
+   "1/VCG_true_mu2D_rejected": 2.0987189327505273,
+   "2/VCG_true_LCDM_rejected": 3.6249597244835328,
+   "1/mu2D_true_VCG_rejected": 3.0681655239330285
+  },
+  "e_known_0.1": {
+   "1/VCG_true_MOND_rejected": 3.384224325171278,
+   "1/LCDM_true_VCG_rejected": 5.171423495047354,
+   "1/VCG_true_LCDM_rejected": 2.8647961437397873,
+   "2/VCG_true_MOND_rejected": 6.4585551015795515,
+   "2/LCDM_true_VCG_rejected": 5.177667932840829,
+   "2/VCG_true_LCDM_rejected": 3.6249597244835328,
+   "1/VCG_true_mu2D_rejected": 2.5714553875486876,
+   "1/mu2D_true_VCG_rejected": 3.1847538561969686
+  },
+  "environment_known": {
+   "1/VCG_true_MOND_rejected": 2.6775463759503793,
+   "1/LCDM_true_VCG_rejected": 4.033372856850829,
+   "2/VCG_true_MOND_rejected": 5.935379003367153,
+   "1/VCG_true_LCDM_rejected": 3.224513425462123,
+   "2/LCDM_true_VCG_rejected": 4.035920867185749,
+   "2/VCG_true_LCDM_rejected": 4.3394181988535765,
+   "1/VCG_true_mu2D_rejected": 2.0618905508723513,
+   "1/mu2D_true_VCG_rejected": 3.930660908453241
+  },
+  "floor_2": {
+   "1/VCG_true_MOND_rejected": 3.3278875641858967,
+   "1/LCDM_true_VCG_rejected": 4.444402382920466,
+   "1/VCG_true_LCDM_rejected": 3.7445041948646614,
+   "2/VCG_true_MOND_rejected": 9.122324393862323,
+   "2/LCDM_true_VCG_rejected": 4.445431533963542,
+   "1/VCG_true_mu2D_rejected": 2.065630255044525,
+   "2/VCG_true_LCDM_rejected": 5.60860121872589,
+   "1/mu2D_true_VCG_rejected": 4.371108629219872
+  },
+  "e_0.1_floor_2": {
+   "1/VCG_true_MOND_rejected": 4.281886563802236,
+   "1/LCDM_true_VCG_rejected": 6.705384313129558,
+   "1/VCG_true_LCDM_rejected": 3.7445041948646614,
+   "2/VCG_true_MOND_rejected": 10.0412330222733,
+   "2/LCDM_true_VCG_rejected": 6.709198820539499,
+   "2/VCG_true_LCDM_rejected": 5.60860121872589,
+   "1/VCG_true_mu2D_rejected": 3.012221356897683,
+   "1/mu2D_true_VCG_rejected": 4.477219085271784
+  },
+  "e_0.1_environment": {
+   "1/VCG_true_MOND_rejected": 3.604917706372669,
+   "1/LCDM_true_VCG_rejected": 5.4238859002382345,
+   "2/VCG_true_MOND_rejected": 6.829303824247654,
+   "1/VCG_true_LCDM_rejected": 3.224513425462123,
+   "2/LCDM_true_VCG_rejected": 5.430400289332904,
+   "2/VCG_true_LCDM_rejected": 4.3394181988535765,
+   "1/mu2D_true_VCG_rejected": 4.048085190245789,
+   "1/VCG_true_mu2D_rejected": 2.7597821233732365
+  },
+  "all_three": {
+   "1/VCG_true_MOND_rejected": 4.385116421360184,
+   "1/LCDM_true_VCG_rejected": 6.96803031557225,
+   "1/VCG_true_LCDM_rejected": 4.171323895663494,
+   "2/VCG_true_MOND_rejected": 11.002335736313341,
+   "2/LCDM_true_VCG_rejected": 6.9707114824368555,
+   "1/VCG_true_mu2D_rejected": 3.232387255883432,
+   "1/mu2D_true_VCG_rejected": 5.904398919092268,
+   "2/VCG_true_LCDM_rejected": 6.841880581116754
+  }
+ },
+ "lensing_and_satellites": {
+  "LCDM_true_VCG_rejected": 4.4601268273559835,
+  "VCG_true_MOND_rejected": 5.879497096952163,
+  "VCG_true_LCDM_rejected": 3.9775809774456308,
+  "MOND_true_VCG_rejected": 7.55875052894884
+ },
+ "velocity_drop_250_800": {
+  "-4.0": {
+   "LCDM": 0.33186280918346944,
+   "MOND": 0.005951823157614,
+   "VCG": 0.19834773266882044,
+   "mu2D": 0.02273894298095358
+  },
+  "-2.0": {
+   "LCDM": 0.33186280918346944,
+   "MOND": 0.07592048835067255,
+   "VCG": 0.2886076225375459,
+   "mu2D": 0.14602019747006756
+  },
+  "-1.5": {
+   "LCDM": 0.33186280918346944,
+   "MOND": 0.4226554969613593,
+   "VCG": 0.4335942665480247,
+   "mu2D": 0.4335942665480247
+  }
+ },
+ "chance_of_5_sigma": {
+  "LCDM_true_lensing": {
+   "Z": 3.476778178652178,
+   "one_analysis": 0.06385160924689608,
+   "two_independent": 0.004077028003418305
+  },
+  "LCDM_true_lensing_and_satellites": {
+   "Z": 4.4601268273559835,
+   "one_analysis": 0.294642250068577,
+   "two_independent": 0.08681405552547387
+  },
+  "MOND_true_lensing_and_satellites": {
+   "Z": 7.55875052894884,
+   "one_analysis": 0.9947475451608496,
+   "two_independent": 0.9895226786035366
+  },
+  "newton_true_binaries_8.3_kau": {
+   "Z": 4.1558210966806515,
+   "one_analysis": 0.19928472077364545,
+   "two_independent": 0.03971439993382984
+  },
+  "newton_true_binaries_9.5_kau": {
+   "Z": 3.406362295846167,
+   "one_analysis": 0.0555086022417301,
+   "two_independent": 0.0030812049228306037
+  },
+  "newton_true_binaries_14_kau": {
+   "Z": 2.001034170179934,
+   "one_analysis": 0.0013544884334850623,
+   "two_independent": 1.8346389164448182e-06
+  }
+ }
+}

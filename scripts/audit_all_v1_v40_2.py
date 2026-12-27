@@ -106,6 +106,7 @@ REQUIRED = [
     "results/tour23_particules_v44.json", "results/tour23_controles_v44.json",
     "scripts/70_tour24_projections_v44.py", "scripts/71_tour24_controles_v44.py", "data/literature/projections_2035.npz", "data/literature/projections_later.npz",
     "results/tour24_projections_v44.json", "results/tour24_controles_v44.json",
+    "results/tour25_controles_v44.json", "results/tour25_puissance_v44.json", "results/tour25_controles_apres_coup_v44.json",
 ]
 
 

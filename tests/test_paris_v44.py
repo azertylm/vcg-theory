@@ -67,6 +67,7 @@ ROUND23_PREDICTIONS_SHA256 = "f2185863e2b0554655791b71792808ed71647cd1e774862049
 ROUND23_RESULTS_SHA256 = "25e37760285d6113009eeea710c22242d517a9a6936f3015b0dddaca43a01edf"  # section 49, commit 15d4fc5
 ROUND24_PREDICTIONS_SHA256 = "6e0af2f76f760caeb1b06f661ba211d2132fb51e6aece4e776fb50ccbef19dc0"  # section 50, commit eb88b09
 ROUND24_RESULTS_SHA256 = "1009da454f6bf09ea1beb49e120cba01ea530ccd64c7da92c8510b6b727db98b"  # section 51, commit ea51b4f
+ROUND25_PREDICTIONS_SHA256 = "56a95f898807e5f2217974bf09bf7430108d3553e0ee831b0455722b6f32bc8b"  # section 52, commit edcedcf
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -173,6 +174,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 49. Tour 23"):t.index("## 50. Tour 24")]) == ROUND23_RESULTS_SHA256
     assert h(t[t.index("## 50. Tour 24"):t.index("## 51. Tour 24")]) == ROUND24_PREDICTIONS_SHA256
     assert h(t[t.index("## 51. Tour 24"):t.index("## 52. Tour 25")]) == ROUND24_RESULTS_SHA256
+    assert h(t[t.index("## 52. Tour 25"):t.index("## 53. Tour 25")]) == ROUND25_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1417,3 +1419,36 @@ def test_round24_projections():
                 f"{fr(M['share_of_discoveries'][f], 0)} % |") in t, f
     for q in (G, M, G["ceiling"], M["ceiling"], c["all_projects_any_date"]):
         assert f"| {fr(q['D_part'], 1)} % | {fr(q['D_glob'], 1)} % |" in t
+
+
+def test_round25_power():
+    """When could the VCG be refuted: closed forms of the Jeans solver, official lensing numbers recomputed, tables of the note (about 15 s)."""
+    m = _mod16("pw72t", "72_tour25_puissance_v44.py")
+    r, k, c = _result("tour25_puissance"), _result("tour25_controles_apres_coup"), _result("tour25_controles")
+    for x in ("jeans_flat_ratio", "jeans_kepler_ratio", "jeans_flat_anisotropic_ratio"):
+        assert c[x] == pytest.approx([1, 1], abs=2e-3), x
+    assert max(c["self_fit_Z"].values()) < 1e-6 and c["table_error_MOND"] < 0.01 and c["table_error_VCG"] < 0.01
+    assert m.source_gain() == pytest.approx(r["source_gain"]) and m.isolation() == pytest.approx(r["isolation"])
+    for s, a, b in (("1", "VCG", "MOND"), ("1", "LCDM", "VCG"), ("2", "VCG", "MOND"), ("2", "LCDM", "VCG")):
+        z = r["lensing"][s]["official"][f"{a}_true_{b}_rejected"]["Z"]
+        assert m.Lensing(m.SIG[s]).power(a, b) == pytest.approx(z, abs=0.02)
+        assert k["what_hides_it"]["official"][f"{s}/{a}_true_{b}_rejected"] == pytest.approx(z, abs=0.02)
+        assert r["noisy_check"][f"{s}/{a}/{b}"]["sqrt_mean"] == pytest.approx(z, rel=0.12)                                        # noisy mocks agree with the noiseless forecast
+    B, P = m.binaries(), r["binaries"]
+    assert B["official"]["9.5"] == pytest.approx(P["official"]["9.5"]) and B["official"]["14"]["DR5"] > 2.0 > B["floor_0.08"]["14"]["DR5"]
+    Z = lambda s, v, a, b: r["lensing"][s][v][f"{a}_true_{b}_rejected"]["Z"]  # noqa: E731
+    assert Z("2", "official", "LCDM", "VCG") < 5 < Z("2", "official", "VCG", "MOND") and Z("2", "floor_0", "LCDM", "VCG") < 5
+    h = k["what_hides_it"]
+    assert h["e_known_0.1"]["2/LCDM_true_VCG_rejected"] > 5 > h["floor_2"]["2/LCDM_true_VCG_rejected"]                                 # the external field hides the VCG more than the floor
+    v = k["velocity_drop_250_800"]
+    assert v["-4.0"]["VCG"] < v["-4.0"]["LCDM"] < v["-1.5"]["VCG"]
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("## 53. Tour 25"):]
+    fr = lambda x: f"{x:.1f}".replace(".", ",") + "σ"  # noqa: E731
+    for s, n in (("1", "1. Déclin, bleues seules"), ("2", "2. Bleues et rouges")):
+        assert f"| {n} | " + " | ".join(fr(Z(s, "official", a, b)) for a, b in (("VCG", "MOND"), ("VCG", "LCDM"), ("LCDM", "VCG"), ("MOND", "VCG"))) + " |" in t
+    for x in ("8.3", "9.5", "14"):
+        assert f"| {x.replace('.', ',')} kau | {fr(P['official'][x]['DR4'])} | {fr(P['official'][x]['DR5'])} |" in t
+    for v in m.CONTROLS:
+        assert " | ".join(fr(Z(s, v, a, b)) for s in "12" for a, b in (("VCG", "MOND"), ("LCDM", "VCG"))) in t, v
