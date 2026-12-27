@@ -1,0 +1,113 @@
+{
+ "script": "scripts/66_tour22_champ_externe_v44.py mocks",
+ "n_mocks_per_model": 40,
+ "formula_checks": {
+  "MOND": {
+   "weak_field_ratio": 0.8357845864749408,
+   "expected_1_plus_slope_over_3": 0.8357846064456211,
+   "deep_limit_5_6": 0.8333395824372963,
+   "no_field_max_error": 2.049471703458039e-13,
+   "newton_ratio_y100": 1.0000454019910139
+  },
+  "mu2D": {
+   "weak_field_ratio": 0.8420433338196505,
+   "expected_1_plus_slope_over_3": 0.8420433542878349,
+   "deep_limit_5_6": 0.8338241143190057,
+   "no_field_max_error": 2.220446049250313e-16,
+   "newton_ratio_y100": 1.0000109233352297
+  }
+ },
+ "order_probability": {
+  "efe_gemini": 0.7921108489784909,
+  "efe_chae2021": 0.6463173853602735
+ },
+ "truth": {
+  "LCDM": {
+   "LCDM-MOND": {
+    "median": 8.239337416649024,
+    "p16_p84": [
+     3.9069248594611676,
+     29.83521888493598
+    ],
+    "fraction_above_3": 0.85,
+    "fraction_below_-3": 0.0
+   },
+   "VCG-LCDM": {
+    "median": -1.2503680933709083,
+    "p16_p84": [
+     -2.2730759735104633,
+     -0.18896046912583303
+    ],
+    "fraction_above_3": 0.0,
+    "fraction_below_-3": 0.025
+   },
+   "VCG-MOND": {
+    "median": 6.95174943306499,
+    "p16_p84": [
+     3.471848975810906,
+     27.67273286345219
+    ],
+    "fraction_above_3": 0.85,
+    "fraction_below_-3": 0.0
+   }
+  },
+  "VCG": {
+   "LCDM-MOND": {
+    "median": 2.860462325252721,
+    "p16_p84": [
+     -4.103875695498704,
+     10.29832578230841
+    ],
+    "fraction_above_3": 0.5,
+    "fraction_below_-3": 0.2
+   },
+   "VCG-LCDM": {
+    "median": 1.7455190070102553,
+    "p16_p84": [
+     -0.21597049358576498,
+     9.084703200561114
+    ],
+    "fraction_above_3": 0.4,
+    "fraction_below_-3": 0.0
+   },
+   "VCG-MOND": {
+    "median": 4.789009519681677,
+    "p16_p84": [
+     2.0871070632901674,
+     10.92135474887228
+    ],
+    "fraction_above_3": 0.725,
+    "fraction_below_-3": 0.025
+   }
+  },
+  "MOND": {
+   "LCDM-MOND": {
+    "median": -15.898558245540032,
+    "p16_p84": [
+     -37.923954590960626,
+     -6.2272665134228715
+    ],
+    "fraction_above_3": 0.0,
+    "fraction_below_-3": 0.975
+   },
+   "VCG-LCDM": {
+    "median": 10.955254692629332,
+    "p16_p84": [
+     3.9136199093648303,
+     26.583283008895243
+    ],
+    "fraction_above_3": 0.875,
+    "fraction_below_-3": 0.0
+   },
+   "VCG-MOND": {
+    "median": -6.1805548689354985,
+    "p16_p84": [
+     -11.509665603704299,
+     -1.3471872355484404
+    ],
+    "fraction_above_3": 0.0,
+    "fraction_below_-3": 0.75
+   }
+  }
+ }
+}
