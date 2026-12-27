@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 22 : contrôles ajoutés après avoir vu le résultat (section 47).
+"""Note V72, tour 22 : contrôles ajoutés après avoir vu le résultat (section 47).
 
     python scripts/67_tour22_controles_v44.py          # environ 15 min
 Sortie : results/tour22_controles_v44.json

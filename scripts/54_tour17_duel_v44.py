@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 17, étape 2 : matière noire complète (A) contre mu_2D (B) sur les satellites de la Voie lactée (section 34).
+"""Note V67, tour 17, étape 2 : matière noire complète (A) contre mu_2D (B) sur les satellites de la Voie lactée (section 34).
 
     python scripts/54_tour17_duel_v44.py        # environ 2 min
 Écrit avant la lecture des dispersions. Sortie : results/tour17_duel_v44.json. Évidences en ln Z.

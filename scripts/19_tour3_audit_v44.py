@@ -1,7 +1,7 @@
 """
 19_tour3_audit_v44.py
 ---------------------
-Note V44, round 3: audit of the round-2 result Delta(-2 ln Z) = -1005.6 (DC14 against mu_2D, rule M1).
+Note V53, round 3: audit of the round-2 result Delta(-2 ln Z) = -1005.6 (DC14 against mu_2D, rule M1).
 Predictions S1-S6 and the update rules were committed before this script (section 6, commit 7e9f71f).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.

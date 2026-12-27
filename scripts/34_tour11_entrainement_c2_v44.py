@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 11 : calculs exacts de CLASS (avec c2) qui servent à construire l'émulateur (section 22).
+"""Note V61, tour 11 : calculs exacts de CLASS (avec c2) qui servent à construire l'émulateur (section 22).
 
 Hors audit (environ 8 s par modèle sur deux coeurs). Reprend là où il s'est arrêté. Le tour 11 a utilisé 321 modèles sur les 600 prévus :
 l'erreur de l'émulateur était déjà de l'ordre de 1e-4 en chi2 (script 35, emulator_check).

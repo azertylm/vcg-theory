@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 17, contrôles ajoutés après avoir vu les résultats du script 54 (section 35). Ils ne comptent pas pour le verdict.
+"""Note V67, tour 17, contrôles ajoutés après avoir vu les résultats du script 54 (section 35). Ils ne comptent pas pour le verdict.
 
     python scripts/55_tour17_controles_v44.py        # environ 1 min 30
 Sortie : results/tour17_controles_v44.json. Évidences en ln Z.

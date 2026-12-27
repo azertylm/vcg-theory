@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 12 : calculs exacts de CLASS pour les deux émulateurs (section 24).
+"""Note V62, tour 12 : calculs exacts de CLASS pour les deux émulateurs (section 24).
 
 Hors audit (environ 9 s par modèle sur deux coeurs). Reprend là où il s'est arrêté.
     python scripts/37_tour12_entrainement_v44.py c2|w N

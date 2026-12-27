@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 16, volet B : les 34 satellites d'Andromède, halo NFW avec marées dans phi = 0 (section 32).
+"""Note V66, tour 16, volet B : les 34 satellites d'Andromède, halo NFW avec marées dans phi = 0 (section 32).
 
     python scripts/51_tour16_marees_v44.py        # environ 1 min
 Sortie : results/tour16_marees_v44.json. Évidences en ln Z.

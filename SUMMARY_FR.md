@@ -16,9 +16,9 @@ Une part centrale du projet consiste à documenter publiquement ce qui échoue :
 - **Audit V40.2 :** retrait de la revendication SPARC V39, avec comptage corrigé à `139` galaxies.
 - **Note V45 (Cassini / `Q2`, pré-enregistrée sur GitHub) :** verdict mécanique **EXCLU** pour `μ2D` prise comme loi QUMOND universelle non filtrée, à `a0 = 0,77 × 10⁻¹⁰ m/s²` gelé. Au champ externe Gaia nominal (`g_ext = 2,32 × 10⁻¹⁰ m/s²`), `Q2 = 3,64 × 10⁻²⁶ s⁻²`, soit `19,3 σ` au-dessus de la borne Cassini de Park (2026) (`13,7 σ` à `24,3 σ` sur `±25 %` de `g_ext` ; `7,8 σ` à `14,1 σ` face à Hees et al. 2014). La queue exponentielle de `μ2D` protège Saturne (déviation radiale nulle), mais `Q2` est fixé par la zone de transition autour de `~8 800 UA` : la loi RAR/McGaugh subit le même excès (`3,39 × 10⁻²⁶ s⁻²`). Ce test n'évalue pas le cadre filtré V38.3 (`ξ ≥ 5,2 kau`), non recalculé ici.
 
-## 3. Méthode, protocole V41 et résultats SPARC V44 (avec limites)
+## 3. Méthode, protocole V41 et résultats SPARC, notes V52 à V60 (avec limites)
 - **Protocole V41 (pré-enregistré sur GitHub, sans horodatage externe ni DOI) :** définit un test strict à paramètres gelés avant inspection pour les données hors SPARC (`a0 = 0,77 × 10⁻¹⁰ m/s²`, modèle principal `M1` avec `Υ_disk = 0,50` et `Υ_bul = 0,70`). *(État vérifié : les deux CI sont vertes sur `main`, `115` tests pytest réussis, `0` échoué ; la suite de tests gelés V41 est intacte.)*
-- **Benchmark comparatif interne sur SPARC (Note V44, `62` galaxies de référence — sous-échantillon distinct des comptages V38.4/V40.2) :** en bruit radial corrélé, avec priors `M/L` disque/bulbe séparés :
+- **Benchmark comparatif interne sur SPARC (Notes V52 à V60, `62` galaxies de référence — sous-échantillon distinct des comptages V38.4/V40.2) :** en bruit radial corrélé, avec priors `M/L` disque/bulbe séparés :
   - `NFW` et `coreNFW` font statistiquement jeu égal avec `μ2D` et la loi de McGaugh ;
   - `core-Einasto` et `SIDM` dominent en valeur centrale, mais leurs intervalles bootstrap à `95 %` traversent zéro ;
   - seul `DC14` conserve un intervalle à `95 %` entièrement en faveur des halos, concentré sur `5` galaxies extrêmes ;

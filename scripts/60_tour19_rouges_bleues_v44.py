@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 19 : lentillage faible, galaxies rouges contre bleues à masse baryonique égale (section 38).
+"""Note V69, tour 19 : lentillage faible, galaxies rouges contre bleues à masse baryonique égale (section 38).
 
     python scripts/60_tour19_rouges_bleues_v44.py mocks     # témoins seulement (données non comparées aux modèles), environ 10 min
     python scripts/60_tour19_rouges_bleues_v44.py           # données et contrôles, environ 3 min

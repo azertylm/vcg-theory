@@ -16,9 +16,9 @@ Publicly documenting failed mechanisms and errors is a core rule of the reposito
 - **Audit V40.2:** Retracted the V39 SPARC claim, correcting the galaxy count to `139`.
 - **Note V45 (Cassini / `Q2`, pre-registered on GitHub):** mechanical verdict **EXCLUDED** for `μ2D` taken as a universal, unfiltered QUMOND law at the frozen `a0 = 0.77 × 10⁻¹⁰ m/s²`. At the nominal Gaia external field (`g_ext = 2.32 × 10⁻¹⁰ m/s²`), `Q2 = 3.64 × 10⁻²⁶ s⁻²`, i.e. `19.3 σ` above the Park (2026) Cassini bound (`13.7 σ` to `24.3 σ` over `±25 %` in `g_ext`; `7.8 σ` to `14.1 σ` against Hees et al. 2014). The exponential tail of `μ2D` protects Saturn (null radial deviation), but `Q2` is set by the transition zone near `~8,800 AU`: the standard RAR/McGaugh law shows the same excess (`3.39 × 10⁻²⁶ s⁻²`). This test does not evaluate the filtered V38.3 framework (`ξ ≥ 5.2 kau`), not recomputed here.
 
-## 3. Method, Protocol V41, and SPARC Benchmark V44 (with Limitations)
+## 3. Method, Protocol V41, and SPARC Benchmark, Notes V52 to V60 (with Limitations)
 - **Protocol V41 (pre-registered on GitHub, no external timestamp or DOI):** Defines a strict frozen-parameter out-of-SPARC test set prior to data inspection (`a0 = 0.77 × 10⁻¹⁰ m/s²`, baseline model `M1` with `Υ_disk = 0.50`, `Υ_bul = 0.70`). *(Verified state: both CI workflows are green on `main`, `115` pytest tests passed, `0` failed; the frozen V41 test suite is intact.)*
-- **Internal SPARC benchmark (Note V44, `62` reference galaxies — a distinct reference subsample from the V38.4/V40.2 counts):** Under correlated radial noise with separate disk/bulge `M/L` priors:
+- **Internal SPARC benchmark (Notes V52 to V60, `62` reference galaxies — a distinct reference subsample from the V38.4/V40.2 counts):** Under correlated radial noise with separate disk/bulge `M/L` priors:
   - `NFW` and `coreNFW` statistically tie with `μ2D` and McGaugh's law;
   - `core-Einasto` and `SIDM` lead in central value, but their `95%` bootstrap confidence intervals cross zero;
   - only `DC14` retains a `95%` interval entirely favoring halos, heavily concentrated on `5` extreme galaxies;

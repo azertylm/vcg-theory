@@ -1,4 +1,4 @@
-/* Note V44, round 18: projected velocity templates of wide binaries, and the pair likelihood (script 56).
+/* Note V68, round 18: projected velocity templates of wide binaries, and the pair likelihood (script 56).
    gcc -O3 -march=native -ffast-math -shared -fPIC -o libwb.so wb_templates.c -lm
    Units: kau, solar masses, velocities in sqrt(G Msun / kau). Radial force g = M B(r) / r^2 (angle-averaged boost B).  */
 #include <math.h>

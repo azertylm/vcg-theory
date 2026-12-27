@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 15, étape 2 : les règles calées par le script 46, appliquées une seule fois aux satellites d'Andromède (section 30).
+"""Note V65, tour 15, étape 2 : les règles calées par le script 46, appliquées une seule fois aux satellites d'Andromède (section 30).
 
     python scripts/47_tour15_andromede_v44.py        # environ 10 min
 Entrée : results/tour15_calage_v44.json (seuils figés, commit 89d31fd)        Sortie : results/tour15_andromede_v44.json

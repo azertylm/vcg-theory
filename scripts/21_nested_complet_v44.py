@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, round 3: the whole comparison DC14 / mu_2D by nested sampling (about 30 min on 2 cores, dynesty;
+"""Note V53, round 3: the whole comparison DC14 / mu_2D by nested sampling (about 30 min on 2 cores, dynesty;
 not run by the audit).
 
 Script 20 computed the DC14 evidence of all 62 galaxies by nested sampling. This script does the same for

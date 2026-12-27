@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 18, étape 1 : modèle des binaires larges et témoins, sans lire aucune vitesse observée (section 36).
+"""Note V68, tour 18, étape 1 : modèle des binaires larges et témoins, sans lire aucune vitesse observée (section 36).
 
     python scripts/56_tour18_binaires_modele_v44.py        # environ 30 min (gabarits d'orbites et témoins)
 Sortie : results/tour18_temoins_v44.json.  Gabarits en cache hors du dépôt (variable WB_CACHE).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 18 : échantillon de contrôle DR3, tiré du catalogue d'El-Badry et al. (2021) avec les coupes de Gemini (section 36).
+"""Note V68, tour 18 : échantillon de contrôle DR3, tiré du catalogue d'El-Badry et al. (2021) avec les coupes de Gemini (section 36).
 
     python scripts/57_tour18_catalogue_dr3_v44.py CHEMIN/all_columns_catalog.fits      # environ 1 min
 Le catalogue (Zenodo 4435257, CC-BY-4.0, 1,4 Go) n'est pas dans le dépôt. Sorties :

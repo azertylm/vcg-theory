@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 23 : quelle particule ? Part de chaque famille déjà exclue par les limites publiées (section 48).
+"""Note V73, tour 23 : quelle particule ? Part de chaque famille déjà exclue par les limites publiées (section 48).
 
     python scripts/68_tour23_particules_v44.py convert AXIONLIMITS NEUTRINOFOG S2ONLY   # copie compacte des courbes publiques
     python scripts/68_tour23_particules_v44.py                                          # environ 30 s

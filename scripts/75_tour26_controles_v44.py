@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 26 : contrôles ajoutés après coup, une fois le résultat du script 74 connu (section 55).
+"""Note V76, tour 26 : contrôles ajoutés après coup, une fois le résultat du script 74 connu (section 55).
 
     python scripts/75_tour26_controles_v44.py    # environ 5 min
 Sortie : results/tour26_controles_apres_coup_v44.json

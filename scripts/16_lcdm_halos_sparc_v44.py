@@ -1,7 +1,7 @@
 """
 16_lcdm_halos_sparc_v44.py
 --------------------------
-Note V44, calculation 1: LambdaCDM halos on the 62 SPARC galaxies of the frozen amendment-B control.
+Note V51, calculation 1: LambdaCDM halos on the 62 SPARC galaxies of the frozen amendment-B control.
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 Same data, same fixed M/L rules (M1, M2a), same log-g residuals, same sigma_int calibration and same -2 ln L
@@ -11,7 +11,7 @@ as scripts/11_run_v41_independent.py, which is imported without modification.
       relation, inverted at M* = Y_d L_disk + Y_b L_bulge; c200 from Dutton and Maccio (2014); no baryonic feedback.
   L1  Same, but log10 M200 fitted galaxy by galaxy (62 parameters), c200 kept on the relation.
   The MOND-type laws of script 11 are recomputed and checked against results/v41b_control.json.
-  The predictions P1-P5 were committed before this script was written (docs/NOTE_V44_PARIS_CHIFFRES.md, e412c4c).
+  The predictions P1-P5 were committed before this script was written (docs/NOTE_V51_TOUR_01_PARIS_DE_DEPART.md, e412c4c).
   Added after seeing P1-P5 (exploratory, labelled as such): one free parameter per galaxy for every theory.
   L2  NFW with log M200 free but with the LambdaCDM prior: Gaussian around the abundance-matching value, width
       0.15 dex (Moster scatter in log M*) divided by the local slope d log M*/d log M.

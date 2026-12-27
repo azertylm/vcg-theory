@@ -1,4 +1,4 @@
-# Correctif de CLASS pour le khronon cosmique (Note V44, tour 11)
+# Correctif de CLASS pour le khronon cosmique (Note V61, tour 11)
 
 `class_v3.4.5_c2_khronon.patch` ajoute un paramètre, `c2_khronon`, à CLASS v3.4.5 (https://github.com/lesgourg/class_public).
 La théorie est L = (M²/2)(R − c₂θ²), soit le khronon avec α = β = 0. CLASS reste sous sa propre licence : seul le correctif est ici.

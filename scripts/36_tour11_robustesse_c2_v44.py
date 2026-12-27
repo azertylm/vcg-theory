@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 11 : contrôles ajoutés après coup au résultat du script 35 (aucun n'était prévu en section 22).
+"""Note V61, tour 11 : contrôles ajoutés après coup au résultat du script 35 (aucun n'était prévu en section 22).
 
 Hors audit (environ 10 min). Demande les sorties des scripts 34 et 35.
 A. Écart de chi2 entre le meilleur ajustement libre et LCDM, recalculé exactement : réglages de base, haute précision, halofit.

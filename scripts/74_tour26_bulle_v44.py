@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 26 : le bord de la bulle phi = 1, avec conservation de la masse de poussière (section 54).
+"""Note V76, tour 26 : le bord de la bulle phi = 1, avec conservation de la masse de poussière (section 54).
 
     python scripts/74_tour26_bulle_v44.py checks    # contrôles, sans aucune comparaison aux données
     python scripts/74_tour26_bulle_v44.py           # environ 10 min

@@ -2,8 +2,8 @@
 """
 25_tour6_gnfw_dc14libre_v44.py
 ------------------------------
-Note V44, round 6. Protocol and predictions W1-W7 committed before this script was written
-(docs/NOTE_V44_PARIS_CHIFFRES.md, section 12, commit 4e7dca5).
+Note V56, round 6. Protocol and predictions W1-W7 committed before this script was written
+(docs/NOTE_V56_TOUR_06_GNFW.md, section 12, commit 4e7dca5).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

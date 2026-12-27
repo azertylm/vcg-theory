@@ -2,8 +2,8 @@
 """
 32_tour10_filtre_amas_v44.py
 ----------------------------
-Note V44, round 10, parts B and D (filter of V38.3 in QUMOND: Cassini, Gaia DR4, clusters). Protocol and predictions
-committed before this script was written (docs/NOTE_V44_PARIS_CHIFFRES.md, section 20, commit 7429f6c).
+Note V60, round 10, parts B and D (filter of V38.3 in QUMOND: Cassini, Gaia DR4, clusters). Protocol and predictions
+committed before this script was written (docs/NOTE_V60_TOUR_10_CLOTURE_SPARC.md, section 20, commit 7429f6c).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

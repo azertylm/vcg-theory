@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 16, volet A, étape 1 : puissance du test de R1 sur les naines isolées, sans aucune dispersion observée (section 32).
+"""Note V66, tour 16, volet A, étape 1 : puissance du test de R1 sur les naines isolées, sans aucune dispersion observée (section 32).
 
     python scripts/49_tour16_puissance_v44.py        # environ 1 min
 Entrée : data/literature/lvdb_isolated_blind_v1.1.3.csv (dispersions retirées du fichier, seules les barres d'erreur y sont)

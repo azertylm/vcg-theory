@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 17, étape 1 : les deux modèles et leurs témoins, sans aucune dispersion observée (section 34).
+"""Note V67, tour 17, étape 1 : les deux modèles et leurs témoins, sans aucune dispersion observée (section 34).
 
     python scripts/53_tour17_modeles_v44.py        # environ 2 min
 Entrée : data/literature/lvdb_mw_satellites_blind_v1.1.3.csv (dispersions retirées du fichier, seules les barres d'erreur y sont)

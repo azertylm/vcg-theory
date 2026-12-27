@@ -2,8 +2,8 @@
 """
 27_tour7_yang_diversite_v44.py
 ------------------------------
-Note V44, round 7. Protocol and predictions Y1-Y9 committed before this script was written
-(docs/NOTE_V44_PARIS_CHIFFRES.md, section 14, commit ecdeb19).
+Note V57, round 7. Protocol and predictions Y1-Y9 committed before this script was written
+(docs/NOTE_V57_TOUR_07_SIDM_YANG_DIVERSITE.md, section 14, commit ecdeb19).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

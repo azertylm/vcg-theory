@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 25 : quand la VCG sera-t-elle réfutable ? Puissance attendue de quatre signatures d'ici 2035 (section 52).
+"""Note V75, tour 25 : quand la VCG sera-t-elle réfutable ? Puissance attendue de quatre signatures d'ici 2035 (section 52).
 
     python scripts/72_tour25_puissance_v44.py checks    # contrôles, sans aucune signification
     python scripts/72_tour25_puissance_v44.py           # environ 10 min

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 12 : neutrinos libres, contrôle A_L, duel c2 contre w0wa (section 24).
+"""Note V62, tour 12 : neutrinos libres, contrôle A_L, duel c2 contre w0wa (section 24).
 
 Hors audit. Demande la sortie du script 37.
     python scripts/39_tour12_duel_v44.py

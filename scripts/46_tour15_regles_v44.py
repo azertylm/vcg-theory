@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 15, étape 1 : calage des quatre règles de phase, sans les satellites d'Andromède (section 30).
+"""Note V65, tour 15, étape 1 : calage des quatre règles de phase, sans les satellites d'Andromède (section 30).
 
     python scripts/46_tour15_regles_v44.py        # quelques secondes
 Sortie : results/tour15_calage_v44.json (seuils figés avant l'ouverture du test caché)

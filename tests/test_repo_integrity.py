@@ -8,7 +8,7 @@ from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = ["README.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md", "notes/reflexions_v41/README.md", "archive/notes_historiques/README.md", "docs/PREPRINT_VCG_SYNTHESIS.md", "docs/NOTE_V42_ACTION_SELLE1.md", "docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md", "docs/NOTE_V44_PARIS_CHIFFRES.md", "docs/PROTOCOL_V41_AMENDMENT_B.md", "results/V41B_CONTROL_REPORT.md"] + \
-       [os.path.relpath(p, BASE) for p in glob.glob(os.path.join(BASE, "docs", "versions", "*.md"))]
+       [os.path.relpath(p, BASE) for p in glob.glob(os.path.join(BASE, "docs", "versions", "*.md")) + glob.glob(os.path.join(BASE, "docs", "NOTE_V*_TOUR_*.md")) + [os.path.join(BASE, "docs", "TOURS_EN.md")]]
 
 
 def test_no_duplicate_pdf_in_notes():

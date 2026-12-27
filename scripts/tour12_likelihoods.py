@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 12 : croissance (ShapeFit de DESI DR1, fsigma8 de SDSS) et supernovas DES-Dovekie, en numpy (section 24).
+"""Note V62, tour 12 : croissance (ShapeFit de DESI DR1, fsigma8 de SDSS) et supernovas DES-Dovekie, en numpy (section 24).
 
 Données publiques, non copiées dans le dépôt (data/literature/paris_v44.yaml, bloc round12) : TOUR11_DATA/fsbao (Zenodo
 18629072), et le dépôt CobayaSampler/bao_data entier dans TOUR12_BAO.

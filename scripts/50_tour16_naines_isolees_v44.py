@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 16, volet A, étape 2 : la règle R1, seuils figés, appliquée aux naines isolées (section 32).
+"""Note V66, tour 16, volet A, étape 2 : la règle R1, seuils figés, appliquée aux naines isolées (section 32).
 
     python scripts/50_tour16_naines_isolees_v44.py        # environ 1 min
 Écrit avant la lecture des dispersions. Sortie : results/tour16_naines_isolees_v44.json. Évidences en ln Z.

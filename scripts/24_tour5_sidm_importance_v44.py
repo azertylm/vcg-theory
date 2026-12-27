@@ -2,7 +2,7 @@
 """
 24_tour5_sidm_importance_v44.py
 -------------------------------
-Note V44, round 5: the SIDM evidence of script 23 redone (about 15 min on 2 cores; not run by the audit).
+Note V55, round 5: the SIDM evidence of script 23 redone (about 15 min on 2 cores; not run by the audit).
 
 In script 23, the Laplace evidence of SIDM is not valid: for many massive galaxies the maximum sits on the edge of
 the region where the isothermal matching has a solution (beyond it, the solver finds none and a penalty applies),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 12 : contrôles ajoutés après coup au résultat du script 39 (section 25).
+"""Note V62, tour 12 : contrôles ajoutés après coup au résultat du script 39 (section 25).
 
 Hors audit (environ 10 min). Demande les sorties des scripts 37 et 39.
 A. fsigma8 de c2 et de w0wa aux meilleurs ajustements, par deux méthodes (CLASS, puis équation de croissance résolue à part).

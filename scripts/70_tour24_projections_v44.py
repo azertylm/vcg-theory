@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 24 : qui pourra identifier la matière noire d'ici 2035 ? (section 50)
+"""Note V74, tour 24 : qui pourra identifier la matière noire d'ici 2035 ? (section 50)
 
     python scripts/70_tour24_projections_v44.py convert AXIONLIMITS NEUTRINOFOG   # copie compacte des projections publiques
     python scripts/70_tour24_projections_v44.py                                   # environ 1 min

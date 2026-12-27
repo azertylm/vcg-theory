@@ -2,7 +2,7 @@
 """
 26_tour6_controle_tau_v44.py
 ----------------------------
-Note V44, round 6, robustness check added after the results of script 25 (not in the pre-registered protocol).
+Note V56, round 6, robustness check added after the results of script 25 (not in the pre-registered protocol).
 
 gNFW drives both update rules of round 6, and its fitted tau (0.025) is well below that of mu_2D (0.042).
 Gemini's trap of round 4: a free tau per model can favour the flexible model. Control, as in round 4: gNFW

@@ -8,6 +8,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 
 import numpy as np
 import pytest
@@ -15,7 +16,9 @@ import yaml
 from numeric_close import assert_close
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOTE = os.path.join(BASE, "docs", "NOTE_V44_PARIS_CHIFFRES.md")
+_spec = importlib.util.spec_from_file_location("notes_tours", os.path.join(BASE, "scripts", "notes_tours.py"))
+NOTES = importlib.util.module_from_spec(_spec)                       # the 27 frozen notes V51 to V77, put back together
+_spec.loader.exec_module(NOTES)
 PREDICTIONS_SHA256 = "24dd2c63a224888ad183a93d6a51271bee309c7bdba7f144593329bdb9803f85"
 ROUND1_RESULTS_SHA256 = "322c75a945a229ab5209df644977181306bcf004122739afafbf3f06bae57a1c"   # section 3, commit 7e14232
 ROUND2_PREDICTIONS_SHA256 = "7ca5c6b5517b3d7d16bb757f2280991caafa05e9e52a3a3a8d436e8f4f50b9fc"  # section 4, commit 6731ea4
@@ -93,15 +96,24 @@ def anthropic():
     return _module("lambda_v44", "17_lambda_anthropique_v44.py").run()
 
 
+def test_notes_are_the_original_text():
+    """One note per round, V51 to V77: together they give back the Note V44 of commit df657df, byte for byte, and its table of contents lists them all."""
+    assert hashlib.sha256(NOTES.text().encode()).hexdigest() == NOTES.SHA256
+    assert list(NOTES.files()) == list(range(51, 78)) and list(NOTES.sections()) == list(range(58))
+    with open(os.path.join(BASE, "docs", "NOTE_V44_PARIS_CHIFFRES.md"), encoding="utf-8") as f:
+        index = f.read()
+    for n, p in NOTES.files().items():
+        assert f"| [V{n}]({os.path.basename(p)}) | {n - 50} |" in index and os.path.getsize(p) < 30000
+        assert all(re.match(rf"## \d+\. (Tour {n - 50}\b)?", x) for k, (m, x) in NOTES.sections().items() if m == n and k)
+
+
 def test_predictions_were_not_edited():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     assert hashlib.sha256(t[: t.index("## 3. Résultats")].encode()).hexdigest() == PREDICTIONS_SHA256
 
 
 def test_rounds_are_frozen():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     i3, i4, i5 = t.index("## 3. Résultats"), t.index("## 4. Tour 2"), t.index("## 5. Tour 2")
     h = lambda x: hashlib.sha256(x.rstrip("\n").encode()).hexdigest()
     assert h(t[i3:i4]) == ROUND1_RESULTS_SHA256
@@ -239,8 +251,7 @@ def test_desi_scaling(anthropic):
 
 
 def test_note_quotes_the_scripts():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("+977", "+1 340", "−985,7", "−3 313,8", "−3 777,4", "+464", "+561", "+695", "+808", "0,176", "−0,087",
               "2,98 %", "6,6 %", "16 %", "4,0σ", "0,67σ", "70 %", "20 %", "e412c4c"):
         assert s in t, s
@@ -299,8 +310,7 @@ def test_round2_verdicts_and_numbers(r2):
 
 
 def test_note_quotes_round2():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("−1 005,6", "[−1 549 ; −541]", "11 sur 62", "−297,3", "+21,0", "0,46 %", "47 %", "78 %", "12 %",
               "4 prédictions justes sur 11", "6731ea4", "790", "1 390"):
         assert s in t, s
@@ -328,8 +338,7 @@ def test_round3_audit(r2):
 
 
 def test_note_quotes_round3():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("−429,1", "−330,9", "[−579 ; −97]", "−558,4", "−561,6", "0,6 %", "−822,9", "50 %", "−502",
               "9 prédictions justes sur 17", "7e9f71f", "d66df59", "+18,6", "+20,1", "−986,9", "[−1 523 ; −529]", "+13,6",
               "−1 033,6", "[−1 575 ; −582]", "0,04 %", "−5 092,6"):
@@ -411,8 +420,7 @@ def test_round4():
 
 
 def test_note_quotes_round4():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("c259186", "−318,7", "[−592 ; −72]", "−307,6", "−22,2", "[−305 ; +194]", "+11,0", "−11,1", "+296,5",
               "−293,3", "−618,8", "+11,5", "+5,5", "−4,7", "0,89", "1,22", "1,71", "0,09 %", "0,14 %",
               "16 prédictions justes sur 25", "30,9", "−23,1", "−211,4", "−107,2"):
@@ -459,8 +467,7 @@ def test_round5():
 
 
 def test_note_quotes_round5():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("8ded14b", "−186,1", "[−471 ; +64]", "−175,0", "−123,5", "[−396 ; +98]", "−5 529,1", "−5 154,0", "−107,2",
               "−151,7", "−167,1", "1,26", "1,91", "−320,4", "0,09 %", "13 %", "de 12 à 15 %", "22 prédictions justes sur 33"):
         assert s in t, s
@@ -492,8 +499,7 @@ def test_round6():
 
 
 def test_note_quotes_round6():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("4e7dca5", "−282,7", "[−524 ; −85]", "−141,3", "[−240 ; −37]", "+41,6", "−35,1", "−389,4", "−197,2", "−5 697,2",
               "0,63 %", "34,3", "−220,4", "−267,1", "−47,6", "[−129 ; +37]", "de 75 à 77 %", "25 prédictions justes sur 40"):
         assert s in t, s
@@ -539,8 +545,7 @@ def test_round7():
 
 
 def test_note_quotes_round7():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("ecdeb19", "−311,9", "−68,7", "[−163 ; +25]", "−66,5", "−331,0", "−162,8", "[−277 ; −33]", "−296,1", "−59,3",
               "[−149 ; +33]", "−5 674,0", "+0,21 [−0,04 ; +0,46]", "+0,23", "+205,1", "+176,8", "+151,3", "de 199 à 488",
               "de 77 à 74 %", "28 prédictions justes sur 49"):
@@ -574,8 +579,7 @@ def test_round8():
 
 
 def test_note_quotes_round8():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("3f1177a", "−286,1", "+231,6 ± 29,5", "+209,2 ± 23,4", "+171,6 ± 23,4", "−229,1 ± 22,4", "−63,6 ± 15,8",
               "−5 610,7", "τ_base = 0,0420", "−27,2", "−5 669,7", "de 74 à 78 %", "35 prédictions justes sur 57"):
         assert s in t, s
@@ -606,8 +610,7 @@ def test_round9():
 
 
 def test_note_quotes_round9():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("05b978b", "+4,7 ± 23,4", "−13,4 ± 18,0", "−12,4", "−1,9", "−195,1 ± 38,7", "0,115", "2,03 × 10⁻²⁷", "3,642 × 10⁻²⁶",
               "11,8 kau", "8,1 kau", "de 12 à 15 %", "39 prédictions justes sur 65"):
         assert s in t, s
@@ -646,8 +649,7 @@ def test_round10():
 
 
 def test_note_quotes_round10():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     for s in ("7429f6c", "+166,2 ± 19,3", "+134,2 ± 17,5", "+74,3 ± 35,5", "0,995 ± 0,065", "−144,8", "+79,2 ± 18,9", "+12,7",
               "6,01 kau", "5,74 kau", "0,176", "15,8 kau", "1,03 (+5,4σ)", "5,76 (+3,4σ)", "de 75 à 79 %", "49 prédictions justes sur 75"):
         assert s in t, s
@@ -705,8 +707,7 @@ def test_round11_constraints():
 
 
 def test_note_quotes_round11():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 23. Tour 11"):t.index("## 24. Tour 12")]
     fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")
     d = _round11("contraintes_c2")["combos"]
@@ -772,8 +773,7 @@ def test_round12_verdicts_and_rules():
 
 
 def test_note_quotes_round12():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 25. Tour 12"):]
     fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")
     C = _round12("duel")["C_chains"]
@@ -853,8 +853,7 @@ def test_round13_tau():
 
 
 def test_note_quotes_round13(kids):
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 27. Tour 13"):]
     fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")  # noqa: E731
     s = kids["samples"]["LTG"]["R<800"]
@@ -917,8 +916,7 @@ def test_round14_kids_one_bin():
 
 
 def test_note_quotes_round14():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 29. Tour 14"):]
     fr = lambda x, n: f"{x:.{n}f}".replace(".", ",")  # noqa: E731
     d, k = _round14("naines"), _round14("kids")["results"]
@@ -987,8 +985,7 @@ def test_round15_verdicts_and_rules():
 
 
 def test_note_quotes_round15():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 31. Tour 15"):].replace("**", "")
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     c, d, x = (_round15(n) for n in ("calage", "andromede", "controles"))
@@ -1057,8 +1054,7 @@ def test_round16_tides():
 
 
 def test_note_quotes_round16():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 33. Tour 16"):].replace("**", "")
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     sg = lambda v, n=1: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
@@ -1111,8 +1107,7 @@ def test_round17_verdicts():
 
 
 def test_note_quotes_round17():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 35. Tour 17"):].replace("**", "")
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     sg = lambda v, n=1: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
@@ -1170,8 +1165,7 @@ def test_round18_verdicts():
 
 
 def test_note_quotes_round18():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 37. Tour 18"):].replace("**", "")
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     sg = lambda v, n=2: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
@@ -1236,8 +1230,7 @@ def test_round20_black_holes():
 
 
 def test_note_quotes_rounds_19_20():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     a, b = t[t.index("## 40. Tour 19"):t.index("## 41. Tour 20")], t[t.index("## 41. Tour 20"):t.index("## 42. Tour 21")]
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     sg = lambda v, n=1: ("+" if v >= 0 else "") + fr(v, n)  # noqa: E731
@@ -1289,8 +1282,7 @@ def test_round21_projection_and_verdicts():
 
 
 def test_note_quotes_round21():
-    with open(NOTE, encoding="utf-8") as f:
-        t = f.read()
+    t = NOTES.text()
     t = t[t.index("## 43. Tour 21"):t.index("## 44. Tour 21")]
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     sg = lambda v: ("+" if v >= 0 else "") + fr(v, 2 if abs(v) < 1 else 1)  # noqa: E731
@@ -1327,8 +1319,7 @@ def test_round21_complement_covariance():
     lead = {k: -x["LCDM-MOND"] for k, x in G.items()}
     assert lead["mistele_all"] - lead["brouwer_all"] > 3 and lead["brouwer_all_deprojected"] - lead["brouwer_all"] > 0.5 * (lead["mistele_all"] - lead["brouwer_all"])
     assert lead["brouwer_all_4_bins"] > 2 * lead["brouwer_all_4_bins_moster"]
-    with open(NOTE, encoding="utf-8") as fh:
-        t = fh.read()
+    t = NOTES.text()
     t = t[t.index("## 45. Tour 21"):t.index("## 46. Tour 22")]
     for k in ("mistele_types", "mistele_all", "brouwer_all_deprojected", "brouwer_all", "brouwer_types"):
         assert f"**{lead[k]:.1f}**".replace(".", ",") in t, k
@@ -1355,8 +1346,7 @@ def test_round22_external_field():
     assert O["order"] == ["LCDM", "VCG", "MOND"] and all(f["p_value"] > 0.05 for n, f in O["fits"].items() if n in m.NAMES)
     assert c["without"]["high30"]["LCDM-MOND"] < 1 and c["environment"]["-1_6"]["LCDM-MOND"] < 5 and c["order_cost"]["LCDM_minus_unordered"] < 2
     assert w["truth"]["LCDM"]["LCDM-MOND"]["median"] > 5 and w["truth"]["MOND"]["LCDM-MOND"]["median"] < -5
-    with open(NOTE, encoding="utf-8") as fh:
-        t = fh.read()
+    t = NOTES.text()
     t = t[t.index("## 47. Tour 22"):t.index("## 48. Tour 23")]
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
     sg = lambda v: ("+" if v >= 0 else "") + fr(v, 2 if abs(v) < 1 else 1)  # noqa: E731
@@ -1385,8 +1375,7 @@ def test_round23_particles():
         assert sum(q["posterior"].values()) == pytest.approx(100) and max(q["posterior"], key=q["posterior"].get) == "axion"
     assert r["random"]["claude_boxes_and_prior"]["first"]["axion"] < 0.8 < r["random"]["claude_boxes_only"]["first"]["axion"]                # "no clear winner" rule of section 48
     assert max(c["axion_as_tested_as_wimp"], key=c["axion_as_tested_as_wimp"].get) == "dark_sector"
-    with open(NOTE, encoding="utf-8") as fh:
-        t = fh.read()
+    t = NOTES.text()
     t = t[t.index("## 49. Tour 23"):t.index("## 50. Tour 24")]
     for i, n in enumerate(m.FAM):
         a, b = r["versions"]["gemini"], r["versions"]["claude"]
@@ -1418,8 +1407,7 @@ def test_round24_projections():
     G, M = r["versions"]["gemini"], r["versions"]["claude"]
     assert max(G["share_of_discoveries"], key=G["share_of_discoveries"].get) == "wimp" and max(M["share_of_discoveries"], key=M["share_of_discoveries"].get) == "axion"
     assert M["D_glob"] < 0.05 < G["D_glob"] < M["ceiling"]["D_glob"] < 0.2 and c["readings"]["g_c_without_elt"] == 0
-    with open(NOTE, encoding="utf-8") as fh:
-        t = fh.read()
+    t = NOTES.text()
     t = t[t.index("## 51. Tour 24"):t.index("## 52. Tour 25")]
     fr = lambda x, n: f"{100 * x:.{n}f}".replace(".", ",")  # noqa: E731
     for f in m.FAM:
@@ -1450,8 +1438,7 @@ def test_round25_power():
     assert h["e_known_0.1"]["2/LCDM_true_VCG_rejected"] > 5 > h["floor_2"]["2/LCDM_true_VCG_rejected"]                                 # the external field hides the VCG more than the floor
     v = k["velocity_drop_250_800"]
     assert v["-4.0"]["VCG"] < v["-4.0"]["LCDM"] < v["-1.5"]["VCG"]
-    with open(NOTE, encoding="utf-8") as fh:
-        t = fh.read()
+    t = NOTES.text()
     t = t[t.index("## 53. Tour 25"):t.index("## 54. Tour 26")]
     fr = lambda x: f"{x:.1f}".replace(".", ",") + "σ"  # noqa: E731
     for s, n in (("1", "1. Déclin, bleues seules"), ("2", "2. Bleues et rouges")):
@@ -1488,8 +1475,7 @@ def test_round26_bubble():
     assert m.Power(("blue",)).z("LCDM", m.shape("A"), seed=5, starts=8, polish=2)["Z"] == pytest.approx(P["1/official/LCDM/A"], abs=0.05)
     assert P["1/official/LCDM/soft"] < 3 < 5 < P["1/official/LCDM/A"] and k["one_free_parameter"]["threshold"]["Z"] == min(v["Z"] for v in k["one_free_parameter"].values())
     assert max(abs(r["data"][d][n]["delta_chi2"]) for d in r["data"] for n in r["data"][d]) < 9                                         # case 3: no update
-    with open(NOTE, encoding="utf-8") as fh:
-        t = fh.read()
+    t = NOTES.text()
     t = t[t.index("## 55. Tour 26"):t.index("## 56. Tour 27")]
     fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")  # noqa: E731
     sg = lambda v: ("+" if v >= 0 else "−") + fr(abs(v))  # noqa: E731
@@ -1521,8 +1507,7 @@ def test_round27_energy_and_negative_mass():
     assert q == pytest.approx(1 / np.sqrt(2), abs=0.01)                                                                                 # one and one make 1.41
     one = k["one_plus_one"]
     assert all(0.70 < one[d]["isolated"]["mass_ratio"]["3"] < 0.74 for d in one) and k["rule_at_test_radius"]["sparc_vs_clusters"]["score"] > 0.95
-    with open(NOTE, encoding="utf-8") as fh:
-        t = fh.read()
+    t = NOTES.text()
     t = t[t.index("## 57. Tour 27"):]
     pc = lambda v: f"{100 * v:.0f}"  # noqa: E731
     fr = lambda v, d=2: f"{v:.{d}f}".replace(".", ",")  # noqa: E731
@@ -1530,4 +1515,4 @@ def test_round27_energy_and_negative_mass():
         assert f"| {pc(x['sparc_phi1'])} % | {pc(x['elliptical_phi0'])} % | {pc(x['cluster_phi0'])} % | {pc(x['score'])} % |" in t
     for d in one:
         assert f"| {d} kpc | " + " | ".join(fr(one[d][e]["mass_ratio"]["3"]) for e in ("isolated", "field_0.01", "field_0.03")) + " |" in t
-    assert f"+{fr(r['B']['sun_without_filter']['positive_msun_1pc'])} M☉" in t and "Milgrom" in open(NOTE, encoding="utf-8").read()
+    assert f"+{fr(r['B']['sun_without_filter']['positive_msun_1pc'])} M☉" in t and "Milgrom" in NOTES.text()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 24 : contrôles ajoutés après avoir vu le résultat (section 51).
+"""Note V74, tour 24 : contrôles ajoutés après avoir vu le résultat (section 51).
 
     python scripts/71_tour24_controles_v44.py convert AXIONLIMITS   # projections d'après 2035 pour l'axion
     python scripts/71_tour24_controles_v44.py                       # environ 10 s

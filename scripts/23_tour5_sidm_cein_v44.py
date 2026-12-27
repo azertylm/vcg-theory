@@ -2,8 +2,8 @@
 """
 23_tour5_sidm_cein_v44.py
 -------------------------
-Note V44, round 5. Protocol and predictions V1-V8 committed before this script was written
-(docs/NOTE_V44_PARIS_CHIFFRES.md, section 10, commit 8ded14b).
+Note V55, round 5. Protocol and predictions V1-V8 committed before this script was written
+(docs/NOTE_V55_TOUR_05_SIDM_CORE_EINASTO.md, section 10, commit 8ded14b).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

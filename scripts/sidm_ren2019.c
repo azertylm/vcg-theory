@@ -1,5 +1,5 @@
 /*
- * sidm_ren2019.c  (Note V44, round 5)
+ * sidm_ren2019.c  (Note V55, round 5)
  * Isothermal SIDM core with baryons, matched to an outer NFW halo at r1
  * (Ren, Kwa, Kaplinghat and Yu 2019, Phys. Rev. X 9, 031020; Kaplinghat, Tulin and Yu 2016, PRL 116, 041302).
  * Units: kpc, km/s, Msun. Baryons treated as spherical. AI-assisted code, not peer-reviewed.

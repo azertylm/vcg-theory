@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 12 : validation de la vraisemblance ShapeFit contre les chaînes publiques de ses auteurs (section 24).
+"""Note V62, tour 12 : validation de la vraisemblance ShapeFit contre les chaînes publiques de ses auteurs (section 24).
 
 Hors audit (environ 5 min). Les chaînes de l'arXiv:2602.18761 (Zenodo 18629072, paper_data.tar.gz) donnent leur chi2 DESI
 pour chaque cosmologie : on le recalcule ici et on regarde l'écart-type du résidu.

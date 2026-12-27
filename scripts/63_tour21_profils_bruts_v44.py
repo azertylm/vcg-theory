@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 21 : profils bruts Delta Sigma, par type (KiDS) et avec isolement spectroscopique (DESI) (section 42).
+"""Note V71, tour 21 : profils bruts Delta Sigma, par type (KiDS) et avec isolement spectroscopique (DESI) (section 42).
 
     python scripts/63_tour21_profils_bruts_v44.py convert BROUWER_DIR LI_ZIP   # copie compacte des profils publics dans data/literature
     python scripts/63_tour21_profils_bruts_v44.py mocks                        # témoins du volet B, avant la comparaison aux données

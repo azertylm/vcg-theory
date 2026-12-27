@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 14, volet 1 : six naines sphéroïdales de la Voie lactée en phase phi = 1 (section 28).
+"""Note V64, tour 14, volet 1 : six naines sphéroïdales de la Voie lactée en phase phi = 1 (section 28).
 
     python scripts/44_tour14_naines_v44.py        # environ 3 min
 Sortie : results/tour14_naines_v44.json

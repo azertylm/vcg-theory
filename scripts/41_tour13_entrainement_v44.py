@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 13, volet A : calculs exacts de CLASS sur une plage large de tau (section 26).
+"""Note V63, tour 13, volet A : calculs exacts de CLASS sur une plage large de tau (section 26).
 
 Hors audit (environ 9 s par modèle sur deux coeurs). Reprend là où il s'est arrêté.
     python scripts/41_tour13_entrainement_v44.py c2|w N

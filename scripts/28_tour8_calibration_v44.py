@@ -2,8 +2,8 @@
 """
 28_tour8_calibration_v44.py
 ---------------------------
-Note V44, round 8. Protocol and predictions Z1-Z8 committed before this script was written
-(docs/NOTE_V44_PARIS_CHIFFRES.md, section 16, commit 3f1177a).
+Note V58, round 8. Protocol and predictions Z1-Z8 committed before this script was written
+(docs/NOTE_V58_TOUR_08_CALIBRATION.md, section 16, commit 3f1177a).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

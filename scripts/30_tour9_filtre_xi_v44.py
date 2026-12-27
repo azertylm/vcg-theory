@@ -2,8 +2,8 @@
 """
 30_tour9_filtre_xi_v44.py
 -------------------------
-Note V44, round 9, part B (filter xi, Cassini and Gaia DR4). Protocol and predictions Q7-Q8 committed before
-this script was written (docs/NOTE_V44_PARIS_CHIFFRES.md, section 18, commit 05b978b).
+Note V59, round 9, part B (filter xi, Cassini and Gaia DR4). Protocol and predictions Q7-Q8 committed before
+this script was written (docs/NOTE_V59_TOUR_09_SYSTEMATIQUES_FILTRE.md, section 18, commit 05b978b).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

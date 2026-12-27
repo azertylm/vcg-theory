@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 22 : champ externe de MOND, ajustement commun de trois environnements (Li et al. 2026) (section 46).
+"""Note V72, tour 22 : champ externe de MOND, ajustement commun de trois environnements (Li et al. 2026) (section 46).
 
     python scripts/66_tour22_champ_externe_v44.py convert LI_ZIP    # corrélations entre échantillons, depuis les rééchantillonnages publiés
     python scripts/66_tour22_champ_externe_v44.py mocks             # contrôles de la formule et témoins, avant la comparaison aux données

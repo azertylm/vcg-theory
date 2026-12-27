@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 11 : contraintes sur c2 (CMB, lentillage, BAO) avec un émulateur de CLASS (section 22).
+"""Note V61, tour 11 : contraintes sur c2 (CMB, lentillage, BAO) avec un émulateur de CLASS (section 22).
 
 Hors audit. Demande la sortie du script 34 et les données décrites dans scripts/tour11_likelihoods.py.
     python scripts/35_tour11_contraintes_c2_v44.py

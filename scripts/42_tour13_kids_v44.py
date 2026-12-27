@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 13, volet B : le bord de la bulle phi = 1 face au lentillage faible de KiDS (section 26).
+"""Note V63, tour 13, volet B : le bord de la bulle phi = 1 face au lentillage faible de KiDS (section 26).
 
     python scripts/42_tour13_kids_v44.py        # environ 1 min, sans donnée externe
 Sortie : results/tour13_kids_v44.json. Si TOUR13_B21 désigne le dossier des profils de Brouwer et al. 2021

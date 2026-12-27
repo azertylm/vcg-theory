@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 19 : contrôles ajoutés après coup (section 40). Pourquoi LCDM perd-il, et que valent les deux phases de la VCG ?
+"""Note V69, tour 19 : contrôles ajoutés après coup (section 40). Pourquoi LCDM perd-il, et que valent les deux phases de la VCG ?
 
     python scripts/62_tour19_controles_v44.py        # environ 2 min
 Sortie : results/tour19_controles_v44.json

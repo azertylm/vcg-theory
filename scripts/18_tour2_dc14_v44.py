@@ -1,8 +1,8 @@
 """
 18_tour2_dc14_v44.py
 --------------------
-Note V44, round 2 (answer to Gemini's objections). Protocol and predictions R1-R5 committed before this
-script was written (docs/NOTE_V44_PARIS_CHIFFRES.md, section 4, commit 6731ea4).
+Note V52, round 2 (answer to Gemini's objections). Protocol and predictions R1-R5 committed before this
+script was written (docs/NOTE_V52_TOUR_02_HALOS_DC14.md, section 4, commit 6731ea4).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

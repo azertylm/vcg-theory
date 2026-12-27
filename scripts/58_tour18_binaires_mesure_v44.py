@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 18, étape 2 : la mesure sur Gaia DR4 et DR3 (section 36). Écrit avant la lecture des vitesses.
+"""Note V68, tour 18, étape 2 : la mesure sur Gaia DR4 et DR3 (section 36). Écrit avant la lecture des vitesses.
 
     python scripts/58_tour18_binaires_mesure_v44.py        # environ 40 min
 Sortie : results/tour18_binaires_v44.json

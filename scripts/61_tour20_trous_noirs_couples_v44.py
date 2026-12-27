@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 20 : des trous noirs dont la masse grandit comme a^k, source de l'énergie noire ? (section 39)
+"""Note V70, tour 20 : des trous noirs dont la masse grandit comme a^k, source de l'énergie noire ? (section 39)
 
     TOUR11_DATA=... python scripts/61_tour20_trous_noirs_couples_v44.py      # environ 2 min
 Sortie : results/tour20_trous_noirs_v44.json. Les 13 distances de DESI DR2 viennent du dépôt CobayaSampler/bao_data (tour 11).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 11 : vraisemblances du CMB, du lentillage et des BAO, en numpy (section 22).
+"""Note V61, tour 11 : vraisemblances du CMB, du lentillage et des BAO, en numpy (section 22).
 
 Données publiques, non copiées dans le dépôt (sources et empreintes : data/literature/paris_v44.yaml, bloc round11).
 TOUR11_DATA désigne un dossier qui contient :

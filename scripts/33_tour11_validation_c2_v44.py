@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 11 : les quatre tests de validation du module c2 dans CLASS (section 22).
+"""Note V61, tour 11 : les quatre tests de validation du module c2 dans CLASS (section 22).
 
 Hors audit : demande deux versions compilées de CLASS v3.4.5, l'originale et celle qui porte le
 correctif patches/class_v3.4.5_c2_khronon.patch (voir patches/README.md).

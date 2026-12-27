@@ -1,7 +1,7 @@
 """
 17_lambda_anthropique_v44.py
 ----------------------------
-Note V44, calculation 2: Weinberg's anthropic argument for Lambda (Weinberg 1987; Martel, Shapiro and Weinberg 1998).
+Note V51, calculation 2: Weinberg's anthropic argument for Lambda (Weinberg 1987; Martel, Shapiro and Weinberg 1998).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 Flat prior on rho_Lambda >= 0. The number of observers is taken proportional to the fraction of matter that ends
@@ -9,7 +9,7 @@ up in haloes of galactic mass M (asymptotic Press-Schechter, f = erfc(delta_c / 
 universe (matter, fluctuations) is ours; only rho_Lambda = x rho_obs changes. Then sigma_inf scales as x^(-1/3).
 Output: P(rho_Lambda <= rho_obs), and the median of x.
 Also: the rough DESI scaling used for the DESI bet of the note.
-The prediction P6 was committed before this script was written (docs/NOTE_V44_PARIS_CHIFFRES.md, e412c4c).
+The prediction P6 was committed before this script was written (docs/NOTE_V51_TOUR_01_PARIS_DE_DEPART.md, e412c4c).
 
 Usage: python scripts/17_lambda_anthropique_v44.py   (a few seconds; writes results/lambda_anthropique_v44.json)
 """

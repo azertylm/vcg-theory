@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, round 3: section B of script 19 redone (about 15 min on 2 cores, dynesty; not run by the audit).
+"""Note V53, round 3: section B of script 19 redone (about 15 min on 2 cores, dynesty; not run by the audit).
 
 Script 19 compared DC14 with a variant that reverts to NFW (dark-matter-only concentration) above
 X = log10(M*/M_vir) = -1.3. The variant puts a discontinuity at X = -1.3 (profile shape and

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 21, complément (sections 44 et 45) : covariance publiée de Brouwer et al. 2021, et origine de l'avance de MOND au tour 19.
+"""Note V71, tour 21, complément (sections 44 et 45) : covariance publiée de Brouwer et al. 2021, et origine de l'avance de MOND au tour 19.
 
     python scripts/65_tour21_covariance_v44.py convert KIDS_RAR_DIR    # copie compacte dans data/literature/brouwer2021_cov.npz
     python scripts/65_tour21_covariance_v44.py                         # environ 5 min

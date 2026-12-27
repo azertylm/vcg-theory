@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 27 : un bilan d'énergie pour la bulle phi = 1 (volet A), et la masse apparente négative (volet B, idée de Valentin) (section 56).
+"""Note V77, tour 27 : un bilan d'énergie pour la bulle phi = 1 (volet A), et la masse apparente négative (volet B, idée de Valentin) (section 56).
 
     python scripts/76_tour27_energie_bulle_v44.py checks    # contrôles, sans aucun score
     python scripts/76_tour27_energie_bulle_v44.py           # environ 1 min

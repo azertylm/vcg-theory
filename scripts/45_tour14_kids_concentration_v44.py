@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 14, volet 2 : contrôle LCDM sur KiDS, concentration en nuisance et mélange de masses (section 28).
+"""Note V64, tour 14, volet 2 : contrôle LCDM sur KiDS, concentration en nuisance et mélange de masses (section 28).
 
     python scripts/45_tour14_kids_concentration_v44.py        # environ 1 min
 Sortie : results/tour14_kids_v44.json

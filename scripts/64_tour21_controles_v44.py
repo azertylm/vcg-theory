@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 21 : contrôles ajoutés après coup (section 43).
+"""Note V71, tour 21 : contrôles ajoutés après coup (section 43).
 
     python scripts/64_tour21_controles_v44.py        # environ 10 min (dynesty)
 Sortie : results/tour21_controles_v44.json

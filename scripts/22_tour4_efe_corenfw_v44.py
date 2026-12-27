@@ -2,8 +2,8 @@
 """
 22_tour4_efe_corenfw_v44.py
 ---------------------------
-Note V44, round 4. Protocol and predictions T1-T8 committed before this script was written
-(docs/NOTE_V44_PARIS_CHIFFRES.md, section 8, commit c259186).
+Note V54, round 4. Protocol and predictions T1-T8 committed before this script was written
+(docs/NOTE_V54_TOUR_04_CHAMP_EXTERNE_SPARC.md, section 8, commit c259186).
 
 AI-assisted calculations, not peer-reviewed. Do not use python -I.
 

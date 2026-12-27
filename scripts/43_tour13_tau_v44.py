@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Note V44, tour 13, volet A : c2, A_L et w0wa sans la polarisation du CMB à grande échelle (section 26).
+"""Note V63, tour 13, volet A : c2, A_L et w0wa sans la polarisation du CMB à grande échelle (section 26).
 
 Hors audit. Demande la sortie du script 41.
     python scripts/43_tour13_tau_v44.py        # environ 30 min
