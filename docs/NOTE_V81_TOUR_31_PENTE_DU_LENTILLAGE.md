@@ -1,6 +1,6 @@
 # Note V81 — Tour 31 : comment la gravité des galaxies grandit-elle avec leur masse ?
 
-[← V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V82 →](NOTE_V82_TOUR_32_GAZ_CHAUD_DES_GROUPES.md)
 
 **En une phrase :** KiDS met MOND devant de 4,2, DESI (à l'aveugle) le met à 10,2 derrière ΛCDM : ils ne regardent pas les mêmes galaxies, et rien n'est tranché.
 

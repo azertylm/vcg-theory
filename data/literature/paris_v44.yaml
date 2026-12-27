@@ -681,3 +681,24 @@ round31:
     environment: [0.0, 1.5]
     calibration: 0.08
     radial_correlation_control: 0.3
+
+round32:
+  source: "Gemini, round 32 (verdict table, bets, radius) ; gas source and controls by Claude ; note V82"
+  zhang2024:
+    source: "Zhang et al. 2024 (eROSITA, arXiv:2401.17308), table 4 (beta model) and section 7 (baryon budget: stars and hot gas over Mvir, within Rvir), central galaxies by stellar mass, read through a page summary ; H0 = 67.74, Omega_m = 0.3089"
+    mstar: [5.5e+10, 1.3e+11, 2.2e+11]
+    mvir: [1.3e+12, 4.2e+12, 1.2e+13]
+    baryon_fraction: [0.12, 0.07, 0.06]
+    baryon_fraction_err: [0.06, 0.02, 0.01]
+    beta: [0.43, 0.37, 0.37]
+    rc_kpc: [6.0, 4.0, 10.0]
+    z: [0.08, 0.12, 0.15]
+  common_error_dex: 0.15
+  zero_at: 10.0
+  cut_in_rvir: 2.0
+  low_cut_kpc: 500.0
+  high_cut_kpc: 2000.0
+  anchor_kpc: 500.0
+  popesso2026: {source: "Popesso et al. (arXiv:2411.16555), eq. 5, gas fraction within R200", norm: 2.09e-06, slope: 0.33, m200_over_mvir: 0.85}
+  cosmic_baryon_fraction: 0.157
+  heavy_above_lms: 11.1
