@@ -3,7 +3,7 @@
 
     python scripts/85_tour31_pente_v81.py convert datapoints.tar    # copie compacte de Shao et al. 2026, et table d'abondance des halos (colossus)
     python scripts/85_tour31_pente_v81.py checks                    # contrôles, sans aucun signal observé
-    python scripts/85_tour31_pente_v81.py kids | desi               # environ 3 min chacun
+    python scripts/85_tour31_pente_v81.py kids | desi               # environ 5 et 15 min
 Sorties : results/tour31_controles_v81.json, results/tour31_kids_v81.json, results/tour31_desi_v81.json
 
 Erreur de masse par tranche marginalisée analytiquement (rang un par tranche) ; autres paramètres par échantillonnage d'importance. ln Z.

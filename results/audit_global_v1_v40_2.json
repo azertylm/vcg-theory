@@ -1,20 +1,19 @@
 {
   "inventory": {
-    "git_head": "080e59cd279319521f3d9dafb5e8fd814b465921",
+    "git_head": "a2f82938a89c91cf809e115defef755fcc63d0e0",
     "git_branch": "main",
     "git_dirty_before": [
       "M CLAUDE.md",
       " M README.md",
       " M docs/NOTE_V44_PARIS_CHIFFRES.md",
-      " M docs/NOTE_V80_TOUR_30_REGLE_K141_NAINES.md",
+      " M docs/NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md",
       " M docs/SYNTHESE_V38.3_FR.md",
       " M docs/TOURS_EN.md",
-      " M scripts/82_tour30_phases_v80.py",
+      " M scripts/85_tour31_pente_v81.py",
       " M scripts/audit_all_v1_v40_2.py",
-      "?? results/tour30_controles_apres_coup_v80.json",
-      "?? results/tour30_verdict_v80.json",
-      "?? scripts/84_tour30_controles_v80.py",
-      "?? tests/test_paris_v80.py"
+      "?? results/tour31_controles_apres_coup_v81.json",
+      "?? scripts/86_tour31_controles_v81.py",
+      "?? tests/test_paris_v81.py"
     ],
     "required": {
       "archive/v11.1": true,
@@ -86,6 +85,7 @@
       "docs/NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md": true,
       "docs/NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md": true,
       "docs/NOTE_V80_TOUR_30_REGLE_K141_NAINES.md": true,
+      "docs/NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md": true,
       "scripts/16_lcdm_halos_sparc_v44.py": true,
       "scripts/17_lambda_anthropique_v44.py": true,
       "tests/test_paris_v44.py": true,
@@ -250,7 +250,16 @@
       "scripts/82_tour30_phases_v80.py": true,
       "scripts/83_tour30_verdict_v80.py": true,
       "scripts/84_tour30_controles_v80.py": true,
-      "tests/test_paris_v80.py": true
+      "tests/test_paris_v80.py": true,
+      "results/tour31_controles_v81.json": true,
+      "results/tour31_kids_v81.json": true,
+      "results/tour31_desi_v81.json": true,
+      "results/tour31_controles_apres_coup_v81.json": true,
+      "data/literature/shao2026_desi.npz": true,
+      "data/literature/halo_abundance_tinker.npz": true,
+      "scripts/85_tour31_pente_v81.py": true,
+      "scripts/86_tour31_controles_v81.py": true,
+      "tests/test_paris_v81.py": true
     },
     "pdf_count": 119,
     "pdf_historic_v1_v40_2": 111,
@@ -278,7 +287,7 @@
       "name": "verify_nogo_bounds",
       "cmd": "scripts/verify_nogo_bounds.py",
       "returncode": 0,
-      "seconds": 0.0,
+      "seconds": 0.1,
       "stdout_sha256": "f0b55a494fe65e4fe386855e60342119155a3b8e633f4d1cf2eddeffcb5b1442",
       "tail": [
         "no-go  6 : numeric_check     bound_in_repo  OK  Verlinde / non-local DEW (V39.1)",
@@ -303,15 +312,15 @@
       "name": "action du Selle 1 (V42)",
       "cmd": "scripts/13_action_selle1_v42.py",
       "returncode": 0,
-      "seconds": 27.0,
-      "stdout_sha256": "7d2005991865a78a0ea14e4e7cfc46818e4fc15850f5f15fb5f88ad9214828dd",
+      "seconds": 28.6,
+      "stdout_sha256": "cca064368dfb7a0ba4753bb06a2fce36e69f6287b012bd2b5c297d415b23b698",
       "tail": [
         "  \"Bonetti & Barausse 2015, Phys. Rev. D 91, 084053 (arXiv:1502.05554)\",",
         "  \"Flanagan 2023, arXiv:2302.14846\",",
         "  \"Blanchet & Skordis 2024, arXiv:2404.06584\"",
         " ]",
         "}",
-        "durée : 27 s"
+        "durée : 28 s"
       ]
     },
     {
@@ -333,7 +342,7 @@
       "name": "halos LCDM sur SPARC (V51)",
       "cmd": "scripts/16_lcdm_halos_sparc_v44.py",
       "returncode": 0,
-      "seconds": 5.2,
+      "seconds": 6.2,
       "stdout_sha256": "88bb2af48a22018a4f653bde78c25a117501eeb7ada0d865314c1354b6be9838",
       "tail": [
         "  Mf_mu2D_0.77_free_Yd               rms 0.0782  sigma_int 0.0599  -2lnL   -3791.5  (avec prior -3791.5)",
@@ -348,7 +357,7 @@
       "name": "Lambda anthropique (V51)",
       "cmd": "scripts/17_lambda_anthropique_v44.py",
       "returncode": 0,
-      "seconds": 0.7,
+      "seconds": 0.8,
       "stdout_sha256": "c36ad4033ccc9cc5aac25840e974282dbc3ef8fcabfce9167b4b71c8b744fecb",
       "tail": [
         "M = 1e+11 Msun : sigma0 3.027  P(rho<=obs) = 0.030 (dc 1.63 : 0.027)  mediane x = 39.1  x90 = 191",
@@ -363,7 +372,7 @@
       "name": "tour 2 : DC14 et nuisances (V52)",
       "cmd": "scripts/18_tour2_dc14_v44.py",
       "returncode": 0,
-      "seconds": 92.0,
+      "seconds": 113.5,
       "stdout_sha256": "508d16f30545bc525268749a34227ab421e248068fab55bd3e003cc39479be23",
       "tail": [
         "  sensibilite sigma_0.033 {'DC14_vs_mu2D': (-790.1, [-1313.9, -372.5], 20), 'NFW_vs_McGaugh': (-228.4, [-648.6, 211.4], 26)}",
@@ -388,7 +397,7 @@
       "name": "vcg_suite_v40_2",
       "cmd": "vcg_suite_v40_2.py",
       "returncode": 0,
-      "seconds": 1.1,
+      "seconds": 1.2,
       "stdout_sha256": "d4cdfcd8dae929ec17d90c0d8e8bb5561982a8cca220ddd06e0da6158dc66730",
       "tail": [
         "  S_io def A       gas_gt_0.70   N= 22 <S_io>=-0.048 std=0.187 pente=+0.031 ± 0.091",
@@ -403,7 +412,7 @@
       "name": "audit SPARC Σ₀/S_io (V40.2)",
       "cmd": "scripts/08_sparc_sigma0_sio_v40_2.py",
       "returncode": 0,
-      "seconds": 1.8,
+      "seconds": 1.9,
       "stdout_sha256": "d1bb8442f4b2934eed2aaf2df8d69eb87e069ec96f94885e85c0184702a68498",
       "tail": [
         "| Échantillon | N | pente dΔ_RAR/dlog₁₀R_d (profond) | err boot |",
@@ -418,7 +427,7 @@
       "name": "audit M/L (V40.3)",
       "cmd": "scripts/09_sparc_ml_gradient_v40_3.py",
       "returncode": 0,
-      "seconds": 38.5,
+      "seconds": 38.7,
       "stdout_sha256": "b403bb2598d5608f797f3a8a2ecdafa8cafac47ccb95412a8b05f45436c8b350",
       "tail": [
         "- S_io : std(A, M1) = 0.135 dont σ_meas = 0.062 et σ_int = 0.120 ; avec M3 et la sélection C : std = 0.140, σ_int = 0.125. Une dispersion intrinsèque encore bien supérieure à 0,047 dex signifie que ni μ₂D ni ΛCDM ne sont départagés par la dispersion.",
@@ -461,13 +470,13 @@
       "name": "run_all",
       "cmd": "run_all.py",
       "returncode": 0,
-      "seconds": 151.0,
-      "stdout_sha256": "6c5084b72d09d299f11f57df70ce7469e0e1866dd4b4a74030e354a7665a12db",
+      "seconds": 163.5,
+      "stdout_sha256": "d22199de500f4847fef489f55a65c586e511d76e910b9db70923b8e2779477b1",
       "tail": [
         "test_12_upsilon_bias_is_small_against_lcdm_signal (__main__.TestVCGV402.test_12_upsilon_bias_is_small_against_lcdm_signal) ... ok",
         "",
         "----------------------------------------------------------------------",
-        "Ran 12 tests in 0.748s",
+        "Ran 12 tests in 0.780s",
         "",
         "OK"
       ]
@@ -476,15 +485,15 @@
       "name": "pytest",
       "cmd": "-m pytest -v --tb=short -p no:cacheprovider",
       "returncode": 0,
-      "seconds": 112.0,
-      "stdout_sha256": "57f34e461409b8819affdc9071bd31d6fd52f7f984ee06bcae12852de5ba302d",
+      "seconds": 112.8,
+      "stdout_sha256": "54c245ed601a8150e66786094f6f731b5df656c9892be30f03a7e10b53e46e57",
       "tail": [
         "tests/test_vcg_v41.py::test_frozen_parameters_and_control_sample PASSED  [ 98%]",
         "tests/test_vcg_v41.py::test_run_is_reproducible PASSED                   [ 98%]",
         "tests/test_vcg_v41.py::test_external_checksums PASSED                    [ 99%]",
         "tests/test_vcg_v41.py::test_committed_results_match_script PASSED        [100%]",
         "",
-        "======================= 177 passed in 111.65s (0:01:51) ========================"
+        "======================= 182 passed in 112.38s (0:01:52) ========================"
       ]
     }
   ],

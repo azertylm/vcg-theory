@@ -83,6 +83,7 @@ REQUIRED = [
     "docs/NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md",
     "docs/NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md",
     "docs/NOTE_V80_TOUR_30_REGLE_K141_NAINES.md",
+    "docs/NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -146,6 +147,9 @@ REQUIRED = [
     "scripts/80_tour29_paire_ou_double_v79.py", "scripts/81_tour29_controles_v79.py", "tests/test_paris_v79.py",
     "results/tour30_controles_v80.json", "results/tour30_phases_v80.json", "results/tour30_verdict_v80.json", "results/tour30_controles_apres_coup_v80.json",
     "scripts/82_tour30_phases_v80.py", "scripts/83_tour30_verdict_v80.py", "scripts/84_tour30_controles_v80.py", "tests/test_paris_v80.py",
+    "results/tour31_controles_v81.json", "results/tour31_kids_v81.json", "results/tour31_desi_v81.json", "results/tour31_controles_apres_coup_v81.json",
+    "data/literature/shao2026_desi.npz", "data/literature/halo_abundance_tinker.npz",
+    "scripts/85_tour31_pente_v81.py", "scripts/86_tour31_controles_v81.py", "tests/test_paris_v81.py",
 ]
 
 

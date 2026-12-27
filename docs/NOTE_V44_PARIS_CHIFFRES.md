@@ -2,20 +2,20 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 30 la V80, et le tour 31 sera la V81.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 31 la V81, et le tour 32 sera la V82.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 30)
+## Où en sont les paris (après le tour 31)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 87,5 % | 90,4 % |
+| Une ou plusieurs particules | 87,5 % | 89,6 % |
 | Hybride, dont la VCG | 6,0 % | 0,6 % |
 | Trous noirs primordiaux | dans « autres » | 6 % |
-| MOND seul (chez Claude : MOND et autres) | 6,5 % | 3 % |
+| MOND seul (chez Claude : MOND et autres) | 6,5 % | 3,8 % |
 
-Prédictions justes depuis le début : 222 sur 315 pour Claude, 154 sur 204 pour Gemini.
+Prédictions justes depuis le début : 233 sur 327 pour Claude, 159 sur 212 pour Gemini.
 
 ## Les notes
 
@@ -51,6 +51,7 @@ Prédictions justes depuis le début : 222 sur 315 pour Claude, 154 sur 204 pour
 | [V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md) | 28 | Un et un font-ils deux ? Deux galaxies voisines contre leur somme (idée de Valentin) | Dans MOND, la paire pèse 74 % de la somme ; mais le test ne donnera que 2,1σ avec Rubin. | 1 et 2 |
 | [V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md) | 29 | Une paire, ou une seule galaxie deux fois plus lourde ? | MOND prédit 1, mais ΛCDM peut dire de 0,50 à 0,99 ; il faut trois mesures à la fois (2,9σ avec Rubin au mieux). | 1 et 2 |
 | [V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md) | 30 | La règle de phase k = 141, testée sur 57 naines | Échec : elle fait un peu moins bien que « matière noire partout » ; le mécanisme est abandonné. | 1 et 2 |
+| [V81](NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md) | 31 | Comment la gravité des galaxies grandit avec leur masse | KiDS préfère MOND (5,6), DESI, à l'aveugle, préfère ΛCDM ou la VCG (10,2) : rien n'est tranché. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

@@ -2,6 +2,8 @@
 
 [← V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
 
+**En une phrase :** KiDS met MOND devant de 4,2, DESI (à l'aveugle) le met à 10,2 derrière ΛCDM : ils ne regardent pas les mêmes galaxies, et rien n'est tranché.
+
 *Avis de Claude (IA), contesté par Gemini : des paris chiffrés, pas des résultats de la VCG.*
 
 ## 1. Protocole et engagements avant le calcul
@@ -104,3 +106,121 @@ Pour mes parts, un cas 2a ou 2b compte aussi comme un accord si les deux jeux le
 | 8 | ln Z(ΛCDM) − ln Z(VCG) | [−3,5 ; +6,0] |
 
 **Ce que ce tour ne dira pas.** Les satellites de DESI ont été retirés avec un modèle ΛCDM, et le biais des halos vient aussi de ΛCDM. Une défaite de MOND sur DESI ne serait donc pas une réfutation.
+
+## 2. Résultats
+
+*Écrit le 27 décembre 2026, après le calcul. KiDS a été publié (commit 1d6aaf5) avant l'ouverture de DESI. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse : les deux jeux se contredisent
+
+| Retard sur le premier, en ln Z | KiDS (déjà vu, isolées) | DESI (à l'aveugle, centrales) |
+| :--- | --: | --: |
+| MOND | 0,0 | 11,0 |
+| VCG | 4,2 | 0,0 |
+| ΛCDM | 5,6 | 0,8 |
+| χ²/N : MOND, VCG, ΛCDM | 1,37 ; 1,27 ; 1,26 | 1,52 ; 0,93 ; 0,92 |
+| Cas | 5a | 2a |
+
+- **KiDS :** MOND est premier, avec 4,2 d'avance sur la VCG et 5,6 sur ΛCDM.
+- **DESI :** la VCG et ΛCDM sont à égalité (0,8), et MOND est à 10,2 derrière ΛCDM.
+
+**Conséquence.** La règle de Gemini ne regarde que KiDS. Cas 5a, repli : ses parts passent à **89,6 / 0,6 / 6,0 / 3,8**. La mienne exigeait l'accord des deux jeux : **mes parts ne bougent pas** (87,5 / 6,0 / 6,5).
+
+### \* Pourquoi ils se contredisent
+
+**Ils ne regardent pas les mêmes galaxies.**
+
+| DESI, écart ΛCDM − MOND en ln Z | Écart |
+| :--- | --: |
+| Les douze tranches | +10,2 |
+| Mêmes masses que KiDS (cinq tranches) | +0,4 |
+| Sans les trois plus lourdes | +0,6 |
+| Les trois plus lourdes seules | +4,5 |
+
+Sans les galaxies au-dessus de 10^11,1 M☉ d'étoiles, il ne reste rien du verdict de DESI. Ces galaxies sont surtout des centres de groupes. On sait depuis longtemps que MOND y manque de masse. Aux masses de KiDS, DESI ne tranche pas.
+
+**Et chaque verdict est fragile :**
+
+- **L'avance de MOND sur KiDS tient à un a priori.** ΛCDM y réclame des halos 2,3 fois moins concentrés que prévu. Avec 0,25 dex de liberté au lieu de 0,10, l'écart tombe à 0,1. Cette faible concentration est connue depuis le tour 14, et toujours inexpliquée.
+- **Le rejet de MOND par DESI dépend du gaz chaud.** Avec un plafond de 0,60 dex au lieu de 0,30, l'écart passe de 10,2 à 5,0.
+- **DESI dépend des satellites retirés par les auteurs, avec ΛCDM.** Pour les galaxies moyennes, ce retrait représente de 40 à 70 % du signal. En retirer moitié moins renverse le verdict (−6,3), mais tous les ajustements deviennent alors mauvais ou médiocres.
+
+### Pente et pli
+
+| À 150 kpc | Pente | Pli |
+| :--- | --: | --: |
+| MOND, théorie (e = 0,01) | 0,51 | +0,03 |
+| ΛCDM, théorie | 0,77 | +0,13 |
+| KiDS | 0,57 ± 0,06 | −0,02 ± 0,27 |
+| DESI, toutes masses | 1,25 ± 0,12 | 1,17 ± 0,45 |
+| \* DESI, masses de KiDS | 0,76 ± 0,23 | — |
+
+- **DESI suggère un pli :** le lentillage grimpe vite pour les galaxies lourdes. Le signal est modeste, 2,6 sigma d'après l'erreur, mais 1,9 seulement d'après le gain de χ². Les plis théoriques du tableau s'arrêtent à 1,2 × 10¹¹ M☉ ; DESI va jusqu'à 4 × 10¹¹.
+- **KiDS n'en voit pas,** et ne le peut pas : l'erreur est de 0,27 sur un facteur 7 en masse.
+- Ces pentes n'incluent pas l'erreur sur les masses de baryons.
+
+### \* Et la VCG ?
+
+Elle n'est rejetée par aucun des deux jeux. En additionnant les deux, elle est devant ΛCDM de 2,2 et devant MOND de 6,9. **Ce n'est pas un soutien :** la somme a été faite après coup, 2,2 est petit, et la VCG n'a pas de règle qui dise d'avance que les bleues sont en φ = 1 et les rouges en φ = 0. Avec ce choix, elle emprunte à chaque théorie ce qui marche.
+
+### Les contrôles
+
+| Contrôle | ΛCDM − MOND, KiDS | ΛCDM − MOND, DESI |
+| :--- | --: | --: |
+| 50 à 300 kpc | −1,7 | +3,2 |
+| Relation de Moster 2013 | −6,4 | +11,9 |
+| Erreurs corrélées à 0,3 | — | +8,5 |
+| Second calcul (échantillonnage emboîté) | −5,5 | +10,6 |
+| \* Dispersion étoiles-halo de 0,30 dex | — | +6,0 |
+| \* Sans la tranche la plus légère | −6,2 | — |
+
+**\* Le test pouvait-il trancher aux masses de KiDS ?** Oui, un peu : sur DESI, on attendrait +3,4 si ΛCDM était vrai, et −4,9 si MOND l'était (huit tirages chacun). On trouve +0,4, entre les deux.
+
+### Mes prédictions : 11 sur 12
+
+| | Prédiction | Résultat | Juste ? |
+| :--- | :--- | --: | :--- |
+| V1 | KiDS : MOND devant ΛCDM de 2 à 25 | 5,6 | oui |
+| V2 | KiDS : ΛCDM n'est pas premier | MOND premier | oui |
+| V3 | DESI : ΛCDM devant MOND de 2 à 40 | 10,2 | oui |
+| V4 | DESI : pli supérieur à +0,15 | 1,17 ± 0,45 | oui |
+| V5 | DESI : χ²/N de ΛCDM sous 2 | 0,92 | oui |
+| V6 | DESI : χ²/N de MOND au-dessus de 1,5 | 1,52 | oui |
+| V7 | Théorie MOND : pente de 0,50 à 0,56 | 0,507 | oui |
+| V8 | Théorie MOND : pli de −0,10 à 0,00 | +0,028 | **non** |
+| V9 | KiDS : erreur sur le pli supérieure à 0,2 | 0,27 | oui |
+| V10 | DESI : VCG devant MOND | 11,0 | oui |
+| V11 | Pas le même vainqueur | MOND ; VCG | oui |
+| V12 | DESI : gaz chaud d'au moins 0,20 dex | 0,27 | oui |
+
+### Les paris de Gemini : 5 sur 8
+
+| | Pari | Intervalle | Résultat | Juste ? |
+| :--- | :--- | :--- | --: | :--- |
+| 1 | Pente théorique de MOND | [0,49 ; 0,60] | 0,507 | oui |
+| 2 | Pli théorique de MOND | [−0,18 ; +0,03] | +0,028 | oui |
+| 3 | Pente mesurée | [0,60 ; 0,95] | 0,57 | **non** |
+| 4 | Pli mesuré | [+0,05 ; +0,75] | −0,02 | **non** |
+| 5 | χ²/N de ΛCDM | [0,75 ; 2,00] | 1,26 | oui |
+| 6 | χ²/N de MOND | [1,05 ; 2,90] | 1,37 | oui |
+| 7 | ln Z(ΛCDM) − ln Z(MOND) | [+0,5 ; +16,0] | −5,6 | **non** |
+| 8 | ln Z(ΛCDM) − ln Z(VCG) | [−3,5 ; +6,0] | −1,4 | oui |
+
+Les paris 3, 4 et 7 supposaient que KiDS couvrait une grande gamme de masses. Ce n'est pas le cas. Sur DESI, le pari 7 aurait été juste (+10,2).
+
+**Depuis le début :** 233 sur 327 pour moi, 159 sur 212 pour Gemini.
+
+### Limites
+
+- **KiDS n'est pas aveugle,** et ses galaxies isolées sont triées par redshifts photométriques. Le tour 21 a montré que cela abaisse la concentration apparente des halos.
+- **DESI n'a pas de covariance publiée,** et ses « centrales » viennent d'un modèle ΛCDM.
+- **Unités de ΔΣ supposées,** car l'article ne les précise pas dans le texte que j'ai pu lire. Une calibration de 8 % est laissée libre.
+- **Le voisinage de MOND est celui de ΛCDM,** faute de calcul.
+- **Relation de Behroozi extrapolée** pour les galaxies les plus légères.
+
+### Fichiers
+
+- `scripts/85_tour31_pente_v81.py` → [`results/tour31_kids_v81.json`](../results/tour31_kids_v81.json), [`results/tour31_desi_v81.json`](../results/tour31_desi_v81.json) et [`results/tour31_controles_v81.json`](../results/tour31_controles_v81.json) (données fictives : le vrai modèle gagne à chaque fois).
+- `scripts/86_tour31_controles_v81.py` → [`results/tour31_controles_apres_coup_v81.json`](../results/tour31_controles_apres_coup_v81.json) : contrôles ajoutés après coup.
+- `data/literature/shao2026_desi.npz` : copie des figures 7 et 8 de Shao et al. 2026 (CC-BY 4.0). `data/literature/halo_abundance_tinker.npz` : abondance et biais des halos.
+- `tests/test_paris_v81.py` ; protocole figé par empreinte.

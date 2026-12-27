@@ -121,3 +121,7 @@ Round 29 compares a pair of spirals with one single spiral twice as heavy. MOND 
 ## Round 30 — [Note V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md)
 
 Round 30 applies the energy-balance phase rule of round 27, with k = 141 frozen, to 57 dwarf galaxies. The list of phases was pushed before any comparison with the observed dispersions (which were already known from rounds 15 to 17, so this is not a blind test). The rule fails: it does slightly worse than "dark matter everywhere" (−2.5 in ln Z, +3 was required), mostly because of NGC 147 and IC 1613. Mock samples show that a correct rule would have passed 75% of the time. No value of k works. The mechanism is dropped, and no phase rule is validated to date.
+
+## Round 31 — [Note V81](NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md)
+
+Round 31 asks how lensing grows with baryonic mass. No public table gives raw profiles split by both colour and mass, so the official verdict uses KiDS (Brouwer et al. 2021), and a blind test uses DESI central galaxies (Shao et al. 2026), opened only after the KiDS result was pushed. They disagree. KiDS puts MOND ahead of ΛCDM by 5.6 in ln Z; DESI puts ΛCDM ahead of MOND by 10.2, level with the VCG. Post-hoc checks show why: the DESI verdict comes from the three heaviest mass bins, mostly group centres; at the masses covered by KiDS, DESI does not decide (0.4). The KiDS lead vanishes if haloes may be less concentrated. The DESI centrals were obtained by the authors with a ΛCDM model for satellites. Nothing is settled.
