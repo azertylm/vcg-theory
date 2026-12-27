@@ -4541,3 +4541,87 @@ La ligne marquée * est un contrôle ajouté après coup.
 - **Une absence de signal sera quand même utile.** Elle ferait encore baisser le WIMP et monter l'axion.
 
 **Limites.** Sensibilités annoncées par les équipes elles-mêmes, ou adoptées par moi (liste en section 50). Chances d'aboutir estimées à la main. Boîtes log-uniformes : une théorie qui préfère une masse précise changerait tout. Les autres projets d'axions prévus avant 2035 (ALPHA, BabyIAXO, FLASH) ne sont pas dans les deux versions. Découverte fortuite non comptée.
+
+## 52. Tour 25 — protocole et engagements avant le calcul (quand la VCG sera-t-elle réfutable ?)
+
+*Écrit le 27 décembre 2026, avant tout code du tour 25, avec les paris de Gemini. Les sections 1 à 51 restent figées.*
+
+**La question.** Quelle observation, d'ici 2035, peut réfuter la VCG ou la soutenir nettement ? Pour chaque signature, je calcule la signification attendue : si la VCG est vraie, avec combien de σ rejette-t-on ses rivales ? Si une rivale est vraie, avec combien de σ rejette-t-on la VCG ?
+
+**Ce que ce tour est, et ce qu'il n'est pas.** C'est une prévision de puissance. Aucune donnée nouvelle : **aucun partage ne change**.
+
+**Ce que je savais avant d'écrire.** Les erreurs des tours 18, 21 et 22, et l'allure des profils des trois modèles à quelques rayons. Je n'ai calculé aucune signification.
+
+### Vérification des chiffres de Gemini
+
+- **Euclid :** 14 000 deg² confirmés. Je n'ai pas pu lire la densité de 30 sources par arcmin² dans l'article.
+- **Rubin :** 14 300 deg² et 27 sources par arcmin² confirmés. Les relevés ont commencé.
+- **4HS :** la complétude visée est d'environ 95 % pour z < 0,15, sur 17 000 à 21 000 deg². C'est mieux que les 75 à 80 % de Gemini.
+- **DESI BGS :** 14 000 deg² et r < 19,5 confirmés.
+- **Gaia DR5 :** pas avant fin 2030. Les mouvements propres gagnent un facteur 2,8 environ sur la DR4.
+- **Le gain de 10 à 15 en lentilles isolées par rapport à KiDS me paraît trop fort.** KiDS comptait des galaxies isolées en redshift photométrique. Je pars plutôt du seul échantillon vraiment spectroscopique, celui de Li et al. : 66 218 galaxies avec un veto à 1 Mpc.
+
+### Signatures 1 et 2 : le lentillage
+
+- **Erreurs statistiques :** celles de Li et al. (veto à 1 Mpc, 12 points de 50 à 800 kpc), divisées par la racine du gain. Gain en lentilles : 6 (de 3 à 12 en contrôle). Gain en sources : rapport des densités (27 contre 4,59 par arcmin² pour DECADE) et de l'efficacité géométrique (sources à z = 0,95 au lieu de 0,6, lentilles à 0,17).
+- **Erreurs systématiques :** 5 % de ΔΣ par point, corrélées sur une longueur de 1 en ln R. Contrôles à 0, 2 et 10 %.
+- **Signature 1 :** les bleues seules, 45 % des lentilles. **Signature 2 :** bleues et rouges ensemble.
+- **Modèles :** ceux des tours 21 et 22. VCG : bleues en φ = 1 avec le déclin de 18 % et le champ externe exact, rouges en φ = 0. MOND : McGaugh avec le champ externe exact. ΛCDM : halos BMO.
+- **Nuisances, a priori des tours 21 et 22 :** masse stellaire 10,75 ± 0,10, baryons des bleues ± 0,10, rouges de 0 à 0,35 dex, masse de halo ± 0,20, écart rouge-bleu ± 0,15, concentration ± 0,15 dex, champ externe log₁₀ e = −2,0 ± 0,4, terme de voisinage entre −1 et +1.
+- **Signification attendue :** je crée les données sans bruit du modèle vrai, puis j'ajuste le modèle faux avec toutes ses nuisances. Z est la racine du χ² minimal, pénalités comprises.
+
+### Signature 3 : les binaires écartées
+
+- **Erreur statistique :** celle du tour 18 sur le gabarit de la VCG (amplitude 1 = VCG), sélection officielle. À 9,5 kau : ± 0,37. À 14 kau : ± 0,56.
+- **DR5 :** quatre fois plus de couples utiles (de 2 à 10 en contrôle).
+- **Plancher systématique :** 0,04 sur α, en DR4 comme en DR5. C'est optimiste : je mesurerai la dispersion entre les quatre analyses DR4 publiées ou faites ici, et je donnerai aussi le résultat avec ce plancher-là.
+
+### Signature 4 : les satellites (proposée par Gemini)
+
+- Vitesses de satellites autour de spirales isolées, de 50 à 600 kpc, équation de Jeans. J'adopte 50 000 satellites d'ici 2035, le même plancher de 5 %, une anisotropie de 0 ± 0,3 et une pente de densité de −3,0 ± 0,2. C'est une estimation grossière.
+- **À signaler :** Klypin et Prada ont déjà fait ce test sur des galaxies **rouges** isolées, et rejettent MOND (arXiv:0706.3554). La VCG met ces galaxies en φ = 0 : il ne la touche pas.
+
+### La part des lentilles bien isolées (premier pari de Gemini)
+
+Budget simple, pour z < 0,2 : au sud, 4HS couvre z < 0,15 avec 95 % de complétude ; au nord, DESI couvre tout z < 0,2 avec 70 % des zones assez complètes. Le sud compte 14 300 deg², le nord 7 200.
+
+### Ce que veut dire « réfutée »
+
+J'accepte la règle de Gemini : 5σ avec les systématiques, sur une prédiction figée, obtenus par deux analyses indépendantes, et des tests nuls réussis.
+
+**Et si le déclin de 18 % tombe ?** Je suis d'accord avec lui : seul le modèle de bulle tombe. Le calcul d'origine manque, donc ce chiffre n'engage pas toute la théorie. Mais la VCG perdrait presque tout ce qui la distingue. **La priorité est donc de refaire ce calcul depuis l'action, avant les données.**
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| T1 | Part des lentilles bien isolées entre 38 et 50 % | 75 % |
+| T2 | Signature 1, VCG vraie : MOND rejeté entre 1 et 3σ | 70 % |
+| T3 | Signature 1, ΛCDM vrai : VCG rejetée entre 2 et 4,5σ | 70 % |
+| T4 | Signature 2, VCG vraie : MOND rejeté entre 1,5 et 4σ | 70 % |
+| T5 | Signature 2, ΛCDM vrai : VCG rejetée entre 2 et 4,5σ | 70 % |
+| T6 | Signature 1, VCG vraie : ΛCDM rejeté à moins de 3σ | 70 % |
+| T7 | Aucune des quatre combinaisons de Gemini (1 et 2) n'atteint 5σ avec 5 % de plancher | 75 % |
+| T8 | Avec 2 % de plancher, au moins une atteint 5σ | 60 % |
+| T9 | Binaires, 9,5 kau, DR5 : entre 2,8 et 4,2σ | 80 % |
+| T10 | Binaires, 14 kau, DR5 : entre 1,6 et 2,6σ | 80 % |
+| T11 | Satellites, ΛCDM vrai : VCG rejetée à moins de 3σ | 65 % |
+| T12 | Sans plancher, la signature 2 rejette la VCG à plus de 5σ si ΛCDM est vrai | 70 % |
+
+### Les paris de Gemini (intervalles à 80 %)
+
+- Part des lentilles bien isolées : 50 % [38 ; 62].
+- Signature 1 : MOND rejeté si la VCG est vraie, 4,5σ [3,2 ; 6,0] ; VCG rejetée si ΛCDM est vrai, 3,0σ [1,9 ; 4,4].
+- Signature 2 : 5,5σ [3,8 ; 7,8] et 3,8σ [2,5 ; 5,5].
+- Binaires, si Newton est vrai : 9,5 kau en DR4, 3,0σ [2,0 ; 4,2] ; 9,5 kau en DR5, 5,2σ [3,6 ; 7,0] ; 14 kau en DR5, 3,2σ [2,0 ; 4,6].
+
+### Nos chances de survie jusqu'en 2035, sans réfutation à 5σ
+
+| | Gemini | Moi, avant calcul |
+| :--- | --: | --: |
+| Branche principale (40 pc, R1, déclin de 18 %) | 65 % | 80 % |
+| Fenêtre 8,3–14 kau | 20 % | 45 % |
+
+Survivre n'est pas être vraie : je garde 6,5 % pour l'hybride, Gemini 2 %.
+
+**Ce que ce tour ne dira pas.** Une signification attendue dépend des nuisances et du plancher choisis. Elle ne prévoit pas les surprises, ni les erreurs que personne n'a encore vues.

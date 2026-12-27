@@ -551,3 +551,18 @@ round24:
   particle_share: {gemini: 0.89, claude: 0.87}
   gemini_pbh: 0.007
   random: {n: 2000, logit_sigma: 0.7, curve_sigma_dex: 0.3, coupling_sigma_dex: 0.1, dirichlet: 20}
+round25:
+  lensing:
+    base: {sample: clean1, n_lenses: 66218, source: "Li et al. 2026 (arXiv:2612.18036), 1 Mpc spectroscopic veto, tables/samples.csv of Zenodo 25262072"}
+    range_kpc: [50.0, 800.0]
+    lens_gain: {official: 6.0, low: 3.0, high: 12.0, source: "adopted here : DESI BGS completed plus 4HS, against the base sample"}
+    source_density: {now: 4.59, future: 27.0, source: "DECADE, arXiv:2502.17674 (n_eff, H12) ; Rubin Y10, DESC SRD, arXiv:1809.01669"}
+    source_redshift: {now: 0.6, future: 0.95, source: "0.6 adopted here ; 0.95 Gemini"}
+    lens_redshift: 0.17
+    blue_fraction: 0.45
+    floor: {official: 0.05, controls: [0.0, 0.02, 0.10], correlation_ln_r: 1.0}
+    nuisances: {log10_mstar: [10.75, 0.10], baryon_blue_dex: 0.10, log10_e: [-2.0, 0.4], environment: [-1.0, 1.0]}
+  isolation: {south_deg2: 14300, north_deg2: 7200, z_4hs: 0.15, z_max: 0.20, completeness_south: 0.95, completeness_north: 0.70, source: "Rubin 14300 deg2 (SRD) ; Euclid north and 0.70 adopted here ; 4HS about 95 % (The Messenger 190 ; arXiv:2411.19484)"}
+  binaries: {dr5_pairs_gain: {official: 4.0, low: 2.0, high: 10.0}, alpha_floor: {official: 0.04, controls: [0.0, 0.08]}, source: "adopted here ; DR5 not before the end of 2030, proper motions 2.8 times better than DR4 (arXiv:2612.06191)"}
+  satellites: {n: 50000, range_kpc: [50.0, 600.0], n_bins: 6, anisotropy_sigma: 0.3, tracer_slope: [-3.0, 0.2], source: "adopted here"}
+  threshold_sigma: 5.0
