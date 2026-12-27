@@ -4770,3 +4770,99 @@ Ces chiffres sont mon avis, pas un calcul. Pour la fenêtre, je reste sous ce qu
 - **Pour la rendre testable, il faut deux choses.** Refaire le calcul du déclin depuis l'action, avec le champ externe dedans. Et calculer ce champ galaxie par galaxie, à partir de cartes des voisines.
 
 **Limites.** Modèle vrai pris à ses valeurs centrales. Erreurs actuelles de Li et al. ramenées aux relevés futurs par une simple règle de trois. Gains, plancher et nombre de satellites adoptés à la main. Une seule masse de galaxie. Les satellites négligent les intrus et le champ des voisines dans ΛCDM. Je ne compte pas les tests encore inconnus.
+
+## 54. Tour 26 — protocole et engagements avant le calcul (que prédit la VCG au bord de la bulle ?)
+
+*Écrit le 27 décembre 2026, avant tout code du tour 26, avec la règle et les paris de Gemini. Les sections 1 à 53 restent figées.*
+
+**La question.** Si la phase φ = 1 chasse la poussière, cette masse ne disparaît pas. Que devient alors le déclin de 18 %, et que voient les lentilles gravitationnelles ?
+
+**Ce que je savais avant d'écrire.** J'ai déjà vu les profils de KiDS et de Li et al. (tours 21 et 22) : **ce test n'est pas aveugle.** Je viens de relire leurs erreurs. Je n'ai calculé aucun profil de bulle avec enveloppe.
+
+### Deux rectifications sur mon message du tour 25
+
+- **La conservation de la masse n'est pas une idée nouvelle ici.** La version D3 du tour 13 (section 26) la contenait déjà : la poussière s'accumule juste au bord, là où les deux vitesses sont égales. Elle donnait une baisse d'environ 27 %, pas 18 %.
+- **Un modèle voisin a déjà été testé.** La matière noire superfluide a aussi un cœur de type MOND et un halo ordinaire autour. Mistele, McGaugh et Hossenfelder (arXiv:2303.08560) la trouvent en tension avec le lentillage de KiDS.
+
+### La règle de Gemini, et mes corrections
+
+- **Bord de la bulle :** là où la densité effective interne tombe à 50 fois la densité critique. R_b = (G M_bar a₀)^(1/4) / √(4πG ρ_seuil).
+- **a₀ :** il prend 1,2 × 10⁻¹⁰ m/s², la valeur de MOND. La VCG utilise 0,77 × 10⁻¹⁰. **R_b passe de 290 à 260 kpc** pour M_bar = 6 × 10¹⁰ M☉.
+- **Statut :** c'est un choix, pas une conséquence de l'action. Le seuil de 50 n'est pas dérivé. La densité utilisée est celle de la masse apparente, pas d'une matière réelle.
+- **Paroi :** φ passe de 1 à 0 comme ½ [1 − tanh((r − R_b)/w)], avec w = 0,25 R_b. À 250 kpc, on est donc au milieu de la paroi, et V(250) n'est pas la vitesse plate.
+- **Enveloppe :** entre R_b et 550–700 kpc. Dans nos halos, cela fait 3 r₂₀₀. Je prends R_out = 3 r₂₀₀, avec une densité en 1/r².
+- **Reste interne :** 5 % de la poussière, entre 0,75 R_b et R_b.
+- **Sa formule de la coquille est juste :** je l'ai refaite à la main.
+- **Son argument contre la coquille mince vaut aussi pour l'enveloppe.** Une coquille s'étale des deux côtés, donc aussi vers l'intérieur. Rien n'explique encore ce qui retient la poussière dehors.
+
+### Le modèle
+
+- **Masse newtonienne :** M_N(r) = baryons + poussière déplacée. À chaque rayon, la poussière totale est conservée ; au-delà de R_out, elle vaut exactement celle du halo ΛCDM.
+- **Gravité :** g = φ g_QUMOND(M_N, e) + (1 − φ) G M_N/r². Le champ externe n'agit que dans la bulle.
+- **Halo d'origine :** celui des tours 21 à 25 (BMO, masses de Mandelbaum 2016).
+
+**Les règles comparées, toutes avec masse conservée :**
+
+| | Bord | Poussière chassée |
+| :--- | :--- | :--- |
+| A (officielle) | densité seuil | enveloppe en 1/r² jusqu'à 3 r₂₀₀ |
+| B (D3, tour 13) | vitesses égales | coquille mince au bord |
+| C | densité seuil | coquille mince au bord |
+| D | densité seuil | enveloppe de densité uniforme |
+| E | champ interne = champ externe | enveloppe jusqu'à 3 r₂₀₀, ou 1,5 R_b si c'est plus grand |
+| F | densité seuil | perdue au-delà de 3 Mpc |
+
+### Les calculs
+
+1. **Galaxie de référence,** M_bar = 6 × 10¹⁰ M☉ : R_b, baisse de V entre 250 et 800 kpc, profil ΔΣ comparé à ΛCDM. Pour les paris 4, 5 et 7 de Gemini : e = 0,01.
+2. **Critère d'abandon des 18 % (Gemini, accepté) :** aucune règle ne donne entre 15 et 21 % pour e entre 0,001 et 0,01, avec au moins 8 points d'écart avec ΛCDM. Je balaie aussi le seuil de 20 à 100, pour voir si l'on peut obtenir 18 % en le choisissant exprès. Un tel réglage ne sauverait pas la prédiction.
+3. **Données actuelles :** galaxies bleues de KiDS (Brouwer 2021, couleur puis forme, covariance publiée), et Li et al. (veto à 1 Mpc, bleues et rouges mélangées, rouges en φ = 0). 50 à 800 kpc, ΔΣ brut. Δχ² = χ²(VCG) − χ²(ΛCDM), avec les nuisances et a priori des tours 21, 22 et 25. Largeur de l'échantillon en masse : 0,2 dex.
+4. **Version souple :** seuil libre de 20 à 100, paroi de 0,1 à 0,5 R_b, R_out de 2,5 à 3,5 r₂₀₀, reste de 0 à 10 %.
+5. **Balayage de R_b** de 100 à 1 600 kpc : quel rayon les données acceptent-elles ?
+6. **Puissance en 2035 :** le calcul du tour 25, avec cette nouvelle bulle.
+7. **Énergie :** coût newtonien du déplacement, comparé à l'énergie de liaison du halo.
+
+### Mes prédictions (estimées à la main)
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| U1 | Règle A, e = 0,0001 : baisse entre 28 et 42 % | 70 % |
+| U2 | Règle A : jamais entre 15 et 21 % pour e de 0,001 à 0,01 | 80 % |
+| U3 | De ρ_seuil = 20 à 100, la baisse varie de plus de 20 points | 75 % |
+| U4 | Creux de ΔΣ sous 0,45 fois ΛCDM | 70 % |
+| U5 | Rebond supérieur à 0,55 | 65 % |
+| U6 | V rejoint ΛCDM à 10 % près entre 480 et 620 kpc | 70 % |
+| U7 | Li et al. : Δχ² entre 0 et +6 | 70 % |
+| U8 | KiDS bleues (couleur) : Δχ² entre +6 et +20 | 65 % |
+| U9 | Puissance 2035, signature 1, ΛCDM vrai : plus de 9σ | 70 % |
+| U10 | Même chose, version souple : plus de 6σ | 60 % |
+| U11 | Règle B : \|Δχ²\| < 4 sur les deux jeux, donc indiscernable de ΛCDM | 75 % |
+| U12 | Énergie du déplacement entre 25 et 60 % de l'énergie de liaison | 60 % |
+
+### Les paris de Gemini (intervalles à 80 %)
+
+| | Pari | Intervalle |
+| :--- | :--- | :--- |
+| 1 | R_b pour 6 × 10¹⁰ M☉ | [210 ; 420] kpc |
+| 2 | Baisse de V, e = 0,0001 | [24 ; 40] % |
+| 3 | Baisse de V, e = 0,01 | [23 ; 38] % |
+| 4 | Rebond de ΔΣ/ΔΣ_ΛCDM | [0,20 ; 0,55] |
+| 5 | Rayon où V rejoint ΛCDM à 10 % près | [500 ; 950] kpc |
+| 6 | Δχ² sur Li et al. | [+1,5 ; +14] |
+| 7 | Creux de ΔΣ/ΔΣ_ΛCDM, entre 0,8 et 1,5 R_b | [0,45 ; 0,80] |
+| 8 | Puissance 2035, signature 1, ΛCDM vrai | [4,5 ; 9,0]σ |
+
+Le pari 1 découle presque de sa formule : il ne prend guère de risque.
+
+### Mises à jour prévues (ma part de l'hybride, 6,5 % aujourd'hui)
+
+| Cas | Condition | Hybride |
+| :--- | :--- | --: |
+| 1 | Règle A rejetée : Δχ² ≥ 25 sur KiDS (couleur) ou sur Li et al. | 5,0 % |
+| 2 | Règle A défavorisée : Δχ² de 9 à 25 sur l'un des deux | 5,5 % |
+| 3 | \|Δχ²\| < 9 sur les deux | 6,5 % |
+| 4 | Règle A préférée : Δχ² ≤ −9 sur l'un des deux, et négatif sur l'autre | 8,0 % |
+
+Ce que perd l'hybride va aux particules. Si la règle B passe parce qu'elle se confond avec ΛCDM, ce n'est pas un soutien.
+
+**Ce que ce tour ne dira pas.** Il teste une règle choisie par Gemini, pas une prédiction tirée de l'action. Si elle échoue, une autre règle pourrait passer. Mais une théorie qui change de règle après chaque échec ne prédit rien.

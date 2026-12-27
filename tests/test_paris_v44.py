@@ -68,6 +68,7 @@ ROUND23_RESULTS_SHA256 = "25e37760285d6113009eeea710c22242d517a9a6936f3015b0ddda
 ROUND24_PREDICTIONS_SHA256 = "6e0af2f76f760caeb1b06f661ba211d2132fb51e6aece4e776fb50ccbef19dc0"  # section 50, commit eb88b09
 ROUND24_RESULTS_SHA256 = "1009da454f6bf09ea1beb49e120cba01ea530ccd64c7da92c8510b6b727db98b"  # section 51, commit ea51b4f
 ROUND25_PREDICTIONS_SHA256 = "56a95f898807e5f2217974bf09bf7430108d3553e0ee831b0455722b6f32bc8b"  # section 52, commit edcedcf
+ROUND25_RESULTS_SHA256 = "c63cbd1c98b3e508a95b5cdf7969f194305cc158d436d3f6e2b67316dc9e77b9"  # section 53, commit 77e2937
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -175,6 +176,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 50. Tour 24"):t.index("## 51. Tour 24")]) == ROUND24_PREDICTIONS_SHA256
     assert h(t[t.index("## 51. Tour 24"):t.index("## 52. Tour 25")]) == ROUND24_RESULTS_SHA256
     assert h(t[t.index("## 52. Tour 25"):t.index("## 53. Tour 25")]) == ROUND25_PREDICTIONS_SHA256
+    assert h(t[t.index("## 53. Tour 25"):t.index("## 54. Tour 26")]) == ROUND25_RESULTS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1444,7 +1446,7 @@ def test_round25_power():
     assert v["-4.0"]["VCG"] < v["-4.0"]["LCDM"] < v["-1.5"]["VCG"]
     with open(NOTE, encoding="utf-8") as fh:
         t = fh.read()
-    t = t[t.index("## 53. Tour 25"):]
+    t = t[t.index("## 53. Tour 25"):t.index("## 54. Tour 26")]
     fr = lambda x: f"{x:.1f}".replace(".", ",") + "σ"  # noqa: E731
     for s, n in (("1", "1. Déclin, bleues seules"), ("2", "2. Bleues et rouges")):
         assert f"| {n} | " + " | ".join(fr(Z(s, "official", a, b)) for a, b in (("VCG", "MOND"), ("VCG", "LCDM"), ("LCDM", "VCG"), ("MOND", "VCG"))) + " |" in t

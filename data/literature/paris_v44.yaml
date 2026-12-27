@@ -566,3 +566,16 @@ round25:
   binaries: {dr5_pairs_gain: {official: 4.0, low: 2.0, high: 10.0}, alpha_floor: {official: 0.04, controls: [0.0, 0.08]}, source: "adopted here ; DR5 not before the end of 2030, proper motions 2.8 times better than DR4 (arXiv:2612.06191)"}
   satellites: {n: 50000, range_kpc: [50.0, 600.0], n_bins: 6, anisotropy_sigma: 0.3, tracer_slope: [-3.0, 0.2], source: "adopted here"}
   threshold_sigma: 5.0
+round26:
+  source: "Gemini, round 26 (rule and bets) ; a0 of the VCG from constants.yaml instead of 1.2e-10 ; envelope edge converted to 3 r200c"
+  threshold_rho_crit: {official: 50.0, range: [20.0, 100.0]}
+  wall_over_rb: {official: 0.25, range: [0.1, 0.5]}
+  envelope_over_r200: {official: 3.0, range: [2.5, 3.5]}
+  residual_fraction: {official: 0.05, range: [0.0, 0.10], inner_edge_over_rb: 0.75}
+  shell_width_over_rb: 0.10
+  lost_radius_kpc: 3000.0
+  reference_baryons_msun: 6.0e+10
+  external_fields: [0.0001, 0.001, 0.003, 0.01]
+  mass_width_dex: 0.2
+  scan_rb_kpc: [100.0, 1600.0]
+  decline_window: {range: [0.15, 0.21], min_gap_to_lcdm: 0.08}
