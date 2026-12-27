@@ -1,6 +1,6 @@
 # Note V80 — Tour 30 : la règle k = 141, testée sur 57 galaxies naines
 
-[← V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V81 →](NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md)
 
 **En une phrase :** La règle k = 141 échoue sur les naines (d0 = −2,5, il fallait +3) ; le mécanisme est abandonné.
 

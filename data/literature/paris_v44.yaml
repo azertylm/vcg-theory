@@ -651,3 +651,33 @@ round30:
   counted_with_m31: Andromeda XVIII
   criteria: {d0: 3.0, d1: 3.0, jackknife: 1.5, r_ell_kpc: 50.0, trivial_low: 0.10, trivial_high: 0.90, trivial_band: 3.0}
   k_scan: [1.0, 1.0e+5]
+round31:
+  source: "Gemini, round 31 (rules, priors, bets) ; DESI blind test added by Claude ; note V81"
+  behroozi2019_centrals:
+    source: "Behroozi et al. 2019 (arXiv:1806.07893), eq. J1 and table J1, row Obs. All Cen. Excl., z = 0 ; fitted for 10^10.5 < Mpeak < 10^15 Msun ; Mpeak used as M200"
+    eps: -1.435
+    log10_M1: 12.081
+    alpha: 1.957
+    beta: 0.474
+    log10_gamma: -1.065
+    delta: 0.386
+  shmr_priors: {norm_dex: 0.15, alpha: 0.15, beta: 0.15, concentration_dex: 0.10, scatter_mstar_dex: 0.20}
+  halo_truncation_tau: 2.5
+  mass_errors_dex: {common: 0.12, per_bin: 0.07}
+  hot_gas: {max_dex_at_11: 0.30, zero_at: 10.0}
+  log10_e: [-2.0, 0.4]
+  range_kpc: [50.0, 800.0]
+  control_range_kpc: [50.0, 300.0]
+  slope: {radius_kpc: 150.0, fit_range_kpc: [50.0, 300.0], knee: 3.0e+10, low: 3.0e+9, high: 1.2e+11, mond_slope_range: [1.0e+10, 1.0e+11]}
+  red_fraction_below_10: 0.08
+  kids: {environment: [0.0, 1.0]}
+  desi:
+    source: "Shao et al. 2026 (arXiv:2609.04351), Zenodo 22234808 (CC-BY-4.0), datapoints.tar, sha256 02a803a802097a4cbc2bcba4c31d25c2f11d7c2814783e3c28e96f78589cd70f ; Fig. 7 (satellite fraction) and Fig. 8 (total and central Delta Sigma)"
+    file: data/literature/shao2026_desi.npz
+    h: 0.7
+    mass_bins_h2: [7.8, 8.3, 8.8, 9.2, 9.6, 10.0, 10.2, 10.4, 10.6, 10.8, 11.0, 11.2, 11.4]
+    z_max: [0.021, 0.034, 0.054, 0.077, 0.107, 0.147, 0.170, 0.200, 0.200, 0.200, 0.200, 0.200]
+    z_eff_over_zmax: 0.75
+    environment: [0.0, 1.5]
+    calibration: 0.08
+    radial_correlation_control: 0.3
