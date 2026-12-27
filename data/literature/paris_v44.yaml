@@ -592,3 +592,29 @@ round27:
     separations_kpc: [100.0, 200.0, 300.0, 500.0, 700.0, 1000.0]
     external_field: 0.01
     source: "Milgrom 1986, ApJ 306, 9 ; Oria et al. 2021, arXiv:2109.10160 ; Bilek 2024, arXiv:2408.02725 (M_neg / M_tot depends only on the mass ratio and on sqrt(G M a0) / a0 d)"
+round28:
+  source: "Valentin Richaud (idea) ; Gemini, round 28 (rules and bets) ; note V78"
+  separation_kpc: 200.0
+  separations_kpc: [100.0, 200.0, 300.0]
+  external_field: 0.01
+  radius_of_the_bets_kpc: 300.0
+  merged_bubble_exponent: {official: 0.25, gemini_text: 0.5}
+  pairs:
+    isolated_singles_now: 66218
+    pairs_per_isolated_single: [1240, 3702]
+    source: "Li et al. 2026 (arXiv:2612.18036), 1 Mpc veto ; Argudo-Fernandez et al. 2015, A&A 578, A110 (d <= 450 kpc, 160 km/s, no neighbour within 1 Mpc and 500 km/s)"
+    max_separation_kpc: 450.0
+    mass_ratio_below_3: [0.35, 0.25, 0.50]
+    both_spirals: [0.50, 0.40, 0.65]
+  false_pairs:
+    r0_mpc: 5.7
+    gamma: 1.7
+    sigma_bound_kms: 130.0
+    sigma_field_kms: 200.0
+    turnaround_mpc: 1.2
+    limit_mpc: 1.0
+    cuts_kms: [300.0, 150.0]
+    prior_sigma: 0.08
+    source: "adopted here (blue galaxies, h = 0.7)"
+  power: {range_kpc: [150.0, 800.0], floor: 0.03, lcdm_q: [1.02, 0.09], lcdm_sigma_control: 0.03, log10_e_sigma: 0.4, pairs_gain_rubin: 6.0}
+  gonzalez2019: {pairs: 388, blue_pairs: 207, max_separation_kpc: 35.7, source: "A&A 621, A90 (arXiv:1811.04940) ; masses not read"}
