@@ -154,10 +154,10 @@ def profile(m, ml, rb):
     r = np.geomspace(40, 2500, 1200)
     q = proj(m, r) / proj(ml, r)
     k = (r >= 0.8 * rb) & (r <= 1.5 * rb)
-    i = int(np.flatnonzero(k)[np.argmin(q[k])])
+    i = int(np.flatnonzero(k)[np.argmin(q[k])]) if k.any() else 0    # no edge between 40 and 2 500 kpc: no hole to look for
     bad = np.flatnonzero((np.abs(np.sqrt(m / ml) - 1) > 0.10) & (RG < 3000))
     v = np.sqrt(G * m / RG)
-    return {"hole": float(q[i]), "hole_radius_kpc": float(r[i]), "rebound": float(q[i:].max() - q[i]), "overshoot_outside": float(q[i:].max() - 1), "highest_inside": float(q[:i + 1].max()),
+    return {"edge_in_range": bool(k.any()), "hole": float(q[i]), "hole_radius_kpc": float(r[i]), "rebound": float(q[i:].max() - q[i]), "overshoot_outside": float(q[i:].max() - 1), "highest_inside": float(q[:i + 1].max()),
             "speed_joins_kpc": float(RG[bad[-1] + 1]) if len(bad) else 0.0, "v_250_kms": float(np.interp(math.log(250), LG, v)), "v_800_kms": float(np.interp(math.log(800), LG, v)),
             "v_min_kms": float(v[(RG > 50) & (RG < 800)].min())}
 
