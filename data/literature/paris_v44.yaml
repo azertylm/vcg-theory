@@ -541,7 +541,7 @@ round24:
   warm_kev: {gemini: 11.0, claude: 12.9, source: "Gemini : 10 to 12 ; Nadler et al. quoted in APS SMT 2026 : 12.9 ; LSST white paper arXiv:1903.04425 : 18"}
   ultralight_ev: {rubin: 1.0e-20, elt: 1.0e-18, source: "Rubin : arXiv:1903.04425, table 1 ; ELT : adopted here from the method of arXiv:2509.02781 (8e-18 if Ursa Major III is a galaxy, disfavoured by arXiv:2510.02431)"}
   sidm_cm2_g: {value: 0.1, source: "arXiv:1903.04425"}
-  skipper: {damicm_2025_kg_day: 1.3, damicm_full_kg_yr: 1.0, oscura_kg_yr: 30.0, source: "background-free scaling of the DAMIC-M 2025 points of round 23 ; Oscura exposure arXiv:2202.10518 ; the 1.3 kg day are quoted from memory"}
+  skipper: {damicm_2025_kg_day: 1.3, damicm_full_kg_yr: 1.0, oscura_kg_yr: 30.0, source: "background-free scaling of the DAMIC-M 2025 points of round 23 ; Oscura exposure arXiv:2202.10518 ; 1.3 kg day : arXiv:2503.14617v2, which also plans a kg-year exposure for the full detector"}
   xlzd_s2_gain: {value: 10.0, source: "adopted here"}
   discovery_shift: {counting: 2.5, coupling: 1.2, xray: 3.0, source: "from a 90 % exclusion to 5 sigma, adopted here"}
   p_reach:
