@@ -2,7 +2,7 @@
 """Note V79, tour 29 : une paire de spirales contre une seule spirale deux fois plus lourde, et le test à trois piles.
 
     python scripts/80_tour29_paire_ou_double_v79.py checks    # contrôles, sans aucune signification
-    python scripts/80_tour29_paire_ou_double_v79.py           # environ 5 min
+    python scripts/80_tour29_paire_ou_double_v79.py           # environ 1 min 10
 Sorties : results/tour29_controles_v79.json et results/tour29_paire_ou_double_v79.json
 
 Trois empilements : P (paires), S (somme de deux galaxies seules, décentrées), D (galaxie seule de masse double). Tests : P/D, P/S, ou les deux.

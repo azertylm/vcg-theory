@@ -81,6 +81,7 @@ REQUIRED = [
     "docs/NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md",
     "docs/NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md",
     "docs/NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md",
+    "docs/NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -140,6 +141,8 @@ REQUIRED = [
     "results/tour27_controles_v44.json", "results/tour27_energie_bulle_v44.json", "results/tour27_controles_apres_coup_v44.json",
     "results/tour28_controles_v78.json", "results/tour28_paires_v78.json", "results/tour28_controles_apres_coup_v78.json",
     "scripts/78_tour28_paires_v78.py", "scripts/79_tour28_controles_v78.py", "tests/test_paris_v78.py",
+    "results/tour29_controles_v79.json", "results/tour29_paire_ou_double_v79.json", "results/tour29_controles_apres_coup_v79.json",
+    "scripts/80_tour29_paire_ou_double_v79.py", "scripts/81_tour29_controles_v79.py", "tests/test_paris_v79.py",
 ]
 
 

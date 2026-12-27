@@ -142,6 +142,7 @@ Comparer la paire à **une seule galaxie deux fois plus lourde**, et non à la s
 
 - **MOND prédit 1,** car seule la masse totale de baryons compte de loin. **La cachette disparaît :** quand le champ externe va de 0,001 à 0,1, ce rapport reste entre 0,99 et 1,00 à 300 kpc. Le rapport Q du protocole, lui, va de 0,75 à 1,00.
 - **ΛCDM prédit environ 0,64,** car une spirale deux fois plus lourde vit dans un halo 3,6 fois plus massif, et non deux fois. Ce chiffre dépend de la relation adoptée entre étoiles et halos (Mandelbaum et al. 2016, galaxies bleues).
+- **Corrigé au tour 29 ([Note V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md)) :** le chiffre de ΛCDM va en fait de 0,50 à 0,99 selon la relation étoiles-halo, et le champ externe garde une petite prise à travers les fausses paires.
 - **Ce n'est pas encore un test.** Ni la puissance, ni les erreurs de masse, ni le type des galaxies lourdes ne sont calculés. Je le propose pour la suite, avec un protocole écrit d'avance.
 
 ### Mes prédictions : 10 sur 12

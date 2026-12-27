@@ -113,3 +113,7 @@ Round 27 tries to derive the bubble edge from a local energy balance: it fails, 
 ## Round 28 — [Note V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md)
 
 Round 28 turns Valentin Richaud's idea into a lensing test: do two neighbouring spirals weigh as much as the sum of two single ones? In MOND the ratio is 0.74 at 300 kpc (200 kpc apart); with one common ΛCDM halo it is 0.92; the VCG gives rings, partly washed out in a realistic sample. This is a forecast, not a measurement: 0.6σ with present data, 2.1σ with Rubin, because MOND can hide behind the external field. A better comparison, found after the calculation and not yet a test: the pair against one single galaxy twice as heavy (MOND 0.99 whatever the external field, ΛCDM about 0.64).
+
+## Round 29 — [Note V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md)
+
+Round 29 compares a pair of spirals with one single spiral twice as heavy. MOND predicts a ratio of 0.99 at 300 kpc, but the ΛCDM value depends on the adopted stellar-to-halo relation: 0.50, 0.70 or 0.99, so this ratio alone is not a safe test (this corrects the "about 0.64" of round 28). Using three stacks together (pairs, two singles, one heavy galaxy) closes both loopholes. It is a forecast, not a measurement: with Rubin, 2.9σ at best and 2.4σ for a realistic sample; the external field remains the main obstacle.
