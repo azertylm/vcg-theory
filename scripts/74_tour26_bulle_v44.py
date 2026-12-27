@@ -136,6 +136,33 @@ def stack(model, lms, lmb, dm, dc, e, sh, R_=None, g=None):
     return out
 
 
+def minimise(f, gauss, lo, hi, ie, seed, starts=32, polish=10):
+    """Global minimum of |f|^2: starts spread over the external field, then restarts around the best point. Fixed central steps, because the tables are piecewise linear."""
+    n, rng = len(gauss), np.random.default_rng(seed)
+    h, sc = np.where(gauss, 0.02, 0.004 * (hi - lo)), np.where(gauss, 1.0, 0.3 * (hi - lo))
+    lo, hi = lo - 1e-9, hi + 1e-9
+
+    def jac(x):
+        a, b = np.minimum(x + h, hi), np.maximum(x - h, lo)
+        J = []
+        for i in range(n):
+            u, v = x.copy(), x.copy()
+            u[i], v[i] = a[i], b[i]
+            J.append((f(u) - f(v)) / (a[i] - b[i]))
+        return np.array(J).T
+    best, E = None, np.linspace(-3, 3, starts)
+    for j in range(starts + polish):
+        if j < starts:
+            x0 = np.where(gauss, 0.9 * rng.standard_normal(n), lo + (hi - lo) * rng.uniform(0.03, 0.97, n))
+            if ie is not None:
+                x0[ie] = E[j]
+        else:
+            x0 = best.x + sc * rng.normal(size=n) * (0.6 if j % 2 else 0.2)
+        r = least_squares(f, np.clip(x0, lo + 1e-7, hi - 1e-7), jac=jac, bounds=(lo, hi), x_scale=sc, max_nfev=60)
+        best = r if best is None or r.cost < best.cost else best
+    return best
+
+
 # --- reference galaxy ------------------------------------------------------------------------------------------------------------------
 
 def reference():
@@ -247,16 +274,9 @@ class Fit:
         blue = stack(name, lms, lms + math.log10(1 + S.f_cold(lms)) + db, c - 0.5 * r, dc, e, sh, R_=self.R)
         return (1 - f) * blue + f * red[0] + p["env"] * self.t2
 
-    def fit(self, model, starts=14, seed=74):
+    def fit(self, model, seed=74, **k):
         n, gauss, lo, hi = self.spec(model)
-        f = lambda x: np.r_[self.W @ (self.y - self.signal(model, dict(zip(n, x)))), x[gauss]]  # noqa: E731
-        rng, best = np.random.default_rng(seed), None
-        for e in np.linspace(-2.5, 2.5, starts):
-            x0 = np.where(gauss, 0.8 * rng.standard_normal(len(n)), lo + (hi - lo) * rng.uniform(0.05, 0.95, len(n)))
-            if "e" in n:
-                x0[n.index("e")] = e
-            r = least_squares(f, x0, bounds=(lo - 1e-9, hi + 1e-9), diff_step=3e-3, x_scale=np.where(gauss, 1.0, 0.3 * (hi - lo)))
-            best = r if best is None or r.cost < best.cost else best
+        best = minimise(lambda x: np.r_[self.W @ (self.y - self.signal(model, dict(zip(n, x)))), x[gauss]], gauss, lo, hi, n.index("e") if "e" in n else None, seed, **k)
         c = float(np.sum((self.W @ (self.y - self.signal(model, dict(zip(n, best.x))))) ** 2))
         return {"total": 2 * float(best.cost), "chi2": c, "n_points": len(self.y), "parameters": dict(zip(n, best.x.tolist()))}
 
@@ -264,7 +284,7 @@ class Fit:
 def _data_job(a):
     data, name = a
     model = "LCDM" if name == "LCDM" else "soft" if name == "soft" else {"rb": float(name)} if name.replace(".", "").isdigit() else shape(name)
-    return a, Fit(data).fit(model)
+    return a, min((Fit(data).fit(model, seed=x) for x in ((74, 75, 76, 77) if name == "B" else (74,))), key=lambda r: r["total"])       # rule B has jumps in its edge
 
 
 # --- power in 2035 --------------------------------------------------------------------------------------------------------------------------
@@ -289,20 +309,14 @@ class Power(T.Lensing):
             out.append(y + p[7 if k == "blue" else 8] * self.t2)
         return np.concatenate(out)
 
-    def z(self, truth, wrong, starts=12):
+    def z(self, truth, wrong, seed=75, **q):
         p0 = T.P0
         y = self.signal(truth, p0)
         W = np.linalg.inv(np.linalg.cholesky(self.cov(y)))
         k = 13 if wrong == "soft" else 9
         gauss = np.r_[T.GAUSS, np.zeros(k - 9, bool)]
-        lo = np.r_[-5.0, -5, 0, -5, -5, -5, -5, self.env[0], self.env[0], np.zeros(k - 9)] - 1e-9
-        hi = np.r_[5.0, 5, 1, 5, 5, 5, 5, self.env[1], self.env[1], np.ones(k - 9)] + 1e-9
-        rng, best = np.random.default_rng(75), None
-        for e in np.linspace(-2.5, 2.5, starts):
-            x0 = np.where(gauss, 0.8 * rng.standard_normal(k), lo + (hi - lo) * rng.uniform(0.05, 0.95, k))
-            x0[6] = e
-            r = least_squares(lambda p: np.r_[W @ (y - self.signal(wrong, p)), p[gauss]], x0, bounds=(lo, hi), diff_step=3e-3, x_scale=np.where(gauss, 1.0, 0.3 * (hi - lo)))
-            best = r if best is None or r.cost < best.cost else best
+        lo, hi = np.r_[-5.0, -5, 0, -5, -5, -5, -5, self.env[0], self.env[0], np.zeros(k - 9)], np.r_[5.0, 5, 1, 5, 5, 5, 5, self.env[1], self.env[1], np.ones(k - 9)]
+        best = minimise(lambda p: np.r_[W @ (y - self.signal(wrong, p)), p[gauss]], gauss, lo, hi, 6, seed, **q)
         return {"Z": math.sqrt(2 * best.cost), "best_fit": best.x.tolist()}
 
 
@@ -312,7 +326,8 @@ POWER = [(s, f, t, w) for s in ("1", "2") for f in ("official", "floor_10") for 
 def _power_job(a):
     s, c, t, w = a
     f = lambda x: shape(x) if x in RULES else x  # noqa: E731
-    return "/".join(a), Power(T.SIG[s], **T.CONTROLS[c]).z(f(t), f(w))
+    P = Power(T.SIG[s], **T.CONTROLS[c])
+    return "/".join(a), min((P.z(f(t), f(w), seed=x) for x in ((75, 76, 77, 78) if w == "B" else (75,))), key=lambda r: r["Z"])
 
 
 # --- runs --------------------------------------------------------------------------------------------------------------------------------------

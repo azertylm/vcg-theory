@@ -4866,3 +4866,145 @@ Le pari 1 découle presque de sa formule : il ne prend guère de risque.
 Ce que perd l'hybride va aux particules. Si la règle B passe parce qu'elle se confond avec ΛCDM, ce n'est pas un soutien.
 
 **Ce que ce tour ne dira pas.** Il teste une règle choisie par Gemini, pas une prédiction tirée de l'action. Si elle échoue, une autre règle pourrait passer. Mais une théorie qui change de règle après chaque échec ne prédit rien.
+
+## 55. Tour 26 — résultats
+
+*Calculé le 27 décembre 2026, après l'enregistrement de la section 54 (commit 15da862).*
+
+- `scripts/74_tour26_bulle_v44.py` → [`results/tour26_bulle_v44.json`](../results/tour26_bulle_v44.json) et [`results/tour26_controles_v44.json`](../results/tour26_controles_v44.json).
+- `scripts/75_tour26_controles_v44.py` → [`results/tour26_controles_apres_coup_v44.json`](../results/tour26_controles_apres_coup_v44.json) : contrôles ajoutés après avoir vu le résultat.
+
+**En bref.**
+
+- **Le déclin de 18 % est abandonné,** selon le critère fixé d'avance. Avec la règle de Gemini, la baisse est de 38 %. Aucune des six règles testées ne donne 18 %.
+- **À sa place, une signature plus nette :** une bosse de 49 % puis un creux de 49 % dans le lentillage, vers 290 et 420 kpc.
+- **Les données actuelles ne la voient pas et ne l'excluent pas** (Δχ² de +0,4 à +3,3).
+- **Vers 2035, elle serait réfutable : 6,4σ si ΛCDM est vrai.** Mais seulement si la règle est figée. Avec quatre réglages libres, il ne reste que 2,2σ.
+
+### Le déclin entre 250 et 800 kpc
+
+Galaxie de référence : 6 × 10¹⁰ M☉ de baryons, halo de 0,93 × 10¹² M☉. ΛCDM donne 34 %.
+
+| Règle | Rayon de la bulle (e = 0,01) | Baisse, e = 0,001 | Baisse, e = 0,01 |
+| :--- | --: | --: | --: |
+| A. Densité seuil, enveloppe | 260 kpc | 38 % | 38 % |
+| B. Vitesses égales, coquille (D3) | pas de bulle | 34 % | 34 % |
+| C. Densité seuil, coquille | 260 kpc | 38 % | 38 % |
+| D. Densité seuil, enveloppe uniforme | 260 kpc | 38 % | 38 % |
+| E. Champ interne = externe | 709 kpc | 2 % | 8 % |
+| F. Densité seuil, poussière perdue | 260 kpc | 64 % | 64 % |
+
+- **Gemini avait raison sur le champ externe :** avec un retour à Newton dehors, il ne compte presque plus.
+- **On peut retrouver 18 % en choisissant le seuil exprès** (88 fois la densité critique ; de 84 à 92 pour rester entre 15 et 21 %). De 20 à 100, la baisse va de 44 à 11 %. Un nombre qu'on obtient en réglant un bouton n'est pas une prédiction.
+- **Elle dépend aussi du halo** * : 48 % ou 27 % si sa masse change de 0,2 dex.
+- **La règle B ne forme pas de bulle** pour cette galaxie : au-delà de 5 kpc, la masse apparente de μ₂D y dépasse partout celle du halo.
+
+Les lignes marquées * sont des contrôles ajoutés après coup.
+
+### La signature : une bosse, puis un creux
+
+Rapport entre le lentillage de la règle A et celui de ΛCDM * :
+
+| | Règle A | Enveloppe uniforme (D) |
+| :--- | --: | --: |
+| Bosse | × 1,49 vers 287 kpc | × 1,50 vers 237 kpc |
+| Creux | × 0,51 vers 418 kpc | × 0,33 vers 444 kpc |
+| Retour à 5 % près | 601 kpc | 605 kpc |
+
+Gemini avait prévu le creux et le retour, pas la bosse. Elle vient de la paroi : la masse apparente y disparaît, ce qui compte comme une densité négative.
+
+### Face aux données actuelles
+
+Δχ² = VCG − ΛCDM. Positif : ΛCDM fait mieux.
+
+| | KiDS bleues, couleur | KiDS bleues, forme | Li et al. |
+| :--- | --: | --: | --: |
+| A. Densité seuil, enveloppe | +3,3 | +0,4 | +1,5 |
+| B. Vitesses égales, coquille (D3) | −6,4 | −5,8 | −3,7 |
+| C. Densité seuil, coquille | +4,5 | +2,3 | +0,2 |
+| D. Densité seuil, enveloppe uniforme | +6,1 | +3,3 | +1,7 |
+| E. Champ interne = externe | −1,7 | −4,6 | −0,1 |
+| F. Densité seuil, poussière perdue | +6,5 | +3,7 | +1,5 |
+| A souple (quatre réglages libres) | −3,6 | −4,9 | −3,4 |
+
+- **Aucun écart ne dépasse 6,5.** Rien n'est rejeté, rien n'est soutenu.
+- **Le rayon de la bulle reste inconnu :** de 100 à 1 600 kpc, Δχ² ne va que de −4,9 à +2,2.
+- **La règle B semble un peu meilleure que ΛCDM.** Ce n'est pas un soutien : sur KiDS, elle évite surtout la faible concentration demandée au halo (2,2σ), un problème connu depuis le tour 14, et elle a un réglage de plus.
+
+### Puissance vers 2035, signature 1 (bleues seules)
+
+| | Plancher 5 % | Plancher 10 % |
+| :--- | --: | --: |
+| ΛCDM vrai : règle A rejetée | 6,4σ | 4,8σ |
+| Règle A vraie : ΛCDM rejeté | 7,2σ | 5,5σ |
+| ΛCDM vrai : règle A souple rejetée | 2,2σ | 1,6σ |
+| ΛCDM vrai : règle B rejetée | 0,9σ | – |
+
+Si la règle A est vraie, MOND est aussi rejeté (6,5σ). Au tour 25, le modèle sans conservation de la masse plafonnait à 3,5σ.
+
+**Quel réglage faut-il figer en premier ?** * Un seul libre à la fois, ΛCDM vrai :
+
+| Réglage libre | Rejet |
+| :--- | --: |
+| Aucun | 6,4σ |
+| Reste de poussière (0 à 10 %) | 5,8σ |
+| Bord de l'enveloppe (2,5 à 3,5 r₂₀₀) | 5,0σ |
+| Épaisseur de la paroi (0,1 à 0,5 R_b) | 4,7σ |
+| Densité seuil (20 à 100) | 4,0σ |
+
+**C'est le rayon de la bulle qu'il faut tirer de l'action en premier.** Le résultat dépend aussi de l'échantillon * : avec des lentilles plus variées en masse (0,3 dex au lieu de 0,2), le rejet tombe à 4,7σ.
+
+### Le prix à payer
+
+- **Masse déplacée :** 1,0 × 10¹² M☉.
+- **Énergie :** 68 % de l'énergie de liaison du halo. Gemini écarte l'expulsion lointaine parce qu'elle coûterait trop cher (91 %). Mais son enveloppe en coûte déjà les trois quarts.
+- **Ordre de grandeur** * : 5 × 10⁵⁹ erg, autant que toutes les supernovas de la galaxie (une de 10⁵¹ erg pour 100 M☉ d'étoiles), si toute leur énergie allait à la poussière.
+- **Retour** * : sans rien pour la retenir, la poussière retomberait en 5 milliards d'années environ.
+
+La note V38.4 trouvait déjà une énergie cinq fois trop faible pour chasser la poussière (non recalculé). **Ce problème reste entier.**
+
+### Bilan des prédictions
+
+| | Prédiction | Résultat | |
+| :--- | :--- | --: | :--: |
+| U1 | Baisse entre 28 et 42 % (e = 0,0001) | 38 % | ✓ |
+| U2 | Jamais entre 15 et 21 % | 38 % partout | ✓ |
+| U3 | Le seuil fait varier la baisse de plus de 20 points | 33 points | ✓ |
+| U4 | Creux sous 0,45 | 0,58 | ✗ |
+| U5 | Rebond supérieur à 0,55 | 0,42 | ✗ |
+| U6 | V rejoint ΛCDM entre 480 et 620 kpc | 517 kpc | ✓ |
+| U7 | Li et al. : Δχ² entre 0 et +6 | +1,5 | ✓ |
+| U8 | KiDS bleues : Δχ² entre +6 et +20 | +3,3 | ✗ |
+| U9 | Puissance 2035 : plus de 9σ | 6,4σ | ✗ |
+| U10 | Version souple : plus de 6σ | 2,2σ | ✗ |
+| U11 | Règle B : écart sous 4 sur les deux jeux | −6,4 et −3,7 | ✗ |
+| U12 | Énergie entre 25 et 60 % de la liaison | 68 % | ✗ |
+
+**5 justes sur 12 : un mauvais tour pour moi.** J'ai surestimé la profondeur du creux, donc aussi la puissance du test.
+
+| | Pari de Gemini | Intervalle | Résultat | |
+| :--- | :--- | :--- | --: | :--: |
+| 1 | R_b | [210 ; 420] kpc | 260 kpc | ✓ |
+| 2 | Baisse de V, e = 0,0001 | [24 ; 40] % | 38,4 % | ✓ |
+| 3 | Baisse de V, e = 0,01 | [23 ; 38] % | 38,4 % | ✗ |
+| 4 | Rebond | [0,20 ; 0,55] | 0,42 | ✓ |
+| 5 | V rejoint ΛCDM | [500 ; 950] kpc | 517 kpc | ✓ |
+| 6 | Δχ² sur Li et al. | [+1,5 ; +14] | +1,47 | ✗ |
+| 7 | Creux entre 0,8 et 1,5 R_b | [0,45 ; 0,80] | 0,58 | ✓ |
+| 8 | Puissance 2035 | [4,5 ; 9,0]σ | 6,4σ | ✓ |
+
+**6 justes sur 8,** et ses deux erreurs sont de justesse. Sa valeur centrale pour 2035 (6,5σ) est presque exacte. Il avait donc raison : conserver la masse rend la VCG testable.
+
+**Cumul depuis le début :** 187 prédictions justes sur 267 pour moi, 134 sur 172 pour Gemini.
+
+### Mise à jour
+
+**Cas 3 : |Δχ²| < 9 sur les deux jeux. L'hybride reste à 6,5 %.** Aucun partage ne change.
+
+### Ce que je retiens
+
+- **Le chiffre de 18 % ne doit plus être cité comme une prédiction de la VCG.** Le choix final revient à Valentin, l'auteur.
+- **La VCG peut devenir réfutable, à une condition :** que le rayon de la bulle vienne de l'action, pas d'un seuil choisi.
+- **Si le rayon reste libre, elle redevient presque invisible.** Et la règle B, où la masse apparente se raccorde exactement au halo, l'est tout à fait.
+
+**Limites.** Règle choisie par Gemini, pas dérivée. Symétrie sphérique. Une bulle à l'équilibre, sans histoire ni retour de la poussière. Halo d'origine moyen, sans dispersion de sa masse à masse stellaire fixée. Données déjà vues. Le premier ajustement ne convergeait pas toujours : je l'ai refait avec 42 départs, et deux tirages différents donnent le même minimum (sauf pour la règle B, dont le bord saute ; j'y garde le meilleur de quatre tirages).

@@ -107,6 +107,7 @@ REQUIRED = [
     "scripts/70_tour24_projections_v44.py", "scripts/71_tour24_controles_v44.py", "data/literature/projections_2035.npz", "data/literature/projections_later.npz",
     "results/tour24_projections_v44.json", "results/tour24_controles_v44.json",
     "results/tour25_controles_v44.json", "results/tour25_puissance_v44.json", "results/tour25_controles_apres_coup_v44.json",
+    "results/tour26_controles_v44.json", "results/tour26_bulle_v44.json", "results/tour26_controles_apres_coup_v44.json",
 ]
 
 

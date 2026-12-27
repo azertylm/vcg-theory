@@ -69,6 +69,7 @@ ROUND24_PREDICTIONS_SHA256 = "6e0af2f76f760caeb1b06f661ba211d2132fb51e6aece4e776
 ROUND24_RESULTS_SHA256 = "1009da454f6bf09ea1beb49e120cba01ea530ccd64c7da92c8510b6b727db98b"  # section 51, commit ea51b4f
 ROUND25_PREDICTIONS_SHA256 = "56a95f898807e5f2217974bf09bf7430108d3553e0ee831b0455722b6f32bc8b"  # section 52, commit edcedcf
 ROUND25_RESULTS_SHA256 = "c63cbd1c98b3e508a95b5cdf7969f194305cc158d436d3f6e2b67316dc9e77b9"  # section 53, commit 77e2937
+ROUND26_PREDICTIONS_SHA256 = "609cdbd520016e2cf00bc2c0410c42f7f82b38d3d397bc26d3fdb2b93c42b4c3"  # section 54, commit 15da862
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -177,6 +178,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 51. Tour 24"):t.index("## 52. Tour 25")]) == ROUND24_RESULTS_SHA256
     assert h(t[t.index("## 52. Tour 25"):t.index("## 53. Tour 25")]) == ROUND25_PREDICTIONS_SHA256
     assert h(t[t.index("## 53. Tour 25"):t.index("## 54. Tour 26")]) == ROUND25_RESULTS_SHA256
+    assert h(t[t.index("## 54. Tour 26"):t.index("## 55. Tour 26")]) == ROUND26_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1454,3 +1456,42 @@ def test_round25_power():
         assert f"| {x.replace('.', ',')} kau | {fr(P['official'][x]['DR4'])} | {fr(P['official'][x]['DR5'])} |" in t
     for v in m.CONTROLS:
         assert " | ".join(fr(Z(s, v, a, b)) for s in "12" for a, b in (("VCG", "MOND"), ("LCDM", "VCG"))) in t, v
+
+
+def test_round26_bubble():
+    """Edge of the phi = 1 bubble with conserved dust: closed forms, reference galaxy and official fits recomputed, tables of the note (about 30 s)."""
+    m = _mod16("bu74t", "74_tour26_bulle_v44.py")
+    r, k, c = _result("tour26_bulle"), _result("tour26_controles_apres_coup"), _result("tour26_controles")
+    assert c["rb_kpc_a0_1.2e-10"] == pytest.approx(290, abs=1) and c["rb_kpc_a0_vcg"] == pytest.approx(259.6, abs=0.1)
+    assert c["mass_error_beyond_envelope"] < 1e-9 and all(c["dust_never_decreases"].values()) and c["infinite_bubble_vs_mu2D_table"] < 5e-3 and c["rule_B_vs_LCDM_beyond_edge"] < 1e-3
+    assert c["shell_formula_ratio"] == pytest.approx([1] * 5, abs=0.01)
+    ref = m.reference_results()
+    for a in m.RULES:
+        for e in ("0.001", "0.01"):
+            assert ref["rules"][a][e]["drop"] == pytest.approx(r["reference"]["rules"][a][e]["drop"], rel=1e-6)
+    assert ref["decline_criterion"] == {"rules_that_pass": [], "abandoned": True} and ref["mass"] == pytest.approx(r["reference"]["mass"])
+    A = r["reference"]["rules"]["A"]
+    assert not any(0.15 <= A[e]["drop"] <= 0.21 for e in A) and 80 < k["threshold_giving_18_percent"] < 95                              # 18 % only by tuning the threshold
+    mb, _, lm = m.reference()                                                                                                           # bump and hole, projected without the tables
+    q, ml = m.bubble(mb, lm, 0.0, 0.01), mb + m.halo(lm, 0.0)[0]
+    x = np.array([k["profile"]["0.0"]["bump_radius_kpc"], k["profile"]["0.0"]["hole_radius_kpc"]])
+    O = m.S.operator(x)
+    assert (O @ q) / (O @ ml) == pytest.approx([k["profile"]["0.0"]["bump"], k["profile"]["0.0"]["hole"]], rel=0.03)
+    for d in ("color", "li"):
+        z = {n: m.Fit(d).fit("LCDM" if n == "LCDM" else m.shape(n), seed=5, starts=8, polish=2)["total"] for n in ("LCDM", "A")}
+        assert z["A"] - z["LCDM"] == pytest.approx(r["data"][d]["A"]["delta_chi2"], abs=0.1)
+    P = {a: v["Z"] for a, v in r["power"].items()}
+    assert m.Power(("blue",)).z("LCDM", m.shape("A"), seed=5, starts=8, polish=2)["Z"] == pytest.approx(P["1/official/LCDM/A"], abs=0.05)
+    assert P["1/official/LCDM/soft"] < 3 < 5 < P["1/official/LCDM/A"] and k["one_free_parameter"]["threshold"]["Z"] == min(v["Z"] for v in k["one_free_parameter"].values())
+    assert max(abs(r["data"][d][n]["delta_chi2"]) for d in r["data"] for n in r["data"][d]) < 9                                         # case 3: no update
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("## 55. Tour 26"):]
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")  # noqa: E731
+    sg = lambda v: ("+" if v >= 0 else "−") + fr(abs(v))  # noqa: E731
+    for n in list(m.RULES) + ["soft"]:
+        assert f"| {sg(r['data']['color'][n]['delta_chi2'])} | {sg(r['data']['sersic'][n]['delta_chi2'])} | {sg(r['data']['li'][n]['delta_chi2'])} |" in t, n
+    for a, b in (("LCDM/A", "ΛCDM vrai : règle A rejetée"), ("A/LCDM", "Règle A vraie : ΛCDM rejeté"), ("LCDM/soft", "ΛCDM vrai : règle A souple rejetée")):
+        assert f"| {b} | {fr(P['1/official/' + a])}σ | {fr(P['1/floor_10/' + a])}σ |" in t
+    for v in k["one_free_parameter"].values():
+        assert f"| {fr(v['Z'])}σ |" in t
