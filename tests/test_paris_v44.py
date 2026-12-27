@@ -59,6 +59,7 @@ ROUND19_RESULTS_SHA256 = "7f4b5484650aa75fba201355d85131b9e43ab8379719dbf1fc5dcd
 ROUND20_RESULTS_SHA256 = "c8246a4d1564f6376583d14dec0b6aa2d6778f342def8ebe8f2fc7d5ad662fbb"  # section 41, commit a1f56ba
 ROUND21_PREDICTIONS_SHA256 = "2da9519889af1dc2f59064cfabf3ab6d93191495d8975e8a9d5d3334d8e79f05"  # section 42, commit d6dd0ed
 ROUND21_RESULTS_SHA256 = "67cfabac6dec44a40d0e50f1de1ae96358018939f0dc8140fcad6cd01a1da91d"  # section 43, commit ac16b3c
+ROUND21B_PREDICTIONS_SHA256 = "93d4ee40e0169508f38b391f83a4034e740b24ba98107598ec961022cb706aec"  # section 44, commit cce780d
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -157,6 +158,7 @@ def test_rounds_are_frozen():
     assert h(t[i41:i42]) == ROUND20_RESULTS_SHA256
     assert h(t[i42:t.index("## 43. Tour 21")]) == ROUND21_PREDICTIONS_SHA256
     assert h(t[t.index("## 43. Tour 21"):t.index("## 44. Tour 21")]) == ROUND21_RESULTS_SHA256
+    assert h(t[t.index("## 44. Tour 21"):t.index("## 45. Tour 21")]) == ROUND21B_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1277,3 +1279,32 @@ def test_note_quotes_round21():
         assert f"| {sg(x['LCDM-MOND'])} | {sg(x['EFE-MOND'])} | {sg(x['VCG-LCDM'])} |" in t, k
     for q in ("d6dd0ed", "0142473", "141 prédictions justes sur 207", "100 sur 132"):
         assert q in t, q
+
+
+def test_round21_complement_covariance():
+    """Joint likelihood with the published covariance: back to script 63 when it is diagonal, main evidences recomputed (about 20 s)."""
+    m = _mod16("cov65t", "65_tour21_covariance_v44.py")
+    r, old = _result("tour21_covariance"), _result("tour21_profils_bruts")["A"]["official"]["fits"]
+    z63, z65 = np.load(os.path.join(BASE, "data", "literature", "brouwer2021_types.npz")), np.load(m.FC)
+    for s in ("color", "sersic"):
+        for i in (0, 1):
+            assert np.allclose(z63[f"{s}{i + 1}"], z65[s][i])                                            # same profiles in both copies
+        assert r["type_difference"][s]["chi2"] == pytest.approx(m.type_difference(s)["chi2"])
+    assert r["type_difference"]["sersic"]["chi2"] == pytest.approx(67.8, rel=0.05) and r["type_difference"]["color"]["largest_correlation_between_types"] < 0.06
+    d = m.types()
+    f = {n: m.Joint(n, d).fit(6000) for n in ("LCDM", "MOND")}
+    O, G = r["A"]["official"], r["origin"]
+    for n in f:
+        assert f[n]["lnZ"] == pytest.approx(O["fits"][n]["lnZ"], abs=0.25) and r["A"]["nested"][n]["lnZ"] == pytest.approx(O["fits"][n]["lnZ"], abs=0.5)
+    e = dict(d, P=np.diag(1 / np.diag(d["C"])))
+    assert m.Joint("MOND", e).fit(6000)["lnZ"] == pytest.approx(old["MOND"]["lnZ"], abs=0.1)
+    assert m.V.OP @ (200.0**2 * m.V.RG / m.V.G) == pytest.approx(200.0**2, rel=1e-3)
+    assert m.case_gemini(O) == r["A"]["case_gemini"] == "2b" and abs(O["LCDM-MOND"]) < 3 and r["A"]["masses_brouwer"]["LCDM-MOND"] > 20
+    lead = {k: -x["LCDM-MOND"] for k, x in G.items()}
+    assert lead["mistele_all"] - lead["brouwer_all"] > 3 and lead["brouwer_all_deprojected"] - lead["brouwer_all"] > 0.5 * (lead["mistele_all"] - lead["brouwer_all"])
+    assert lead["brouwer_all_4_bins"] > 2 * lead["brouwer_all_4_bins_moster"]
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("## 45. Tour 21"):]
+    for k in ("mistele_types", "mistele_all", "brouwer_all_deprojected", "brouwer_all", "brouwer_types"):
+        assert f"**{lead[k]:.1f}**".replace(".", ",") in t, k

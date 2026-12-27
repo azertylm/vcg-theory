@@ -3867,3 +3867,71 @@ Rapport ΔΣ rouge/bleu entre 50 et 800 kpc : **1,55 ± 0,12** (0,19 dex). Pour 
 - MOND et ΛCDM toujours à moins de 3 l'un de l'autre : 70 %. Cas 2b conservé : 60 %.
 - MOND toujours rejeté de plus de 20 avec les masses de Brouwer : 85 %.
 - Tous types confondus, l'avance de MOND est plus faible d'au moins 3 sur les profils bruts que sur les vitesses déprojetées : 65 %.
+
+## 45. Tour 21, complément — résultats
+
+*Calculé le 27 décembre 2026, après l'enregistrement de la section 44 (commit cce780d).*
+
+- `scripts/65_tour21_covariance_v44.py` → [`results/tour21_covariance_v44.json`](../results/tour21_covariance_v44.json).
+
+**En bref.**
+
+- **La covariance publiée ne change rien au tour 21.** Les points sont presque indépendants : la plus forte corrélation est de 5 %.
+- **J'ai trouvé d'où venait l'essentiel du reste de l'avance de MOND : de la déprojection.** Elle mélange à chaque point le signal mesuré plus loin, là où l'isolement photométrique n'est plus fiable.
+- Aucune mise à jour, aucun score modifié.
+
+### Contrôle : l'écart entre les types
+
+| Séparation | χ² publié | Ici | Sans corrélations |
+| :--- | --: | --: | --: |
+| Couleur | 134,2 | 119,9 | 121,5 |
+| Forme | 67,8 | 69,1 | 69,6 |
+
+Accord à 2 % pour la forme, à 11 % pour la couleur. Je ne connais pas la raison de ce second écart : l'article peut définir le χ² autrement.
+
+### Volet A refait
+
+| Version | ΛCDM − MOND, tour 21 | Avec covariance | VCG − ΛCDM, tour 21 | Avec covariance |
+| :--- | --: | --: | --: | --: |
+| **Couleur, 50 à 800 kpc (officiel)** | −0,15 | −0,29 | −2,3 | −2,2 |
+| Forme (Sérsic) | −0,22 | −0,30 | +0,04 | +0,04 |
+| 50 à 300 kpc | −2,2 | −2,2 | −0,33 | −0,32 |
+| Points sous 50 kpc ajoutés | +5,4 | +5,1 | −4,3 | −4,3 |
+| Masses de Brouwer et al. | +37,5 | +36,1 | −2,1 | −2,1 |
+| Masses de Mistele et al. | −1,9 | −2,0 | −2,3 | −2,3 |
+
+- L'égalité entre MOND et ΛCDM tient (0,29). **Le cas 2b de Gemini est conservé.**
+- MOND a toujours besoin de rouges plus massives de 0,32 dex.
+- Tout mettre en φ = 1 reste moins bon que « rouge = φ 0, bleu = φ 1 » (−5,3).
+- L'échantillonnage emboîté confirme les évidences à 0,1 près.
+
+### D'où venait l'avance de MOND
+
+La quatrième ligne est un contrôle ajouté après avoir vu les autres.
+
+| Jeu de KiDS | Points | Avance de MOND sur ΛCDM | VCG − ΛCDM | p ΛCDM | p MOND |
+| :--- | --: | --: | --: | --: | --: |
+| Mistele, par type, modèles du tour 19 | 54 | **16,8** | +5,4 | 0,002 | 0,143 |
+| Mistele, par type, modèles du tour 21 | 54 | **11,1** | +3,5 | 0,001 | 0,010 |
+| Mistele, tous types | 27 | **10,4** | +3,0 | 0,039 | 0,357 |
+| Brouwer, tous types, **déprojetés par moi** | 29 | **8,5** | +5,1 | 0,072 | 0,055 |
+| Brouwer, tous types, profils bruts | 29 | **3,4** | +3,2 | 0,186 | 0,046 |
+| Brouwer, par type, profils bruts | 18 | **0,3** | −2,2 | 0,634 | 0,086 |
+
+- **Changer de modèles** fait passer l'avance de 16,8 à 14,0, puis **laisser libre la masse des rouges**, à 11,1.
+- **Passer aux profils bruts** la fait passer de 10,4 à 3,4, à nombre de points comparable.
+- **La déprojection explique la plus grande part de cette seconde chute.** Les mêmes profils de Brouwer donnent 3,4 bruts et 8,5 une fois déprojetés, avec la covariance propagée exactement.
+- **L'explication la plus probable :** la vitesse déprojetée à un rayon dépend de tous les points situés plus loin, ici jusqu'à 2,6 Mpc. L'isolement photométrique y laisse des voisines, qui ajoutent du signal. Mes modèles, ajustés sous 800 kpc, n'en rendent pas compte. C'est le même mécanisme que dans la section 43 pour Li et al., en sens inverse.
+- **La séparation par type retire le reste :** MOND doit alors expliquer pourquoi les rouges ont plus de signal que les bleues.
+
+**Ce que je retiens pour la suite :** comparer les modèles sur ΔΣ brut, jamais sur des vitesses déprojetées. Les tours 13, 14 et 19 utilisaient ces vitesses ; leurs écarts entre ΛCDM et courbe plate sont donc à lire avec cette réserve.
+
+### Ce qui reste ouvert
+
+- Tous types confondus, MOND garde une petite avance (3,4) sur ΛCDM, et fait jeu égal avec la VCG (−0,22). L'isolement y est photométrique.
+- **La tranche de plus faible masse favorise MOND, mais je ne m'en sers pas.** En l'ajoutant, son avance monte à 24,4. Or ma table de halos ne descend pas si bas, et je la prolongeais mal. Avec la pente de Moster et al., l'avance tombe à 7,9. Ce calcul n'était pas annoncé, et il dépend trop de ce prolongement.
+- Les profils à la fois par type et par tranche de masse ne sont toujours pas publics, à ma connaissance.
+
+**Mes attentes de la section 44 :** quatre justes sur cinq. J'ai raté l'accord à 10 % sur la couleur.
+
+**Limites.** Test non aveugle. Copie de seconde main, mais identique pour les fichiers que j'ai pu comparer. Rayons déduits d'une masse moyenne par tranche. Pour Mistele, tous types confondus, le partage de la masse entre rouges et bleues est approché.

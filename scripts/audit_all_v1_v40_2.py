@@ -99,6 +99,7 @@ REQUIRED = [
     "scripts/63_tour21_profils_bruts_v44.py", "results/tour21_temoins_v44.json", "results/tour21_profils_bruts_v44.json",
     "data/literature/brouwer2021_types.npz", "data/literature/li2026_delta_sigma.npz",
     "scripts/64_tour21_controles_v44.py", "results/tour21_controles_v44.json",
+    "scripts/65_tour21_covariance_v44.py", "results/tour21_covariance_v44.json", "data/literature/brouwer2021_cov.npz",
 ]
 
 
