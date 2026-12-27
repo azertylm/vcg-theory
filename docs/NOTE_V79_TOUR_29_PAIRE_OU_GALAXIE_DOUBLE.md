@@ -1,6 +1,6 @@
 # Note V79 — Tour 29 : deux galaxies, ou une seule deux fois plus lourde ?
 
-[← V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V80 →](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md)
 
 **En une phrase :** Une paire pèse comme une galaxie double dans MOND, mais ΛCDM peut dire presque pareil ; il faut trois mesures à la fois, et elles donneraient 2,9σ avec Rubin au mieux.
 

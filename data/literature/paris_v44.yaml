@@ -633,3 +633,21 @@ round29:
   stellar_mass_error_dex: 0.12
   nuisances: {mass_dex: 0.10, mass_dex_controls: [0.0, 0.05, 0.07, 0.12], halo_dex: 0.11, lcdm_pair: [1.00, 0.05], log10_e_sigma: 0.4, false_sigma: 0.08, floor: 0.03}
   pairs_control: 6500
+round30:
+  source: "Gemini, round 30 (rule, criterion, bets) ; note V80 ; k from round 27, script 77"
+  k: 141.0
+  upsilon_v: 2.0
+  helium: 1.33
+  gas_scale_over_stars: 2.0
+  behroozi2019:
+    source: "Behroozi et al. 2019, MNRAS 488, 3143 (arXiv:1806.07893), eq. J1 and table J1, observed stellar masses, all galaxies, z = 0 ; fitted for 10^10.5 < Mpeak < 10^15 Msun ; second exponent taken as -beta x (otherwise M* would fall at high mass) ; Mpeak used as M200"
+    eps: -1.435
+    log10_M1: 12.035
+    alpha: 1.963
+    beta: 0.482
+    log10_gamma: -1.034
+    delta: 0.411
+  scatter_dex: {above_1e7: 0.15, below_1e7: 0.30}
+  counted_with_m31: Andromeda XVIII
+  criteria: {d0: 3.0, d1: 3.0, jackknife: 1.5, r_ell_kpc: 50.0, trivial_low: 0.10, trivial_high: 0.90, trivial_band: 3.0}
+  k_scan: [1.0, 1.0e+5]
