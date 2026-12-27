@@ -1487,6 +1487,23 @@ def test_round26_bubble():
         assert f"| {fr(v['Z'])}σ |" in t
 
 
+def _same(a, b, path=""):
+    """Same structure and same numbers to 1e-9: the last digits depend on the processor."""
+    if isinstance(b, dict):
+        assert isinstance(a, dict) and {str(k) for k in a} == {str(k) for k in b}, path
+        a = {str(k): v for k, v in a.items()}
+        for k in b:
+            _same(a[str(k)], b[k], f"{path}/{k}")
+    elif isinstance(b, (list, tuple)):
+        assert len(a) == len(b), path
+        for i, (x, y) in enumerate(zip(a, b)):
+            _same(x, y, f"{path}/{i}")
+    elif isinstance(b, float) and not isinstance(a, bool):
+        assert a == pytest.approx(b, rel=1e-9, abs=1e-12, nan_ok=True), path
+    else:
+        assert a == b, path
+
+
 def test_round27_energy_and_negative_mass():
     """Energy balance of the bubble and negative apparent mass: closed forms, conservation, every score recomputed, tables of the note (about 15 s)."""
     m = _mod16("en76t", "76_tour27_energie_bulle_v44.py")
@@ -1497,7 +1514,7 @@ def test_round27_energy_and_negative_mass():
         assert n[x] == pytest.approx(1, abs=2e-3) and c[x] == pytest.approx(n[x]), x
     A, a = r["A"], m.part_a()
     for x in ("official", "critical_k", "constant_epsilon", "controls", "sparc_vs_clusters", "case", "k_for_90_percent_sparc"):
-        assert a[x] == A[x], x
+        _same(a[x], A[x], x)
     assert A["case"] == 3 and A["official"]["trivial"] and A["official"]["score"] == pytest.approx(2 / 3)                                # the best score is the one of "everything in phi = 0"
     b = m.pair(500.0)
     assert b["negative"] == pytest.approx(r["B"]["pairs"]["500.0"]["isolated"]["negative"]) and -0.1 < b["negative"] < -0.07
