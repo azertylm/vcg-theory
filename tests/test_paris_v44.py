@@ -61,6 +61,7 @@ ROUND21_PREDICTIONS_SHA256 = "2da9519889af1dc2f59064cfabf3ab6d93191495d8975e8a9d
 ROUND21_RESULTS_SHA256 = "67cfabac6dec44a40d0e50f1de1ae96358018939f0dc8140fcad6cd01a1da91d"  # section 43, commit ac16b3c
 ROUND21B_PREDICTIONS_SHA256 = "93d4ee40e0169508f38b391f83a4034e740b24ba98107598ec961022cb706aec"  # section 44, commit cce780d
 ROUND21B_RESULTS_SHA256 = "1e5a06bc1fc0e457e394bc8a183489696d56898b21b379273a192dc91b6f8351"  # section 45, commit fe5c992
+ROUND22_PREDICTIONS_SHA256 = "c3442a5fcf8e2460d4c876b0e18a3e8f43d7d7346042cfa3e02887e8e39a8f74"  # section 46, commit 4f416da
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -161,6 +162,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 43. Tour 21"):t.index("## 44. Tour 21")]) == ROUND21_RESULTS_SHA256
     assert h(t[t.index("## 44. Tour 21"):t.index("## 45. Tour 21")]) == ROUND21B_PREDICTIONS_SHA256
     assert h(t[t.index("## 45. Tour 21"):t.index("## 46. Tour 22")]) == ROUND21B_RESULTS_SHA256
+    assert h(t[t.index("## 46. Tour 22"):t.index("## 47. Tour 22")]) == ROUND22_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1310,3 +1312,35 @@ def test_round21_complement_covariance():
     t = t[t.index("## 45. Tour 21"):t.index("## 46. Tour 22")]
     for k in ("mistele_types", "mistele_all", "brouwer_all_deprojected", "brouwer_all", "brouwer_types"):
         assert f"**{lead[k]:.1f}**".replace(".", ",") in t, k
+
+
+def test_round22_external_field():
+    """Exact QUMOND external field (limits), ordered environment integral against Monte Carlo, main evidences recomputed (about 25 s)."""
+    m = _mod16("efe66t", "66_tour22_champ_externe_v44.py")
+    r, w, c = _result("tour22_champ_externe"), _result("tour22_temoins"), _result("tour22_controles")
+    for law, x in m.checks().items():
+        assert x["weak_field_ratio"] == pytest.approx(x["expected_1_plus_slope_over_3"], abs=1e-4) and x["deep_limit_5_6"] == pytest.approx(5 / 6, abs=2e-3), law
+        assert x["no_field_max_error"] < 1e-6 and x["newton_ratio_y100"] == pytest.approx(1, abs=1e-3)
+    d = m.data()
+    j = m.Joint("LCDM", d)
+    u = np.zeros((1, j.dim))
+    p = j.parts(u)
+    b = np.sort(np.random.default_rng(1).uniform(-1, 3, (200000, 3)), 1)
+    L = sum(-0.5 * (p[i][2] - 2 * b[:, i] * p[i][1] + b[:, i] ** 2 * p[i][0]) for i in range(3))
+    assert float(j.loglike(u)[0]) == pytest.approx(float(np.log(np.mean(np.exp(L - L.max()))) + L.max()), abs=0.02)
+    O = r["official"]
+    for n in ("LCDM", "MOND"):
+        assert m.Joint(n, d).fit(8000)["lnZ"] == pytest.approx(O["fits"][n]["lnZ"], abs=0.25) and r["nested"][n]["lnZ"] == pytest.approx(O["fits"][n]["lnZ"], abs=0.5)
+    assert m.case_gemini(O) == r["case_gemini"] == "2b" and m.case_mine(r) == r["case_mine"] == "B"
+    assert O["order"] == ["LCDM", "VCG", "MOND"] and all(f["p_value"] > 0.05 for n, f in O["fits"].items() if n in m.NAMES)
+    assert c["without"]["high30"]["LCDM-MOND"] < 1 and c["environment"]["-1_6"]["LCDM-MOND"] < 5 and c["order_cost"]["LCDM_minus_unordered"] < 2
+    assert w["truth"]["LCDM"]["LCDM-MOND"]["median"] > 5 and w["truth"]["MOND"]["LCDM-MOND"]["median"] < -5
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("## 47. Tour 22"):]
+    fr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    sg = lambda v: ("+" if v >= 0 else "") + fr(v, 2 if abs(v) < 1 else 1)  # noqa: E731
+    for x in (O, r["efe_chae2021"], r["env_unordered"], c["environment"]["-1_6"], c["without"]["high30"]):
+        assert f"| {sg(x['LCDM-MOND'])} | {sg(x['VCG-LCDM'])} | {sg(x['VCG-MOND'])} |" in t
+    for s, x in c["round21_exact"].items():
+        assert f"| {sg(x['LCDM-1D'])} | **{sg(x['LCDM-exact'])}** |" in t, s
