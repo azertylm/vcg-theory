@@ -4418,3 +4418,126 @@ C'est ce que les limites « à jour » du tour 23 n'excluent pas : 37 % de la bo
 - **Chance totale selon Gemini :** 10 %. Famille identifiée en premier : le WIMP.
 
 **Ce que ce tour ne dira pas.** Une chance calculée à partir de chances estimées reste une estimation. L'intérêt est de voir ce qui pèse : le calendrier, la sensibilité, ou nos partages.
+
+## 51. Tour 24 — résultats
+
+*Calculé le 27 décembre 2026, après l'enregistrement de la section 50 (commit eb88b09).*
+
+- `scripts/70_tour24_projections_v44.py` → [`results/tour24_projections_v44.json`](../results/tour24_projections_v44.json).
+- `scripts/71_tour24_controles_v44.py` → [`results/tour24_controles_v44.json`](../results/tour24_controles_v44.json) : contrôles ajoutés après avoir vu le résultat.
+
+**En bref.**
+
+- **La matière noire ne sera sans doute pas identifiée d'ici fin 2035.** Je trouve 4 % de chances qu'elle le soit, contre 10 % avec les hypothèses de Gemini.
+- **Même si tous ces projets aboutissaient à temps,** ces chances ne dépasseraient pas 11 % (moi) ou 17 % (Gemini).
+- **Nous ne désignons pas le même favori :** l'axion chez moi (42 % des identifications), le WIMP chez Gemini (44 %). La différence vient de nos partages, des dates de XLZD et de DarkSide-20k, et du passage à 5σ.
+
+### Famille par famille
+
+« Couvert » : part de la boîte encore ouverte que les projets testeraient, s'ils atteignent tous leur sensibilité. « Identifié » : chance d'identifier la particule d'ici 2035, si elle est de cette famille.
+
+| Famille | Encore ouvert | Gemini : couvert | Identifié | Part des découvertes | Moi : couvert | Identifié | Part des découvertes |
+| :--- | --: | --: | --: | --: | --: | --: | --: |
+| WIMP | 37 % | 41 % | 16 % | 44 % | 28 % | 3,3 % | 16 % |
+| Axion de QCD | 89 % | 25 % | 8 % | 27 % | 20 % | 4,0 % | 42 % |
+| Ultralégère | 22 % | 100 % | 14 % | 7 % | 100 % | 2,2 % | 2 % |
+| Neutrino stérile | 2 % | 63 % | 13 % | 8 % | 86 % | 9,0 % | 5 % |
+| Secteur sombre | 56 % | 22 % | 6 % | 14 % | 22 % | 5,9 % | 35 % |
+
+- **Axion :** les projets retenus ne couvrent que 20 à 25 % de ce qui reste.
+- **XRISM ne teste rien de la boîte encore ouverte.** Il s'arrête à 30 keV de masse, là où ses limites restent trop faibles ; la zone ouverte va de 24 à 61 keV, à très faible mélange.
+- **Passer de l'exclusion à la découverte change beaucoup pour le WIMP.** LZ a déjà fermé le haut de la boîte. Avec 100 tonnes-années, DarkSide-20k couvre 13 % de ce qui reste à 90 % de confiance, mais 4 % seulement à 5σ.
+
+### Quelle expérience compte le plus ?
+
+Points perdus sur la chance d'identification (si c'est une particule) quand on retire l'expérience :
+
+| Expérience | Version Gemini | Ma version |
+| :--- | --: | --: |
+| DAMIC-M complet | – | 0,94 |
+| DMRadio-m³ | 1,16 | 0,69 |
+| ADMX | 0,92 | 0,63 |
+| ADMX-EFR | – | 0,40 |
+| Oscura | 1,04 | 0,37 |
+| DarkSide-20k | 1,15 | 0,37 |
+| CTAO | 0,66 | 0,26 |
+| Rubin et Euclid (tiède) | 0,86 | 0,24 |
+| MADMAX | 0,76 | 0,14 |
+| ELT | 0,75 | 0,08 |
+| Rubin et Euclid (SIDM) | 0,12 | 0,07 |
+| XLZD, S2 seul | 0,17 | 0,04 |
+| XLZD | 1,37 | 0,04 |
+| XRISM | 0,00 | 0,00 |
+
+- **Chez moi :** ADMX et son extension ensemble (1,03 point), puis DAMIC-M et DMRadio-m³.
+- **Chez Gemini :** XLZD, puis DMRadio-m³ et DarkSide-20k, presque à égalité.
+- Aucune expérience ne domine. Les chances sont réparties.
+
+### Solidité
+
+| Version | Si c'est une particule | Au total | Famille en tête |
+| :--- | --: | --: | :--- |
+| **Version Gemini** | 10,4 % | 10,0 % | WIMP |
+| Version Gemini, formule corrigée | 10,8 % | 10,3 % | WIMP |
+| Version Gemini, 50 % partout | 10,1 % | 9,7 % | WIMP |
+| Version Gemini, mes chances d'aboutir | 6,4 % | 6,4 % | WIMP |
+| Version Gemini, tout aboutit à temps | 17,8 % | 16,6 % | WIMP |
+| **Ma version** | 4,4 % | 3,9 % | Axion de QCD |
+| Ma version, 50 % partout | 6,9 % | 6,0 % | Axion de QCD |
+| Ma version, sans passer à 5σ | 6,0 % | 5,3 % | Axion de QCD |
+| Ma version, tout aboutit à temps | 12,8 % | 11,1 % | Axion de QCD |
+| Tous les projets publiés, sans limite de date * | 33,0 % | 28,7 % | Axion de QCD |
+
+La ligne marquée * est un contrôle ajouté après coup.
+
+- **Tirages au hasard :** 80 % donnent un total entre 3,1 et 5,2 % chez moi, et entre 8,0 et 12,1 % chez Gemini.
+- **Le favori n'est pas sûr :** l'axion est premier dans 56 % de mes tirages, le secteur sombre dans 34 %. Chez Gemini, le WIMP l'est dans 70 %.
+- **Le défaut de la formule de Gemini ne pèse presque rien** (0,36 point), et dans l'autre sens que celui que j'attendais.
+- **Les choix faits à la main ne changent pas la conclusion.** En les faisant varier (plage de CTAO, courbes d'Oscura et de DAMIC-M à un facteur dix près, passage à 5σ), ma chance reste entre 3,8 et 5,8 % si c'est une particule.
+- **Et plus tard ?** Avec tous les projets publiés que j'ai trouvés, sans limite de date, la chance monterait à 29 %. L'axion en ferait 73 %, grâce à DMRadio-GUT.
+
+### Bilan des prédictions
+
+| | Prédiction | Résultat | |
+| :--- | :--- | --: | :--: |
+| S1 | Version Gemini : g_a entre 34 et 46 % | 41 % | ✓ |
+| S2 | Version Gemini : g_b entre 20 et 31 % | 25 % | ✓ |
+| S3 | Version Gemini : g_d au-dessus de 55 % | 63 % | ✓ |
+| S4 | Version Gemini : g_e entre 17 et 29 % | 22 % | ✓ |
+| S5 | Version Gemini : D_part entre 8 et 13 % | 10,4 % | ✓ |
+| S6 | Version Gemini : part du WIMP entre 35 et 52 % | 44 % | ✓ |
+| S7 | Ma version : D_part entre 2,5 et 6 % | 4,4 % | ✓ |
+| S8 | Ma version : chance totale sous 5 % | 3,9 % | ✓ |
+| S9 | Ma version : l'axion en tête | Axion de QCD, 42 % | ✓ |
+| S10 | Formule corrigée : moins de 2 points d'écart | 0,36 | ✓ |
+| S11 | 50 % partout : D_part de Gemini entre 7 et 12 % | 10,1 % | ✓ |
+| S12 | Tirages : neuf fois sur dix, ma chance totale sous 10 % | sous 5,2 % | ✓ |
+
+**12 justes sur 12.** Ce score ne vaut pas grand-chose : j'avais estimé ces nombres à la main avant d'écrire mes fourchettes. Je reproche à Gemini des intervalles trop larges ; les miens l'étaient aussi.
+
+| Pari de Gemini | Intervalle (%) | Résultat | |
+| :--- | :--- | --: | :--: |
+| g_a | [33 ; 53] | 41,1 % | ✓ |
+| g_b | [19 ; 35] | 25,2 % | ✓ |
+| g_c | [35 ; 65] | 100,0 % | ✗ |
+| g_d | [16 ; 38] | 63,5 % | ✗ |
+| g_e | [17 ; 34] | 21,8 % | ✓ |
+| D_part | [7,5 ; 14,0] | 10,4 % | ✓ |
+| Part du WIMP | [33 ; 54] | 43,6 % | ✓ |
+| Part de l'axion | [22 ; 42] | 27,2 % | ✓ |
+
+**6 justes sur 8.** Resserrés, ses intervalles ont enfin pris un risque.
+
+- **g_c :** le résultat dépend de ma définition, comme annoncé. Avec l'ELT, 100 % ; sans lui, 0 %. Aucune lecture ne donne 50 %.
+- **g_d :** la boîte ouverte est devenue minuscule, et Rubin en couvre la plus grande part.
+- Son total (10 %) et son favori (le WIMP) sont justes dans sa version.
+
+**Cumul depuis le début :** 174 prédictions justes sur 243 pour moi, 122 sur 156 pour Gemini.
+
+### Ce que je retiens
+
+- **Aucun partage ne change.**
+- **Ce qui limite, ce n'est pas seulement le calendrier.** C'est la taille de ce qui reste à explorer. Chez moi, même un sans-faute laisse environ neuf chances sur dix de ne pas savoir fin 2035.
+- **Une absence de signal sera quand même utile.** Elle ferait encore baisser le WIMP et monter l'axion.
+
+**Limites.** Sensibilités annoncées par les équipes elles-mêmes, ou adoptées par moi (liste en section 50). Chances d'aboutir estimées à la main. Boîtes log-uniformes : une théorie qui préfère une masse précise changerait tout. Les autres projets d'axions prévus avant 2035 (ALPHA, BabyIAXO, FLASH) ne sont pas dans les deux versions. Découverte fortuite non comptée.

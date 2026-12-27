@@ -65,6 +65,7 @@ ROUND22_PREDICTIONS_SHA256 = "c3442a5fcf8e2460d4c876b0e18a3e8f43d7d7346042cfa3e0
 ROUND22_RESULTS_SHA256 = "e418fa8c07e2f5f65ec271a44e41047d63decc334db0c5e3ec749ba381c515cf"  # section 47, commit 01e58ae
 ROUND23_PREDICTIONS_SHA256 = "f2185863e2b0554655791b71792808ed71647cd1e7748620491f95f45690a44a"  # section 48, commit 9336d5a
 ROUND23_RESULTS_SHA256 = "25e37760285d6113009eeea710c22242d517a9a6936f3015b0dddaca43a01edf"  # section 49, commit 15d4fc5
+ROUND24_PREDICTIONS_SHA256 = "6e0af2f76f760caeb1b06f661ba211d2132fb51e6aece4e776fb50ccbef19dc0"  # section 50, commit eb88b09
 YAML_ROUND11 = os.path.join(BASE, "data", "literature", "paris_v44.yaml")
 ROUND3_JSON = os.path.join(BASE, "results", "tour3_audit_v44.json")
 
@@ -169,6 +170,7 @@ def test_rounds_are_frozen():
     assert h(t[t.index("## 47. Tour 22"):t.index("## 48. Tour 23")]) == ROUND22_RESULTS_SHA256
     assert h(t[t.index("## 48. Tour 23"):t.index("## 49. Tour 23")]) == ROUND23_PREDICTIONS_SHA256
     assert h(t[t.index("## 49. Tour 23"):t.index("## 50. Tour 24")]) == ROUND23_RESULTS_SHA256
+    assert h(t[t.index("## 50. Tour 24"):t.index("## 51. Tour 24")]) == ROUND24_PREDICTIONS_SHA256
 
 
 def test_json_on_disk_is_current(halos, anthropic):
@@ -1378,3 +1380,38 @@ def test_round23_particles():
         a, b = r["versions"]["gemini"], r["versions"]["claude"]
         assert (f"| {100 * a['fractions'][n]:.0f} % | {m.R['prior']['gemini'][i]} → **{a['posterior'][n]:.0f}** | {100 * b['fractions'][n]:.0f} % | "
                 f"{m.R['prior']['claude'][i]} → **{b['posterior'][n]:.0f}** |") in t, n
+
+
+def test_round24_projections():
+    """Chance of identifying dark matter by 2035: open box, formulas on simple cases, every table recomputed without the random draws (about 5 s)."""
+    m = _mod16("pj70t", "70_tour24_projections_v44.py")
+    r, c, r23 = _result("tour24_projections"), _result("tour24_controles"), _result("tour23_particules")
+    o = m.Open()
+    for a, b in zip(o.open_share, r23["versions"]["claude"]["fractions"].values()):
+        assert a == pytest.approx(1 - b, abs=5e-4)                                                                                    # the open box is what round 23 left open
+    C = o.curves("gemini")
+    only = {"elt": C["elt"], "sidm": C["sidm"]}
+    D = m.identify(o, only, {"elt": 0.5, "sidm": 1.0}, "gemini", "gemini")
+    assert D[2] == pytest.approx(0.5 * 0.25) and D[0] == D[1] == D[3] == 0
+    assert D[4] == pytest.approx(0.25 * 0.5 * np.log10(1.3) / 4 / o.open_share[4], rel=0.01)
+    pair = {k: C[k] for k in ("xlzd", "ctao")}
+    a, b = (m.identify(o, pair, {"xlzd": 1.0, "ctao": 1.0}, "gemini", x)[0] for x in ("gemini", "product"))
+    both = float(o.w[0] @ (o.covered("xlzd", C["xlzd"]) & o.covered("ctao", C["ctao"])))
+    assert b - a == pytest.approx(both * 0.35 * 0.25)                                                                                 # 1 - 0.35 * 0.75 against 0.65 where both apply
+    for v, rule in (("gemini", "gemini"), ("claude", "product")):
+        q = r["versions"][v]
+        s = m.summary(m.identify(o, o.curves(v), m.R["p_reach"][v], v, rule), m.SHARE[v], v)
+        assert s["D_part"] == pytest.approx(q["D_part"]) and s["D_glob"] == pytest.approx(q["D_glob"]) and q["finer_grid"] == pytest.approx(q["D_part"], rel=0.01)
+        assert list(q["coverage"].values()) == pytest.approx(m.coverage(o, o.curves(v)))
+    G, M = r["versions"]["gemini"], r["versions"]["claude"]
+    assert max(G["share_of_discoveries"], key=G["share_of_discoveries"].get) == "wimp" and max(M["share_of_discoveries"], key=M["share_of_discoveries"].get) == "axion"
+    assert M["D_glob"] < 0.05 < G["D_glob"] < M["ceiling"]["D_glob"] < 0.2 and c["readings"]["g_c_without_elt"] == 0
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    t = t[t.index("## 51. Tour 24"):]
+    fr = lambda x, n: f"{100 * x:.{n}f}".replace(".", ",")  # noqa: E731
+    for f in m.FAM:
+        assert (f"| {fr(G['coverage'][f], 0)} % | {fr(G['D_family'][f], 0)} % | {fr(G['share_of_discoveries'][f], 0)} % | {fr(M['coverage'][f], 0)} % | {fr(M['D_family'][f], 1)} % | "
+                f"{fr(M['share_of_discoveries'][f], 0)} % |") in t, f
+    for q in (G, M, G["ceiling"], M["ceiling"], c["all_projects_any_date"]):
+        assert f"| {fr(q['D_part'], 1)} % | {fr(q['D_glob'], 1)} % |" in t
