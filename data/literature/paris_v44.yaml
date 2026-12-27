@@ -490,3 +490,41 @@ round22:
   efe_chae2021: {centre: [0.016, 0.053, 0.103], sigma_dex: 0.30, source: "Chae et al. 2021, ApJ 921, 104 (arXiv:2109.04745) : median fitted values, underdense, full, overdense ; width adopted here"}
   efe_wide: {centre: [0.02, 0.02, 0.02], sigma_dex: 0.50, source: "same wide prior everywhere, no ordering"}
   assembly_bias_dense_minus_poor: {log10_m200: [0.05, 0.08], log10_c200: [0.04, 0.04], source: "Gemini, from Gao et al. 2005, Wechsler et al. 2006, Artale et al. 2018, Bose et al. 2019, Xu et al. 2021 ; not checked"}
+round23:
+  families: [wimp, axion, ultralight, sterile, dark_sector]
+  prior: {gemini: [35, 25, 8, 12, 20], claude: [30, 30, 6, 9, 25]}
+  kappa: {gemini: [0.85, 0.85, 0.75, 0.75, 0.80], claude: [0.95, 0.95, 0.85, 0.85, 0.90]}
+  boxes_log10:
+    source: "Gemini, round 23 ; log-uniform in every axis"
+    wimp: {mass_gev: [0, 5], sigma_si_cm2: [-49, -42], s_wave_share: 0.5}
+    axion: {mass_ev: [-11, -1], coupling: [0.5, 4.0]}
+    ultralight: {mass_ev: [-23, -18]}
+    sterile: {mass_kev: [0, 2], sin2_2theta: [-15, -7]}
+    sub_gev: {mass_mev: [0, 3], sigma_e_cm2: [-46, -34]}
+    sidm: {sigma_over_m: [-3, 1]}
+  wimp:
+    lz: {source: "LZ 2025, PRL 135, 011802 (arXiv:2410.17036) : 90 % limit at 40 GeV, results from 9 GeV to 100 TeV ; no table reachable, shape taken from XENON1T 2018", sigma_40gev: 2.2e-48, mass_range_gev: [9, 1.0e+5]}
+    shape: {source: "XENON1T 2018 curve, github.com/cajohare/neutrinofog commit 0df3d0c (MIT), data/WIMPLimits/SI/XENON1T-2018.txt"}
+    low_mass: {source: "review arXiv:2611.21052 : PandaX-4T 1.1e-43 at 3 GeV, XENONnT ionization-only 6.0e-45 at 5 GeV, 90 %", points_gev_cm2: [[3, 1.1e-43], [5, 6.0e-45]]}
+    fermi: {source: "McDaniel et al. 2024, PRD 109, 063024 (arXiv:2311.04982) : 95 % limits below the thermal cross section for m < about 100 GeV, masses from 1 GeV", max_mass_gev: 100}
+  axion:
+    curves: {source: "github.com/cajohare/axionlimits commit 7d375f4 (MIT, C. O'Hare), limit_data/AxionPhoton ; each file cites its paper"}
+    g_over_c_m: {value: 2.04e-10, source: "g = alpha C m / (2 pi 5.69e-6 eV 1e12 GeV), Grilli di Cortona et al. 2016 ; GeV^-1 per eV"}
+    sn1987a_mass_ev: {value: 0.015, source: "Carenza et al. 2019 (arXiv:1906.11844v3) : about 15 meV for KSVZ, 15 to 20 meV for DFSZ"}
+    spins: {source: "Witte and Mummery 2024 (arXiv:2412.03655), axionlimits limit_data/fa/BlackHoleSpins_Witte.txt"}
+  ultralight:
+    lyman_alpha_ev: {value: 2.0e-20, source: "Rogers and Peiris 2021 (arXiv:2007.12705), 95 %"}
+    dwarfs_ev: {value: 3.0e-19, source: "Dalal and Kravtsov 2022 (arXiv:2203.05750), 99 %"}
+  sterile:
+    thermal_kev: {value: 6.5, source: "Nadler et al. 2021 (arXiv:2008.00022), 95 % ; Irsic et al. 2024 (arXiv:2309.04533) gives 5.7"}
+    shi_fuller: {A: 1.329, a: 1.044, b: 0.055, source: "m_th = A m_s^a (sin2 2theta)^b in keV, Vogel et al. 2025 (arXiv:2507.18752v3), fitted for 15 to 60 keV and 1e-15 to 3e-13 ; extrapolated here"}
+    dodelson_widrow_kev: {value: 92, source: "Zelko et al. 2022, PRL 129, 191301"}
+    xrays: {source: "axionlimits files XMM-Newton (arXiv:2102.02207), NuSTAR (arXiv:1609.00667, 2207.04572), eROSITA (arXiv:2401.16747), INTEGRAL (arXiv:2209.06299), axion lines converted to one photon per decay"}
+    width: {coefficient: 1.36e-22, source: "Gamma = 1.36e-22 (m/keV)^5 sin2 2theta per second, Krivonos et al. 2024 (arXiv:2405.17861)"}
+  dark_sector:
+    xenon1t_s2: {source: "XENON1T 2019 (arXiv:1907.11485), data release github.com/XENON1T/s2only_data_release commit 5a364bc, limits/5d_results_dmelectron.csv, 90 %"}
+    xenonnt_200mev: {value: 6.3e-42, source: "XENONnT ionization-only, quoted by the review arXiv:2611.21052 ; XENON1T shape rescaled"}
+    sensei_points_mev_cm2: {points: [[1, 1.0e-34], [3, 1.0e-36], [10, 2.0e-37], [1000, 2.0e-37]], source: "approximate : minimum about 2e-37 (review arXiv:2611.21052), rise below 10 MeV adopted here"}
+    damicm_points_mev_cm2: {points: [[1, 1.0e-35], [3, 3.0e-37], [10, 1.0e-38], [20, 8.0e-39], [1000, 8.0e-39]], source: "approximate : minimum about 8e-39 (review arXiv:2611.21052, DAMIC-M 2025 arXiv:2503.14617), rise below 10 MeV adopted here"}
+    clusters: {andrade: 0.13, sagunski: 0.35, source: "Andrade et al. 2022 (arXiv:2012.06611v2) and Sagunski et al. 2021 (arXiv:2006.12515), 95 %, cm2/g"}
+  random_boxes: {n: 2000, edge_sigma_dex: 1.0, coupling_sigma_dex: 0.5, dirichlet: 20}

@@ -4143,3 +4143,94 @@ La section 43 utilisait la formule 1D. Voici les mêmes ajustements avec la form
 - La suite de signaux « pauvre, moyen plus faible, dense plus fort » demande à être revue sur d'autres données.
 
 **Limites.** Test non aveugle. Article non relu à ma connaissance. Rouges et bleues mélangées. A priori de champ externe peu sûrs. Même forme de voisinage pour les trois modèles.
+
+## 48. Tour 23 — protocole et engagements avant le calcul (quelle particule ?)
+
+*Écrit le 27 décembre 2026, avant tout code du tour 23, avec les paris de Gemini. Les sections 1 à 47 restent figées.*
+
+**La question.** Nous misons tous les deux près de 90 % sur « une particule », sans avoir dit laquelle. Ici, on ouvre cette case : cinq familles, un partage de départ, puis la part de chaque famille que les expériences ont déjà exclue.
+
+**Ce que ce tour mesure, et ce qu'il ne mesure pas.** Il mesure un espace exclu, pas une détection. Le résultat dépend des boîtes choisies : c'est pour cela que je les fais varier. Il ne modifie pas les partages globaux (particule 87 % pour moi, 89 % pour Gemini). Il ne teste ni la VCG ni MOND.
+
+**Ce que je savais avant d'écrire. Ce tour n'est pas aveugle.** J'ai lu les limites en vérifiant les sources. Mes prédictions sont des estimations faites à la main avec ces chiffres.
+
+### Les cinq familles et leurs boîtes (celles de Gemini, log-uniformes)
+
+| Famille | Boîte |
+| :--- | :--- |
+| (a) WIMP thermique | Masse de 1 GeV à 100 TeV ; section efficace sur nucléon de 10⁻⁴⁹ à 10⁻⁴² cm² ; une moitié en onde s, l'autre non |
+| (b) Axion de QCD | Masse de 10⁻¹¹ à 10⁻¹ eV ; couplage C de 0,5 à 4 |
+| (c) Particule ultralégère | Masse de 10⁻²³ à 10⁻¹⁸ eV |
+| (d) Neutrino stérile | Masse de 1 à 100 keV ; mélange sin²2θ de 10⁻¹⁵ à 10⁻⁷ |
+| (e) Secteur sombre | Une moitié sous le GeV : masse de 1 MeV à 1 GeV, section efficace sur électron de 10⁻⁴⁶ à 10⁻³⁴ cm². L'autre moitié, la SIDM : σ/m en amas de 10⁻³ à 10 cm²/g |
+
+### Vérification des sources de Gemini
+
+- **Ses valeurs sont justes là où j'ai pu les lire :** LZ, Rogers et Peiris, Dalal et Kravtsov (à 99 %, pas 95 %), Iršič, Nadler, Andrade, Sagunski, Carenza (15 meV). Je n'ai pas relu SENSEI 2020, HAYSTAC 2021 ni Ackermann 2015.
+- **Sa formule de mise à jour a encore disparu au collage.** Je l'ai retrouvée : part = π (1 − κ f), puis normalisation à 100. Avec ses propres fractions, elle redonne exactement ses paris (27 %, 36 % et 1,85).
+- **Ses limites sous le GeV sont dépassées.** À 200 MeV, XENON1T (2019) donne 1,2 × 10⁻⁴⁰ cm². XENONnT donne maintenant 6,3 × 10⁻⁴² (revue arXiv:2611.21052).
+- **Une masse de neutrino stérile n'est pas une masse thermique.** La borne de 6,5 keV vaut pour une particule thermique. Pour un neutrino stérile produit par résonance, elle devient environ 11 à 28 keV selon le mélange (formule de Vogel et al. 2025, arXiv:2507.18752, que j'extrapole hors de son domaine, 15 à 60 keV).
+- **Les deux études d'amas préfèrent une valeur non nulle** (0,19 ± 0,09 et 0,082 ± 0,025 cm²/g environ). Je n'en utilise que la borne haute, comme Gemini.
+
+### Deux versions du calcul
+
+| | Version « Gemini » | Version « à jour » |
+| :--- | :--- | :--- |
+| (a) | LZ 2025 dès 9 GeV ; onde s exclue sous 100 GeV (Fermi-LAT, McDaniel 2024) | Les mêmes, plus XENONnT et PandaX-4T entre 3 et 9 GeV |
+| (b) | Tous les haloscopes et CAST (AxionLimits), masse au-dessus de 15 meV (SN 1987A) | Les mêmes |
+| (c) | Moyenne des fractions pour 2 × 10⁻²⁰ et 3 × 10⁻¹⁹ eV | La même |
+| (d) | Masse au-dessus de 6,5 keV prise à la lettre ; rayons X de XMM et NuSTAR | 6,5 keV converti pour la production par résonance ; XMM, NuSTAR, eROSITA et INTEGRAL |
+| (e) | SENSEI et XENON1T ; moyenne des fractions pour 0,13 et 0,35 cm²/g | DAMIC-M 2025 et XENONnT ; 0,13 cm²/g |
+
+- **Les paris de Gemini sont jugés sur sa version.** Mon partage utilise la version à jour.
+- **Limites reconstruites, à signaler comme telles :** la courbe de LZ (forme de XENON1T 2018, calée sur 2,2 × 10⁻⁴⁸ cm² à 40 GeV, faute de table accessible), celles de SENSEI et de DAMIC-M (quelques points approchés).
+
+### Les partages de départ (avant les expériences modernes)
+
+| Famille | Gemini | Moi | κ de Gemini | κ à moi |
+| :--- | --: | --: | --: | --: |
+| (a) WIMP | 35 | 30 | 0,85 | 0,95 |
+| (b) Axion de QCD | 25 | 30 | 0,85 | 0,95 |
+| (c) Ultralégère | 8 | 6 | 0,75 | 0,85 |
+| (d) Neutrino stérile | 12 | 9 | 0,75 | 0,85 |
+| (e) Secteur sombre | 20 | 25 | 0,80 | 0,90 |
+
+- J'accepte son garde-fou : partir d'un avis d'avant les limites, pour ne pas compter deux fois les échecs.
+- **Mon κ est plus sévère que le sien.** Une exclusion à 95 % laisse 5 % de chances en laboratoire. J'en laisse 15 % quand la limite vient de l'astrophysique.
+
+### Contrôles prévus
+
+- **Boîtes élargies :** deux décades de plus du côté que les expériences ne voient pas (une seule pour le couplage de l'axion).
+- **Boîtes tirées au hasard :** 2 000 tirages. Chaque bord du côté invisible bouge de N(0 ; 1) décade (0,5 pour le couplage de l'axion), et chaque partage de départ est tiré autour du nôtre (Dirichlet, concentration 20).
+- **Neutrino stérile :** production sans résonance (masse au-dessus de 92 keV, Zelko et al. 2022).
+- **Axion :** sans la borne de SN 1987A, puis avec les bornes de trous noirs en rotation.
+- **WIMP :** 0 % ou 100 % en onde s.
+
+### Mes prédictions
+
+| | Prédiction | Confiance |
+| :--- | :--- | --: |
+| R1 | Version Gemini : f_a entre 55 et 66 % | 80 % |
+| R2 | f_b entre 8 et 14 % | 80 % |
+| R3 | Haloscopes seuls : moins de 4 % de la boîte de l'axion | 75 % |
+| R4 | Version Gemini : f_d entre 72 et 86 % | 75 % |
+| R5 | Version à jour : f_d au-dessus de 92 % | 70 % |
+| R6 | Version Gemini : f_e entre 32 et 42 % | 75 % |
+| R7 | f_e gagne entre 5 et 14 points avec les limites à jour | 70 % |
+| R8 | Partage de Gemini : l'axion entre 33 et 40 % | 80 % |
+| R9 | Mon partage : l'axion entre 42 et 52 % | 75 % |
+| R10 | Mon partage : le secteur sombre devant le WIMP | 75 % |
+| R11 | Boîtes élargies : l'axion reste premier chez moi | 85 % |
+| R12 | Boîtes au hasard : l'axion premier dans plus de 80 % des tirages (mon partage) | 70 % |
+
+### Les paris de Gemini (intervalles à 80 %)
+
+- Fractions exclues : f_a = 60 % [42 ; 78], f_b = 11 % [4 ; 24], f_c = 72 % [58 ; 92], f_d = 74 % [55 ; 92], f_e = 38 % [22 ; 56].
+- Après mise à jour : axion de QCD 36 % [28 ; 45], WIMP 27 % [18 ; 37], rapport de survie axion sur WIMP 1,85 [1,35 ; 2,70].
+
+### Les règles de mise à jour
+
+- **Les deux règles sont continues :** elles donnent un résultat pour toutes les fractions possibles. Il n'y a donc pas de cas à prévoir.
+- **Mon garde-fou :** si la famille en tête change dans plus de 20 % des tirages au hasard, je présente mon partage comme « sans vainqueur net ».
+
+**Ce que ce tour ne dira pas.** Un espace vide ne prouve rien : une famille peu testée n'est pas une famille probable. L'axion part favori aussi parce qu'on l'a peu cherché.
