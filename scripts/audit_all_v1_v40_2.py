@@ -84,6 +84,7 @@ REQUIRED = [
     "docs/NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md",
     "docs/NOTE_V80_TOUR_30_REGLE_K141_NAINES.md",
     "docs/NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md",
+    "docs/NOTE_V82_TOUR_32_GAZ_CHAUD_DES_GROUPES.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -150,6 +151,8 @@ REQUIRED = [
     "results/tour31_controles_v81.json", "results/tour31_kids_v81.json", "results/tour31_desi_v81.json", "results/tour31_controles_apres_coup_v81.json",
     "data/literature/shao2026_desi.npz", "data/literature/halo_abundance_tinker.npz",
     "scripts/85_tour31_pente_v81.py", "scripts/86_tour31_controles_v81.py", "tests/test_paris_v81.py",
+    "results/tour32_controles_v82.json", "results/tour32_gaz_chaud_v82.json", "results/tour32_controles_apres_coup_v82.json",
+    "scripts/87_tour32_gaz_chaud_v82.py", "scripts/88_tour32_controles_v82.py", "tests/test_paris_v82.py",
 ]
 
 

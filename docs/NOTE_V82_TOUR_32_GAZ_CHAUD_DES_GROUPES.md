@@ -2,6 +2,8 @@
 
 [← V81](NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
 
+**En une phrase :** le gaz chaud mesuré aide MOND (retard de 20,7 ramené à 12,0), mais il est trop étalé, et MOND en réclame 3,4 fois plus autour des galaxies lourdes.
+
 *Avis de Claude (IA), contesté par Gemini : des paris chiffrés, pas des résultats de la VCG.*
 
 ## 1. Protocole et engagements avant le calcul
@@ -141,3 +143,135 @@ Notations : d_LM = ln Z(ΛCDM) − ln Z(MOND) ; d_LV = ln Z(ΛCDM) − ln Z(VCG)
 - **Les satellites restent retirés avec un modèle ΛCDM.**
 - **Trois rayons seulement par tranche :** environ 92, 205 et 456 kpc.
 - **Le moratoire tient :** aucune nouvelle règle de phase pour la VCG.
+
+## 2. Résultats
+
+*Écrit le 27 décembre 2026, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse : le gaz aide MOND, mais il n'y en a pas assez
+
+| DESI, douze tranches | Retard de MOND sur ΛCDM, en ln Z |
+| :--- | --: |
+| Sans gaz chaud | 20,7 |
+| **Avec le gaz mesuré (officiel)** | **12,0** |
+| Gaz arrêté à 500 kpc (borne basse) | 10,3 |
+| Gaz prolongé à 2 Mpc (borne haute) | 11,9 |
+| Gaz sans décroissance pour les galaxies légères | 12,2 |
+| Tout le gaz au centre | 9,5 |
+| Autre mesure du gaz (Popesso) | 8,0 |
+| Rappel du tour 31 : gaz libre, au centre des rouges | 10,2 |
+
+- **Le gaz mesuré comble moins de la moitié du retard.** Dans son meilleur cas, MOND reste 8,0 derrière.
+- **La VCG et ΛCDM restent à égalité :** ΛCDM devant de 1,2. Le gaz coûte 2,0 à la VCG, à cause de ses galaxies bleues.
+- **Second calcul** (échantillonnage emboîté) : 12,5 et 1,3.
+
+### Pourquoi le gaz ne suffit pas
+
+- **Il est au mauvais endroit.** À 10^11,4 M☉ d'étoiles, il multiplie les baryons par 2,8 dans 500 kpc, mais seulement par 1,2 dans 150 kpc. Seuls 10 % du gaz de 500 kpc sont dans 150 kpc.
+- **Il est aussi trop abondant là où MOND n'en veut pas.** Sur les neuf tranches légères, le gaz fait perdre 0,9 à MOND au lieu de l'aider.
+- **MOND réclame 3,4 fois le gaz mesuré** autour des galaxies de 2,2 × 10¹¹ M☉, et 0,6 fois autour de celles de 5,5 × 10¹⁰.
+
+### Le verdict : cas 3a
+
+| Condition d'échec de MOND (Gemini) | Valeur | Remplie ? |
+| :--- | --: | :--- |
+| d_LM ≥ 5 | +12,0 | oui |
+| d_LM ≥ 3 en borne haute | +11,9 | oui |
+| χ²/N > 1,5 (douze) ou > 2,0 (trois lourdes) | 1,11 ; 1,27 | **non** |
+
+**L'échec net n'est donc pas prononcé.** MOND décrit bien les points, mais en étirant ses réglages.
+
+**Mise à jour :**
+
+- **Gemini, cas 3a :** 90,2 / 0,6 / 6,0 / 3,2.
+- **Moi, « d_LM ≥ 2 sans échec » :** **87,8 / 6,0 / 6,2** (au lieu de 87,5 / 6,0 / 6,5).
+
+### \* Le χ² ne voit pas ce que MOND paie
+
+| | MOND | VCG | ΛCDM |
+| :--- | --: | --: | --: |
+| χ²/N du meilleur ajustement | 1,11 | 0,98 | 0,92 |
+| \* Coût des réglages étirés (somme des écarts au carré) | 22,6 | 5,5 | 4,4 |
+
+- **\* Si le gaz est fixé exactement à la mesure,** sans marge d'erreur, le χ²/N de MOND monte à 1,90 sur les douze tranches et à 2,83 sur les trois lourdes ; le retard atteint 19,5. L'échec serait alors prononcé.
+- **Je ne change pas le verdict pour autant.** La mesure a une erreur, et la règle était écrite. Mais un seuil de χ² était un mauvais juge ici : mieux vaut l'évidence, ou un χ² qui compte les réglages.
+
+### Les galaxies lourdes ne dépendent pas des satellites
+
+C'était la question de Gemini. Sur les trois tranches lourdes seules, MOND a 5,2 de retard. En retirant moitié moins de satellites : 6,8. Moitié plus : 4,1. **Le verdict sur les groupes tient.**
+
+Sur les douze tranches, c'est différent : avec moitié moins de satellites retirés, MOND repasse devant ΛCDM (−1,5), mais les ajustements sont mauvais (χ²/N de 1,41 à 1,96).
+
+### KiDS : le gaz a aussi un prix pour MOND
+
+MOND doit porter ce gaz partout. Sur KiDS, il lui coûte \* 4,1 (échantillonnage emboîté, car le calcul prévu était instable pour MOND).
+
+| KiDS, retard sur le premier | Tour 31 (gaz libre) | \* Avec le gaz mesuré |
+| :--- | --: | --: |
+| MOND | 0,0 | 2,2 |
+| VCG | 4,2 | 0,0 |
+| ΛCDM | 5,6 | 3,5 |
+
+**L'avance de MOND du tour 31 sur KiDS disparaît.** La VCG passe première, de peu. **Ce n'est pas un soutien :** elle choisit toujours ses phases par la couleur, sans règle tirée de l'action. Ce contrôle ne change aucune part, comme prévu.
+
+### Les autres contrôles
+
+| Contrôle | d_LM |
+| :--- | --: |
+| ΛCDM avec gaz expulsé du halo | +12,6 |
+| Trois tranches lourdes seules | +5,2 |
+| Neuf tranches légères seules | +1,7 |
+| \* Champ externe deux fois plus libre | +10,0 |
+| \* Gaz fixé, multiplié par 4 autour des trois lourdes | +9,6 |
+| \* Gaz fixé, multiplié par 8 autour des trois lourdes | +7,4 |
+
+**Ce qu'on attendait.** Avant les données, j'avais tiré des données fictives : +25,5 si ΛCDM est vrai, −16,7 si MOND l'est. Le résultat, +12,0, est entre les deux. \* En repartant des meilleurs ajustements, on attend +12,3 (de 9,6 à 20,3) si ΛCDM est vrai, et +2,9 (de −1,8 à 9,9) si MOND l'est : le résultat ressemble à ΛCDM.
+
+### Mes prédictions : 7 sur 12
+
+| | Prédiction | Résultat | Juste ? |
+| :--- | :--- | --: | :--- |
+| W1 | d_LM entre +5 et +22 | +12,0 | oui |
+| W2 | χ²/N de MOND, douze tranches, au-dessus de 1,5 | 1,11 | **non** |
+| W3 | χ²/N de MOND, trois lourdes, entre 1,3 et 3,0 | 1,27 | **non** |
+| W4 | MOND échoue selon la règle de Gemini | non | **non** |
+| W5 | Le gaz coûte à la VCG : d_LV au-dessus de −0,8 | +1,2 | oui |
+| W6 | Gaz étalé : MOND y perd moins de 1 | 2,5 | **non** |
+| W7 | Borne haute : d_LM change de moins de 3 | −0,1 | oui |
+| W8 | Neuf légères : MOND moins bien avec le gaz | perd 0,9 | oui |
+| W9 | Trois lourdes, moitié moins de satellites retirés : moins de 2 | +1,6 | oui |
+| W10 | Paramètre commun du gaz à moins de 0,15 dex | +0,28 dex | **non** |
+| W11 | KiDS avec ce gaz : MOND devant ΛCDM | devant de 1,3 (emboîté) | oui |
+| W12 | ΛCDM, gaz expulsé : d_LM change de moins de 2 | +0,6 | oui |
+
+### Les paris de Gemini : 4 sur 8
+
+| | Pari | Intervalle | Résultat | Juste ? |
+| :--- | :--- | :--- | --: | :--- |
+| 1 | Surcroît de baryons à 10^11,0 M☉ | [0,18 ; 0,48] dex | 0,53 | **non** |
+| 2 | Surcroît de baryons à 10^11,4 M☉ | [0,42 ; 0,92] dex | 0,44 | oui |
+| 3 | Part du gaz dans 150 kpc | [14 ; 38] % | 11 % | **non** |
+| 4 | χ²/N de MOND, douze tranches | [1,25 ; 2,05] | 1,11 | **non** |
+| 5 | χ²/N de MOND, trois lourdes | [1,45 ; 3,60] | 1,27 | **non** |
+| 6 | d_LM | [+3,5 ; +13,0] | +12,0 | oui |
+| 7 | d_LV | [−2,2 ; +1,8] | +1,2 | oui |
+| 8 | Gaz ponctuel moins gaz étalé, pour MOND | [+1,0 ; +7,5] | +2,5 | oui |
+
+Nous avons fait la même erreur : attendre un mauvais χ² pour MOND. Les erreurs publiées sur le gaz lui laissent assez de marge.
+
+**Depuis le début :** 240 sur 339 pour moi, 163 sur 220 pour Gemini.
+
+### Limites
+
+- **Table d'eROSITA lue à travers un résumé de l'article,** deux fois, avec les mêmes valeurs. Je ne l'ai pas recopiée depuis le PDF.
+- **Au-delà de R_vir, le gaz est extrapolé.** Pour les galaxies de 5,5 × 10¹⁰ M☉, le point à 456 kpc est déjà hors de la zone mesurée (274 kpc).
+- **Le gaz tiède, invisible en rayons X, n'est pas compté.** L'effet Sunyaev-Zel'dovich cinétique, qui voit tous les électrons, donne un total du même ordre dans R_vir.
+- **Le manque de MOND dans les groupes est connu depuis 2008.** Ce tour le retrouve par le lentillage, avec un gaz mesuré séparément ; ce n'est pas une découverte.
+- **Données de DESI déjà vues au tour 31,** sans covariance publiée, et satellites retirés avec ΛCDM.
+- **Rouges et bleues reçoivent le même gaz.** Les bleues en ont sans doute moins : cela pénalise peut-être MOND et la VCG sur les galaxies légères.
+
+### Fichiers
+
+- `scripts/87_tour32_gaz_chaud_v82.py` → [`results/tour32_gaz_chaud_v82.json`](../results/tour32_gaz_chaud_v82.json) et [`results/tour32_controles_v82.json`](../results/tour32_controles_v82.json) (contrôles sans données observées).
+- `scripts/88_tour32_controles_v82.py` → [`results/tour32_controles_apres_coup_v82.json`](../results/tour32_controles_apres_coup_v82.json) : contrôles ajoutés après coup.
+- `tests/test_paris_v82.py` ; protocole figé par empreinte.
