@@ -1,0 +1,38 @@
+{
+ "isothermal_off_centre_over_formula": [
+  0.9990057591638483,
+  0.999914016231719,
+  1.0000013614015884
+ ],
+ "newton_pair_over_sum": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "coincident_masses_over_single_MOND": [
+  1.000029245492791,
+  1.0001292767334116,
+  1.000207754031694,
+  0.9996177003623058
+ ],
+ "coincident_masses_over_single_VCG": [
+  1.0000240578461805,
+  1.000117098963152,
+  1.0005088539519238,
+  1.000000000082743
+ ],
+ "deep_limit_pair_over_sum_times_sqrt2": 1.0002544679169412,
+ "dust_conserved_at_5_mpc": 1.0,
+ "merged_bubble_kpc": 308.68608026923226,
+ "convergence_phantom": [
+  0.9999999999997994,
+  1.0000000000000229,
+  1.0000000000000036,
+  0.9999900334823226
+ ],
+ "false_pairs_quadrature_over_monte_carlo": [
+  0.997059933305708,
+  0.995942883751809
+ ],
+ "source_gain": 7.674215992326132
+}
