@@ -87,6 +87,8 @@ REQUIRED = [
     "docs/NOTE_V82_TOUR_32_GAZ_CHAUD_DES_GROUPES.md",
     "docs/NOTE_V83_TOUR_33_CONCENTRATION_DE_KIDS.md",
     "docs/NOTE_V84_TOUR_34_BLEUES_SEULES.md",
+    "docs/NOTE_V85_TOUR_35_UNIVERS_SIMULE.md",
+    "docs/NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -159,6 +161,10 @@ REQUIRED = [
     "scripts/89_tour33_concentration_v83.py", "scripts/90_tour33_controles_v83.py", "tests/test_paris_v83.py",
     "results/tour34_controles_v84.json", "results/tour34_bleues_v84.json", "results/tour34_controles_apres_coup_v84.json",
     "scripts/91_tour34_bleues_v84.py", "scripts/92_tour34_controles_v84.py", "tests/test_paris_v84.py",
+    "data/literature/mice2_isolated.npz", "results/tour35_controles_v85.json", "results/tour35_mice_v85.json", "results/tour35_controles_apres_coup_v85.json",
+    "scripts/93_tour35_mice_v85.py", "scripts/94_tour35_controles_v85.py", "tests/test_paris_v85.py",
+    "results/tour36_controles_v86.json", "results/tour36_regle_action_v86.json", "results/tour36_controles_apres_coup_v86.json",
+    "scripts/95_tour36_regle_action_v86.py", "scripts/96_tour36_controles_v86.py", "scripts/piston_v86.c", "tests/test_paris_v86.py",
 ]
 
 
