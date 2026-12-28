@@ -742,3 +742,17 @@ round36:
   dominance_range_r500: [0.1, 1.0]
   mcgaugh_a0_si: 1.2e-10
   piston: {galaxies_mstar_msun: [3.0e+8, 5.0e+9, 5.0e+10, 1.5e+11], wall_speeds_km_s: [10.0, 30.0], n_shells: 100000, r_start_kpc: 0.5}
+
+round37:
+  source: "idea of Valentin Richaud (inertia of the Big Bang, explosions) ; calculation by Claude ; note V87"
+  timescape: {source: "Wiltshire 2007, 2009 ; tracker solution as in Camilleri et al. 2024 (DES), arXiv:2406.05048, eqs. 44 to 49"}
+  cmb_angle: {dm_star_over_rd: 94.3, rel_err: 0.005, z_star: 1089.8, source: "100 theta_* = 1.0411, r_*/r_d = 144.4/147.1 (Planck 2018) ; error widened by hand"}
+  radiation_h2: 4.18e-5
+  h_reference: 0.674
+  omega_lambda: 0.685
+  omega_dm: 0.265
+  supernovae: {per_msun_formed: 0.011, kinetic_erg: 1.0e+51, neutrino_erg: 3.0e+53, source: "about one core collapse per 100 Msun formed (Kroupa) plus 10 percent of type Ia ; order of magnitude, standard energies"}
+  black_holes: {density_msun_mpc3: 5.0e+5, density_max: 1.8e+6, efficiency: 0.1, efficiency_max: 0.4, source: "Shankar et al. 2009 ; upper value Liepold and Ma 2024 ; efficiency adopted"}
+  galaxy_radius_kpc: 10.0
+  a0_si: 1.2e-10
+  zmin_control: 0.033

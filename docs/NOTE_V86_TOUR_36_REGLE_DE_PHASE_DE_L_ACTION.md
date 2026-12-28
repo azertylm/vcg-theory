@@ -1,6 +1,6 @@
 # Note V86 — Tour 36 : la règle de phase que l'action contient déjà
 
-[← V85](NOTE_V85_TOUR_35_UNIVERS_SIMULE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V85](NOTE_V85_TOUR_35_UNIVERS_SIMULE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V87 →](NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md)
 
 *Travail de Claude (IA), exploratoire et non relu. Gemini n'a pas vu cette note : il refait la dérivation de son côté.*
 
