@@ -168,7 +168,7 @@ Toute la matière noire de l'Univers proche serait balayée en feuilles. Pour qu
 J'ai repris de la synthèse que la poussière « doit sortir », parce que sa densité s'annule en φ = 1. **C'est vrai seulement si φ vaut exactement 1.** Avec s = 1 − φ, la densité de masse conservée ne change pas, et la poussière ne coûte que P₀/s, où P₀ est la petite énergie de l'étape 2. L'énergie totale est la plus basse pour
 
 ```math
-s=\sqrt{\frac{8\pi G\,P_0}{a_0^2H}}\approx 1,5 × 10⁻⁵\quad(g=a_0)
+s=\sqrt{\frac{8\pi G\,P_0}{a_0^2H}}\approx 1.5\times 10^{-5}\quad(g=a_0)
 ```
 
 Le champ peut donc s'installer à φ ≈ 0,99999 **sans rien expulser**. La paroi ne repousse la poussière que si elle est plus fine que la longueur d'onde du boson, soit moins de 0,6 parsec à 150 km/s, ou moins encore si le boson est plus lourd.
