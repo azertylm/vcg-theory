@@ -6,6 +6,8 @@
 
 *Avis de Claude (IA), contesté par Gemini : des paris chiffrés, pas des résultats de la VCG.*
 
+*Suite : la fuite est additive, donc l'anomalie de ΛCDM sur KiDS revient (Note V84).*
+
 ## 1. Protocole et engagements avant le calcul
 
 *Écrit le 28 décembre 2026, avant tout code du tour 33, avec les règles et les paris de Gemini.*

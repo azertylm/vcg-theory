@@ -86,6 +86,7 @@ REQUIRED = [
     "docs/NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md",
     "docs/NOTE_V82_TOUR_32_GAZ_CHAUD_DES_GROUPES.md",
     "docs/NOTE_V83_TOUR_33_CONCENTRATION_DE_KIDS.md",
+    "docs/NOTE_V84_TOUR_34_BLEUES_SEULES.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -156,6 +157,8 @@ REQUIRED = [
     "scripts/87_tour32_gaz_chaud_v82.py", "scripts/88_tour32_controles_v82.py", "tests/test_paris_v82.py",
     "results/tour33_controles_v83.json", "results/tour33_concentration_v83.json", "results/tour33_controles_apres_coup_v83.json",
     "scripts/89_tour33_concentration_v83.py", "scripts/90_tour33_controles_v83.py", "tests/test_paris_v83.py",
+    "results/tour34_controles_v84.json", "results/tour34_bleues_v84.json", "results/tour34_controles_apres_coup_v84.json",
+    "scripts/91_tour34_bleues_v84.py", "scripts/92_tour34_controles_v84.py", "tests/test_paris_v84.py",
 ]
 
 
