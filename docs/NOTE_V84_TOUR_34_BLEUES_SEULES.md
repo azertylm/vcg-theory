@@ -1,6 +1,6 @@
 # Note V84 — Tour 34 : la forme de la fuite, et les galaxies bleues seules
 
-[← V83](NOTE_V83_TOUR_33_CONCENTRATION_DE_KIDS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V83](NOTE_V83_TOUR_33_CONCENTRATION_DE_KIDS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V85 →](NOTE_V85_TOUR_35_UNIVERS_SIMULE.md)
 
 **En une phrase :** la fuite est additive, donc l'anomalie de ΛCDM sur KiDS revient, et les bleues seules penchent pour la VCG et MOND (2,5 et 2,2, sous le seuil de 3) ; mais une simulation ΛCDM triée comme KiDS reproduirait ces données.
 

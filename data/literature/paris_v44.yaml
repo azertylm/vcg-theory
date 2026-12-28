@@ -726,3 +726,12 @@ round34:
     leak_amplitude: [0.60, 0.30]
     gas_factor_dex: [-0.25, 0.30]
   thresholds: {preference: 3.0, separation: 1.5}
+
+round35:
+  source: "Gemini, round 35 (table, bets, radii) ; free-amplitude comparison and corrections for a dark-matter-only simulation by Claude ; note V85"
+  mice: {source: "MICE2 stacks of R. Monjo, github robertmonjo/lensing_RAR_KiDS (MIT), commit 60bda66, MICE_n-body/data/rar_stacked_b21_{ztrue,photoz}_bin{1..4}.txt ; g_obs = 4 G Delta Sigma, physical units, H0 = 70", file: data/literature/mice2_isolated.npz}
+  range_kpc: [100.0, 800.0]
+  control_range_kpc: [200.0, 800.0]
+  leak_range_kpc: [300.0, 800.0]
+  ratio_range_kpc: [500.0, 800.0]
+  bias_dex: -0.10
