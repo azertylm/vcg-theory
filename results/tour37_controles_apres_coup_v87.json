@@ -1,0 +1,50 @@
+{
+ "script": "scripts/98_tour37_controles_v87.py",
+ "early_share": {
+  "rho_dm_over_s_GeV": 4.373408965135584e-10,
+  "share_at_T_GeV": {
+   "0.15": 3.887474635676074e-09,
+   "1": 5.831211953514111e-10,
+   "100": 5.831211953514111e-12,
+   "1e+06": 5.831211953514112e-16
+  }
+ },
+ "transverse_only": {
+  "n": 6,
+  "desi": {
+   "delta_chi2": {
+    "momentum_and_matter": -2.252717820641362,
+    "timescape": -1.9544592893262815
+   },
+   "void_fraction": 0.6935506694107639,
+   "chi2_lcdm": 4.706415899578002
+  },
+  "official": {
+   "delta_chi2": {
+    "momentum_and_matter": 132.10779700877333,
+    "timescape": 12.00238980219774
+   },
+   "void_fraction": 0.7692341959820903,
+   "chi2_lcdm": 1636.2436785410816
+  }
+ },
+ "radial_only": {
+  "n": 6,
+  "desi": {
+   "delta_chi2": {
+    "momentum_and_matter": 16.742041728020844,
+    "timescape": 8.239900353180483
+   },
+   "void_fraction": 0.6116189684486852,
+   "chi2_lcdm": 3.793386576450479
+  },
+  "official": {
+   "delta_chi2": {
+    "momentum_and_matter": 102.07973620004395,
+    "timescape": 53.266433691575
+   },
+   "void_fraction": 0.6833661846948728,
+   "chi2_lcdm": 1640.4850342558204
+  }
+ }
+}

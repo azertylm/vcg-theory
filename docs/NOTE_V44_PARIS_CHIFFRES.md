@@ -2,11 +2,11 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 36 la V86, et le tour 37 sera la V87.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 37 la V87, et le tour 38 sera la V88.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 36)
+## Où en sont les paris (après le tour 37)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
@@ -15,7 +15,7 @@ La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque to
 | Trous noirs primordiaux | dans « autres » | 6 % |
 | MOND seul (chez Claude : MOND et autres) | 6,2 % | 3,3 % |
 
-Prédictions justes depuis le début : 264 sur 379 pour Claude, 177 sur 244 pour Gemini.
+Prédictions justes depuis le début : 271 sur 386 pour Claude, 177 sur 244 pour Gemini.
 
 ## Les notes
 
@@ -57,6 +57,7 @@ Prédictions justes depuis le début : 264 sur 379 pour Claude, 177 sur 244 pour
 | [V84](NOTE_V84_TOUR_34_BLEUES_SEULES.md) | 34 | La forme de la fuite, et les galaxies bleues seules | La fuite est additive : l'anomalie de ΛCDM sur KiDS revient (3,5 σ). Bleues : VCG et MOND devant de 2,5 et 2,2, indécis. Une simulation ΛCDM reste à confronter. | 1 et 2 |
 | [V85](NOTE_V85_TOUR_35_UNIVERS_SIMULE.md) | 35 | Mon analyse de KiDS appliquée à un univers simulé (MICE) | Au-delà de 200 kpc, KiDS ressemble à la simulation ΛCDM : pas d'anomalie. En dessous, la simulation est trop floue. Chapitre KiDS clos. | 1 et 2 |
 | [V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md) | 36 | La règle de phase que l'action contient déjà | La polarisation ne peut pas chasser la poussière des galaxies : l'action V38.3 est à changer. | 1 et 2 |
+| [V87](NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md) | 37 | L'élan du Big Bang et les explosions (idée de Valentin) | Ils ne remplacent pas l'énergie noire. Pour la matière noire, des « explosions » dans la première seconde restent possibles. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 
