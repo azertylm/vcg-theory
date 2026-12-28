@@ -1,6 +1,6 @@
 # Note V83 — Tour 33 : pourquoi la matière noire paraît-elle si peu concentrée dans KiDS ?
 
-[← V82](NOTE_V82_TOUR_32_GAZ_CHAUD_DES_GROUPES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V82](NOTE_V82_TOUR_32_GAZ_CHAUD_DES_GROUPES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V84 →](NOTE_V84_TOUR_34_BLEUES_SEULES.md)
 
 **En une phrase :** le tri imprécis des galaxies explique une grande part de l'écart, et efface les avances de MOND et de la VCG sur KiDS ; savoir s'il reste une anomalie dépend de la forme exacte de cette fuite.
 

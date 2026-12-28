@@ -714,3 +714,15 @@ round33:
     source: "Shao et al. 2026 (arXiv:2609.04351), table 3, medians, read through a page summary ; mean halo mass of centrals (200m, Msun/h) and satellite fraction ; used only to check the unit of Delta Sigma"
     log10_mh: [10.53, 10.73, 10.84, 11.23, 11.50, 11.69, 12.04, 12.24, 12.44, 12.84, 13.22, 13.79]
     fsat: [0.08, 0.26, 0.38, 0.41, 0.48, 0.45, 0.48, 0.46, 0.41, 0.29, 0.27, 0.10]
+
+round34:
+  source: "Gemini, round 34, second answer (Neon) official, first answer (Helium) for comparison ; model of the blue galaxies and controls by Claude ; note V84"
+  leak_slope: {range_kpc: [300.0, 800.0], common_masses: [10.1, 11.05], additive_below: 0.3, multiplicative_above: 0.7}
+  blue:
+    log10_mgal: [10.6, 0.2]
+    baryon_dex: 0.10
+    halo_norm_dex: 0.20
+    halo_scatter_dex: 0.20
+    leak_amplitude: [0.60, 0.30]
+    gas_factor_dex: [-0.25, 0.30]
+  thresholds: {preference: 3.0, separation: 1.5}
