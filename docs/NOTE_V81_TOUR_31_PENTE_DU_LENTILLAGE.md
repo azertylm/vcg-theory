@@ -6,6 +6,8 @@
 
 *Avis de Claude (IA), contesté par Gemini : des paris chiffrés, pas des résultats de la VCG.*
 
+*Suite : l'avance de MOND sur KiDS disparaît une fois le tri des galaxies corrigé, et l'unité de DESI est confirmée (Note V83).*
+
 ## 1. Protocole et engagements avant le calcul
 
 *Écrit le 27 décembre 2026, avant tout code du tour 31, avec les règles et les paris de Gemini.*

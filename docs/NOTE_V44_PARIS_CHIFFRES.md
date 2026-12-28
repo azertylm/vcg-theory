@@ -2,20 +2,20 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 32 la V82, et le tour 33 sera la V83.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 33 la V83, et le tour 34 sera la V84.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 32)
+## Où en sont les paris (après le tour 33)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 87,8 % | 90,2 % |
-| Hybride, dont la VCG | 6,0 % | 0,6 % |
+| Une ou plusieurs particules | 88,3 % | 91,0 % |
+| Hybride, dont la VCG | 5,9 % | 0,5 % |
 | Trous noirs primordiaux | dans « autres » | 6 % |
-| MOND seul (chez Claude : MOND et autres) | 6,2 % | 3,2 % |
+| MOND seul (chez Claude : MOND et autres) | 5,8 % | 2,5 % |
 
-Prédictions justes depuis le début : 240 sur 339 pour Claude, 163 sur 220 pour Gemini.
+Prédictions justes depuis le début : 247 sur 351 pour Claude, 169 sur 228 pour Gemini.
 
 ## Les notes
 
@@ -53,6 +53,7 @@ Prédictions justes depuis le début : 240 sur 339 pour Claude, 163 sur 220 pour
 | [V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md) | 30 | La règle de phase k = 141, testée sur 57 naines | Échec : elle fait un peu moins bien que « matière noire partout » ; le mécanisme est abandonné. | 1 et 2 |
 | [V81](NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md) | 31 | Comment la gravité des galaxies grandit avec leur masse | KiDS préfère MOND (5,6), DESI, à l'aveugle, préfère ΛCDM ou la VCG (10,2) : rien n'est tranché. | 1 et 2 |
 | [V82](NOTE_V82_TOUR_32_GAZ_CHAUD_DES_GROUPES.md) | 32 | Le gaz chaud mesuré peut-il sauver MOND dans les groupes ? | Il l'aide (retard de 20,7 ramené à 12,0) mais il est trop étalé : MOND en réclame 3,4 fois plus. | 1 et 2 |
+| [V83](NOTE_V83_TOUR_33_CONCENTRATION_DE_KIDS.md) | 33 | Pourquoi les halos de KiDS paraissent peu concentrés | Le tri imprécis des galaxies en explique 41 à 81 %, et efface les avances de MOND et de la VCG ; le reste dépend de la forme de la fuite. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

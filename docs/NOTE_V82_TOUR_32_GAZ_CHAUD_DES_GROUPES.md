@@ -6,6 +6,8 @@
 
 *Avis de Claude (IA), contesté par Gemini : des paris chiffrés, pas des résultats de la VCG.*
 
+*Suite : la première place de la VCG sur KiDS disparaît une fois le tri des galaxies corrigé (Note V83).*
+
 ## 1. Protocole et engagements avant le calcul
 
 *Écrit le 27 décembre 2026, avant tout code du tour 32, avec les règles et les paris de Gemini.*
