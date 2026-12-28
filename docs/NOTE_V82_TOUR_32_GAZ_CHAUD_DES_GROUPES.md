@@ -1,6 +1,6 @@
 # Note V82 — Tour 32 : le gaz chaud peut-il sauver MOND dans les groupes de galaxies ?
 
-[← V81](NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V81](NOTE_V81_TOUR_31_PENTE_DU_LENTILLAGE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V83 →](NOTE_V83_TOUR_33_CONCENTRATION_DE_KIDS.md)
 
 **En une phrase :** le gaz chaud mesuré aide MOND (retard de 20,7 ramené à 12,0), mais il est trop étalé, et MOND en réclame 3,4 fois plus autour des galaxies lourdes.
 

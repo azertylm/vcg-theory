@@ -702,3 +702,15 @@ round32:
   popesso2026: {source: "Popesso et al. (arXiv:2411.16555), eq. 5, gas fraction within R200", norm: 2.09e-06, slope: 0.33, m200_over_mvir: 0.85}
   cosmic_baryon_fraction: 0.157
   heavy_above_lms: 11.1
+
+round33:
+  source: "Gemini, round 33 (anomaly rule, table, bets) ; leakage, environment and controls by Claude ; note V83"
+  leakage: {source: "Li et al. 2026 (arXiv:2612.18036), redshift injection test, sigma_z = 0.018 (1 + z), 75.5 % of the noisy sample fails the spectroscopic isolation", pivot_kpc: 200.0, lms: 10.59}
+  environment_range: [-3.0, 3.0]
+  wide_concentration_dex: 0.40
+  anomaly: {dex: 0.15, sigma: 3.0}
+  common_masses: [10.1, 11.05]
+  shao2026_table3:
+    source: "Shao et al. 2026 (arXiv:2609.04351), table 3, medians, read through a page summary ; mean halo mass of centrals (200m, Msun/h) and satellite fraction ; used only to check the unit of Delta Sigma"
+    log10_mh: [10.53, 10.73, 10.84, 11.23, 11.50, 11.69, 12.04, 12.24, 12.44, 12.84, 13.22, 13.79]
+    fsat: [0.08, 0.26, 0.38, 0.41, 0.48, 0.45, 0.48, 0.46, 0.41, 0.29, 0.27, 0.10]
