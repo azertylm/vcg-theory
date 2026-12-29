@@ -1,0 +1,326 @@
+{
+ "population": {
+  "mean_km_s": 3.0199517204020165,
+  "scatter_dex": 0.20999999999999996,
+  "dwarfs": 43
+ },
+ "galaxies": {
+  "Aquarius_II": {
+   "sigma_catalogue": "4.7",
+   "sigma_used": 3.9985232956989973,
+   "error_dex_on_J": 0.5131237793277459,
+   "old": 17.8,
+   "new": 17.325355847188437
+  },
+  "Bootes_II": {
+   "sigma_catalogue": "1.92",
+   "sigma_used": 2.139417521366015,
+   "error_dex_on_J": 0.4591913164259105,
+   "old": 18.3,
+   "new": 17.63672444556721
+  },
+  "Canes_Venatici_II": {
+   "sigma_catalogue": "5.28",
+   "sigma_used": 4.723029702402389,
+   "error_dex_on_J": 0.3705261112063744,
+   "old": 17.82,
+   "new": 17.630264558567085
+  },
+  "Carina_II": {
+   "sigma_catalogue": "3.4",
+   "sigma_used": 3.261667436958776,
+   "error_dex_on_J": 0.4460412434743319,
+   "old": 18.25,
+   "new": 18.098592802350556
+  },
+  "Coma_Berenices": {
+   "sigma_catalogue": "3.33",
+   "sigma_used": 3.282018649200169,
+   "error_dex_on_J": 0.26177755503708905,
+   "old": 19.0,
+   "new": 18.146731009862346
+  },
+  "Draco_II": {
+   "sigma_catalogue": "<2.6",
+   "sigma_used": 1.7818412325674586,
+   "error_dex_on_J": 0.6013434906650955,
+   "old": 18.93,
+   "new": 18.20266724383209
+  },
+  "Eridanus_II": {
+   "sigma_catalogue": "6.9",
+   "sigma_used": 6.393624387182392,
+   "error_dex_on_J": 0.26631616693258875,
+   "old": 16.6,
+   "new": 16.908372479885365
+  },
+  "Grus_I": {
+   "sigma_catalogue": "2.5",
+   "sigma_used": 2.663044279884886,
+   "error_dex_on_J": 0.5265437822121113,
+   "old": 16.5,
+   "new": 16.516968853587
+  },
+  "Hercules": {
+   "sigma_catalogue": "2.25",
+   "sigma_used": 2.303071804369793,
+   "error_dex_on_J": 0.4162568660158302,
+   "old": 17.37,
+   "new": 16.217428979321284
+  },
+  "Horologium_I": {
+   "sigma_catalogue": "4.9",
+   "sigma_used": 4.694759345510501,
+   "error_dex_on_J": 0.43930295928143226,
+   "old": 19.0,
+   "new": 18.459956134718972
+  },
+  "Hydrus_I": {
+   "sigma_catalogue": "2.7",
+   "sigma_used": 2.6916916147555936,
+   "error_dex_on_J": 0.28725956548848114,
+   "old": 18.33,
+   "new": 18.194796300539394
+  },
+  "Leo_IV": {
+   "sigma_catalogue": "3.29",
+   "sigma_used": 3.1910717785044174,
+   "error_dex_on_J": 0.37763379607919423,
+   "old": 16.4,
+   "new": 16.725049926648527
+  },
+  "Leo_V": {
+   "sigma_catalogue": "3.37",
+   "sigma_used": 3.18607969608152,
+   "error_dex_on_J": 0.5501978958637067,
+   "old": 17.65,
+   "new": 17.084254911277437
+  },
+  "Pegasus_III": {
+   "sigma_catalogue": "2.76",
+   "sigma_used": 2.7562564865539447,
+   "error_dex_on_J": 0.5236714585421426,
+   "old": 18.3,
+   "new": 16.25696188138721
+  },
+  "Pisces_II": {
+   "sigma_catalogue": "3.72",
+   "sigma_used": 3.2654702182796687,
+   "error_dex_on_J": 0.6013284737591696,
+   "old": 17.3,
+   "new": 16.85531746707173
+  },
+  "Reticulum_II": {
+   "sigma_catalogue": "3.6",
+   "sigma_used": 3.4588801393317516,
+   "error_dex_on_J": 0.37829072388043655,
+   "old": 18.9,
+   "new": 18.66812163777071
+  },
+  "Segue_1": {
+   "sigma_catalogue": "3.97",
+   "sigma_used": 3.6023724514238675,
+   "error_dex_on_J": 0.4033451879205001,
+   "old": 19.12,
+   "new": 19.289944442022076
+  },
+  "Tucana_II": {
+   "sigma_catalogue": "3.8",
+   "sigma_used": 3.6668441796749294,
+   "error_dex_on_J": 0.3719362441061905,
+   "old": 18.97,
+   "new": 17.622724198407187
+  },
+  "Tucana_IV": {
+   "sigma_catalogue": "4.3",
+   "sigma_used": 3.8956831025234524,
+   "error_dex_on_J": 0.4744079282914382,
+   "old": 18.4,
+   "new": 18.100730303334206
+  },
+  "Ursa_Major_I": {
+   "sigma_catalogue": "7.16",
+   "sigma_used": 6.416304197425477,
+   "error_dex_on_J": 0.29528028484145014,
+   "old": 18.26,
+   "new": 18.150805522157043
+  },
+  "Ursa_Major_II": {
+   "sigma_catalogue": "6.3",
+   "sigma_used": 5.675826589403769,
+   "error_dex_on_J": 0.30032279724031946,
+   "old": 19.44,
+   "new": 19.046257801638333
+  },
+  "Carina_III": {
+   "sigma_catalogue": "5.6",
+   "sigma_used": 3.849883811555242,
+   "error_dex_on_J": 0.7064467253454948,
+   "old": 19.7,
+   "new": 19.2375636126937
+  },
+  "Centaurus_I": {
+   "sigma_catalogue": "4.2",
+   "sigma_used": 4.081526570740561,
+   "error_dex_on_J": 0.22600251772818364,
+   "old": 18.14,
+   "new": 17.524708970429586
+  },
+  "Columba_I": {
+   "sigma_catalogue": "5.96",
+   "sigma_used": 4.263973961612754,
+   "error_dex_on_J": 0.6325175579883172,
+   "old": 17.6,
+   "new": 17.081086919298937
+  },
+  "Grus_II": {
+   "sigma_catalogue": "<2.0",
+   "sigma_used": 1.5559439343741615,
+   "error_dex_on_J": 0.5667371351848578,
+   "old": 18.4,
+   "new": 16.383963260258906
+  },
+  "Phoenix_II": {
+   "sigma_catalogue": "<21.2",
+   "sigma_used": 2.940242716139783,
+   "error_dex_on_J": 0.8189418201638584,
+   "old": 18.3,
+   "new": 17.678347215241125
+  },
+  "Pictor_II": {
+   "sigma_catalogue": "3.5",
+   "sigma_used": 3.2267913877873773,
+   "error_dex_on_J": 0.4598070498498101,
+   "old": 18.83,
+   "new": 18.30204562873705
+  },
+  "Reticulum_III": {
+   "sigma_catalogue": "<8.3",
+   "sigma_used": 2.6492152250639496,
+   "error_dex_on_J": 0.7532997740835647,
+   "old": 18.2,
+   "new": 17.048957659174032
+  },
+  "Tucana_V": {
+   "sigma_catalogue": "1.2",
+   "sigma_used": 1.8429828402716,
+   "error_dex_on_J": 0.531482919782333,
+   "old": 18.9,
+   "new": 17.298334908492837
+  },
+  "Bootes_I": {
+   "sigma_catalogue": "4.0",
+   "sigma_used": 3.9988302307656216,
+   "error_dex_on_J": 0.14769124409615705,
+   "old": 18.17,
+   "new": 17.505570764608684
+  },
+  "Bootes_III": {
+   "sigma_catalogue": "1.69",
+   "sigma_used": 2.1219955912500663,
+   "error_dex_on_J": 0.5442392148292862,
+   "old": 18.65,
+   "new": 16.340132574596563
+  },
+  "Willman_1": {
+   "sigma_catalogue": "4.7",
+   "sigma_used": 3.841607850878423,
+   "error_dex_on_J": 0.5275241434228698,
+   "old": 19.53,
+   "new": 18.95155239473561
+  }
+ },
+ "without_population": {
+  "Willman_1": {
+   "sigma_catalogue": "4.7",
+   "sigma_used": 4.700000000000001,
+   "error_dex_on_J": 0.7759836406611963,
+   "old": 19.53,
+   "new": 19.301891705449982
+  },
+  "Carina_III": {
+   "sigma_catalogue": "5.6",
+   "sigma_used": 5.6000000000000005,
+   "error_dex_on_J": 1.5490300189729318,
+   "old": 19.7,
+   "new": 19.888525229450057
+  }
+ },
+ "offset_of_the_recipe": {
+  "well_measured": 18,
+  "median_dex": -0.3465059475137302
+ },
+ "official": {
+  "TS": 12.750569564229796,
+  "mass_gev": 180.47217668271702,
+  "sigmav": 2.758531617629187e-26,
+  "p_shuffle": 0.037481259370314844,
+  "S_over_C": 3.435949177025384,
+  "own_TS": {
+   "Willman_1": 8.594323714753536,
+   "Carina_III": 5.553055208975772,
+   "Reticulum_II": 2.846233398913315,
+   "Ursa_Major_II": 1.2305382645111802
+  }
+ },
+ "planned_controls": {
+  "only_the_two_suspects": {
+   "TS": 13.932700485375175,
+   "mass_gev": 142.5102670302998,
+   "sigmav": 1.7269832906594397e-26,
+   "p_shuffle": 0.03548225887056472,
+   "S_over_C": 10.770964258630915,
+   "own_TS": {
+    "Willman_1": 7.679259553198694,
+    "Carina_III": 5.113440739727984,
+    "Reticulum_II": 3.6449999809265137,
+    "Bootes_II": 3.5480000972747803
+   }
+  },
+  "without_population": {
+   "TS": 13.760089059723555,
+   "mass_gev": 228.54638641349908,
+   "sigmav": 1.7269832906594397e-26,
+   "p_shuffle": 0.025987006496751622,
+   "S_over_C": 10.039396759106756,
+   "own_TS": {
+    "Willman_1": 9.224738416125954,
+    "Carina_III": 5.928545325282849,
+    "Reticulum_II": 1.7254566651988283,
+    "Ursa_Major_II": 0.9714037967429254
+   }
+  },
+  "benchmark": {
+   "TS": 5.161094098132044,
+   "mass_gev": 142.5102670302998,
+   "sigmav": 2.1826447283974827e-26,
+   "p_shuffle": 0.12343828085957022,
+   "S_over_C": 1.329815992475343,
+   "own_TS": {
+    "Carina_III": 5.3426363316219465,
+    "Reticulum_II": 2.9177511693769462,
+    "Bootes_II": 1.4116167457426694,
+    "Ursa_Major_II": 1.2684356087911592
+   }
+  },
+  "tau": {
+   "TS": 11.781346134534306,
+   "mass_gev": 34.55107294592218,
+   "sigmav": 8.554672535565685e-27,
+   "p_shuffle": 0.06146926536731634,
+   "S_over_C": 2.855520543413377,
+   "own_TS": {
+    "Willman_1": 7.5036261814484835,
+    "Carina_III": 6.236602287219652,
+    "Reticulum_II": 3.240080613049593,
+    "Ursa_Major_II": 1.5437949954157122
+   }
+  }
+ },
+ "verdict": "does not hold",
+ "willman_1_growth": {
+  "TS_12_years": 7.6,
+  "expected_now_if_steady": 10.07,
+  "TS_now": 10.869000434875488
+ }
+}
