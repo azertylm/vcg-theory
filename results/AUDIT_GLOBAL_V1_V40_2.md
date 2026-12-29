@@ -2,9 +2,9 @@
 
 Calculs assistés par IA, non relus par des pairs. Rapport généré par `scripts/audit_all_v1_v40_2.py` ; données brutes dans `results/audit_global_v1_v40_2.json`.
 
-- Commit audité : `377135608144368c78c4ed0388a0382b31aad34a` (branche `main`).
+- Commit audité : `740133b94d500c17be0346a6e481b43113582569` (branche `main`).
 - Étapes exécutées : 15 ; réussies : 15 ; en échec : 0.
-- `pytest` : {'passed': 245}.
+- `pytest` : {'passed': 249}.
 
 ## 0. Inventaire vérifié
 
@@ -94,6 +94,7 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 | `docs/NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md` | oui |
 | `docs/NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md` | oui |
 | `docs/NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md` | oui |
+| `docs/NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md` | oui |
 | `scripts/16_lcdm_halos_sparc_v44.py` | oui |
 | `scripts/17_lambda_anthropique_v44.py` | oui |
 | `tests/test_paris_v44.py` | oui |
@@ -389,6 +390,15 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 | `scripts/124_tour45_sursauts_v95.py` | oui |
 | `scripts/125_tour45_controles_v95.py` | oui |
 | `tests/test_paris_v95.py` | oui |
+| `data/literature/marani1999_fig2.csv` | oui |
+| `results/tour46_ulysses_v96.json` | oui |
+| `results/tour46_ulysses_checks_v96.json` | oui |
+| `results/tour46_figure_v96.json` | oui |
+| `results/tour46_controles_v96.json` | oui |
+| `scripts/126_tour46_ulysses_v96.py` | oui |
+| `scripts/127_tour46_figure_v96.py` | oui |
+| `scripts/128_tour46_controles_v96.py` | oui |
+| `tests/test_paris_v96.py` | oui |
 
 - PDF du dépôt : 119 = 111 historiques V1–V40.2 (`archive/notes_historiques/`) + 8 notes de réflexion post-V41 (`notes/reflexions_v41/`) ; empreintes SHA-256 distinctes : 119, doublons : 0.
 - Fichiers `*_rotmod.dat` dans `data/sparc/` : 175 (SPARC complet : 175 galaxies ; 145 retenues après coupes, 2 696 points).
@@ -398,21 +408,21 @@ Calculs assistés par IA, non relus par des pairs. Rapport généré par `script
 
 | Étape | Commande | Code | Durée (s) | SHA-256 de la sortie |
 | :--- | :--- | :-: | -: | :--- |
-| verify_nogo_bounds | `scripts/verify_nogo_bounds.py` | 0 | 0.1 | `f0b55a494fe65e4f…` |
+| verify_nogo_bounds | `scripts/verify_nogo_bounds.py` | 0 | 0.0 | `f0b55a494fe65e4f…` |
 | verify_notes_v41 | `scripts/verify_notes_v41.py` | 0 | 0.1 | `3b63b88334e24c57…` |
-| action du Selle 1 (V42) | `scripts/13_action_selle1_v42.py` | 0 | 34.6 | `5a59ff22191caeca…` |
-| secteur sombre et couloir de c2 (V43) | `scripts/15_dark_sector_v43.py` | 0 | 0.6 | `5e04d69235598472…` |
-| halos LCDM sur SPARC (V51) | `scripts/16_lcdm_halos_sparc_v44.py` | 0 | 7.8 | `88bb2af48a22018a…` |
-| Lambda anthropique (V51) | `scripts/17_lambda_anthropique_v44.py` | 0 | 1.1 | `c36ad4033ccc9cc5…` |
-| tour 2 : DC14 et nuisances (V52) | `scripts/18_tour2_dc14_v44.py` | 0 | 103.4 | `508d16f30545bc52…` |
+| action du Selle 1 (V42) | `scripts/13_action_selle1_v42.py` | 0 | 26.7 | `04e9b1b22b9ec273…` |
+| secteur sombre et couloir de c2 (V43) | `scripts/15_dark_sector_v43.py` | 0 | 0.4 | `5e04d69235598472…` |
+| halos LCDM sur SPARC (V51) | `scripts/16_lcdm_halos_sparc_v44.py` | 0 | 5.2 | `88bb2af48a22018a…` |
+| Lambda anthropique (V51) | `scripts/17_lambda_anthropique_v44.py` | 0 | 0.8 | `c36ad4033ccc9cc5…` |
+| tour 2 : DC14 et nuisances (V52) | `scripts/18_tour2_dc14_v44.py` | 0 | 95.2 | `508d16f30545bc52…` |
 | amendement B : contrôle (comparaison, sans écriture) | `scripts/14_run_v41b.py --control` | 0 | 1.6 | `ec09ffac8eb06d48…` |
-| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.6 | `d4cdfcd8dae929ec…` |
-| audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 2.9 | `d1bb8442f4b2934e…` |
-| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 48.2 | `b403bb2598d5608f…` |
+| vcg_suite_v40_2 | `vcg_suite_v40_2.py` | 0 | 1.1 | `d4cdfcd8dae929ec…` |
+| audit SPARC Σ₀/S_io (V40.2) | `scripts/08_sparc_sigma0_sio_v40_2.py` | 0 | 1.8 | `d1bb8442f4b2934e…` |
+| audit M/L (V40.3) | `scripts/09_sparc_ml_gradient_v40_3.py` | 0 | 34.4 | `b403bb2598d5608f…` |
 | vérif. V38.3 | `scripts/08_verification_v38_3.py` | 0 | 0.0 | `24893de34d5f6de7…` |
 | vérif. V40.2 | `scripts/09_verification_v40_2.py` | 0 | 0.0 | `7acc9b8b1c0428b0…` |
-| run_all | `run_all.py` | 0 | 153.2 | `b46f5966dccc9bfc…` |
-| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 141.9 | `7337fd83dca8dd42…` |
+| run_all | `run_all.py` | 0 | 144.0 | `c033669a7ff649bb…` |
+| pytest | `-m pytest -v --tb=short -p no:cacheprovider` | 0 | 139.1 | `a542a67bc830bba0…` |
 
 Périmètre numérique (lu dans les JSON régénérés) :
 
