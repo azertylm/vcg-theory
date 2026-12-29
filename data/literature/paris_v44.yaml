@@ -872,3 +872,11 @@ round41:
     gennaro2018: {range_msun: [0.5, 0.8], source: "arXiv:1801.06195, logarithmic prior", bootes_1: [-1.87, -2.20, -1.53], canes_venatici_2: [-1.17, -1.41, -0.45], coma_berenices_1: [-1.68, -1.94, -1.45], hercules_1: [-1.11, -1.57, -0.61], leo_4: [-1.01, -1.45, -0.40], ursa_major_1: [-1.58, -2.21, -1.00]}
     filion2024: {range_msun: [0.2, 0.8], source: "arXiv:2404.11571", reticulum_2: [-1.79, -2.06, -1.50], ursa_major_2: [-2.19, -2.48, -1.83]}
     filion2024_ranges: {triangulum_2: [-2.5, -1.5], segue_1: [-2.25, -1.5]}
+round42:
+  source: "forecast after arXiv:2503.03352 and arXiv:2605.15069 ; note V92"
+  bubbles: {beta_over_h: [4.0, 5.0, 6.0, 7.0, 8.0], thresholds: [0.45, 0.50], alpha: 100.0, tolerance: 0.15, fit: [1.024, 0.6921, 0.8831], source: "Gouttenoire and Volansky 2023, arXiv:2305.04942, eqs. 7, 11-13, 15, C1-C8, C29"}
+  control: {galaxy: bootes_1, single_slope: [-1.60, 0.04], low: [-1.31, 0.07], high: [-1.99, 0.19], break_msun: 0.47, range_msun: [0.15, 0.8], source: "Ding et al. 2026, arXiv:2605.15069 (JWST NIRCam)"}
+  hubble_control: {low: [-1.77, 0.39], high: [-2.00, 1.22], source: "Reticulum II, Filion et al. 2024, arXiv:2404.11571"}
+  offsets_between_teams: 0.2
+  forecast: {mass_range_msun: [0.2, 0.8], stars_per_msun: 1.04, max_stars: 10000, max_distance_kpc: 100.0, faint_limit_mv: -7.7, scatter_slopes: 0.2, halo_scatter_ln: 0.2, halo_scale_pc: 300.0, published: {triangulum_2: {stars: 608, sigmas: 3.7}, segue_1: {stars: 559, sigmas: 2.0}, reticulum_2: {stars: 1108}}}
+  gemini: {capture: {"0.2": [0.4, 0.9], "0.5": [1.1, 2.2], "0.8": [1.7, 3.5]}, bondi_myr: {"0.2": [22, 90], "0.5": [57, 230], "0.8": [100, 400]}, galaxies: [ursa_major_2, segue_1, bootes_1, tucana_3]}
