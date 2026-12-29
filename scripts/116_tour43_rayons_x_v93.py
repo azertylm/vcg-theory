@@ -90,8 +90,9 @@ def threshold(A, w, rho):
     return float(u[ok[-1]]) if len(ok) else 0.0
 
 
-def band(M):
-    E = np.linspace(*X["energy_kev"], 9)
+def band(M, n=120):
+    """energies evenly spread in logarithm. The first run used 9 energies: too few, the fringes did not average out below 1e22 g."""
+    E = np.geomspace(*X["energy_kev"], n)
     return [wave_parameter(M, 1.2398e-7 / e) for e in E]
 
 

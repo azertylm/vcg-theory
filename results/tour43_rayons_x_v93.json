@@ -2,28 +2,28 @@
  "optical_depth": 8.044030484570067e-07,
  "smc_x1": {
   "2e+20": {
-   "events_per_year": 10.918637319110053,
-   "median_time_s": 1.7238430808936687,
-   "events_per_year_einasto": 8.706732544000895,
-   "events_in_archives": 0.35095086140000553,
-   "years_for_3_events": 0.2747595613190055,
-   "impact_threshold": 1.8800000000000001
+   "events_per_year": 8.432819885556151,
+   "median_time_s": 1.6332136885894708,
+   "events_per_year_einasto": 7.286111974099927,
+   "events_in_archives": 0.27105080207099036,
+   "years_for_3_events": 0.35575288464757093,
+   "impact_threshold": 1.05
   },
   "5e+20": {
-   "events_per_year": 7.4480335218077425,
-   "median_time_s": 2.642678065736601,
-   "events_per_year_einasto": 6.320336557602422,
-   "events_in_archives": 0.23939743612874168,
-   "years_for_3_events": 0.40279088315271944,
-   "impact_threshold": 1.55
+   "events_per_year": 5.172280685265274,
+   "median_time_s": 2.5838882357890056,
+   "events_per_year_einasto": 4.466588079671295,
+   "events_in_archives": 0.1662493504312507,
+   "years_for_3_events": 0.5800149262097011,
+   "impact_threshold": 1.02
   },
   "1e+21": {
-   "events_per_year": 4.269032497136213,
-   "median_time_s": 3.6719881732515494,
-   "events_per_year_einasto": 3.6774301365580877,
-   "events_in_archives": 0.13721681455545282,
-   "years_for_3_events": 0.7027353392162005,
-   "impact_threshold": 1.2
+   "events_per_year": 3.561098201310852,
+   "median_time_s": 3.648677637574443,
+   "events_per_year_einasto": 3.07829598612823,
+   "events_in_archives": 0.11446212972864997,
+   "years_for_3_events": 0.8424367513638602,
+   "impact_threshold": 0.99
   },
   "1e+22": {
    "events_per_year": 1.136641031658143,

@@ -1,0 +1,104 @@
+{
+ "script": "scripts/117_tour43_controles_v93.py",
+ "galaxies": {
+  "1.0": {
+   "all": 5.584693454612242,
+   "all_may_be_empty": 4.53927866674296,
+   "cleaned": 4.468359125790928,
+   "cleaned_may_be_empty": 3.8350449882958433,
+   "cleaned_without_delve_2": 3.674005514078509
+  },
+  "0.75": {
+   "all": 4.645028014375191,
+   "all_may_be_empty": 3.887726203621726,
+   "cleaned": 3.660345564388152,
+   "cleaned_may_be_empty": 3.1974175014199915,
+   "cleaned_without_delve_2": 2.927929869765103
+  },
+  "0.5": {
+   "all": 3.5186360932115064,
+   "all_may_be_empty": 3.0390263871104377,
+   "cleaned": 2.712946075951671,
+   "cleaned_may_be_empty": 2.4189033872426693,
+   "cleaned_without_delve_2": 2.0804091818266275
+  },
+  "all_may_be_empty_with_p_0.1_for_unsure": 4.916711608194086,
+  "all_may_be_empty_with_p_0.4_for_unsure": 3.999909692567267,
+  "tides_reason_mass_ratio": [
+   0.9717807990998619,
+   1.96092176416846,
+   0.8674453608759259,
+   1.4141578673101274
+  ]
+ },
+ "xrays": {
+  "first_run_9_energies": {
+   "2e+20": 10.918637319110053,
+   "5e+20": 7.4480335218077425,
+   "1e+21": 4.269032497136213,
+   "1e+22": 1.136641031658143,
+   "1e+23": 0.3594374542043286,
+   "3e+23": 0.20752131094170284
+  },
+  "simple_impact_1": {
+   "events_per_year": 3.5943745420432855,
+   "median_time_s": 3.650294585487826
+  },
+  "v0_240": {
+   "events_per_year": 3.9211358640472205
+  },
+  "moving_sun_factor": 1.3766004825967146,
+  "impact_for_1.1": 1.6735571785889658,
+  "published_optical_depth_and_gemini_time": 2.860298540324142,
+  "gemini_formula": 1.7025586549548462,
+  "nicer_60_days_limits": {
+   "published": 0.7,
+   "mine_with_their_cuts": 6.240099941745464,
+   "mine_without_cuts_threshold_1.34": 0.900021603876689,
+   "same_with_my_halo": 0.7778172128379826
+  }
+ },
+ "white_dwarfs": {
+  "light_of_the_cloud": {
+   "rubin": {
+    "best_signal_to_noise": 1.0687312463283953,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "elt": {
+    "best_signal_to_noise": 4.90091990912143,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "elt_1e22_best": 0.5272742914460433
+  },
+  "7_sigma": {
+   "rubin": {
+    "best_signal_to_noise": 2.2245858342811062,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "elt": {
+    "best_signal_to_noise": 10.00362362101453,
+    "days_for_3_events": 19.329674866261907,
+    "feasible": true
+   },
+   "elt_1e22_best": 1.0899684855812128
+  },
+  "both": {
+   "rubin": {
+    "best_signal_to_noise": 1.0687312463283953,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "elt": {
+    "best_signal_to_noise": 4.90091990912143,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "elt_1e22_best": 0.5272742914460433
+  },
+  "elt_small_field_0.7_arcmin2_days": 1029.8047494609198,
+  "false_alarms_at_5_sigma": 435.21346236938876
+ }
+}
