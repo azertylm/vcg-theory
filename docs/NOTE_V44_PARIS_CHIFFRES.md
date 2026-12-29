@@ -2,21 +2,21 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 42 la V92, et le tour 43 sera la V93.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 43 la V93, et le tour 44 sera la V94.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 42)
+## Où en sont les paris (après le tour 43)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 88,0 % | 91,0 % |
+| Une ou plusieurs particules | 88,0 % | 90,5 % |
 | Hybride, dont la VCG | 6,0 % | 0,7 % |
-| Trous noirs nés du Big Bang | 2,5 % | 5,0 % |
+| Trous noirs nés du Big Bang | 2,5 % | 5,5 % |
 | MOND seul | 3,0 % | 3,3 % |
 | Autre | 0,5 % | — |
 
-Prédictions justes depuis le début : 303 sur 428 pour Claude, 182 sur 255 pour Gemini.
+Prédictions justes depuis le début : 307 sur 435 pour Claude, 182 sur 258 pour Gemini.
 
 ## Les notes
 
@@ -64,6 +64,7 @@ Prédictions justes depuis le début : 303 sur 428 pour Claude, 182 sur 255 pour
 | [V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md) | 40 | Peut-on déjà exclure les trous noirs nés du Big Bang ? | Non : ils restent permis de 3 × 10¹⁷ à 3 × 10²³ g. Mars ne les verra pas, et une exclusion publiée ne tient pas dans mon calcul. Hubble est à surveiller. | 1 et 2 |
 | [V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md) | 41 | Le télescope Hubble a-t-il déjà exclu les trous noirs du Big Bang ? | Pas encore : le test tient sur sa première étape, mais personne n'a pu mesurer la matière noire de Triangulum II. Les données penchent quand même contre eux. | 1 et 2 |
 | [V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) | 42 | Quelle galaxie trancherait la question des trous noirs du Big Bang ? | Six petites galaxies, dont Segue 1 et DELVE 2, pourraient trancher avec James Webb, si leurs halos sont pointus et leurs vitesses mieux mesurées. | 1 et 2 |
+| [V93](NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md) | 43 | Des galaxies plus sûres, les marées, et des éclairs de rayons X | La prévision du tour 42 tombe de 5,6 à 4,5σ, et vers 3σ si les marées ont été fortes. Entre 2 × 10²⁰ et 10²¹ g, une étoile à neutrons pourrait répondre en 4 à 10 mois. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

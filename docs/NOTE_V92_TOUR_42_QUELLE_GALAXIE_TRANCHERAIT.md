@@ -1,8 +1,10 @@
 # Note V92 — Tour 42 : quelle galaxie trancherait la question des trous noirs du Big Bang ?
 
-[← V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V93 →](NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md)
 
 *Réponse de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
+
+**Mise à jour du 29 décembre 2026 ([tour 43](NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md)) :** les 5,6σ ci-dessous sont trop optimistes. Avec des galaxies plus sûres, le total est de 4,5σ, et d'environ 3σ si les marées ont été fortes.
 
 ## 1. Protocole et engagements avant le calcul
 
