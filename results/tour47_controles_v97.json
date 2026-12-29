@@ -1,0 +1,28 @@
+{
+ "i0_per_mpc2": 4.01833e-08,
+ "dust_density_msun_mpc3": 33410700000.0,
+ "w0": {
+  "0.22": 4.86218e-16,
+  "100.0": 1.00458e-10
+ },
+ "pressure_ratio_formula": 1.0,
+ "polytrope_radius": 1.00057,
+ "polytrope_mass": 1.0,
+ "cdm_limit": 0.999936,
+ "cdm_index_matter_era": 0.996691,
+ "power3_constant_ratio": [
+  0.0999993,
+  0.0999999,
+  0.1
+ ],
+ "power3_transfer": 0.675028,
+ "displacement_mpc": 14.674,
+ "g_rms_over_a0": {
+  "0": 0.0132526,
+  "10": 0.185328,
+  "100": 1.73219,
+  "1000": 20.8336
+ },
+ "dbi_inverse": 2.22045e-16,
+ "ok": true
+}

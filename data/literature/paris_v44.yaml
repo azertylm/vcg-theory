@@ -1004,3 +1004,13 @@ round46:
     Willman_1: {5BZCAT: {5BZG J1048+5009: 0.890}, CRATES: {}, WIBRaLS2: {}, KDEBLLACS: {J105424.06+505815.9: 0.797, J104857.61+500945.2: 0.890}}
     Carina_III: {5BZCAT: {}, CRATES: {J074028-574841: 0.274}, WIBRaLS2: {}, KDEBLLACS: {}}
     rows: {5BZCAT: 3561, CRATES: 14467, WIBRaLS2: 9541, KDEBLLACS: 5580, 4FGL-DR4: 7195}
+round47:
+  source: "Blanchet and Skordis 2024, arXiv:2404.06584 (eqs. 3.21, 4.18, 4.31, 4.36 to 4.38, 4.47) and 2025, arXiv:2507.00912 ; objects of round 27 ; note V97"
+  grid: {inverse_mu_mpc: [0.01, 30.0, 15], s_max: [1.0e-7, 1.0, 29]}
+  growth: {a_start: 3.0e-5, a_drag: 9.42e-4, k_per_mpc: [0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0], sigma8: 0.811, n_s: 0.965, a_background: 1.0e-3}
+  external_field: {value: 0.03, control: 0.01, unit_si: 1.2e-10}
+  outer_radius_r200: 5.0
+  published: {inverse_mu_kpc: [0.22, 100.0], w0: [5.3e-16, 1.06e-10], examples: [[22.3, 1.0], [0.223, 30.0]]}        # 1/mu in Mpc, lambda_D
+  gemini: {inverse_mu_mpc: 1.0, v_km_s: 150.0, radii_kpc: [20.0, 100.0], at_20_max: 0.01, at_100: [0.15, 0.50], mu_dust_min_per_mpc: 40.0}
+  criteria: {galaxy_effect: 0.10, galaxy_share: 0.90, t_large: 0.90, k_large: 0.2, density_drift: 0.02, t_small: 0.50, k_small: 1.0, cluster_range: [0.70, 1.50], clusters_min: 10, large_window_points: 3}
+  odds: {large: [85.0, 9.0, 3.0, 2.5, 0.5], narrow: [88.0, 6.0, 3.0, 2.5, 0.5], none: [89.0, 5.0, 3.0, 2.5, 0.5]}
