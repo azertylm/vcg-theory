@@ -1,0 +1,27 @@
+{
+ "script": "scripts/103_tour39_trous_noirs_v89.py",
+ "flat_spectrum": {
+  "value": 0.8222840306243292,
+  "expected": 0.8222
+ },
+ "narrow_bump": {
+  "k": [
+   0.3,
+   0.6,
+   1.5
+  ],
+  "ratio_to_exact_line": [
+   0.9847284464314744,
+   0.997249615482868,
+   1.0104114102350013
+  ]
+ },
+ "wavenumber_two_routes": {
+  "direct_per_mpc": 7452325317244.46,
+  "from_equality_per_mpc": 7462025199809.518
+ },
+ "lisa_best": {
+  "omega_h2": 5.2418911214954375e-12,
+  "at_hz": 0.002858340931828371
+ }
+}
