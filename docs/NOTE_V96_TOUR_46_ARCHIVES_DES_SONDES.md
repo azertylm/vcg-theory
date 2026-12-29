@@ -1,6 +1,6 @@
 # Note V96 — Tour 46 : les archives des sondes lointaines ont-elles déjà la réponse ?
 
-[← V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V97 →](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
 *Réponse de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
 

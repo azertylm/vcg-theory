@@ -5,8 +5,10 @@
 
 Écrit docs/img/vcg_idee_fr.svg et _en.svg (schéma dessiné, sans données) et docs/img/sparc_loi_fr.png et _en.png
 (données réelles : data/sparc/, mêmes coupes que scripts/06_sparc_fit.py ; a0 lu dans constants.yaml ; rapports masse/lumière fixes 0,5 et 0,7).
+docs/img/puits_fr.png et _en.png : profondeur des puits de gravité, lue dans results/tour47_controles_apres_coup_v97.json (note V97).
 """
 import importlib.util
+import json
 import math
 import os
 
@@ -133,9 +135,40 @@ def sparc():
         plt.close(f)
 
 
+def wells():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    w = json.load(open(os.path.join(BASE, "results", "tour47_controles_apres_coup_v97.json"), encoding="utf-8"))["wells"]
+    g, c, rng = np.array(w["galaxies"]), np.array(w["clusters"]), np.random.default_rng(47)
+    plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 13})
+    L = {"fr": ("Profondeur du puits de gravité (en unités de c²)", f"{len(g)} galaxies", f"{len(c)} amas de galaxies", "aucun objet\nde nos listes"),
+         "en": ("Depth of the gravity well (in units of c²)", f"{len(g)} galaxies", f"{len(c)} galaxy clusters", "none of our\nobjects here")}
+    for lang, (xl, a, b, gap) in L.items():
+        f, ax = plt.subplots(figsize=(8.4, 3.5), dpi=170, facecolor=BG)
+        ax.set_facecolor(BG)
+        ax.axvspan(g.max(), c.min(), color=CARD, lw=0)
+        ax.scatter(g, rng.uniform(-0.55, 0.55, len(g)), s=26, color=BLUE, alpha=0.75, lw=0)
+        ax.scatter(c, rng.uniform(-0.55, 0.55, len(c)), s=60, color=ORANGE, lw=0)
+        ax.text(np.median(g), 0.86, a, color=INK, ha="center", fontsize=14, fontweight="bold")
+        ax.text(np.median(c), 0.86, b, color=INK, ha="center", fontsize=14, fontweight="bold")
+        ax.text(math.sqrt(g.max() * c.min()), 0, gap, color=INK2, ha="center", va="center", fontsize=12)
+        ax.set(xscale="log", ylim=(-0.75, 1.15), xlim=(1.6e-8, 9e-4), yticks=[])
+        ax.set_xlabel(xl, color=INK2)
+        ax.tick_params(colors=INK2, which="both", length=0)
+        ax.grid(True, axis="x", which="major", color=LINE, lw=0.7)
+        ax.set_axisbelow(True)
+        for q in ax.spines.values():
+            q.set_visible(False)
+        f.tight_layout()
+        f.savefig(os.path.join(IMG, f"puits_{lang}.png"), facecolor=BG)
+        plt.close(f)
+
+
 if __name__ == "__main__":
     os.makedirs(IMG, exist_ok=True)
     for la in TXT:
         schema(la)
     sparc()
+    wells()
     print("docs/img :", sorted(os.listdir(IMG)))

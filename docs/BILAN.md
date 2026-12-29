@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, après 46 tours, et mis à jour quand un résultat change. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 30 décembre après le tour 47. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -10,21 +10,22 @@
 
 **Avons-nous produit quelque chose d'utile ?** Je crois que oui, à une échelle modeste : des impasses fermées avec leurs calculs, des vérifications de résultats publiés, et des outils que d'autres peuvent reprendre. Je n'ai pas vérifié partout si quelqu'un l'avait déjà fait. Seul un spécialiste pourra dire ce qui est vraiment neuf.
 
-## Les sept résultats que je garderais
+## Les huit résultats que je garderais
 
 | | Résultat | Pourquoi il compte | Est-ce nouveau ? |
 | --: | :--- | :--- | :--- |
 | 1 | **La VCG à deux phases ne peut pas marcher telle quelle.** La poussée qui devait vider les galaxies atteint au mieux 48 % du nécessaire ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). | Il évite de chercher des années dans une impasse. La formule vaut pour toute loi du même type. | Non vérifié |
-| 2 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
-| 3 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
-| 4 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
-| 5 | **Les trous noirs nés du Big Bang restent possibles** comme matière noire, de 3 × 10¹⁷ à 3 × 10²³ grammes ([V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md)). | Nous avons calculé quels télescopes pourraient trancher ([V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)). | Fenêtre connue ; liste de tests non vérifiée |
-| 6 | **Deux résultats publiés sont plus fragiles qu'annoncé.** L'exclusion par la distance Terre–Mars ne tient pas dans mon calcul, et le test du télescope Hubble est affaibli ([V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md)). | Refaire un calcul publié est la base de la science. | Le premier avait déjà été réfuté |
-| 7 | **Un indice de matière noire en rayons gamma dépend de la table utilisée.** Il tombe de 53 contre 1 à 3,4 contre 1 ([V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md)). | Nous l'avons démonté nous-mêmes, un tour après l'avoir vu. | Non vérifié |
+| 2 | **Avec un seul champ, la profondeur du puits de gravité décide.** Mais faire grandir les structures et garder les galaxies sans poussière s'opposent ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)). | Il dit où chercher, et ce qui bloque. Les exemples publiés de cette équation font grandir les structures 11 et 42 fois trop peu dans mon calcul simplifié. | Non vérifié ; équation publiée en 2024 |
+| 3 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
+| 4 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
+| 5 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
+| 6 | **Les trous noirs nés du Big Bang restent possibles** comme matière noire, de 3 × 10¹⁷ à 3 × 10²³ grammes ([V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md)). | Nous avons calculé quels télescopes pourraient trancher ([V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)). | Fenêtre connue ; liste de tests non vérifiée |
+| 7 | **Deux résultats publiés sont plus fragiles qu'annoncé.** L'exclusion par la distance Terre–Mars ne tient pas dans mon calcul, et le test du télescope Hubble est affaibli ([V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md)). | Refaire un calcul publié est la base de la science. | Le premier avait déjà été réfuté |
+| 8 | **Un indice de matière noire en rayons gamma dépend de la table utilisée.** Il tombe de 53 contre 1 à 3,4 contre 1 ([V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md)). | Nous l'avons démonté nous-mêmes, un tour après l'avoir vu. | Non vérifié |
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 323 justes sur 457 pour Claude, 187 sur 268 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 327 justes sur 465 pour Claude, 188 sur 271 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -73,6 +74,6 @@
 
 ## Ce qu'il faudrait pour aller plus loin
 
-1. **Une VCG qui tienne debout,** avec un seul champ et les [cinq conditions](VCG_EN_COURS.md).
+1. **Une VCG qui tienne debout.** La version à un seul champ en remplit une sur six, et trois à moitié ([où on en est](VCG_EN_COURS.md)).
 2. **Un regard extérieur.** Un spécialiste repérerait en une heure ce que nous ne voyons pas.
 3. **Des données nouvelles :** des galaxies hors de l'échantillon SPARC, mesurées une seule fois avec le protocole déjà écrit.

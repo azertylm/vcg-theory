@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 46. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 47. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -23,13 +23,14 @@ Ce que la théorie dit vraiment, et là où elle bloque.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
-| 15 | [Quatre règles de phase, testées sur Andromède](NOTE_V65_TOUR_15_REGLE_DE_PHASE.md) | Aucune n'est utile. |
-| 16 | [La règle R1 sur les naines isolées](NOTE_V66_TOUR_16_NAINES_ISOLEES.md) | Pas de verdict : trop peu de naines sans gaz. |
-| 26 | [Que prédit la VCG au bord de la bulle ?](NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md) | Le déclin de 18 % est abandonné ; à la place, une bosse et un creux de lentillage. |
-| 27 | [Bilan d'énergie de la bulle, et la « masse inversée » de Valentin](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md) | Le bilan échoue ; deux galaxies voisines isolées pèseraient 72 à 77 % de leur somme. |
-| 30 | [La règle de phase k = 141, testée sur 57 naines](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md) | Échec : elle fait un peu moins bien que « matière noire partout » ; le mécanisme est abandonné. |
+| 47 | [La VCG avec un seul champ](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) | La règle de phase sort de l'équation : la profondeur du puits de gravité. Elle marche dans les galaxies d'aujourd'hui, pas dans leur passé. Fenêtre étroite. |
 | 36 | [La règle de phase que l'action contient déjà](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md) | La polarisation ne peut pas chasser la poussière des galaxies : l'action V38.3 est à changer. |
+| 30 | [La règle de phase k = 141, testée sur 57 naines](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md) | Échec : elle fait un peu moins bien que « matière noire partout » ; le mécanisme est abandonné. |
+| 27 | [Bilan d'énergie de la bulle, et la « masse inversée » de Valentin](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md) | Le bilan échoue ; deux galaxies voisines isolées pèseraient 72 à 77 % de leur somme. |
+| 26 | [Que prédit la VCG au bord de la bulle ?](NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md) | Le déclin de 18 % est abandonné ; à la place, une bosse et un creux de lentillage. |
 | 25 | [Quand la VCG sera-t-elle réfutable ?](NOTE_V75_TOUR_25_VCG_REFUTABLE.md) | Sans doute pas avant 2035 : le champ externe la cache. |
+| 16 | [La règle R1 sur les naines isolées](NOTE_V66_TOUR_16_NAINES_ISOLEES.md) | Pas de verdict : trop peu de naines sans gaz. |
+| 15 | [Quatre règles de phase, testées sur Andromède](NOTE_V65_TOUR_15_REGLE_DE_PHASE.md) | Aucune n'est utile. |
 
 ## La rotation des galaxies
 

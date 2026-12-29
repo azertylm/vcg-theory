@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 29 décembre 2026, avant le tour 47. Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 30 décembre 2026, après le [tour 47](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -21,7 +21,8 @@
 | La stabilité de cette loi | 🟡 à corriger | Elle devient instable là où la gravité dépasse 2,9 × 10⁻¹⁰ m/s². Une loi voisine, stable, décrit aussi bien les galaxies ([V42](NOTE_V42_ACTION_SELLE1.md)). |
 | Le khronon dans l'Univers jeune | 🟡 permis | Son effet sur l'expansion doit rester petit : c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). |
 | L'énergie noire | ➖ pas expliquée | Elle est ajoutée à la main, comme dans le modèle standard ([V43](NOTE_V43_MATIERE_ENERGIE_NOIRES.md)). |
-| Les deux phases, φ = 0 et φ = 1 | ❌ bloqué | La poussière devait être chassée des galaxies. La poussée disponible atteint au mieux 48 % de sa pression ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). |
+| La règle qui dit où le champ s'écoule et où il est au repos | 🟡 piste | Avec un seul champ, c'est la profondeur du puits de gravité. Cela marche dans les galaxies d'aujourd'hui, pas dans leur passé ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)). |
+| Les deux phases, φ = 0 et φ = 1 | ❌ abandonné | La poussière devait être chassée des galaxies. La poussée disponible atteint au mieux 48 % de sa pression ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). |
 
 ## L'équation, pièce par pièce
 
@@ -44,23 +45,42 @@ S=\int d^4x\,\sqrt{-g}\left\{\frac{M_{\rm Pl}^2}{2}\left[R-2\Lambda-c_2\,\tilde\
 
 ## La version en chantier : un seul champ
 
-On supprime l'interrupteur. Le même khronon fait les deux métiers, selon son état. Des physiciens professionnels ont déjà écrit des équations de ce type : Skordis et Złośnik en 2021, Blanchet et Skordis en 2024. Nous partons de leur travail, nous ne l'avons pas inventé.
+On supprime l'interrupteur. Le même khronon fait les deux métiers, selon son état :
 
-Cinq conditions, écrites avant le calcul, diront si cette version mérite de devenir la nouvelle VCG :
+```math
+S=\frac{c^3}{16\pi G}\int d^4x\sqrt{-g}\,\big[R-2\mathcal J(\mathcal Y)+2\mathcal K(\mathcal Q)\big]+S_{\rm matière}
+```
 
-| | Condition | V38.3 | Un seul champ |
-| :-: | :--- | :-: | :-: |
-| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | à tester |
-| 2 | Donner assez de matière noire jusqu'au bord des amas | 🟡 | à tester |
-| 3 | Ne pas s'emballer dans les vides de l'Univers | ❌ | à tester |
-| 4 | Avoir un bilan d'énergie positif | ❌ | à tester |
-| 5 | Dire où se trouve la poussière à chaque instant | ❌ | à tester |
+- **K(Q)** est l'énergie du temps qui s'écoule : c'est la poussière.
+- **J(Y)** est la loi de gravité des galaxies.
+
+Des physiciens professionnels ont déjà écrit des équations de ce type : Skordis et Złośnik en 2021, Blanchet et Skordis en 2024. Nous partons de leur travail, nous ne l'avons pas inventé.
+
+**Ce que le tour 47 a trouvé :** la quantité de poussière au repos ne dépend que de la profondeur du puits de gravité. Dans un puits peu profond, elle reste diffuse et la gravité est renforcée. Dans un puits profond, elle s'effondre et joue la matière noire. La règle n'est plus ajoutée à la main ; il reste à choisir la fonction K.
+
+![Profondeur des puits de gravité de 175 galaxies et de 12 amas](img/puits_fr.png)
+
+*Les galaxies et les amas de nos listes sont bien séparés. Les groupes de galaxies et les grandes elliptiques, qui tombent entre les deux, restent à tester.*
+
+Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
+
+| | Condition | V38.3 | Un seul champ | En bref |
+| :-: | :--- | :-: | :-: | :--- |
+| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | 🟡 | Aujourd'hui oui, il y a 5 milliards d'années non |
+| 2 | Donner assez de matière noire jusqu'au bord des amas | 🟡 | 🟡 | La poussière y coule, mais on ne sait pas la suivre |
+| 3 | Ne pas s'emballer dans les vides de l'Univers | ❌ | ✅ | Plus de paroi, plus d'emballement |
+| 4 | Avoir un bilan d'énergie positif | ❌ | 🟡 | Plus rien à expulser ; deux instabilités à surveiller |
+| 5 | Dire où se trouve la poussière à chaque instant | ❌ | ❌ | Dans les galaxies, ou en couronne autour : les deux gênent |
+| 6 | Respecter le Système solaire | ✅ | ❌ | Il faut remettre un filtre |
+
+**Bilan : mieux que la V38.3 là où elle bloquait, mais pas encore une nouvelle VCG.** Le conflit de fond tient en une phrase : pour que les galaxies se forment, la poussière doit s'agglomérer ; pour que la loi des galaxies marche, elle ne doit pas s'y trouver.
 
 ## Ce qui réfuterait la VCG
 
 - Un excès de gravité confirmé dans les étoiles doubles très écartées, si la borne de Saturne tient.
 - Une matière noire détectée en laboratoire, qui rendrait le champ inutile.
-- L'échec d'une version à un seul champ sur l'une des cinq conditions, sans correction possible.
+- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière.
+- Des groupes ou des elliptiques qui contredisent la règle de la profondeur.
 
 Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avant 2035](NOTE_V75_TOUR_25_VCG_REFUTABLE.md).
 
@@ -75,4 +95,5 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 24 décembre | Tour 11 : la limite sur c₂ est calculée avec les données de 2026 |
 | 27 décembre | Tour 26 : le déclin de 18 % du lentillage est abandonné |
 | 28 décembre | Tour 36 : la bascule entre les deux phases est impossible telle qu'écrite |
-| 29 décembre | Reconstruction avec un seul champ |
+| 29 décembre | Début de la reconstruction avec un seul champ |
+| 30 décembre | [Tour 47](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) : la profondeur du puits remplace l'interrupteur. Fenêtre étroite, passé des galaxies non résolu |

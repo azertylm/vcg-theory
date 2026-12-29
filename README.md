@@ -17,7 +17,7 @@
 
 **L'idée de la VCG.** Ne pas choisir. Un seul champ, lié au temps, ferait les deux : il s'écoule comme une poussière dans les amas, et il renforce la gravité dans les galaxies calmes.
 
-**Où on en est.** La loi de gravité décrit bien les galaxies. Mais l'équation qui devait faire passer d'un comportement à l'autre ne fonctionne pas : nous l'avons montré nous-mêmes. **La VCG est donc en reconstruction**, avec un seul champ au lieu de deux.
+**Où on en est.** La loi de gravité décrit bien les galaxies. Mais l'équation qui devait faire passer d'un comportement à l'autre ne fonctionne pas : nous l'avons montré nous-mêmes. **La VCG est donc en reconstruction**, avec un seul champ au lieu de deux. C'est alors la profondeur du puits de gravité qui décide.
 
 ## La VCG aujourd'hui
 
@@ -26,10 +26,10 @@
 | ✅ | Décrit-elle la rotation des galaxies ? | Oui, presque aussi bien que la meilleure loi connue, sur 145 galaxies. Certains halos de matière noire font pourtant mieux. |
 | ✅ | Respecte-t-elle le Système solaire ? | Oui, grâce à un filtre. Sans lui, la sonde Cassini l'exclut. |
 | 🟡 | Est-elle compatible avec l'Univers jeune ? | Oui pour l'instant, à condition de fixer l'énergie noire à la main. |
-| ❌ | Sait-elle quand changer de comportement ? | Non. La force disponible atteint au mieux 48 % de celle qu'il faudrait. |
-| 🔧 | Que fait-on maintenant ? | On teste une version à un seul champ, contre cinq conditions écrites d'avance. |
+| 🟡 | Sait-elle quand changer de comportement ? | L'ancienne version, non. La nouvelle a une règle, qui marche dans les galaxies d'aujourd'hui mais pas dans leur passé. |
+| 🔧 | Que fait-on maintenant ? | On teste la version à un seul champ. Sur six conditions, elle en remplit une, et trois à moitié. |
 
-**→ [Voir la VCG en cours](docs/VCG_EN_COURS.md) :** l'équation expliquée, les cinq conditions et le journal des changements. Cette page est mise à jour à chaque tour.
+**→ [Voir la VCG en cours](docs/VCG_EN_COURS.md) :** l'équation expliquée, les six conditions et le journal des changements. Cette page est mise à jour à chaque tour.
 
 ![Gravité mesurée dans 145 galaxies comparée à la loi de la VCG et à celle de Newton](docs/img/sparc_loi_fr.png)
 

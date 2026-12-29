@@ -14,7 +14,7 @@
 
 **The VCG idea.** Do not choose. A single field tied to time would do both: it flows like dust in clusters, and it strengthens gravity in quiet galaxies.
 
-**Where we are.** The gravity law describes galaxies well. But the equation meant to switch from one behaviour to the other does not work, as we showed ourselves. **VCG is being rebuilt** with one field instead of two.
+**Where we are.** The gravity law describes galaxies well. But the equation meant to switch from one behaviour to the other does not work, as we showed ourselves. **VCG is being rebuilt** with one field instead of two. The depth of the gravity well then decides.
 
 ## VCG today
 
@@ -23,8 +23,8 @@
 | ✅ | Does it describe how galaxies rotate? | Yes, almost as well as the best known law, on 145 galaxies. Some dark-matter haloes still do better. |
 | ✅ | Does it respect the Solar System? | Yes, thanks to a filter. Without it, the Cassini probe rules it out. |
 | 🟡 | Is it compatible with the young Universe? | Yes so far, with dark energy put in by hand. |
-| ❌ | Does it know when to switch behaviour? | No. The available push reaches at most 48% of what is needed. |
-| 🔧 | What now? | We are testing a one-field version against five conditions written in advance. |
+| 🟡 | Does it know when to switch behaviour? | The old version does not. The new one has a rule, which works in today's galaxies but not in their past. |
+| 🔧 | What now? | We are testing the one-field version. Of six conditions, it meets one, and three only partly. |
 
 ![Measured gravity in 145 galaxies compared with the VCG law and with Newton](docs/img/sparc_loi_en.png)
 
