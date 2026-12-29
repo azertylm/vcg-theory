@@ -1,0 +1,25 @@
+{
+ "script": "scripts/107_tour40_bulles_reliques_v90.py",
+ "false_vacuum_share": {
+  "value": 0.009993901183747636,
+  "expected": 0.009995948062509792
+ },
+ "energy_after": {
+  "radiation_only_slope": -3.9999999999999827,
+  "expected": -4.0
+ },
+ "g_star": {
+  "1e4_gev": 106.74967226671453,
+  "expected": 106.75,
+  "10_gev": 86.22071094614105,
+  "expected_10_gev": 86.25
+ },
+ "evaporation_time_1_kg_s": {
+  "value": 3.9797637639967816e-19,
+  "expected": 3.9797637639967816e-19
+ },
+ "few_holes_entropy_kept": {
+  "value": 2.2446089650299188e-06,
+  "expected": 2.2448629965793404e-06
+ }
+}
