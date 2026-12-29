@@ -982,3 +982,20 @@ round45:
     existing: {pair: "Fermi-GBM and Konus-Wind", number: 1500, calibration: 0.20, noise: 0.10, baseline_km: 1.5e+6}
     masses_g: [1.0e+19, 1.0e+20, 1.0e+21, 3.0e+21, 1.0e+22, 2.0e+22, 3.0e+22, 5.0e+22, 1.0e+23, 3.5e+23, 1.0e+24, 1.0e+25]
     gemini: {projected_radius_km: 3.0e+6, optical_depth: [0.06, 0.11], events: [7.0, 12.0]}
+round46:
+  source: "answers of Gemini after note V95 ; note V96"
+  bursts:
+    long: {share: 0.75, t90_median_s: 45.0, z_median: 1.0}
+    short: {share: 0.25, t90_median_s: 0.3, z_median: 0.4}
+    separation_km: 6.0e+8                                            # Ulysses, 1500 to 3100 light-seconds, Hurley et al. 2006, astro-ph/0605726
+    compared: 60                                                     # Marani et al. 1999, astro-ph/9810391
+    shared: 700                                                      # adopted from 428 (4B supplement) and 343 (5B supplement, Ulysses or NEAR)
+    threshold: 3.0
+    thresholds: [2.0, 3.0]
+    sizes: [0.1, 1.0, 10.0]
+    published_two_sigma: [0.68, 2.0]
+    false_rates: [0.0, 0.005, 0.02]
+    masses_g: [1.0e+21, 3.0e+21, 1.0e+22, 3.0e+22, 1.0e+23, 3.0e+23, 1.0e+24]
+    published_range_msun: [3.16e-13, 1.0e-9]
+    size_source: "Barnacka and Loeb 2014, arXiv:1409.1232, 2e10 cm (short) and 4e11 cm (long)"
+  rules: {f_max: 0.3, masses_g: [3.0e+21, 3.0e+23], sizes: [1.0, 10.0]}
