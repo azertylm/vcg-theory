@@ -1,0 +1,233 @@
+{
+ "script": "scripts/114_tour42_controles_v92.py",
+ "arithmetic": {
+  "liouville_bound_0.8_with_integrated_sinking_time": 8.733539842932373,
+  "gemini_bound_0.8": 17.5,
+  "ratio": 2.0037694124864953,
+  "capture_change_if_dispersion_halved": 2.0,
+  "gemini_says": 8.0,
+  "mine_at_triangulum": {
+   "0.2": 0.598514951470357,
+   "0.5": 1.5494244503687764,
+   "0.8": 2.5366122969804183
+  },
+  "mine_bondi_myr": {
+   "0.2": [
+    20.434685405956394,
+    81.73874162382558
+   ],
+   "0.5": [
+    49.34032189927546,
+    197.36128759710184
+   ],
+   "0.8": [
+    62.16782240207805,
+    248.6712896083122
+   ]
+  },
+  "G1": true,
+  "G2": true
+ },
+ "bubbles": {
+  "5.0": {
+   "mine": -7.542748007072908,
+   "published": -16.090795319977435,
+   "ratio": 2.1332802454607975,
+   "horizon_of_the_average_region": 1.4236303085887732,
+   "extra_delay_that_would_do_hubble_times": 0.15153216328952598,
+   "collapse_time_that_would_do_minus_peak_hubble_times": 0.4413782585967074,
+   "alpha_1e4": 2.1905086597947205,
+   "alpha_1e4_horizon_of_the_average_region": 1.46233033887085,
+   "threshold_that_would_do": 0.7052619877944608
+  },
+  "6.7": {
+   "mine": -18.166265021598864,
+   "published": -34.41943065131297,
+   "ratio": 1.8946894482927465,
+   "horizon_of_the_average_region": 1.2241984543760214,
+   "extra_delay_that_would_do_hubble_times": 0.095381335160564,
+   "collapse_time_that_would_do_minus_peak_hubble_times": 0.27942726738518514,
+   "alpha_1e4": 1.932018236722351,
+   "alpha_1e4_horizon_of_the_average_region": 1.2488657559030052,
+   "threshold_that_would_do": 0.633878186412125
+  },
+  "8.0": {
+   "mine": -33.251081920268284,
+   "published": -59.61577564627495,
+   "ratio": 1.7928973195286015,
+   "horizon_of_the_average_region": 1.13734245875082,
+   "extra_delay_that_would_do_hubble_times": 0.07297911569627707,
+   "collapse_time_that_would_do_minus_peak_hubble_times": 0.2209185491709264,
+   "alpha_1e4": 1.8304341100199841,
+   "alpha_1e4_horizon_of_the_average_region": 1.1617927833632462,
+   "threshold_that_would_do": 0.6036799824388471
+  },
+  "beta_over_h_needed": {
+   "mine": 8.065574490028268,
+   "horizon_of_the_average_region": 7.098446929330583,
+   "published": 6.688062485623564
+  }
+ },
+ "forecast": {
+  "relative_error_on_dispersion": {
+   "delve_2": 0.5714285714285714,
+   "tucana_5": 0.625,
+   "segue_1": 0.2304785894206549,
+   "willman_1": 0.2978723404255319,
+   "bootes_2": 0.35677083333333337,
+   "carina_3": 0.5714285714285715,
+   "pictor_2": 0.2857142857142857,
+   "reticulum_2": 0.2361111111111111,
+   "horologium_1": 0.3775510204081632
+  },
+  "well_measured": 14,
+  "total_official": 5.584693454612243,
+  "total_well_measured": 3.502153846236516,
+  "total_slopes_vary_by_0.4": 4.135213595101972,
+  "total_without_calibration": 4.645146455583949,
+  "total_halo_100_pc": 6.0711184848686734,
+  "total_halo_1000_pc": 5.349545999147584,
+  "total_my_capture": 6.052728557679858,
+  "total_half_the_stars": 5.283490955959628,
+  "total_well_measured_slopes_vary": 2.418634447945641,
+  "well_measured_ranking": [
+   {
+    "name": "Segue 1",
+    "sigmas": 2.0964184183848973,
+    "running_total": 2.0964184183848973,
+    "stars": 584.834978197963,
+    "distance": 22.91,
+    "eta": 0.31912411240436156
+   },
+   {
+    "name": "Willman 1",
+    "sigmas": 1.8557478735394972,
+    "running_total": 2.7997804119412293,
+    "stars": 1849.4105864404798,
+    "distance": 38.02,
+    "eta": 0.2574190266533339
+   },
+   {
+    "name": "Pictor II",
+    "sigmas": 1.2467468017455168,
+    "running_total": 3.064824292313097,
+    "stars": 2027.8383837483673,
+    "distance": 44.87,
+    "eta": 0.14154334619730752
+   },
+   {
+    "name": "Reticulum II",
+    "sigmas": 1.0079549531384882,
+    "running_total": 3.226316960608317,
+    "stars": 3069.2575957330428,
+    "distance": 31.62,
+    "eta": 0.1065370550754768
+   },
+   {
+    "name": "Pegasus IV",
+    "sigmas": 0.8860062052144821,
+    "running_total": 3.345762712146134,
+    "stars": 8851.835597304718,
+    "distance": 89.95,
+    "eta": 0.08912785005450931
+   },
+   {
+    "name": "Hydrus I",
+    "sigmas": 0.7383726735628999,
+    "running_total": 3.4262694481099816,
+    "stars": 10000,
+    "distance": 27.54,
+    "eta": 0.07079151454943867
+   },
+   {
+    "name": "Coma Berenices",
+    "sigmas": 0.5591178025945671,
+    "running_total": 3.4715897004441723,
+    "stars": 9269.009756590958,
+    "distance": 42.27,
+    "eta": 0.05316509469790256
+   },
+   {
+    "name": "Carina II",
+    "sigmas": 0.2990899373564936,
+    "running_total": 3.484449718227825,
+    "stars": 10000,
+    "distance": 37.39,
+    "eta": 0.02822501239292185
+   },
+   {
+    "name": "Eridanus IV",
+    "sigmas": 0.28691372995723685,
+    "running_total": 3.496242172289549,
+    "stars": 4645.509358370016,
+    "distance": 69.82,
+    "eta": 0.028031162338981272
+   },
+   {
+    "name": "Tucana IV",
+    "sigmas": 0.142061810146777,
+    "running_total": 3.49912716047847,
+    "stars": 2799.196196083993,
+    "distance": 46.99,
+    "eta": 0.014225252933739453
+   },
+   {
+    "name": "Ursa Major II",
+    "sigmas": 0.11609067210850112,
+    "running_total": 3.501052403113773,
+    "stars": 10000,
+    "distance": 34.67,
+    "eta": 0.010903765608415938
+   },
+   {
+    "name": "Tucana II",
+    "sigmas": 0.06696496398837885,
+    "running_total": 3.5016927671842786,
+    "stars": 5585.1306822506285,
+    "distance": 56.23,
+    "eta": 0.006454769171764471
+   },
+   {
+    "name": "Ursa Major I",
+    "sigmas": 0.04176686210007346,
+    "running_total": 3.5019418479638373,
+    "stars": 10000,
+    "distance": 97.27,
+    "eta": 0.00392143772945988
+   },
+   {
+    "name": "Bootes I",
+    "sigmas": 0.03853383174359012,
+    "running_total": 3.502153846236516,
+    "stars": 10000,
+    "distance": 66.37,
+    "eta": 0.0036177692909223585
+   }
+  ],
+  "galaxies_needed": {
+   "3_sigma": 2,
+   "5_sigma": 6
+  },
+  "gemini_list": {
+   "published": {
+    "ursa_major_2": 0.16515180303362426,
+    "segue_1": 2.9587740307297765,
+    "bootes_1": 0.04749595753982109,
+    "tucana_3": 2.934095822221512
+   },
+   "cusp": {
+    "ursa_major_2": 0.11609067210850112,
+    "segue_1": 2.0964184183848973,
+    "bootes_1": 0.03853383174359012,
+    "tucana_3": 2.1920717566810852
+   }
+  },
+  "steepening_if_true_cusp": {
+   "DELVE 2": -0.7247919918606405,
+   "Tucana V": -1.0146714355650759,
+   "Segue 1": -0.4284053666621146,
+   "Willman 1": -0.34693788047943963,
+   "Bootes II": -0.32283952821271455
+  }
+ }
+}
