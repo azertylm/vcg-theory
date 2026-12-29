@@ -756,3 +756,22 @@ round37:
   galaxy_radius_kpc: 10.0
   a0_si: 1.2e-10
   zmin_control: 0.033
+
+round38:
+  source: "idea of Valentin Richaud (weight of inertia, gravity and black holes) ; calculation by Claude ; note V88"
+  curvature: {omega_k: 0.0007, err: 0.0019, source: "Planck 2018 + BAO"}
+  neff: {value: 2.99, err: 0.17, source: "Planck 2018 + BAO"}
+  velocities_km_s: {matter_3d_generous: 1000.0, galaxy_rotation: 200.0}
+  omega: {matter: 0.315, dark_matter: 0.265, stars_and_cold_gas: 0.006, cmb: 5.4e-5, neutrinos_min: 1.4e-3}
+  stellar_black_holes: {density_msun_mpc3: 5.0e+7, source: "Sicilia et al. 2022, arXiv:2110.15607"}
+  max_spin_energy_share: 0.29
+  proton: {mass_mev: 938.27, quark_masses_mev: 9.02, source: "2 m_u + m_d, PDG (MS-bar, 2 GeV)"}
+  milky_way: {black_hole_msun: 4.3e+6, sun_radius_kpc: 8.2, sun_speed_km_s: 230.0, sigma_centre_km_s: 100.0}
+  rotation: {claimed_per_gyr: 0.002, source: "Szigeti et al. 2025, arXiv:2503.13525 ; limit from Benetti et al. 2025, arXiv:2508.00759, not recomputed"}
+  a0_z:
+    sparc: {a0: 1.20, err: 0.02, mass_dex: 0.10, source: "McGaugh, Lelli and Schombert 2016"}
+    muse: {z: [0.503, 0.825, 1.047, 1.276], a0: [1.990, 2.200, 2.571, 2.710], err: [0.086, 0.105, 0.112, 0.136], leverage: 1.3, source: "Ciocan et al. 2026, arXiv:2604.22613, digitised by arXiv:2609.38796, table 1"}
+    copies: {source: "J. Maggio, Zenodo 23375018, CC BY 4.0 ; rc100_tableB1.csv (Nestor Shachar et al. 2023, arXiv:2209.12199) and catalog1.dat (Sharma et al. 2022, VizieR J/A+A/659/A40)", file: data/literature/highz_a0.npz}
+    mass_dex: 0.15
+    kross_errors_dex: {stars: 0.2, gas: 0.3}
+    hi_radius_over_h2: 2.0

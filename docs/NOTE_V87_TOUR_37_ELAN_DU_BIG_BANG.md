@@ -1,6 +1,6 @@
 # Note V87 — Tour 37 : l'élan du Big Bang et les explosions peuvent-ils remplacer l'énergie noire ?
 
-[← V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V88 →](NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md)
 
 *Idée de Valentin Richaud, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
 
