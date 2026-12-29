@@ -41,7 +41,7 @@ def build():
     seen = {n for t in THEMES for n in t[2]}
     assert seen == set(r), f"tours sans thème ou sans ligne : {sorted(seen ^ set(r))}"
     L = ["# Toutes les notes, rangées par thème", "",
-         "[← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)", "",
+         "[← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)", "",
          f"Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu {len(r)}. Certaines notes apparaissent dans deux thèmes.", "",
          "*Travail exploratoire assisté par IA, non relu par des pairs.*", ""]
     L += ["- [" + t[0] + "](#" + re.sub(r"[^\w\- ]", "", t[0].lower()).replace(" ", "-") + ")" for t in THEMES]

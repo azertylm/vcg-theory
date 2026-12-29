@@ -7,7 +7,7 @@ import urllib.parse
 from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = ["README.md", "README_EN.md", "SUMMARY_FR.md", "SUMMARY_EN.md", "docs/README.md", "docs/BILAN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md", "notes/reflexions_v41/README.md", "archive/notes_historiques/README.md", "docs/PREPRINT_VCG_SYNTHESIS.md", "docs/NOTE_V42_ACTION_SELLE1.md", "docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md", "docs/NOTE_V44_PARIS_CHIFFRES.md", "docs/PROTOCOL_V41_AMENDMENT_B.md", "results/V41B_CONTROL_REPORT.md"] + \
+DOCS = ["README.md", "README_EN.md", "SUMMARY_FR.md", "SUMMARY_EN.md", "docs/README.md", "docs/BILAN.md", "docs/GALERIE.md", "docs/GALLERY_EN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "CORPUS_INTEGRAL_V1_V40_2.md", "HISTORY_V1_V40_2.md", "notes/README.md", "notes/reflexions_v41/README.md", "archive/notes_historiques/README.md", "docs/PREPRINT_VCG_SYNTHESIS.md", "docs/NOTE_V42_ACTION_SELLE1.md", "docs/NOTE_V43_MATIERE_ENERGIE_NOIRES.md", "docs/NOTE_V44_PARIS_CHIFFRES.md", "docs/PROTOCOL_V41_AMENDMENT_B.md", "results/V41B_CONTROL_REPORT.md"] + \
        [os.path.relpath(p, BASE) for p in glob.glob(os.path.join(BASE, "docs", "versions", "*.md")) + glob.glob(os.path.join(BASE, "docs", "NOTE_V*_TOUR_*.md")) + [os.path.join(BASE, "docs", "TOURS_EN.md")]]
 
 
@@ -48,3 +48,10 @@ def test_landing_pages():
         assert len(t) < 9000                                             # l'accueil reste court
     assert "docs/VCG_EN_COURS.md" in open(os.path.join(BASE, "README.md"), encoding="utf-8").read()
     assert subprocess.run([sys.executable, os.path.join(BASE, "scripts", "index_notes.py"), "check"]).returncode == 0
+
+
+def test_gallery():
+    """Quinze images par langue, toutes présentées dans leur page."""
+    for lang, page in (("fr", "docs/GALERIE.md"), ("en", "docs/GALLERY_EN.md")):
+        shown = re.findall(r"!\[[^\]]+\]\((img/galerie/\d\d_\w+_" + lang + r"\.png)\)", open(os.path.join(BASE, page), encoding="utf-8").read())
+        assert len(shown) == len(set(shown)) == 15 and all(os.path.exists(os.path.join(BASE, "docs", p)) for p in shown)

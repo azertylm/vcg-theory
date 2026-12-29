@@ -98,7 +98,7 @@ REQUIRED = [
     "docs/NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md",
     "docs/NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md",
     "docs/NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md",
-    "README_EN.md", "docs/README.md", "docs/BILAN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "scripts/index_notes.py", "scripts/figures_accueil.py", "docs/img/vcg_idee_fr.svg", "docs/img/vcg_idee_en.svg", "docs/img/sparc_loi_fr.png", "docs/img/sparc_loi_en.png",
+    "README_EN.md", "docs/GALERIE.md", "docs/GALLERY_EN.md", "scripts/galerie.py", "docs/README.md", "docs/BILAN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "scripts/index_notes.py", "scripts/figures_accueil.py", "docs/img/vcg_idee_fr.svg", "docs/img/vcg_idee_en.svg", "docs/img/sparc_loi_fr.png", "docs/img/sparc_loi_en.png",
     "docs/NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md",
     "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/img/puits_fr.png", "docs/img/puits_en.png",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",

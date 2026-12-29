@@ -2,7 +2,7 @@
 
 **What if dark matter and the gravity of galaxies were two faces of one field?** This repository explores the idea in public, mistakes included.
 
-[Version française](README.md) · [One-page summary](SUMMARY_EN.md) · [Round-by-round summary](docs/TOURS_EN.md) · [Technical details](docs/DETAILS_TECHNIQUES.md) · [Interactive app](https://azertylm.github.io/VCG-l-enqu-te/)
+[Version française](README.md) · [The project in 15 images](docs/GALLERY_EN.md) · [One-page summary](SUMMARY_EN.md) · [Round-by-round summary](docs/TOURS_EN.md) · [Technical details](docs/DETAILS_TECHNIQUES.md) · [Interactive app](https://azertylm.github.io/VCG-l-enqu-te/)
 
 > **Before you read:** amateur research by Valentin Richaud, with AI-assisted calculations (Claude, challenged by Gemini). Nothing here is peer-reviewed. No discovery is claimed.
 

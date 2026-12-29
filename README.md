@@ -2,7 +2,7 @@
 
 **Et si la matière noire et la gravité des galaxies étaient deux visages d'un même champ ?** Ce dépôt explore cette idée en public, calculs et erreurs compris.
 
-[English version](README_EN.md) · [La VCG aujourd'hui](docs/VCG_EN_COURS.md) · [Le bilan](docs/BILAN.md) · [Toutes les notes](docs/README.md) · [Application interactive](https://azertylm.github.io/VCG-l-enqu-te/)
+[English version](README_EN.md) · [La VCG aujourd'hui](docs/VCG_EN_COURS.md) · [Le bilan](docs/BILAN.md) · [Le projet en 15 images](docs/GALERIE.md) · [Toutes les notes](docs/README.md) · [Application interactive](https://azertylm.github.io/VCG-l-enqu-te/)
 
 [![CI](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/azertylm/vcg-theory/actions/workflows/ci.yml)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
@@ -49,7 +49,7 @@
 
 | Vous voulez… | Allez voir |
 | :--- | :--- |
-| Comprendre sans équations | [L'application interactive](https://azertylm.github.io/VCG-l-enqu-te/) · [Résumé d'une page](SUMMARY_FR.md) |
+| Comprendre sans équations | [Le projet en 15 images](docs/GALERIE.md) · [L'application interactive](https://azertylm.github.io/VCG-l-enqu-te/) · [Résumé d'une page](SUMMARY_FR.md) |
 | Suivre la théorie | [La VCG en cours](docs/VCG_EN_COURS.md) · [Synthèse V38.3](docs/SYNTHESE_V38.3_FR.md) |
 | Savoir ce qui a marché ou non | [Le bilan](docs/BILAN.md) · [Registre des erreurs corrigées](docs/REGISTRE_CORRECTIONS_V30_V38.3.md) |
 | Lire les recherches une par une | [Toutes les notes, rangées par thème](docs/README.md) |
