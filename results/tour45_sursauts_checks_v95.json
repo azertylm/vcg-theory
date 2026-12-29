@@ -1,0 +1,37 @@
+{
+ "point_source": {
+  "value": 1.3419423785186422,
+  "expected": 1.3416407864998738
+ },
+ "centre_of_a_disc": {
+  "value": 1.4142135623730951,
+  "expected": 1.4142135623730951
+ },
+ "edge_of_a_disc_against_brute_force": {
+  "value": 1.4199127732969894,
+  "brute_force": 1.420800794894617
+ },
+ "table_error": 0.00026549216233484607,
+ "sizes": {
+  "below_rsun": 0.118375,
+  "expected": 0.1,
+  "below_tenth": 0.039875,
+  "expected_tenth": 0.03,
+  "mean_radius_at_z1_rsun": 17.483040329379143
+ },
+ "published_results": {
+  "l2_k1_unity_msun": {
+   "mine": 2.013440879031693e-15,
+   "published": 6e-15
+  },
+  "l2_k10_unity_msun": {
+   "mine": 2.803166178866309e-13,
+   "published": 1e-14
+  },
+  "au_best_limit": {
+   "mine": 0.0010305642608135423,
+   "published": 0.001
+  }
+ },
+ "accepted": false
+}

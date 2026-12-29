@@ -1,0 +1,41 @@
+{
+ "expected_by_chance_in_one_circle": 0.11272661647758359,
+ "catalogues": {
+  "gll_psc_v35.fit": {
+   "sha256": "e3b3ea278412b7bda4c259ab558f00b76605be59eb84e44086a862a179ffc3e6",
+   "sources": 7195,
+   "Willman_1": {
+    "nearest": "4FGL J1049.7+5011",
+    "degrees": 0.8683504792655585,
+    "association": "NVSS J104857+500943",
+    "inside_the_circle": 0
+   },
+   "Carina_III": {
+    "nearest": "4FGL J0743.0-5622",
+    "degrees": 1.6439373445991055,
+    "association": "PMN J0743-5619",
+    "inside_the_circle": 0
+   }
+  },
+  "gll_psc_v41.fit": {
+   "sha256": "057fc22a17c20d7e05500da78d93566f98b59b0648d86dea0f625b8e71c281de",
+   "sources": 7224,
+   "Willman_1": {
+    "nearest": "FL16Y J1049.8+5010",
+    "degrees": 0.8709114162630701,
+    "association": "",
+    "inside_the_circle": 0
+   },
+   "Carina_III": {
+    "nearest": "FL16Y J0743.5-5624",
+    "degrees": 1.638835989046459,
+    "association": "PMN J0743-5619",
+    "inside_the_circle": 0
+   }
+  }
+ },
+ "not_checked": [
+  "5BZCAT, CRATES and WIBRaLS2 between 0.1 and 0.2 degree",
+  "KDEBLLACS"
+ ]
+}
