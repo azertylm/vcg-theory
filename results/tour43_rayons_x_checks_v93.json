@@ -1,0 +1,40 @@
+{
+ "geometric_at_1": {
+  "value": 1.3416407864998738,
+  "expected": 1.3416407864998738
+ },
+ "wave_peak": {
+  "value": 9.438617698856511,
+  "expected": 9.425538597187012
+ },
+ "wave_to_geometric": 0.05575160703164328,
+ "wave_parameter_1_gram_scale": {
+  "value": 6.643814645861795e+18,
+  "expected": 6.6e+18
+ },
+ "optical_depth": {
+  "mine_official": 8.110812981680378e-07,
+  "mine_einasto": 5.833272765712865e-07,
+  "published": 8.4e-07
+ },
+ "impact_for_2.5": {
+  "value": 0.42682426539857593,
+  "used": 0.4268
+ },
+ "nicer": {
+  "60_days": {
+   "events_for_f1": 0.3690646017691523,
+   "my_limit_90": 6.240099941745464,
+   "published": 0.7
+  },
+  "1.74_days": {
+   "events_for_f1": 0.009340405569718907,
+   "my_limit_90": 246.56316931956383,
+   "published": 20.0
+  }
+ },
+ "rate_equals_2_tau_over_pi_t": {
+  "mean_time_implied_s": 4.415100351947142,
+  "median_time_s": 3.5881207151336083
+ }
+}

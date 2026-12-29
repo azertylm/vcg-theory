@@ -1,0 +1,19 @@
+{
+ "no_stripping": 1.0,
+ "inner_cusp_left_at_1_percent": {
+  "value": 0.8440719809642097,
+  "gemini": 0.84
+ },
+ "never_empty_equals_simple_sum": {
+  "value": 7.3,
+  "expected": 7.3
+ },
+ "saturation": {
+  "value": 4.999999999999999,
+  "expected": 5.0
+ },
+ "total_of_round_42": {
+  "value": 5.584693454612242,
+  "expected": 5.584693454612242
+ }
+}
