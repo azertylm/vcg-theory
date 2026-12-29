@@ -849,3 +849,26 @@ round40:
     inflation_min_g: 0.6
     gravitational_wave_limit: {beta: 1.1e-6, at_g: 1.0e+4, power: -0.7083333, source: "Domenech et al. 2021, as written in arXiv:2503.14332, eq. 3.13"}
   hubble: {mass_g: 1.0e+19, sigma: 3.7, f95: 0.55, extended_g: [1.0e+18, 1.0e+20], source: "arXiv:2503.03352, Triangulum II, one galaxy"}
+round41:
+  source: "test of arXiv:2503.03352 (Esser et al. 2025, HST, Triangulum II) ; note V91"
+  capture:
+    nu_fit: {a: 3.76, b: 0.685, c: -0.883, source: "arXiv:2311.12658 and arXiv:2503.03352, stars of 0.2 to 0.8 Msun, 12.8 Gyr"}
+    reference: {density_gev_cm3: 100.0, sigma_3d_km_s: 4.9497}        # 7 / sqrt(2), merit factor 1
+    years: 1.28e+10
+    star_masses: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+    radii_rsun: [0.21, 0.29, 0.37, 0.45, 0.54, 0.65, 0.76]            # metal-poor main sequence, adopted (about 10 percent)
+    polytrope: {convective_below: 0.3, radiative_above: 0.7}           # index 1.5 to 3
+    mean_molecular_weight: 0.6
+    success_factor: 2.0
+    failure_factor: 3.0
+  destruction:
+    masses_g: [1.0e+18, 1.0e+19, 1.0e+20, 1.0e+21, 1.0e+22, 1.0e+23]
+    bondi_lambda: 0.25                                                 # Gamma = 5/3 ; the published limit uses 1
+    braked: {efficiency: 0.08, convection_eta: 0.1, gamma1: 1.6666667, opacity_cm2_g: 1.5, source: "Bellinger et al. 2023, arXiv:2312.06782, eqs. 2 to 4"}
+    unbraked_source: "arXiv:2606.02700 (2026) : feedback too weak to slow Bondi accretion"
+    limit_years: 6.0e+9
+  triangulum: {sigma_ul95_km_s: 3.5, rhalf_pc: 21.33, stars_msun: 562.0, published: {density_gev_cm3: 161.0, sigma_los_km_s: 3.4, merit: 0.95}, slope_per_f_eta: 3.9, prior_log_km_s: [0.1, 10.0], source: "Buttry et al. 2022 ; Munoz et al. 2018 (projected half-light radius 16 pc) ; Local Volume Database v1.1.3"}
+  slopes:   # single power law, dN/dM ~ M^slope : mean, 68 percent interval
+    gennaro2018: {range_msun: [0.5, 0.8], source: "arXiv:1801.06195, logarithmic prior", bootes_1: [-1.87, -2.20, -1.53], canes_venatici_2: [-1.17, -1.41, -0.45], coma_berenices_1: [-1.68, -1.94, -1.45], hercules_1: [-1.11, -1.57, -0.61], leo_4: [-1.01, -1.45, -0.40], ursa_major_1: [-1.58, -2.21, -1.00]}
+    filion2024: {range_msun: [0.2, 0.8], source: "arXiv:2404.11571", reticulum_2: [-1.79, -2.06, -1.50], ursa_major_2: [-2.19, -2.48, -1.83]}
+    filion2024_ranges: {triangulum_2: [-2.5, -1.5], segue_1: [-2.25, -1.5]}
