@@ -96,6 +96,7 @@ REQUIRED = [
     "docs/NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md",
     "docs/NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md",
     "docs/NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md",
+    "docs/NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -188,6 +189,9 @@ REQUIRED = [
     "scripts/112_tour42_bulles_v92.py", "scripts/113_tour42_galaxies_v92.py", "scripts/114_tour42_controles_v92.py", "tests/test_paris_v92.py",
     "results/tour43_naines_v93.json", "results/tour43_naines_checks_v93.json", "results/tour43_rayons_x_v93.json", "results/tour43_rayons_x_checks_v93.json", "results/tour43_controles_v93.json",
     "scripts/115_tour43_naines_marees_v93.py", "scripts/116_tour43_rayons_x_v93.py", "scripts/117_tour43_controles_v93.py", "tests/test_paris_v93.py",
+    "data/literature/fermi_dsph_2026.npz", "results/tour44_fermi_v94.json", "results/tour44_fermi_checks_v94.json", "results/tour44_controles_fermi_v94.json",
+    "results/tour44_nicer_sdb_v94.json", "results/tour44_nicer_sdb_checks_v94.json", "results/tour44_controles_v94.json",
+    "scripts/118_tour44_fermi_v94.py", "scripts/119_tour44_controles_fermi_v94.py", "scripts/120_tour44_nicer_sdb_v94.py", "scripts/121_tour44_controles_v94.py", "tests/test_paris_v94.py",
 ]
 
 

@@ -1,8 +1,10 @@
 # Note V93 — Tour 43 : des galaxies plus sûres, et des éclairs de rayons X
 
-[← V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V94 →](NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md)
 
 *Réponse et prédictions de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
+
+**Mise à jour du 29 décembre 2026 ([tour 44](NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md)) :** j'avais mal lu l'article sur NICER. La durée minimale est de 0,1 s, pas 0,3. L'écart avec la limite publiée passe de 9 à 3,7, et le reste est sans explication. Les étoiles sdB du Petit Nuage de Magellan ouvrent une piste au-dessus de 10²³ g.
 
 ## 1. Protocole et engagements avant le calcul
 

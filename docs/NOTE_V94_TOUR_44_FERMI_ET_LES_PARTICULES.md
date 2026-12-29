@@ -72,3 +72,136 @@ L'idée de Gemini pour 2 × 10²² à 3,5 × 10²³ g : 3 000 étoiles de type s
 | K8 | sdB à 2 × 10²² g : moins de 3 événements | 60 % |
 
 G3 est déjà tranché par la relecture de l'article : 0,596 contient les trois intervalles, mais pas le seuil. Je le compte faux, même si Gemini a trouvé la bonne moitié.
+
+## 2. Résultats
+
+*Écrit le 29 décembre 2026, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **La règle écrite d'avance affiche « signal crédible ».** Dans les 50 galaxies, l'excès de rayons gamma suit la quantité de matière noire : le hasard fait aussi bien environ 1 fois sur 100.
+- **Ce n'est pas une découverte.** Une seule galaxie, Willman 1, porte plus de la moitié de l'excès. Sans elle, le verdict devient « indécis » \*. Et Willman 1 était déjà sur ma liste des galaxies peu sûres au tour 43, avant ce test.
+- **Mes parts bougent un peu, comme prévu par la règle :** particules 88,0 → 91,0 %. Je reviens à 88,0 si une mesure écarte Willman 1.
+- **Les étoiles sdB de Gemini sont une vraie piste** pour les trous noirs de 10²³ à 3,5 × 10²³ g. Avec la sensibilité officielle de Rubin, elles ne voient plus rien à 2 × 10²² g \*.
+- **L'écart avec l'article sur NICER passe de 9 à 3,7.** J'avais mal lu une durée. Le reste est sans explication.
+
+### A. L'excès suit-il la matière noire ?
+
+Canal b, le canal officiel. S/C compare « une même particule partout » à « des sources ordinaires sans lien ».
+
+| Échantillon | Galaxies | TS | Masse | ⟨σv⟩ (cm³/s) | p_J | S/C |
+| :--- | --: | --: | --: | --: | --: | --: |
+| Mesuré | 30 | 3,4 | 113 GeV | 1,1 × 10⁻²⁶ | 0,275 | 1,0 |
+| Référence | 42 | 8,3 | 143 GeV | 1,4 × 10⁻²⁶ | 0,043 | 5,9 |
+| **Complet (officiel)** | **50** | **17,2** | **180 GeV** | **1,7 × 10⁻²⁶** | **0,0085** | **53** |
+| Complet sans Willman 1 \* | 49 | 7,6 | 143 GeV | 1,1 × 10⁻²⁶ | 0,053 | 6,3 |
+| Complet sans Carina III \* | 49 | 11,4 | 143 GeV | 1,4 × 10⁻²⁶ | 0,037 | 8,4 |
+| Complet sans les deux \* | 48 | 2,2 | 113 GeV | 8,6 × 10⁻²⁷ | 0,319 | 1,5 |
+
+- **Mes tables sont bonnes :** je retrouve exactement les trois masses publiées (112,5, 142,5 et 180,5 GeV).
+- **Le canal τ dit la même chose :** TS 16,3, p_J 0,019, S/C 59, à 35 GeV.
+- **Deux galaxies portent tout.** Willman 1 apporte 10,1 et Carina III 5,8, sur un total de 17,2. Sans elles, il ne reste rien.
+
+**Pour le signal :**
+
+- Les sources ordinaires imitent mal ce résultat : sur 1 000 ciels simulés avec huit sources au hasard, aucun ne passe la règle \*.
+- Si l'on admet que chaque galaxie peut être vide de matière noire (20 % pour Willman 1), S/C reste à 42 \*.
+- Le taux trouvé est proche de celui d'une particule thermique classique (2,2 × 10⁻²⁶).
+
+**Contre le signal :**
+
+- Parmi les huit galaxies qui devraient briller le plus, seules Willman 1 et Carina III montrent un excès net. Sagittarius, Segue 1, Cetus II, Horologium I et Coma Berenices ne montrent rien.
+- Les étoiles de Willman 1 ont des vitesses difficiles à lire : elle est peut-être en train de se disloquer. Si sa matière noire est surestimée d'un facteur 4, S/C tombe à 14 ; d'un facteur 10, à 4,3 \*.
+- Une vraie particule donnerait un excès plus faible en général (TS médian 6,3) ; un TS de 17 n'arrive que dans 8 % des ciels simulés \*.
+- Les auteurs de l'étude trouvent 3,0σ global au mieux. Une découverte en demande 5.
+
+**Un test peu puissant.** Un vrai signal de cette force ne passe la règle que dans 21 % des cas \*. Je l'avais mal calculé deux fois avant de trouver : mon estimation de la sensibilité de chaque galaxie était fausse. Cela ne change ni le verdict ni le tableau.
+
+**Pourquoi j'applique la règle.** Elle était écrite avant de lire les données, et le changement prévu était petit. Mais j'ai mal choisi l'échantillon officiel : il contient les galaxies les moins sûres. La prochaine fois, ce sera l'échantillon de référence.
+
+**Ce qui me ferait revenir à 88,0 % :** une mesure montrant que Willman 1 n'a pas la matière noire supposée, ou une source ordinaire trouvée juste derrière elle.
+
+### B. Jusqu'où la particule thermique est-elle exclue ?
+
+| Version (échantillon de référence) | Quarks b | Leptons τ |
+| :--- | --: | --: |
+| Référence | 119 GeV | 81 GeV |
+| Chaque galaxie peut être vide | 113 GeV | 75 GeV |
+| De plus, J divisé par 2 | 51 GeV | 38 GeV |
+| De plus, J divisé par 4 | aucune exclusion nette | 19 GeV |
+
+- **Les galaxies vides ne changent presque rien. La quantité de matière noire change tout.** C'est elle qu'il faut mieux mesurer.
+- La masse de l'excès (180 GeV) est au-dessus de la zone exclue : les deux résultats ne se contredisent pas.
+
+### C. L'énigme de NICER
+
+Limite sur la part de trous noirs, pour 60 jours et 2 × 10⁻¹⁴ masse solaire :
+
+| Calcul | Limite |
+| :--- | --: |
+| Tour 43, avec une durée minimale de 0,3 s | 6,2 |
+| Définitions exactes, halo d'Einasto | 3,2 |
+| Définitions exactes, halo NFW | 2,6 |
+| Halo NFW, seuil d'amplification oublié | 1,2 |
+| Article | 0,7 |
+
+- **Une bonne partie de l'écart venait de moi :** la durée minimale est de 0,1 s, pas 0,3, et je n'avais pas pris le même halo.
+- **Il reste un facteur 3,7.** Même sans le seuil, il reste 1,7. Je ne sais pas pourquoi.
+- **Gemini avait la bonne moitié :** 0,596 est bien la condition des trois mesures (0,841³). Mais il ne contient pas le seuil.
+
+### D. Les étoiles sdB du Petit Nuage de Magellan
+
+Événements attendus en 150 heures, avec 3 000 étoiles, si ces trous noirs sont toute la matière noire :
+
+| Version | 2 × 10²² g | 5 × 10²² g | 10²³ g | 3,5 × 10²³ g |
+| :--- | --: | --: | --: | --: |
+| Prévision de Gemini | 35 | — | 14 | 5,3 |
+| **Protocole** | **57** | **72** | **50** | **22** |
+| Sensibilité officielle de Rubin \* | 1,8 | 23,5 | 31,3 | 17,4 |
+| La même, et au moins deux poses brillantes \* | 0,0 | 19,3 | 24,6 | 15,8 |
+| Champ encombré, bruit de 1 %, deux poses \* | 0,0 | 0,0 | 8,3 | 10,6 |
+| Version sévère : 1 000 étoiles, bruit de 3 %, trois poses \* | 0,0 | 0,0 | 1,6 | 3,2 |
+
+- **Gemini comptait trop peu d'événements.** L'étoile est plus large que la zone d'influence du trou noir : il suffit que le trou noir passe devant le disque. À la main, je trouve 55 passages à 10²³ g, et le calcul complet 50 \*.
+- **Mais il donnait à Rubin deux fois trop de sensibilité.** Avec la valeur officielle (magnitude 24,5 en une pose), l'étoile sort à 19 fois le bruit par pose, pas 43 \*.
+- **Au-dessus de 10²³ g, la piste tient** dans toutes les versions sauf la plus sévère. C'est la première méthode calculée ici qui marche dans cette zone.
+- **Entre 5 × 10²² et 10²³ g, elle ne marche que si le champ est peu encombré. Sous 5 × 10²² g, elle échoue.**
+- **Limites de ce calcul.** Le nombre d'étoiles vient d'une règle de trois avec le voisinage du Soleil (7 073 dans tout le Nuage). Certaines sdB pulsent en quelques minutes : il faudra les écarter. Une première version lisait l'éclat au milieu de la pose au lieu de sa moyenne ; corrigé. L'effet est de 6 % au plus avec les données du protocole, mais d'un facteur 2 à 2 × 10²² g avec la sensibilité officielle.
+- **Prudence avec les annonces.** Le relevé AMPM a cru voir en 2026 un trou noir de la masse de la Lune, « Phoebe » ; Udalski et Mróz montrent que c'est une étoile variable ordinaire.
+
+### Comment fermer toute la fenêtre
+
+| Masse | Méthode | État |
+| :--- | :--- | :--- |
+| 2,7 × 10¹⁷ à 2 × 10²⁰ g | étoiles des galaxies naines | prévision de 3 à 4,5σ (tours 41 à 43) |
+| 2 × 10²⁰ à 10²¹ g | rayons X de SMC X-1 | 4 à 10 mois d'observation continue (tour 43) |
+| 4 × 10²¹ à 2 × 10²² g | étoile à neutrons en ultraviolet, projet CASTOR | projection publiée, non recalculée |
+| 2 à 5 × 10²² g | — | rien de convaincant |
+| 5 × 10²² à 10²³ g | étoiles sdB avec Rubin | seulement si le champ est peu encombré (ce tour) |
+| 10²³ à 3,5 × 10²³ g | étoiles sdB avec Rubin | 150 heures (ce tour) |
+
+### Prédictions : 4 sur 8 pour moi, 2 sur 4 pour Gemini
+
+| | Résultat | |
+| :--- | :--- | :--: |
+| G1 | 50 et 22 événements (il fallait 7 à 28, et 2,7 à 10,6) | non |
+| G2 | 57 événements avec les données du protocole ; 1,8 avec la sensibilité officielle \* | oui |
+| G3 | 0,596 contient les trois mesures, pas le seuil | non |
+| G4 | 3,0σ global, pas plus ; limite de 8,8 × 10⁻²⁷ à 44 GeV | oui |
+| K1 | les trois masses, exactement | oui |
+| K2 | p_J = 0,0085 | non |
+| K3 | S/C = 53 | non |
+| K4 | 119 GeV | oui |
+| K5 | 51 GeV | oui |
+| K6 | il reste un facteur 3,7 | oui |
+| K7 | 50 événements (il fallait 5 à 20) | non |
+| K8 | 57 événements (il en fallait moins de 3) | non |
+
+**Parts.** Les miennes : particules 91,0 %, hybride 4,5 %, MOND 2,2 %, trous noirs du Big Bang 1,9 %, autre 0,4 %. Celles de Gemini, données avant ce calcul : particules 90,5 %, hybride 0,7 %, MOND 3,3 %, trous noirs du Big Bang 5,5 %.
+
+### Sources
+
+- Fermi : Circiello et al. 2026, [arXiv:2605.25586](https://arxiv.org/abs/2605.25586) ; copie des tables et limites révisées, Raman et al. 2026, [arXiv:2607.27326](https://arxiv.org/abs/2607.27326), [Zenodo 25108013](https://zenodo.org/records/25108013) (CC BY 4.0). Willman 1 : Chiu et al. 2026, [arXiv:2602.20272](https://arxiv.org/abs/2602.20272).
+- NICER : Tamta et al. 2025, [arXiv:2405.20365](https://arxiv.org/abs/2405.20365). CASTOR : Choheili, Ray et Bramante 2026, [arXiv:2611.38983](https://arxiv.org/abs/2611.38983), lu à travers un résumé.
+- Étoiles sdB : Dawson et al. 2024, A&A 686, A25. Rubin : [chiffres clés](https://www.lsst.org/scientists/keynumbers). « Phoebe » : [arXiv:2605.19332](https://arxiv.org/abs/2605.19332) et [arXiv:2606.19442](https://arxiv.org/abs/2606.19442).
+- Calculs : `scripts/118_…` à `scripts/121_…`, `results/tour44_*_v94.json`.
