@@ -1,0 +1,250 @@
+{
+ "part_a": {
+  "total_round_42": 5.584693454612242,
+  "bootes_2_at_2.9": 1.3179978038827498,
+  "bootes_2_before": 1.8539423574120766,
+  "literal_total": 4.468359125790928,
+  "may_be_empty_total": 4.53927866674296,
+  "ln_bayes": 10.30252540717387,
+  "galaxies": [
+   {
+    "key": "delve_2",
+    "name": "DELVE 2",
+    "sigmas": 2.5432099322627266,
+    "p_empty": 0.2,
+    "relative_error": 0.5714285714285714,
+    "sigmas_may_be_empty": 1.7106050299820472
+   },
+   {
+    "key": "tucana_5",
+    "name": "Tucana V",
+    "sigmas": 2.465518907093694,
+    "p_empty": 0.2,
+    "relative_error": 0.625,
+    "sigmas_may_be_empty": 1.6936716580956013
+   },
+   {
+    "key": "segue_1",
+    "name": "Segue 1",
+    "sigmas": 2.0964184183848973,
+    "p_empty": 0.02,
+    "relative_error": 0.2304785894206549,
+    "sigmas_may_be_empty": 2.024363928814294
+   },
+   {
+    "key": "willman_1",
+    "name": "Willman 1",
+    "sigmas": 1.8557478735394972,
+    "p_empty": 0.2,
+    "relative_error": 0.2978723404255319,
+    "sigmas_may_be_empty": 1.4629287566410258
+   },
+   {
+    "key": "bootes_2",
+    "name": "Bootes II",
+    "sigmas": 1.8539423574120766,
+    "p_empty": 0.2,
+    "relative_error": 0.35677083333333337,
+    "sigmas_may_be_empty": 1.4619731924341268
+   },
+   {
+    "key": "carina_3",
+    "name": "Carina III",
+    "sigmas": 1.4098891184133788,
+    "p_empty": 0.2,
+    "relative_error": 0.5714285714285715,
+    "sigmas_may_be_empty": 1.184031526144146
+   },
+   {
+    "key": "pictor_2",
+    "name": "Pictor II",
+    "sigmas": 1.2467468017455168,
+    "p_empty": 0.02,
+    "relative_error": 0.2857142857142857,
+    "sigmas_may_be_empty": 1.227968942196787
+   },
+   {
+    "key": "reticulum_2",
+    "name": "Reticulum II",
+    "sigmas": 1.0079549531384882,
+    "p_empty": 0.02,
+    "relative_error": 0.2361111111111111,
+    "sigmas_may_be_empty": 0.9948212181887471
+   },
+   {
+    "key": "horologium_1",
+    "name": "Horologium I",
+    "sigmas": 0.9755392092563101,
+    "p_empty": 0.2,
+    "relative_error": 0.3775510204081632,
+    "sigmas_may_be_empty": 0.8495165004296056
+   },
+   {
+    "key": "pegasus_4",
+    "name": "Pegasus IV",
+    "sigmas": 0.8860062052144821,
+    "p_empty": 0.02,
+    "relative_error": 0.30780780780780775,
+    "sigmas_may_be_empty": 0.8751408505312382
+   },
+   {
+    "key": "hydrus_1",
+    "name": "Hydrus I",
+    "sigmas": 0.7383726735628999,
+    "p_empty": 0.02,
+    "relative_error": 0.17407407407407405,
+    "sigmas_may_be_empty": 0.7298619615253981
+   },
+   {
+    "key": "coma_berenices_1",
+    "name": "Coma Berenices",
+    "sigmas": 0.5591178025945671,
+    "p_empty": 0.02,
+    "relative_error": 0.15615615615615616,
+    "sigmas_may_be_empty": 0.553043187496793
+   },
+   {
+    "key": "carina_2",
+    "name": "Carina II",
+    "sigmas": 0.2990899373564936,
+    "p_empty": 0.02,
+    "relative_error": 0.29411764705882354,
+    "sigmas_may_be_empty": 0.29601675157044144
+   },
+   {
+    "key": "eridanus_4",
+    "name": "Eridanus IV",
+    "sigmas": 0.28691372995723685,
+    "p_empty": 0.02,
+    "relative_error": 0.17213114754098363,
+    "sigmas_may_be_empty": 0.28397086526319826
+   },
+   {
+    "key": "tucana_4",
+    "name": "Tucana IV",
+    "sigmas": 0.142061810146777,
+    "p_empty": 0.02,
+    "relative_error": 0.3139534883720931,
+    "sigmas_may_be_empty": 0.14062689834428294
+   },
+   {
+    "key": "ursa_major_2",
+    "name": "Ursa Major II",
+    "sigmas": 0.11609067210850112,
+    "p_empty": 0.02,
+    "relative_error": 0.1595238095238095,
+    "sigmas_may_be_empty": 0.11492002155839766
+   },
+   {
+    "key": "tucana_2",
+    "name": "Tucana II",
+    "sigmas": 0.06696496398837885,
+    "p_empty": 0.02,
+    "relative_error": 0.2368421052631579,
+    "sigmas_may_be_empty": 0.06629118847232186
+   },
+   {
+    "key": "ursa_major_1",
+    "name": "Ursa Major I",
+    "sigmas": 0.04176686210007346,
+    "p_empty": 0.02,
+    "relative_error": 0.15712290502793297,
+    "sigmas_may_be_empty": 0.041346903615102605
+   },
+   {
+    "key": "bootes_1",
+    "name": "Bootes I",
+    "sigmas": 0.03853383174359012,
+    "p_empty": 0.02,
+    "relative_error": 0.0875,
+    "sigmas_may_be_empty": 0.03814640558413955
+   },
+   {
+    "key": "bootes_3",
+    "name": "Bootes III",
+    "sigmas": 0.02128001080362776,
+    "p_empty": 0.2,
+    "relative_error": 0.5562130177514792,
+    "sigmas_may_be_empty": 0.019033204799750254
+   }
+  ]
+ },
+ "part_b": [
+  {
+   "galaxy": "Triangulum II",
+   "scale_pc": 300.0,
+   "bound_fraction": 0.1,
+   "mass_inside_stars_ratio": 0.9717807990998619,
+   "dispersion_before": 3.351684059930829,
+   "captures_ratio": 0.9146313854852782,
+   "scale_after_pc": 99.8228721811898
+  },
+  {
+   "galaxy": "Triangulum II",
+   "scale_pc": 300.0,
+   "bound_fraction": 0.01,
+   "mass_inside_stars_ratio": 1.96092176416846,
+   "dispersion_before": 4.7611191534960975,
+   "captures_ratio": 0.5558532704616704,
+   "scale_after_pc": 38.73545557528138
+  },
+  {
+   "galaxy": "Triangulum II",
+   "scale_pc": 1000.0,
+   "bound_fraction": 0.1,
+   "mass_inside_stars_ratio": 0.8674453608759259,
+   "dispersion_before": 3.1666493919797474,
+   "captures_ratio": 1.0322444151403423,
+   "scale_after_pc": 332.74290727063266
+  },
+  {
+   "galaxy": "Triangulum II",
+   "scale_pc": 1000.0,
+   "bound_fraction": 0.01,
+   "mass_inside_stars_ratio": 1.4141578673101274,
+   "dispersion_before": 4.043224572801401,
+   "captures_ratio": 0.7475354567838709,
+   "scale_after_pc": 129.11818525093793
+  },
+  {
+   "galaxy": "Bootes II",
+   "scale_pc": 300.0,
+   "bound_fraction": 0.1,
+   "mass_inside_stars_ratio": 1.1204668086317704,
+   "dispersion_before": 2.0323604117725176,
+   "captures_ratio": 0.810315946751387,
+   "scale_after_pc": 99.8228721811898
+  },
+  {
+   "galaxy": "Bootes II",
+   "scale_pc": 300.0,
+   "bound_fraction": 0.01,
+   "mass_inside_stars_ratio": 2.8015728165944833,
+   "dispersion_before": 3.2136767153984085,
+   "captures_ratio": 0.43743193984576256,
+   "scale_after_pc": 38.73545557528138
+  },
+  {
+   "galaxy": "Bootes II",
+   "scale_pc": 1000.0,
+   "bound_fraction": 0.1,
+   "mass_inside_stars_ratio": 0.9156053517880418,
+   "dispersion_before": 1.8371955717428228,
+   "captures_ratio": 0.9715831773786173,
+   "scale_after_pc": 332.74290727063266
+  },
+  {
+   "galaxy": "Bootes II",
+   "scale_pc": 1000.0,
+   "bound_fraction": 0.01,
+   "mass_inside_stars_ratio": 1.6616329996769668,
+   "dispersion_before": 2.4749634118526216,
+   "captures_ratio": 0.6383091689595419,
+   "scale_after_pc": 129.11818525093793
+  }
+ ],
+ "part_b_range": [
+  0.43743193984576256,
+  1.0322444151403423
+ ]
+}

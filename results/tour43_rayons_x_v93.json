@@ -1,0 +1,175 @@
+{
+ "optical_depth": 8.044030484570067e-07,
+ "smc_x1": {
+  "2e+20": {
+   "events_per_year": 10.918637319110053,
+   "median_time_s": 1.7238430808936687,
+   "events_per_year_einasto": 8.706732544000895,
+   "events_in_archives": 0.35095086140000553,
+   "years_for_3_events": 0.2747595613190055,
+   "impact_threshold": 1.8800000000000001
+  },
+  "5e+20": {
+   "events_per_year": 7.4480335218077425,
+   "median_time_s": 2.642678065736601,
+   "events_per_year_einasto": 6.320336557602422,
+   "events_in_archives": 0.23939743612874168,
+   "years_for_3_events": 0.40279088315271944,
+   "impact_threshold": 1.55
+  },
+  "1e+21": {
+   "events_per_year": 4.269032497136213,
+   "median_time_s": 3.6719881732515494,
+   "events_per_year_einasto": 3.6774301365580877,
+   "events_in_archives": 0.13721681455545282,
+   "years_for_3_events": 0.7027353392162005,
+   "impact_threshold": 1.2
+  },
+  "1e+22": {
+   "events_per_year": 1.136641031658143,
+   "median_time_s": 11.543245020721749,
+   "events_per_year_einasto": 0.9823085972975774,
+   "events_in_archives": 0.036534334597307594,
+   "years_for_3_events": 2.6393557125274376,
+   "impact_threshold": 1.0
+  },
+  "1e+23": {
+   "events_per_year": 0.3594374542043286,
+   "median_time_s": 36.50294585487826,
+   "events_per_year_einasto": 0.31063325326254654,
+   "events_in_archives": 0.011553171012618255,
+   "years_for_3_events": 8.34637560696331,
+   "impact_threshold": 1.0
+  },
+  "3e+23": {
+   "events_per_year": 0.20752131094170284,
+   "median_time_s": 63.22495684658489,
+   "events_per_year_einasto": 0.1793441923903804,
+   "events_in_archives": 0.00667022639412893,
+   "years_for_3_events": 14.456346610313984,
+   "impact_threshold": 1.0
+  }
+ },
+ "archives_exclude": [],
+ "white_dwarfs": {
+  "white_dwarfs_per_arcmin2": {
+   "hot": 24.347465053391034,
+   "warm": 243.47465053391034
+  },
+  "luminosity_per_arcmin2": 40579.10842231839,
+  "james_webb": {
+   "1e+22": {
+    "wave_parameter": 0.2651133016573136,
+    "hot": {
+     "electrons_per_frame": 3.022290891223186,
+     "stars_in_field": 236.170411017893,
+     "events_per_star_per_year": 0.0
+    },
+    "warm": {
+     "electrons_per_frame": 1.2031956752944746,
+     "stars_in_field": 2125.533699161037,
+     "events_per_star_per_year": 0.0
+    },
+    "noise_per_frame": 50.00381372782475,
+    "best_signal_to_noise": 0.06422991085817514,
+    "events_per_day": 0.0,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "1e+23": {
+    "wave_parameter": 2.651133016573136,
+    "hot": {
+     "electrons_per_frame": 3.022290891223186,
+     "stars_in_field": 236.170411017893,
+     "events_per_star_per_year": 0.0
+    },
+    "warm": {
+     "electrons_per_frame": 1.2031956752944746,
+     "stars_in_field": 2125.533699161037,
+     "events_per_star_per_year": 0.0
+    },
+    "noise_per_frame": 50.00381372782475,
+    "best_signal_to_noise": 0.6661879856497178,
+    "events_per_day": 0.0,
+    "days_for_3_events": null,
+    "feasible": false
+   }
+  },
+  "rubin": {
+   "1e+22": {
+    "wave_parameter": 0.3888328424307267,
+    "hot": {
+     "electrons_per_frame": 9.352939249167553,
+     "stars_in_field": 841448.3922451942,
+     "events_per_star_per_year": 0.0
+    },
+    "warm": {
+     "electrons_per_frame": 3.7234721808448583,
+     "stars_in_field": 7573035.530206747,
+     "events_per_star_per_year": 0.0
+    },
+    "noise_per_frame": 53.64363345438407,
+    "best_signal_to_noise": 0.24656765049796076,
+    "events_per_day": 0.0,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "1e+23": {
+    "wave_parameter": 3.8883284243072667,
+    "hot": {
+     "electrons_per_frame": 9.352939249167553,
+     "stars_in_field": 841448.3922451942,
+     "events_per_star_per_year": 0.0
+    },
+    "warm": {
+     "electrons_per_frame": 3.7234721808448583,
+     "stars_in_field": 7573035.530206747,
+     "events_per_star_per_year": 0.0
+    },
+    "noise_per_frame": 53.64363345438407,
+    "best_signal_to_noise": 2.2245858342811062,
+    "events_per_day": 0.0,
+    "days_for_3_events": null,
+    "feasible": false
+   }
+  },
+  "elt": {
+   "1e+22": {
+    "wave_parameter": 0.37327952873349757,
+    "hot": {
+     "electrons_per_frame": 128.0071079046419,
+     "stars_in_field": 1217.3732526695517,
+     "events_per_star_per_year": 0.0
+    },
+    "warm": {
+     "electrons_per_frame": 50.96054753865336,
+     "stars_in_field": 10956.359274025965,
+     "events_per_star_per_year": 0.0
+    },
+    "noise_per_frame": 159.938343649441,
+    "best_signal_to_noise": 1.0899684855812128,
+    "events_per_day": 0.0,
+    "days_for_3_events": null,
+    "feasible": false
+   },
+   "1e+23": {
+    "wave_parameter": 3.7327952873349757,
+    "hot": {
+     "electrons_per_frame": 128.0071079046419,
+     "stars_in_field": 1217.3732526695517,
+     "events_per_star_per_year": 0.06243164779893332
+    },
+    "warm": {
+     "electrons_per_frame": 50.96054753865336,
+     "stars_in_field": 10956.359274025965,
+     "events_per_star_per_year": 0.0
+    },
+    "noise_per_frame": 159.938343649441,
+    "best_signal_to_noise": 10.00362362101453,
+    "events_per_day": 0.208083827927467,
+    "days_for_3_events": 14.417266492452876,
+    "feasible": true
+   }
+  }
+ }
+}
