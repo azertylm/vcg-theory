@@ -1,0 +1,179 @@
+{
+ "rows": [
+  {
+   "beta_over_h": 4.0,
+   "threshold": 0.45,
+   "new": -4.268907737495198,
+   "old_script": -4.075025235467013,
+   "published_fit": -9.93120639582639,
+   "delay_beta_t": 1.06608799817711,
+   "peak_beta_t": 4.4552177080804105,
+   "analytic_c29": -3.041058347202451
+  },
+  {
+   "beta_over_h": 5.0,
+   "threshold": 0.45,
+   "new": -7.542748007072908,
+   "old_script": -7.275587419301904,
+   "published_fit": -16.090795319977435,
+   "delay_beta_t": 1.856472688696147,
+   "peak_beta_t": 5.231597730376707,
+   "analytic_c29": -5.362588215508091
+  },
+  {
+   "beta_over_h": 6.0,
+   "threshold": 0.45,
+   "new": -12.826033947714613,
+   "old_script": -12.307775855693773,
+   "published_fit": -25.344453655354364,
+   "delay_beta_t": 2.5783197056589144,
+   "peak_beta_t": 5.906762519930339,
+   "analytic_c29": -9.197872384285706
+  },
+  {
+   "beta_over_h": 7.0,
+   "threshold": 0.45,
+   "new": -21.002423487272125,
+   "old_script": -20.09066101212078,
+   "published_fit": -39.14901950602358,
+   "delay_beta_t": 3.239588754869355,
+   "peak_beta_t": 6.5026764507679875,
+   "analytic_c29": -15.273061100169773
+  },
+  {
+   "beta_over_h": 8.0,
+   "threshold": 0.45,
+   "new": -33.251081920268284,
+   "old_script": -31.827523708889927,
+   "published_fit": -59.61577564627495,
+   "delay_beta_t": 3.850047438184228,
+   "peak_beta_t": 7.033775347487329,
+   "analytic_c29": -24.606677638088616
+  },
+  {
+   "beta_over_h": 4.0,
+   "threshold": 0.5,
+   "new": -5.031613021328177,
+   "old_script": -4.829099846819388,
+   "published_fit": -11.194647942701208,
+   "delay_beta_t": 1.2307858344190992,
+   "peak_beta_t": 4.493873530317732,
+   "analytic_c29": -3.5855197104795375
+  },
+  {
+   "beta_over_h": 5.0,
+   "threshold": 0.5,
+   "new": -9.003612003748215,
+   "old_script": -8.682214797386907,
+   "published_fit": -18.689085505667176,
+   "delay_beta_t": 2.0367832136837873,
+   "peak_beta_t": 5.2765297958778525,
+   "analytic_c29": -6.422177659917502
+  },
+  {
+   "beta_over_h": 6.0,
+   "threshold": 0.5,
+   "new": -15.447127518369964,
+   "old_script": -14.75256988651287,
+   "published_fit": -30.331618312196145,
+   "delay_beta_t": 2.7720110515295797,
+   "peak_beta_t": 5.951070738091768,
+   "analytic_c29": -11.163656432389912
+  },
+  {
+   "beta_over_h": 7.0,
+   "threshold": 0.5,
+   "new": -25.536926007735048,
+   "old_script": -24.35882792833748,
+   "published_fit": -48.27648550524644,
+   "delay_beta_t": 3.4455093175353615,
+   "peak_beta_t": 6.5498774402429305,
+   "analytic_c29": -18.76533203449254
+  },
+  {
+   "beta_over_h": 8.0,
+   "threshold": 0.5,
+   "new": -40.85789145375329,
+   "old_script": -38.9644634370555,
+   "published_fit": -75.74920227996655,
+   "delay_beta_t": 4.067491430186247,
+   "peak_beta_t": 7.08783154355737,
+   "analytic_c29": -30.583536668555535
+  }
+ ],
+ "variants": {
+  "4.0": {
+   "cone, late, peak": -4.268907737495198,
+   "cone, late, first bubble": -3.0521334879081774,
+   "cone, background, peak": -6.233150782962136,
+   "cone, background, first bubble": -3.2145977012803804,
+   "horizon, late, peak": -0.33163475012935734,
+   "horizon, late, first bubble": -1.7555512585621853,
+   "horizon, background, peak": -0.7252699098484535,
+   "horizon, background, first bubble": -1.8690998520937132,
+   "walls, late, peak": -0.8942718264047178,
+   "walls, late, first bubble": -0.08123314407132673,
+   "walls, background, peak": -0.9386264149012012,
+   "walls, background, first bubble": -0.08144633861143247
+  },
+  "5.0": {
+   "cone, late, peak": -7.542748007072908,
+   "cone, late, first bubble": -5.415034299063927,
+   "cone, background, peak": -11.302650149341115,
+   "cone, background, first bubble": -5.724072602219736,
+   "horizon, late, peak": -0.9252038993991416,
+   "horizon, late, first bubble": -3.3939065194977935,
+   "horizon, background, peak": -1.9387381833752122,
+   "horizon, background, first bubble": -3.6219928863016913,
+   "walls, late, peak": -1.0805716174404358,
+   "walls, late, first bubble": -0.09386552572054432,
+   "walls, background, peak": -1.12601718852442,
+   "walls, background, first bubble": -0.0940954820935317
+  },
+  "6.0": {
+   "cone, late, peak": -12.826033947714613,
+   "cone, late, first bubble": -9.304210496707736,
+   "cone, background, peak": -19.616695447327903,
+   "cone, background, first bubble": -9.869333831893766,
+   "horizon, late, peak": -2.185547204602402,
+   "horizon, late, first bubble": -6.214301097012811,
+   "horizon, background, peak": -4.446185304037382,
+   "horizon, background, first bubble": -6.648793952360599,
+   "walls, late, peak": -1.288570959516919,
+   "walls, late, first bubble": -0.10881211924681974,
+   "walls, background, peak": -1.3354755598815198,
+   "walls, background, first bubble": -0.10905609714410597
+  },
+  "7.0": {
+   "cone, late, peak": -21.002423487272125,
+   "cone, late, first bubble": -15.460125950289896,
+   "cone, background, peak": -32.65888649192823,
+   "cone, background, first bubble": -16.467408275726413,
+   "horizon, late, peak": -4.582724962928452,
+   "horizon, late, first bubble": -10.838161702310833,
+   "horizon, background, peak": -9.124646751168275,
+   "horizon, background, first bubble": -11.63726820782806,
+   "walls, late, peak": -1.5166363999281927,
+   "walls, late, first bubble": -0.1270490569246708,
+   "walls, background, peak": -1.5653594758079485,
+   "walls, background, first bubble": -0.12731405440090351
+  },
+  "8.0": {
+   "cone, late, peak": -33.251081920268284,
+   "cone, late, first bubble": -24.91586007905279,
+   "cone, background, peak": -52.416732697865584,
+   "cone, background, first bubble": -26.673005124262968,
+   "horizon, late, peak": -8.802327239558258,
+   "horizon, late, first bubble": -18.143886846688968,
+   "horizon, background, peak": -17.240891956215194,
+   "horizon, background, first bubble": -19.572770069819295,
+   "walls, late, peak": -1.7626005905360291,
+   "walls, late, first bubble": -0.14911738540911845,
+   "walls, background, peak": -1.813318300591905,
+   "walls, background, first bubble": -0.14941331197264154
+  }
+ },
+ "worst_gap_new_old": 0.048593714622979345,
+ "worst_gap_new_fit": 0.570152147951611,
+ "verdict": "old script confirmed"
+}
