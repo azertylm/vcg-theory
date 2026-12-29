@@ -1,0 +1,62 @@
+{
+ "lane_emden_1.5": {
+  "x1": 3.653753736234112,
+  "slope": 0.20330128282963855,
+  "expected": [
+   3.65375,
+   0.2033
+  ]
+ },
+ "lane_emden_3.0": {
+  "x1": 6.8968486192851115,
+  "slope": 0.04242975760587679,
+  "expected": [
+   6.89685,
+   0.04243
+  ]
+ },
+ "phase_space_coefficient_over_pi2": {
+  "measured": 8.006519361811588,
+  "error": 0.0151484212166171,
+  "protocol": 4,
+  "derived": 8
+ },
+ "sinking_time_ratio": 1.011481887513823,
+ "cloud_slow": {
+  "orbits": 1525,
+  "largest_initial_speed": 1.208113705885805,
+  "mean_square_speed": 0.4257102256017268,
+  "largest_radius": 1.273245513346827,
+  "unbound_before": 0.0,
+  "density_kept": 0.9946436083867118
+ },
+ "cloud_free_fall": {
+  "orbits": 1525,
+  "largest_initial_speed": 5.560728364865213,
+  "mean_square_speed": 3.038757361498901,
+  "largest_radius": 6.272846491433791,
+  "unbound_before": 0.4465573770491803,
+  "density_kept": 0.9639063526084999
+ },
+ "cloud_speed_unit_km_s": 0.4542122624698687,
+ "sun": {
+  "rho_c": 76.38537365964574,
+  "cs_c_km_s": 521.1690133908272,
+  "energy_loss_over_published": 4.687621581513506
+ },
+ "friction_quadrature": 0.9999999999983943,
+ "central_potential_ratio": 0.9999999999936492,
+ "bondi_sun_1e20_years": {
+  "mine_lambda_1": 5173501.343409319,
+  "published": 5200000.0
+ },
+ "braked_sun_years": {
+  "mine": {
+   "1e-13": 318339112808.1403,
+   "1e-12": 34661801151.249825,
+   "1e-11": 6294089768.062486,
+   "1e-10": 3457320675.5353794
+  },
+  "published": "1e-11 Msun: about 12.6 Gyr ; 1e-10 Msun: about half the normal life ; below 1e-13: no effect"
+ }
+}
