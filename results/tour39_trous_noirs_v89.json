@@ -1,0 +1,1171 @@
+{
+ "script": "scripts/103_tour39_trous_noirs_v89.py",
+ "birth": [
+  {
+   "mass_g": 1e+17,
+   "temperature_gev": 13752546.5091647,
+   "age_s": 1.2385502154825164e-21,
+   "energy_share": 4.25240944150904e-17,
+   "k_per_mpc": 235663218670293.78,
+   "frequency_hz": 0.3644031263529628,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.033222922433784774,
+     "over_ordinary_ripples": 15820439.254183223,
+     "peak_hz": 0.49630111761210455,
+     "omega_h2_max": 1.3713691247226028e-08,
+     "snr": 253.8764806742662,
+     "amplitude_cut_to_hide": 5.038615689594377
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.049629303882567415,
+     "over_ordinary_ripples": 23633001.848841622,
+     "peak_hz": 0.49630111761210455,
+     "omega_h2_max": 3.060237060671187e-08,
+     "snr": 566.5303389044257,
+     "amplitude_cut_to_hide": 7.526820968406421
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.06931696162110645,
+     "over_ordinary_ripples": 33008076.962431643,
+     "peak_hz": 0.49630111761210455,
+     "omega_h2_max": 5.969771920622193e-08,
+     "snr": 1105.1617382316272,
+     "amplitude_cut_to_hide": 10.512667302980853
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.05474915473031234,
+     "over_ordinary_ripples": 26071026.062053494,
+     "peak_hz": 0.4580734134348538,
+     "omega_h2_max": 1.5165983159125174e-08,
+     "snr": 241.5856217761091,
+     "amplitude_cut_to_hide": 4.915136028393406
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.08178577435021972,
+     "over_ordinary_ripples": 38945606.83343796,
+     "peak_hz": 0.4580734134348538,
+     "omega_h2_max": 3.384318845187502e-08,
+     "snr": 539.1030465514431,
+     "amplitude_cut_to_hide": 7.342363696735834
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.11422971789410839,
+     "over_ordinary_ripples": 54395103.75909923,
+     "peak_hz": 0.4580734134348538,
+     "omega_h2_max": 6.601975994631514e-08,
+     "snr": 1051.6578179465698,
+     "amplitude_cut_to_hide": 10.25503689874673
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.09330449137520695,
+     "over_ordinary_ripples": 44430710.178669974,
+     "peak_hz": 0.44450973163705815,
+     "omega_h2_max": 1.4512353411562362e-08,
+     "snr": 1055.6104991972406,
+     "amplitude_cut_to_hide": 10.274290725871255
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.13938078341234628,
+     "over_ordinary_ripples": 66371801.62492679,
+     "peak_hz": 0.44450973163705815,
+     "omega_h2_max": 3.2384600868569554e-08,
+     "snr": 2355.615503543183,
+     "amplitude_cut_to_hide": 15.34801454111633
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.19467233385691315,
+     "over_ordinary_ripples": 92701111.36043483,
+     "peak_hz": 0.44450973163705815,
+     "omega_h2_max": 6.317441331925501e-08,
+     "snr": 4595.228085287663,
+     "amplitude_cut_to_hide": 21.436483119410383
+    }
+   ]
+  },
+  {
+   "mass_g": 3.1622776601683795e+17,
+   "temperature_gev": 7733625.228705587,
+   "age_s": 3.916639677417094e-21,
+   "energy_share": 7.561972152890637e-17,
+   "k_per_mpc": 132523166685676.02,
+   "frequency_hz": 0.2049189369768313,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.03379116910186082,
+     "over_ordinary_ripples": 16091032.905648008,
+     "peak_hz": 0.27909062817144215,
+     "omega_h2_max": 3.2875572870284715e-08,
+     "snr": 1091.1755032508374,
+     "amplitude_cut_to_hide": 10.445934631476675
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.050478166189199536,
+     "over_ordinary_ripples": 24037221.99485692,
+     "peak_hz": 0.27909062817144215,
+     "omega_h2_max": 7.33624847422404e-08,
+     "snr": 2434.979506644648,
+     "amplitude_cut_to_hide": 15.604420869242947
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.07050256269400594,
+     "over_ordinary_ripples": 33572648.901907586,
+     "peak_hz": 0.27909062817144215,
+     "omega_h2_max": 1.4311221410580744e-07,
+     "snr": 4750.047789719128,
+     "amplitude_cut_to_hide": 21.794604354562455
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.055685587243661704,
+     "over_ordinary_ripples": 26516946.306505572,
+     "peak_hz": 0.25759361034542233,
+     "omega_h2_max": 1.5801432723909322e-08,
+     "snr": 1008.2935139479607,
+     "amplitude_cut_to_hide": 10.041381946465142
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.0831846426726305,
+     "over_ordinary_ripples": 39611734.60601452,
+     "peak_hz": 0.25759361034542233,
+     "omega_h2_max": 3.52612066012432e-08,
+     "snr": 2250.0267242359564,
+     "amplitude_cut_to_hide": 15.00008908052201
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.11618350918739297,
+     "over_ordinary_ripples": 55325480.56542522,
+     "peak_hz": 0.25759361034542233,
+     "omega_h2_max": 6.878596555823416e-08,
+     "snr": 4389.250274633093,
+     "amplitude_cut_to_hide": 20.950537641390238
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.09490037645865088,
+     "over_ordinary_ripples": 45190655.45650041,
+     "peak_hz": 0.2499661915487897,
+     "omega_h2_max": 1.501304589279536e-08,
+     "snr": 3959.4273965276466,
+     "amplitude_cut_to_hide": 19.898309969762877
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.14176475989502177,
+     "over_ordinary_ripples": 67507028.52143893,
+     "peak_hz": 0.2499661915487897,
+     "omega_h2_max": 3.3501905946718055e-08,
+     "snr": 8835.53978243581,
+     "amplitude_cut_to_hide": 29.724635880756907
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.1980020200186667,
+     "over_ordinary_ripples": 94286676.1993651,
+     "peak_hz": 0.2499661915487897,
+     "omega_h2_max": 6.535400148515905e-08,
+     "snr": 17235.9710215251,
+     "amplitude_cut_to_hide": 41.51622697394971
+    }
+   ]
+  },
+  {
+   "mass_g": 1e+18,
+   "temperature_gev": 4348937.059635815,
+   "age_s": 1.2385502154825164e-20,
+   "energy_share": 1.3447299378773121e-16,
+   "k_per_mpc": 74523253172444.6,
+   "frequency_hz": 0.11523438657614896,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.03437904895229648,
+     "over_ordinary_ripples": 16370975.691569751,
+     "peak_hz": 0.15694419369413576,
+     "omega_h2_max": 3.4023114218942376e-08,
+     "snr": 4389.303292099315,
+     "amplitude_cut_to_hide": 20.950664171093276
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.05135635707688738,
+     "over_ordinary_ripples": 24455408.13185113,
+     "peak_hz": 0.15694419369413576,
+     "omega_h2_max": 7.592324573685965e-08,
+     "snr": 9794.816262707845,
+     "amplitude_cut_to_hide": 31.296671169164053
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.0717291268263964,
+     "over_ordinary_ripples": 34156727.060188755,
+     "peak_hz": 0.15694419369413576,
+     "omega_h2_max": 1.481076307281229e-07,
+     "snr": 19107.284152667075,
+     "amplitude_cut_to_hide": 43.71187956684896
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.056654373928772955,
+     "over_ordinary_ripples": 26978273.29941569,
+     "peak_hz": 0.14485553220221123,
+     "omega_h2_max": 1.635606293460506e-08,
+     "snr": 3951.1575575609677,
+     "amplitude_cut_to_hide": 19.877518853118886
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.08463184253557449,
+     "over_ordinary_ripples": 40300877.39789261,
+     "peak_hz": 0.14485553220221123,
+     "omega_h2_max": 3.6498874779081404e-08,
+     "snr": 8817.085474813324,
+     "amplitude_cut_to_hide": 29.693577546017124
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.11820480486373623,
+     "over_ordinary_ripples": 56288002.316064864,
+     "peak_hz": 0.14485553220221123,
+     "omega_h2_max": 7.120035261015938e-08,
+     "snr": 17199.971193644098,
+     "amplitude_cut_to_hide": 41.472847977494986
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.0965514001018585,
+     "over_ordinary_ripples": 45976857.19136119,
+     "peak_hz": 0.14056631940833106,
+     "omega_h2_max": 1.5539974035620773e-08,
+     "snr": 13660.33724798307,
+     "amplitude_cut_to_hide": 36.959893463027015
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.14423110385586282,
+     "over_ordinary_ripples": 68681478.02660134,
+     "peak_hz": 0.14056631940833106,
+     "omega_h2_max": 3.4677756417546734e-08,
+     "snr": 30483.310112440246,
+     "amplitude_cut_to_hide": 55.21169270402805
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.20144674836066784,
+     "over_ordinary_ripples": 95927023.02888943,
+     "peak_hz": 0.14056631940833106,
+     "omega_h2_max": 6.76477973527458e-08,
+     "snr": 59465.46138388124,
+     "amplitude_cut_to_hide": 77.11385179322923
+    }
+   ]
+  },
+  {
+   "mass_g": 3.1622776601683794e+18,
+   "temperature_gev": 2445587.029285025,
+   "age_s": 3.916639677417094e-20,
+   "energy_share": 2.391305560590146e-16,
+   "k_per_mpc": 41907504946488.37,
+   "frequency_hz": 0.06480105765472857,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.034987592347704294,
+     "over_ordinary_ripples": 16660758.260811567,
+     "peak_hz": 0.08825620586289112,
+     "omega_h2_max": 3.523172556226883e-08,
+     "snr": 16521.29395015694,
+     "amplitude_cut_to_hide": 40.64639461275372
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.0522654157292867,
+     "over_ordinary_ripples": 24888293.204422235,
+     "peak_hz": 0.08825620586289112,
+     "omega_h2_max": 7.862028562066436e-08,
+     "snr": 36867.59102640577,
+     "amplitude_cut_to_hide": 60.71868824868153
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.07299880378718554,
+     "over_ordinary_ripples": 34761335.13675502,
+     "peak_hz": 0.08825620586289112,
+     "omega_h2_max": 1.5336889403809805e-07,
+     "snr": 71919.62757360662,
+     "amplitude_cut_to_hide": 84.80544061179484
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.057657212754336704,
+     "over_ordinary_ripples": 27455815.59730319,
+     "peak_hz": 0.08145825193974474,
+     "omega_h2_max": 1.694026488652638e-08,
+     "snr": 14435.992911164734,
+     "amplitude_cut_to_hide": 37.99472714886203
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.08612991041079934,
+     "over_ordinary_ripples": 41014243.052761585,
+     "peak_hz": 0.08145825193974474,
+     "omega_h2_max": 3.7802532876639714e-08,
+     "snr": 32214.200916379094,
+     "amplitude_cut_to_hide": 56.75755537052234
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.1202971475985544,
+     "over_ordinary_ripples": 57284355.99931161,
+     "peak_hz": 0.08145825193974474,
+     "omega_h2_max": 7.374346981010216e-08,
+     "snr": 62842.004806550256,
+     "amplitude_cut_to_hide": 79.27294923651463
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.09826045601352411,
+     "over_ordinary_ripples": 46790693.33977338,
+     "peak_hz": 0.07904625033321076,
+     "omega_h2_max": 1.6094996364508325e-08,
+     "snr": 42482.15689509004,
+     "amplitude_cut_to_hide": 65.17833757859282
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.14678413799551143,
+     "over_ordinary_ripples": 69897208.56929114,
+     "peak_hz": 0.07904625033321076,
+     "omega_h2_max": 3.591629961480975e-08,
+     "snr": 94799.76514266335,
+     "amplitude_cut_to_hide": 97.36517095073748
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.20501255637389607,
+     "over_ordinary_ripples": 97625026.8447124,
+     "peak_hz": 0.07904625033321076,
+     "omega_h2_max": 7.006389135295271e-08,
+     "snr": 184931.09024244288,
+     "amplitude_cut_to_hide": 135.989370997311
+    }
+   ]
+  },
+  {
+   "mass_g": 1e+19,
+   "temperature_gev": 1375254.65091647,
+   "age_s": 1.2385502154825164e-19,
+   "energy_share": 4.252409441509037e-16,
+   "k_per_mpc": 23566321867029.383,
+   "frequency_hz": 0.03644031263529628,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.03561790276486359,
+     "over_ordinary_ripples": 16960906.07850647,
+     "peak_hz": 0.04963011176121046,
+     "omega_h2_max": 3.65058058052781e-08,
+     "snr": 56454.28954363019,
+     "amplitude_cut_to_hide": 75.13606959618676
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.0532069905499814,
+     "over_ordinary_ripples": 25336662.16665781,
+     "peak_hz": 0.04963011176121046,
+     "omega_h2_max": 8.146342063634758e-08,
+     "snr": 125978.85279809318,
+     "amplitude_cut_to_hide": 112.24030149553822
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.07431389589212276,
+     "over_ordinary_ripples": 35387569.4724394,
+     "peak_hz": 0.04963011176121046,
+     "omega_h2_max": 1.589151531175959e-07,
+     "snr": 245753.84295924706,
+     "amplitude_cut_to_hide": 156.7653797747599
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.05869592217630162,
+     "over_ordinary_ripples": 27950439.131572194,
+     "peak_hz": 0.04580734134348539,
+     "omega_h2_max": 1.7556170682967853e-08,
+     "snr": 47707.503125997835,
+     "amplitude_cut_to_hide": 69.07061830184948
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.0876815627571913,
+     "over_ordinary_ripples": 41753125.12247204,
+     "peak_hz": 0.04580734134348539,
+     "omega_h2_max": 3.917693872417807e-08,
+     "snr": 106460.22759758182,
+     "amplitude_cut_to_hide": 103.17956561140477
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.12246433145425886,
+     "over_ordinary_ripples": 58316348.31155183,
+     "peak_hz": 0.04580734134348539,
+     "omega_h2_max": 7.64245985179461e-08,
+     "snr": 207677.7925288253,
+     "amplitude_cut_to_hide": 144.11030238287105
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.10003064323888802,
+     "over_ordinary_ripples": 47633639.63756572,
+     "peak_hz": 0.04445097316370582,
+     "omega_h2_max": 1.668013843225434e-08,
+     "snr": 116565.37549204788,
+     "amplitude_cut_to_hide": 107.96544608903716
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.14942849175191913,
+     "over_ordinary_ripples": 71156424.64377101,
+     "peak_hz": 0.04445097316370582,
+     "omega_h2_max": 3.722205559924337e-08,
+     "snr": 260117.91839339625,
+     "amplitude_cut_to_hide": 161.28171576263574
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.2087059099675564,
+     "over_ordinary_ripples": 99383766.65121733,
+     "peak_hz": 0.04445097316370582,
+     "omega_h2_max": 7.261110101564025e-08,
+     "snr": 507426.2596293821,
+     "amplitude_cut_to_hide": 225.26123937095394
+    }
+   ]
+  },
+  {
+   "mass_g": 3.162277660168379e+19,
+   "temperature_gev": 773362.5228705587,
+   "age_s": 3.916639677417094e-19,
+   "energy_share": 7.561972152890638e-16,
+   "k_per_mpc": 13252316668567.605,
+   "frequency_hz": 0.020491893697683134,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.036271163377604644,
+     "over_ordinary_ripples": 17271982.560764115,
+     "peak_hz": 0.02790906281714422,
+     "omega_h2_max": 3.7850156090407157e-08,
+     "snr": 166649.19594698527,
+     "amplitude_cut_to_hide": 129.09267831561374
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.05418284899617488,
+     "over_ordinary_ripples": 25801356.664845176,
+     "peak_hz": 0.02790906281714422,
+     "omega_h2_max": 8.446336462729034e-08,
+     "snr": 371880.9446517018,
+     "amplitude_cut_to_hide": 192.84214908875649
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.07567687173845912,
+     "over_ordinary_ripples": 36036605.58974244,
+     "peak_hz": 0.02790906281714422,
+     "omega_h2_max": 1.6476730804726718e-07,
+     "snr": 725448.5117271533,
+     "amplitude_cut_to_hide": 269.3415140165276
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.05977245198602745,
+     "over_ordinary_ripples": 28463072.374298785,
+     "peak_hz": 0.02575936103454224,
+     "omega_h2_max": 1.8206107501143568e-08,
+     "snr": 135873.58973608786,
+     "amplitude_cut_to_hide": 116.56482734345204
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.08928971222604108,
+     "over_ordinary_ripples": 42518910.58382908,
+     "peak_hz": 0.02575936103454224,
+     "omega_h2_max": 4.062728546322868e-08,
+     "snr": 303204.57663863216,
+     "amplitude_cut_to_hide": 174.12770504392233
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.12471042451405737,
+     "over_ordinary_ripples": 59385916.43526541,
+     "peak_hz": 0.02575936103454224,
+     "omega_h2_max": 7.925386927909802e-08,
+     "snr": 591477.7619954902,
+     "amplitude_cut_to_hide": 243.20315828448653
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.10186528464735356,
+     "over_ordinary_ripples": 48507278.40350169,
+     "peak_hz": 0.024996619154878975,
+     "omega_h2_max": 1.729761111577915e-08,
+     "snr": 280467.36928905104,
+     "amplitude_cut_to_hide": 167.4716003652712
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.15216912891765175,
+     "over_ordinary_ripples": 72461489.96078654,
+     "peak_hz": 0.024996619154878975,
+     "omega_h2_max": 3.859995798599649e-08,
+     "snr": 625868.4276422807,
+     "amplitude_cut_to_hide": 250.1736252370103
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.21253374204200945,
+     "over_ordinary_ripples": 101206543.8295283,
+     "peak_hz": 0.024996619154878975,
+     "omega_h2_max": 7.529905061389561e-08,
+     "snr": 1220915.7954983388,
+     "amplitude_cut_to_hide": 349.416055083097
+    }
+   ]
+  },
+  {
+   "mass_g": 1e+20,
+   "temperature_gev": 434893.70596358157,
+   "age_s": 1.2385502154825165e-18,
+   "energy_share": 1.344729937877312e-15,
+   "k_per_mpc": 7452325317244.46,
+   "frequency_hz": 0.011523438657614897,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.0369486443621848,
+     "over_ordinary_ripples": 17594592.55342133,
+     "peak_hz": 0.015694419369413577,
+     "omega_h2_max": 3.927002464766965e-08,
+     "snr": 389792.6253543572,
+     "amplitude_cut_to_hide": 197.4316654831127
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.05519488849165879,
+     "over_ordinary_ripples": 26283280.23412323,
+     "peak_hz": 0.015694419369413577,
+     "omega_h2_max": 8.763182912155642e-08,
+     "snr": 869829.8777340567,
+     "amplitude_cut_to_hide": 294.92878424020546
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.07709038144702754,
+     "over_ordinary_ripples": 36709705.450965494,
+     "peak_hz": 0.015694419369413577,
+     "omega_h2_max": 1.7094820514587607e-07,
+     "snr": 1696824.7481703695,
+     "amplitude_cut_to_hide": 411.9253267487166
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.06088889534905637,
+     "over_ordinary_ripples": 28994712.070979223,
+     "peak_hz": 0.014485553220221124,
+     "omega_h2_max": 1.889261935184729e-08,
+     "snr": 313150.2819936433,
+     "amplitude_cut_to_hide": 176.96052723521234
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.09095748564488669,
+     "over_ordinary_ripples": 43313088.40232699,
+     "peak_hz": 0.014485553220221124,
+     "omega_h2_max": 4.2159250103703125e-08,
+     "snr": 698800.9874514453,
+     "amplitude_cut_to_hide": 264.3484419192678
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.12703979399988302,
+     "over_ordinary_ripples": 60495139.99994429,
+     "peak_hz": 0.014485553220221124,
+     "omega_h2_max": 8.22423565474943e-08,
+     "snr": 1363189.3315074595,
+     "amplitude_cut_to_hide": 369.21393954013433
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.10376794744917696,
+     "over_ordinary_ripples": 49413308.30913188,
+     "peak_hz": 0.014056631940833108,
+     "omega_h2_max": 1.794983128815617e-08,
+     "snr": 600090.108044122,
+     "amplitude_cut_to_hide": 244.9673668152805
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.1550113782882767,
+     "over_ordinary_ripples": 73814942.04203652,
+     "peak_hz": 0.014056631940833108,
+     "omega_h2_max": 4.005540007466766e-08,
+     "snr": 1339112.8291226935,
+     "amplitude_cut_to_hide": 365.9389059833203
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.21650349529519633,
+     "over_ordinary_ripples": 103096902.52152205,
+     "peak_hz": 0.014056631940833108,
+     "omega_h2_max": 7.813826115242007e-08,
+     "snr": 2612280.685238251,
+     "amplitude_cut_to_hide": 511.10475298496794
+    }
+   ]
+  },
+  {
+   "mass_g": 3.1622776601683794e+20,
+   "temperature_gev": 244558.70292850246,
+   "age_s": 3.9166396774170944e-18,
+   "energy_share": 2.3913055605901447e-15,
+   "k_per_mpc": 4190750494648.8374,
+   "frequency_hz": 0.006480105765472858,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.037651711019182486,
+     "over_ordinary_ripples": 17929386.199610706,
+     "peak_hz": 0.008825620586289114,
+     "omega_h2_max": 4.077115757675126e-08,
+     "snr": 633263.8219619622,
+     "amplitude_cut_to_hide": 251.64733695431036
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.05624514855951951,
+     "over_ordinary_ripples": 26783404.075961668,
+     "peak_hz": 0.008825620586289114,
+     "omega_h2_max": 9.098163665313447e-08,
+     "snr": 1413140.6214517734,
+     "amplitude_cut_to_hide": 375.9176268082907
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.07855727360792392,
+     "over_ordinary_ripples": 37408225.52758282,
+     "peak_hz": 0.008825620586289114,
+     "omega_h2_max": 1.7748285803224995e-07,
+     "snr": 2756690.751265902,
+     "amplitude_cut_to_hide": 525.0419746330671
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.062047502189451195,
+     "over_ordinary_ripples": 29546429.614024375,
+     "peak_hz": 0.008145825193974474,
+     "omega_h2_max": 1.961849171790061e-08,
+     "snr": 611559.3605636398,
+     "amplitude_cut_to_hide": 247.29726253309798
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.0926882440114024,
+     "over_ordinary_ripples": 44137259.05304875,
+     "peak_hz": 0.008145825193974474,
+     "omega_h2_max": 4.3779048505072816e-08,
+     "snr": 1364706.6907502285,
+     "amplitude_cut_to_hide": 369.4193674877142
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.1294571341977438,
+     "over_ordinary_ripples": 61646254.37987799,
+     "peak_hz": 0.008145825193974474,
+     "omega_h2_max": 8.540218594039913e-08,
+     "snr": 2662208.0318637555,
+     "amplitude_cut_to_hide": 515.9658934332535
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.10574246600529673,
+     "over_ordinary_ripples": 50353555.240617484,
+     "peak_hz": 0.007904625033321077,
+     "omega_h2_max": 1.8639445225528083e-08,
+     "snr": 1125718.434209357,
+     "amplitude_cut_to_hide": 335.5172773806674
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.15796096773630744,
+     "over_ordinary_ripples": 75219508.44586068,
+     "peak_hz": 0.007904625033321077,
+     "omega_h2_max": 4.159428708229791e-08,
+     "snr": 2512062.733616703,
+     "amplitude_cut_to_hide": 501.2048217661821
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.22062316981352026,
+     "over_ordinary_ripples": 105058652.2921525,
+     "peak_hz": 0.007904625033321077,
+     "omega_h2_max": 8.114025226128748e-08,
+     "snr": 4900418.259328367,
+     "amplitude_cut_to_hide": 700.0298750287996
+    }
+   ]
+  },
+  {
+   "mass_g": 1e+21,
+   "temperature_gev": 137525.46509164697,
+   "age_s": 1.2385502154825163e-17,
+   "energy_share": 4.252409441509037e-15,
+   "k_per_mpc": 2356632186702.9385,
+   "frequency_hz": 0.0036440312635296285,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.03838183282017003,
+     "over_ordinary_ripples": 18277063.24770001,
+     "peak_hz": 0.004963011176121046,
+     "omega_h2_max": 4.23598564731891e-08,
+     "snr": 979000.3071893646,
+     "amplitude_cut_to_hide": 312.8898060323098
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.057335824336303354,
+     "over_ordinary_ripples": 27302773.493477784,
+     "peak_hz": 0.004963011176121046,
+     "omega_h2_max": 9.452684935588493e-08,
+     "snr": 2184658.3596341223,
+     "amplitude_cut_to_hide": 467.4032904927096
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.08008061415566334,
+     "over_ordinary_ripples": 38133625.78841111,
+     "peak_hz": 0.004963011176121046,
+     "omega_h2_max": 1.843986984805292e-07,
+     "snr": 4261732.628202317,
+     "amplitude_cut_to_hide": 652.8194718451891
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.06325069409810735,
+     "over_ordinary_ripples": 30119378.14195588,
+     "peak_hz": 0.004580734134348539,
+     "omega_h2_max": 2.0386779514148064e-08,
+     "snr": 1260587.3396824715,
+     "amplitude_cut_to_hide": 355.04750945225226
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.09448560476383935,
+     "over_ordinary_ripples": 44993145.125637785,
+     "peak_hz": 0.004580734134348539,
+     "omega_h2_max": 4.549349776964512e-08,
+     "snr": 2813025.337645337,
+     "amplitude_cut_to_hide": 530.3796128854631
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.13196749756271772,
+     "over_ordinary_ripples": 62841665.506056055,
+     "peak_hz": 0.004580734134348539,
+     "omega_h2_max": 8.874665595238256e-08,
+     "snr": 5487522.4826506665,
+     "amplitude_cut_to_hide": 740.7781370053159
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.10779296723434625,
+     "over_ordinary_ripples": 51329984.39730774,
+     "peak_hz": 0.004445097316370582,
+     "omega_h2_max": 1.936935516953633e-08,
+     "snr": 1693486.8232370752,
+     "amplitude_cut_to_hide": 411.51996588708494
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.16102406216488757,
+     "over_ordinary_ripples": 76678124.84042265,
+     "peak_hz": 0.004445097316370582,
+     "omega_h2_max": 4.322309541795173e-08,
+     "snr": 3779049.013719556,
+     "amplitude_cut_to_hide": 614.7397021276205
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.2249013760815371,
+     "over_ordinary_ripples": 107095893.37216051,
+     "peak_hz": 0.004445097316370582,
+     "omega_h2_max": 8.431765782611284e-08,
+     "snr": 7371997.737917093,
+     "amplitude_cut_to_hide": 858.603385616263
+    }
+   ]
+  },
+  {
+   "mass_g": 3.1622776601683794e+21,
+   "temperature_gev": 77336.25228705586,
+   "age_s": 3.916639677417094e-17,
+   "energy_share": 7.561972152890632e-15,
+   "k_per_mpc": 1325231666856.7605,
+   "frequency_hz": 0.0020491893697683135,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.03914059350411138,
+     "over_ordinary_ripples": 18638377.859100655,
+     "peak_hz": 0.0027909062817144223,
+     "omega_h2_max": 4.4043043971355596e-08,
+     "snr": 1949700.4588173602,
+     "amplitude_cut_to_hide": 441.5541256536236
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.05846928165428985,
+     "over_ordinary_ripples": 27842515.073471352,
+     "peak_hz": 0.0027909062817144223,
+     "omega_h2_max": 9.828291522399292e-08,
+     "snr": 4350794.759570947,
+     "amplitude_cut_to_hide": 659.6055457294873
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.08166370743450398,
+     "over_ordinary_ripples": 38887479.73071618,
+     "peak_hz": 0.0027909062817144223,
+     "omega_h2_max": 1.9172586173843727e-07,
+     "snr": 8487333.455918703,
+     "amplitude_cut_to_hide": 921.2672498205233
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.06450108097094123,
+     "over_ordinary_ripples": 30714800.462352965,
+     "peak_hz": 0.002575936103454224,
+     "omega_h2_max": 2.120083888972161e-08,
+     "snr": 1704422.5361116622,
+     "amplitude_cut_to_hide": 412.8465254924234
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.0963534666356036,
+     "over_ordinary_ripples": 45882603.15981123,
+     "peak_hz": 0.002575936103454224,
+     "omega_h2_max": 4.731008720993969e-08,
+     "snr": 3803452.2711798283,
+     "amplitude_cut_to_hide": 616.7213528960893
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.13457632943319836,
+     "over_ordinary_ripples": 64083966.39676112,
+     "peak_hz": 0.002575936103454224,
+     "omega_h2_max": 9.22903763952658e-08,
+     "snr": 7419602.507831911,
+     "amplitude_cut_to_hide": 861.3711457804882
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.10992389896775268,
+     "over_ordinary_ripples": 52344713.794167936,
+     "peak_hz": 0.0024996619154878975,
+     "omega_h2_max": 2.0142749539955684e-08,
+     "snr": 1818201.8317682508,
+     "amplitude_cut_to_hide": 426.4037795057932
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.16420730586540835,
+     "over_ordinary_ripples": 78193955.17400397,
+     "peak_hz": 0.0024996619154878975,
+     "omega_h2_max": 4.494894010280313e-08,
+     "snr": 4057352.9978538295,
+     "amplitude_cut_to_hide": 636.9735471629751
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.22934739414259503,
+     "over_ordinary_ripples": 109213044.82980715,
+     "peak_hz": 0.0024996619154878975,
+     "omega_h2_max": 8.768435750810456e-08,
+     "snr": 7914900.551308183,
+     "amplitude_cut_to_hide": 889.657268351593
+    }
+   ]
+  },
+  {
+   "mass_g": 1e+22,
+   "temperature_gev": 43489.37059635815,
+   "age_s": 1.2385502154825163e-16,
+   "energy_share": 1.3447299378773126e-14,
+   "k_per_mpc": 745232531724.4458,
+   "frequency_hz": 0.0011523438657614893,
+   "cases": [
+    {
+     "width": 0.1,
+     "threshold": 0.45,
+     "amplitude": 0.03992970236806551,
+     "over_ordinary_ripples": 19014143.9847931,
+     "peak_hz": 0.0015694419369413574,
+     "omega_h2_max": 4.582833846955556e-08,
+     "snr": 633496.7076322421,
+     "amplitude_cut_to_hide": 251.69360493112296
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.55,
+     "amplitude": 0.05964807390785095,
+     "over_ordinary_ripples": 28403844.718024258,
+     "peak_hz": 0.0015694419369413574,
+     "omega_h2_max": 1.0226683486248482e-07,
+     "snr": 1413660.3103861692,
+     "amplitude_cut_to_hide": 375.98674316871455
+    },
+    {
+     "width": 0.1,
+     "threshold": 0.65,
+     "amplitude": 0.08331011975559344,
+     "over_ordinary_ripples": 39671485.597901635,
+     "peak_hz": 0.0015694419369413574,
+     "omega_h2_max": 1.9949751181664e-07,
+     "snr": 2757704.536912734,
+     "amplitude_cut_to_hide": 525.1385090538242
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.45,
+     "amplitude": 0.06580147961521439,
+     "over_ordinary_ripples": 31334037.912006848,
+     "peak_hz": 0.001448555322022112,
+     "omega_h2_max": 2.20643634867959e-08,
+     "snr": 826385.8279314518,
+     "amplitude_cut_to_hide": 287.4692727808403
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.55,
+     "amplitude": 0.09829603744988816,
+     "over_ordinary_ripples": 46807636.88089912,
+     "peak_hz": 0.001448555322022112,
+     "omega_h2_max": 4.923705926081066e-08,
+     "snr": 1844096.1601500358,
+     "amplitude_cut_to_hide": 429.42940748742814
+    },
+    {
+     "width": 0.5,
+     "threshold": 0.65,
+     "amplitude": 0.13728950685149663,
+     "over_ordinary_ripples": 65375955.64356982,
+     "peak_hz": 0.001448555322022112,
+     "omega_h2_max": 9.604942623782611e-08,
+     "snr": 3597379.306744425,
+     "amplitude_cut_to_hide": 599.7815691353333
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.45,
+     "amplitude": 0.11214006165896839,
+     "over_ordinary_ripples": 53400029.361413516,
+     "peak_hz": 0.0014056631940833103,
+     "omega_h2_max": 2.0963137381051087e-08,
+     "snr": 1279540.5472453195,
+     "amplitude_cut_to_hide": 357.7066601623905
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.55,
+     "amplitude": 0.16751786988561945,
+     "over_ordinary_ripples": 79770414.23124735,
+     "peak_hz": 0.0014056631940833103,
+     "omega_h2_max": 4.677965163785536e-08,
+     "snr": 2855319.7915285355,
+     "amplitude_cut_to_hide": 534.3519244401142
+    },
+    {
+     "width": 1.0,
+     "threshold": 0.65,
+     "amplitude": 0.23397123975760065,
+     "over_ordinary_ripples": 111414876.07504791,
+     "peak_hz": 0.0014056631940833103,
+     "omega_h2_max": 9.125562669413195e-08,
+     "snr": 5570028.588610508,
+     "amplitude_cut_to_hide": 746.3262415733824
+    }
+   ]
+  }
+ ],
+ "neighbours": [
+  {
+   "mass_g": 1e+17,
+   "diameter_m": 2.970464107647466e-13,
+   "inside_neptune_orbit": 2718.905473155708,
+   "mean_nearest_au": 1.9240131070617679,
+   "inside_earth_moon_sphere_per_century": 0.0031337967924050694,
+   "years_between_hits_on_earth": 116005168.11678132,
+   "lifetime_over_age_of_universe": 8000000.0,
+   "hawking_temperature_k": 1226900669.8422718
+  },
+  {
+   "mass_g": 1e+18,
+   "diameter_m": 2.9704641076474663e-12,
+   "inside_neptune_orbit": 271.89054731557087,
+   "mean_nearest_au": 4.1451605819299004,
+   "inside_earth_moon_sphere_per_century": 0.00031337967924050696,
+   "years_between_hits_on_earth": 1160051681.1678133,
+   "lifetime_over_age_of_universe": 8000000000.0,
+   "hawking_temperature_k": 122690066.98422717
+  },
+  {
+   "mass_g": 1e+19,
+   "diameter_m": 2.970464107647466e-11,
+   "inside_neptune_orbit": 27.189054731557086,
+   "mean_nearest_au": 8.930477753462528,
+   "inside_earth_moon_sphere_per_century": 3.133796792405069e-05,
+   "years_between_hits_on_earth": 11600516811.67813,
+   "lifetime_over_age_of_universe": 8000000000000.0,
+   "hawking_temperature_k": 12269006.698422717
+  },
+  {
+   "mass_g": 1e+20,
+   "diameter_m": 2.970464107647466e-10,
+   "inside_neptune_orbit": 2.7189054731557087,
+   "mean_nearest_au": 19.240131070617675,
+   "inside_earth_moon_sphere_per_century": 3.1337967924050696e-06,
+   "years_between_hits_on_earth": 116005168116.78131,
+   "lifetime_over_age_of_universe": 8000000000000000.0,
+   "hawking_temperature_k": 1226900.6698422716
+  },
+  {
+   "mass_g": 1e+21,
+   "diameter_m": 2.970464107647466e-09,
+   "inside_neptune_orbit": 0.27189054731557083,
+   "mean_nearest_au": 41.451605819299,
+   "inside_earth_moon_sphere_per_century": 3.133796792405069e-07,
+   "years_between_hits_on_earth": 1160051681167.8132,
+   "lifetime_over_age_of_universe": 8e+18,
+   "hawking_temperature_k": 122690.06698422716
+  },
+  {
+   "mass_g": 1e+22,
+   "diameter_m": 2.970464107647466e-08,
+   "inside_neptune_orbit": 0.027189054731557083,
+   "mean_nearest_au": 89.30477753462526,
+   "inside_earth_moon_sphere_per_century": 3.13379679240507e-08,
+   "years_between_hits_on_earth": 11600516811678.133,
+   "lifetime_over_age_of_universe": 8e+21,
+   "hawking_temperature_k": 12269.006698422718
+  }
+ ],
+ "omega_today_factor": 1.613971257967829e-05,
+ "lowest_snr": 241.5856217761091,
+ "testable": true,
+ "fine_tuning_dlnf_dlnA": 30.82348119713174
+}

@@ -1,0 +1,44 @@
+{
+ "script": "scripts/102_tour39_sparc_v89.py",
+ "galaxies": 149,
+ "points": 3150,
+ "a_lambda": 5.418514229170511,
+ "fakes": [
+  {
+   "truth": "mcgaugh",
+   "seed": 1,
+   "delta_vacuum_minus_mcgaugh": 342.2835522803398,
+   "parameters": [
+    1.1814758188033436,
+    6.1406861870508465
+   ]
+  },
+  {
+   "truth": "mcgaugh",
+   "seed": 2,
+   "delta_vacuum_minus_mcgaugh": 337.07432441106357,
+   "parameters": [
+    1.1888139733365006,
+    6.039607767962149
+   ]
+  },
+  {
+   "truth": "vacuum",
+   "seed": 1,
+   "delta_vacuum_minus_mcgaugh": -302.59462436123977,
+   "parameters": [
+    1.4855280891095357,
+    6.140243788957494
+   ]
+  },
+  {
+   "truth": "vacuum",
+   "seed": 2,
+   "delta_vacuum_minus_mcgaugh": -296.3299364510258,
+   "parameters": [
+    1.4952859490059809,
+    6.048277039611299
+   ]
+  }
+ ]
+}
