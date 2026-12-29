@@ -1,0 +1,8 @@
+{
+ "exact_expansion_worst_error": 4.9901860421641686e-11,
+ "fast_transition": {
+  "x": 0.46972462002839244,
+  "expected": 0.4696490196207469
+ },
+ "background_precision": 3.819011773487091e-11
+}
