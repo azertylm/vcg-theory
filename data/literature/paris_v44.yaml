@@ -880,3 +880,37 @@ round42:
   offsets_between_teams: 0.2
   forecast: {mass_range_msun: [0.2, 0.8], stars_per_msun: 1.04, max_stars: 10000, max_distance_kpc: 100.0, faint_limit_mv: -7.7, scatter_slopes: 0.2, halo_scatter_ln: 0.2, halo_scale_pc: 300.0, published: {triangulum_2: {stars: 608, sigmas: 3.7}, segue_1: {stars: 559, sigmas: 2.0}, reticulum_2: {stars: 1108}}}
   gemini: {capture: {"0.2": [0.4, 0.9], "0.5": [1.1, 2.2], "0.8": [1.7, 3.5]}, bondi_myr: {"0.2": [22, 90], "0.5": [57, 230], "0.8": [100, 400]}, galaxies: [ursa_major_2, segue_1, bootes_1, tucana_3]}
+round43:
+  source: "predictions of Gemini after note V92 ; note V93"
+  dwarfs:
+    literal: {removed: [tucana_5, willman_1], bootes_2: {sigma: 2.9, em: 1.2, ep: 1.6, source: "Bruce et al. 2023, arXiv:2302.03708"}}
+    empty: {sure: 0.02, unsure: 0.20, threshold: 0.35, unsure_list: [delve_2, tucana_5, willman_1, bootes_2, carina_3, horologium_1, bootes_3]}
+  tides: {scales_pc: [300.0, 1000.0], bound_fractions: [0.1, 0.01], vmax: [0.40, 0.30], rmax: [-0.30, 0.40], source: "Penarrubia et al. 2010, inner slope 1"}
+  xray:
+    source_star: {name: SMC X-1, distance_kpc: 64.0, l: 300.41, b: -43.56, radius_km: 20.0}
+    halo: {rho_sun_gev: 0.42, scale_kpc: 16.0, sun_kpc: 8.2, v0_km_s: 220.0}
+    einasto: {rho_sun_gev: 0.44, sun_kpc: 8.33, scale_kpc: 3.86, alpha: 0.91, v0_km_s: 240.0, source: "Tamta et al. 2025, arXiv:2405.20365"}
+    published: {optical_depth: 8.4e-7, optical_depth_distance_kpc: 65.0, nicer_days: 1.74, nicer_limit: 20.0, nicer_60_days_limit: 0.7, nicer_60_days_mass_msun: 2.0e-14, nicer_threshold: 2.5, nicer_pass: 0.596, source: "Bai and Orlofsky 2019, arXiv:1812.01427 ; Tamta et al. 2025"}
+    threshold: 1.34
+    energy_kev: [2.0, 10.0]
+    masses_g: [2.0e+20, 5.0e+20, 1.0e+21, 1.0e+22, 1.0e+23, 3.0e+23]
+    archive_days: {rxte: 10.0, nicer: 1.74}
+    needed_events: 3.0
+  white_dwarfs:
+    distance_kpc: 50.0
+    l: 280.5
+    b: -32.9
+    radius_km: 9000.0
+    classes: {hot: {absolute_mag: 10.0, cooling_years: 2.0e+7}, warm: {absolute_mag: 11.0, cooling_years: 2.0e+8}}      # adopted, 0.6 Msun hydrogen atmospheres
+    birth_rate_per_lsun_per_year: 2.0e-11                                                                                  # adopted, evolutionary flux
+    surface_brightness_v: 20.7
+    distance_modulus: 18.5
+    bolometric_factor: 1.5
+    telescopes:   # adopted : area m2, total efficiency, wavelength and width in microns, sky mag per arcsec2, aperture arcsec2, read noise in electrons for the aperture and one 10 s frame, field in arcmin2
+      james_webb: {area: 25.4, efficiency: 0.30, wavelength: 0.704, width: 0.128, sky: 26.5, aperture: 0.02, read: 50.0, field: 9.7}
+      rubin: {area: 35.0, efficiency: 0.40, wavelength: 0.48, width: 0.147, sky: 22.2, aperture: 0.8, read: 20.0, field: 34560.0}
+      elt: {area: 978.0, efficiency: 0.30, wavelength: 0.50, width: 0.10, sky: 22.0, aperture: 0.5, read: 10.0, field: 50.0}
+    masses_g: [1.0e+22, 1.0e+23]
+    cadence_s: 10.0
+    snr: 5.0
+    max_days: 100.0
