@@ -999,3 +999,8 @@ round46:
     published_range_msun: [3.16e-13, 1.0e-9]
     size_source: "Barnacka and Loeb 2014, arXiv:1409.1232, 2e10 cm (short) and 4e11 cm (long)"
   rules: {f_max: 0.3, masses_g: [3.0e+21, 3.0e+23], sizes: [1.0, 10.0]}
+  blazars:                                                           # read by hand on the CfA mirror of VizieR (29 December 2026), all objects within 1 degree
+    source: "https://vizier.cfa.harvard.edu : VII/274/bzcat5, J/ApJS/171/61 (CRATES), J/ApJS/242/4 (WIBRaLS2, KDEBLLACS)"
+    Willman_1: {5BZCAT: {5BZG J1048+5009: 0.890}, CRATES: {}, WIBRaLS2: {}, KDEBLLACS: {J105424.06+505815.9: 0.797, J104857.61+500945.2: 0.890}}
+    Carina_III: {5BZCAT: {}, CRATES: {J074028-574841: 0.274}, WIBRaLS2: {}, KDEBLLACS: {}}
+    rows: {5BZCAT: 3561, CRATES: 14467, WIBRaLS2: 9541, KDEBLLACS: 5580, 4FGL-DR4: 7195}
