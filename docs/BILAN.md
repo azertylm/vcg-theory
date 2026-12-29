@@ -39,7 +39,7 @@
 | Deux galaxies voisines pèsent-elles leur somme ? ([V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md), [V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md)) | Dans MOND, environ 74 % de la somme. C'est un vrai test, difficile : 2 à 3 sigmas avec le télescope Rubin. |
 | L'élan du Big Bang et les explosions ([V87](NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md)) | Ils ne remplacent pas l'énergie noire. Un changement de phase dans la première seconde pourrait, lui, avoir créé la matière noire. |
 | Le poids de l'inertie ([V88](NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md)) | Il est énorme, mais déjà compté dans la matière ordinaire. Le reste fait au mieux 0,16 % de la matière noire. |
-| Les trous noirs nés du Big Bang ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)) | Rien ne les interdit sur six facteurs dix de masse. C'est l'idée qui a ouvert le plus de tests. |
+| Les trous noirs nés du Big Bang ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)) | Permis sur six facteurs dix de masse. Un test du télescope Hubble les défavorise au milieu, sans trancher. C'est l'idée qui a ouvert le plus de tests. |
 
 ## La matière noire contre la VCG : où penchent les données
 
