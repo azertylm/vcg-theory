@@ -914,3 +914,40 @@ round43:
     cadence_s: 10.0
     snr: 5.0
     max_days: 100.0
+round44:
+  source: "Gemini's three proposals after note V93 ; note V94"
+  fermi:
+    file: data/literature/fermi_dsph_2026.npz
+    source: "Circiello et al. 2026, ApJL 1004, L33, arXiv:2605.25586, figshare 32304966 ; copy in Zenodo 25108013 (Raman et al. 2026), CC BY 4.0, archive sha256 0fbb1b1697018ee4af9bb8b8c7ffa51efdd3e0e9cb694bb44eed472ca3d82433"
+    log10_mass_grid: [0.0, 4.0, 40]                                  # inferred from the published best-fit masses, 112.5, 142.5 and 180.5 GeV
+    log10_sigmav_grid: [-28.0, -22.0, 60]                            # assumed, to be checked against published limits
+    published: {measured: {n: 30, mass: 112.5, local: 1.6, global: 0.6}, benchmark: {n: 42, mass: 142.5, local: 2.5, global: 1.6}, inclusive: {n: 50, mass: 180.5, local: 3.7, global: 3.0}}
+    shuffles: 2000
+    prior_mass_gev: [5.0, 1000.0]
+    prior_sigmav: [1.0e-27, 1.0e-24]
+    thermal: 2.2e-26
+    empty: {measured: 0.02, others: 0.20}
+    j_shifts_dex: [0.30103, 0.60206]
+    rules: {p_signal: 0.01, bayes_signal: 20.0, p_none: 0.05, bayes_none: 1.0}
+  nicer: {t_min_s: 0.1, threshold: 2.5, pass: 0.596, events: 2.3, days: 60.0, mass_msun: 2.0e-14, published_limit: 0.7, nfw: {rho_sun_gev: 0.44, scale_kpc: 11.46, sun_kpc: 8.33, v0_km_s: 240.0}}
+  subdwarfs:
+    distance_kpc: 62.0
+    l: 302.8
+    b: -44.3
+    radius_rsun: 0.18
+    temperature_k: 28000.0
+    extinction_g: 0.14
+    stars: 3000
+    exposure_s: 28.0
+    cadence_s: 30.0
+    hours: 150.0
+    threshold_sigma: 7.0
+    area_m2: 16.0                                                    # collecting area times total transmission, value of Gemini
+    wavelength_um: 0.477
+    width_um: 0.138
+    sky: 22.2
+    cloud: 23.5
+    aperture_arcsec2: 0.5
+    masses_g: [2.0e+22, 5.0e+22, 1.0e+23, 3.5e+23]
+    gemini_events: {"1e+23": 14.0, "3.5e+23": 5.3, "2e+22": 35.0}
+    counts: {local_density_pc3: 6.15e-7, local_stellar_msun_pc3: 0.040, cloud_stellar_msun: 4.6e+8, source: "Dawson et al. 2024, A&A 686, A25 ; local stellar density and mass of the Small Magellanic Cloud adopted"}
