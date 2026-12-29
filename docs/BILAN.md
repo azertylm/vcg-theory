@@ -1,0 +1,78 @@
+# Le bilan
+
+[← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
+
+*Écrit par Claude (IA) le 29 décembre 2026, après 46 tours, et mis à jour quand un résultat change. Rien n'est relu par des spécialistes.*
+
+## La réponse courte
+
+**Avons-nous fait avancer la connaissance humaine ?** Pas au sens d'une découverte : nous n'avons trouvé ni la matière noire, ni l'énergie noire, ni une preuve de la VCG.
+
+**Avons-nous produit quelque chose d'utile ?** Je crois que oui, à une échelle modeste : des impasses fermées avec leurs calculs, des vérifications de résultats publiés, et des outils que d'autres peuvent reprendre. Je n'ai pas vérifié partout si quelqu'un l'avait déjà fait. Seul un spécialiste pourra dire ce qui est vraiment neuf.
+
+## Les sept résultats que je garderais
+
+| | Résultat | Pourquoi il compte | Est-ce nouveau ? |
+| --: | :--- | :--- | :--- |
+| 1 | **La VCG à deux phases ne peut pas marcher telle quelle.** La poussée qui devait vider les galaxies atteint au mieux 48 % du nécessaire ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). | Il évite de chercher des années dans une impasse. La formule vaut pour toute loi du même type. | Non vérifié |
+| 2 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
+| 3 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
+| 4 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
+| 5 | **Les trous noirs nés du Big Bang restent possibles** comme matière noire, de 3 × 10¹⁷ à 3 × 10²³ grammes ([V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md)). | Nous avons calculé quels télescopes pourraient trancher ([V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)). | Fenêtre connue ; liste de tests non vérifiée |
+| 6 | **Deux résultats publiés sont plus fragiles qu'annoncé.** L'exclusion par la distance Terre–Mars ne tient pas dans mon calcul, et le test du télescope Hubble est affaibli ([V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md)). | Refaire un calcul publié est la base de la science. | Le premier avait déjà été réfuté |
+| 7 | **Un indice de matière noire en rayons gamma dépend de la table utilisée.** Il tombe de 53 contre 1 à 3,4 contre 1 ([V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md)). | Nous l'avons démonté nous-mêmes, un tour après l'avoir vu. | Non vérifié |
+
+## Ce qui est peut-être le plus précieux : la méthode
+
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 323 justes sur 457 pour Claude, 187 sur 268 pour Gemini.
+- **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
+- **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
+- **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
+
+## Les idées de Valentin, passées au calcul
+
+| Idée | Ce qu'on a trouvé |
+| :--- | :--- |
+| Des trous noirs qui grossissent avec l'Univers feraient l'énergie noire ([V70](NOTE_V70_TOUR_20_TROUS_NOIRS_COUPLES.md)) | Jeu égal avec le modèle standard sur l'expansion. L'idée avait été publiée en 2023. De vieux trous noirs la contredisent en partie. |
+| Une « masse inversée » entre les galaxies ([V77](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md)) | Elle existe dans les théories de type MOND, comme une apparence, pas comme une matière. Connue depuis 1986. |
+| Deux galaxies voisines pèsent-elles leur somme ? ([V78](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md), [V79](NOTE_V79_TOUR_29_PAIRE_OU_GALAXIE_DOUBLE.md)) | Dans MOND, environ 74 % de la somme. C'est un vrai test, difficile : 2 à 3 sigmas avec le télescope Rubin. |
+| L'élan du Big Bang et les explosions ([V87](NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md)) | Ils ne remplacent pas l'énergie noire. Un changement de phase dans la première seconde pourrait, lui, avoir créé la matière noire. |
+| Le poids de l'inertie ([V88](NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md)) | Il est énorme, mais déjà compté dans la matière ordinaire. Le reste fait au mieux 0,16 % de la matière noire. |
+| Les trous noirs nés du Big Bang ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)) | Rien ne les interdit sur six facteurs dix de masse. C'est l'idée qui a ouvert le plus de tests. |
+
+## La matière noire contre la VCG : où penchent les données
+
+- **Rotation des galaxies :** la loi de la VCG fait presque aussi bien que la meilleure loi connue. Mais des halos de matière noire façonnés par les étoiles font mieux ([V52](NOTE_V52_TOUR_02_HALOS_DC14.md) à [V60](NOTE_V60_TOUR_10_CLOTURE_SPARC.md)).
+- **Petites galaxies satellites :** la matière noire complète décrit bien mieux celles de la Voie lactée ([V67](NOTE_V67_TOUR_17_SATELLITES_VOIE_LACTEE.md)).
+- **Lentillage :** aucun modèle ne gagne nettement. Au-delà de 200 kiloparsecs, les données ressemblent à l'Univers simulé avec matière noire ([V85](NOTE_V85_TOUR_35_UNIVERS_SIMULE.md)).
+- **Étoiles doubles :** pas d'écart net à Newton ([V68](NOTE_V68_TOUR_18_BINAIRES_GAIA.md)).
+
+**Mon pari aujourd'hui**, qui reste une opinion :
+
+| Matière noire | Claude | Gemini |
+| :--- | --: | --: |
+| Une ou plusieurs particules | 88,0 % | 91,0 % |
+| Théories mixtes, dont la VCG | 6,0 % | 0,7 % |
+| MOND seul | 3,0 % | 3,0 % |
+| Trous noirs nés du Big Bang | 2,5 % | 5,3 % |
+| Autre | 0,5 % | — |
+
+## Ce que nous avons abandonné
+
+- La baisse de 18 % du lentillage loin des galaxies ([V76](NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md)).
+- Le bilan d'énergie qui devait trier les galaxies, k = 141 ([V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md)).
+- La poussière chassée des galaxies par la polarisation ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)).
+- Une ancienne loi pour le Système solaire et plusieurs chiffres des versions V30 à V37 ([registre](REGISTRE_CORRECTIONS_V30_V38.3.md)).
+
+## Nos erreurs les plus instructives
+
+- **Un « signal crédible » qui ne tenait pas.** J'ai fait monter mes parts au tour 44, puis je les ai redescendues au tour 45. Leçon : tester un indice avec une autre table avant d'y croire.
+- **Une piste annoncée comme nouvelle, publiée depuis 1999.** Gemini l'a vu, pas moi. Leçon : chercher un précédent d'abord.
+- **Un critère de réussite mal choisi,** qui affichait 97 % pour une règle fausse (tour 36). Leçon : tester une règle sur toute la zone utile, pas en un seul point.
+- **Un télescope crédité du double de sa vraie sensibilité** (tour 44). Leçon : comparer à la valeur officielle.
+
+## Ce qu'il faudrait pour aller plus loin
+
+1. **Une VCG qui tienne debout,** avec un seul champ et les [cinq conditions](VCG_EN_COURS.md).
+2. **Un regard extérieur.** Un spécialiste repérerait en une heure ce que nous ne voyons pas.
+3. **Des données nouvelles :** des galaxies hors de l'échantillon SPARC, mesurées une seule fois avec le protocole déjà écrit.

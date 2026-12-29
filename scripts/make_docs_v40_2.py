@@ -1,4 +1,4 @@
-"""Régénère CORPUS_INTEGRAL_V1_V40_2.md et le bloc de résultats réels du README à partir de notes/ et de
+"""Régénère CORPUS_INTEGRAL_V1_V40_2.md et le bloc de résultats réels de docs/DETAILS_TECHNIQUES.md (l'ancien README) à partir de notes/ et de
 results/sparc_v40_2_real_audit.json. Usage : python scripts/make_docs_v40_2.py"""
 import json
 import os
@@ -90,15 +90,15 @@ def corpus():
 
 
 def readme():
-    t = open("README.md", encoding="utf-8").read()
+    t = open("docs/DETAILS_TECHNIQUES.md", encoding="utf-8").read()
     blk = ["<!-- SPARC-REAL:BEGIN (généré par scripts/make_docs_v40_2.py) -->", "",
            f"Mesure réelle sur `data/sparc/` ({M['n_galaxies']} galaxies, {M['n_points']} points). Ajustement μ₂D : a₀ = 0,7675 × 10⁻¹⁰ m/s², dispersion 0,057 dex, Δ(−2 ln L) = +4,2 face à McGaugh (`scripts/07_audit_v38.py`).", ""]
-    blk += sigma_table() + [""] + sio_table() + [""] + rd_lines() + [""] + READING + ["", "Rapport complet : [`results/SPARC_V40_2_REPORT.md`](results/SPARC_V40_2_REPORT.md). Méthodes et définitions : en-tête de `scripts/08_sparc_sigma0_sio_v40_2.py`.", "", "<!-- SPARC-REAL:END -->"]
+    blk += sigma_table() + [""] + sio_table() + [""] + rd_lines() + [""] + READING + ["", "Rapport complet : [`results/SPARC_V40_2_REPORT.md`](../results/SPARC_V40_2_REPORT.md). Méthodes et définitions : en-tête de `scripts/08_sparc_sigma0_sio_v40_2.py`.", "", "<!-- SPARC-REAL:END -->"]
     t = re.sub(r"<!-- SPARC-REAL:BEGIN.*?<!-- SPARC-REAL:END -->", "\n".join(blk), t, flags=re.S)
-    open("README.md", "w", encoding="utf-8").write(t)
+    open("docs/DETAILS_TECHNIQUES.md", "w", encoding="utf-8").write(t)
 
 
 if __name__ == "__main__":
     corpus()
-    if "SPARC-REAL:BEGIN" in open("README.md", encoding="utf-8").read():
+    if "SPARC-REAL:BEGIN" in open("docs/DETAILS_TECHNIQUES.md", encoding="utf-8").read():
         readme()
