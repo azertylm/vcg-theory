@@ -90,23 +90,40 @@ def orbit(a, v):
     return r, v / r
 
 
+def first_pole(r, w):
+    g = lambda y: math.sqrt(1 - r * r) * math.sin(y / 2) - r * math.sinh(min(w * y / 2, 700))   # noqa: E731
+    hi = min(2 * math.pi, 2 / w * (math.log(1 / r) + 40)) if w * r > 0 else 2 * math.pi
+    return brentq(g, 1e-9 * hi, hi) if g(hi) < 0 else 2 * math.pi             # first singularity on the imaginary axis
+
+
 def rate(gap, r, w, share=0.5, n=400001):
     """Excitation rate F(E > 0) along the orbit, contour shifted by i eta below the real axis (exact, no expansion)."""
     N = math.sqrt(1 - r * r - (r * w) ** 2)                                  # proper time = N t
     d = lambda t: (1 - r * r) * np.sinh(t / 2) ** 2 - r * r * np.sin(w * t / 2) ** 2   # noqa: E731
-    g = lambda y: math.sqrt(1 - r * r) * math.sin(y / 2) - r * math.sinh(min(w * y / 2, 700))   # noqa: E731
-    hi = min(2 * math.pi, 2 / w * (math.log(1 / r) + 40)) if w * r > 0 else 2 * math.pi
-    y1 = brentq(g, 1e-9 * hi, hi) if g(hi) < 0 else 2 * math.pi               # first singularity on the imaginary axis
-    eta = share * y1
-    s = np.sinh(np.linspace(-1, 1, n) * math.asinh(60 / eta)) * eta           # dense near zero, reaches 60 horizon times
+    y1 = first_pole(r, w)
+    eta = max(share * y1, y1 - 3 / (gap * N))                                # close to the pole when the gap is large, so that nothing cancels
+    dl = min(eta, y1 - eta)
+    s = np.sinh(np.linspace(-1, 1, n) * math.asinh(60 / dl)) * dl             # dense near zero, reaches 60 horizon times
     t = s - 1j * eta
     f = np.exp(-1j * gap * N * s - gap * N * eta) * -1 / (16 * math.pi**2 * d(t))
     return float(np.trapezoid(f.real, s) * N), y1
 
 
+def log_rate_pole(gap, r, w):
+    """ln F(E) from the first pole alone : exact up to terms smaller by exp(-E x distance to the next pole), for E >> Omega."""
+    N = math.sqrt(1 - r * r - (r * w) ** 2)
+    y = first_pole(r, w)
+    x = min(w * y, 700)
+    dp = abs((1 - r * r) * 0.5 * math.sin(y) - r * r * w * 0.5 * math.sinh(x))
+    return math.log(N / (8 * math.pi * dp)) - gap * N * y
+
+
 def reading(gap, r, w, n=400001):
     """2 pi T_eff : equals sqrt(a^2 + 1) for an eternal straight-line acceleration."""
-    f = max((rate(gap, r, w, q, n)[0] for q in (0.5,)), default=0)
+    if gap > 8 * max(w, 1.0):
+        lf = log_rate_pole(gap, r, w)
+        return 2 * math.pi * gap / (math.log(gap / (2 * math.pi)) - lf + math.log1p(math.exp(min(lf, 0)) * 2 * math.pi / gap))
+    f = rate(gap, r, w, 0.5, n)[0]
     return 2 * math.pi * gap / math.log1p(gap / (2 * math.pi * f)) if f > 0 else float("nan")
 
 
@@ -134,7 +151,7 @@ def vacuum():
             r, w = orbit(x * A0 / A_LAMBDA, v)
             for i, E in enumerate(gaps):
                 try:
-                    tab[i, j, k] = reading(E, r, w, 100001)
+                    tab[i, j, k] = reading(E, r, w)
                 except (ValueError, OverflowError, ZeroDivisionError):
                     pass
     ex = tab - 1                                                             # reading beyond the horizon's own temperature
@@ -181,6 +198,8 @@ def checks():
     o["ultra_relativistic"] = {"ratio_to_known": [rate(x * a, r, w)[0] / (a * math.exp(-2 * math.sqrt(3) * x) / (8 * math.sqrt(3) * math.pi)) for x in (0.1, 0.5, 1.0)], "expected": 1.0}
     r, w = orbit(0.2, 1e-3)
     o["contour_independence"] = [rate(5.0, r, w, q)[0] for q in (0.3, 0.5, 0.7)]
+    r2, w2 = orbit(0.2, 1e-3)
+    o["pole_against_contour"] = {"gap_over_omega": [6.0, 8.0, 10.0, 15.0], "ratio": [math.exp(log_rate_pole(x * w2, r2, w2)) / rate(x * w2, r2, w2)[0] for x in (6.0, 8.0, 10.0, 15.0)], "expected": 1.0}
     o["orbit_inversion"] = {"a": math.sqrt(1 - r * r) * r * (1 + w * w) / (1 - r * r - 1e-6), "expected": 0.2}
     x = np.geomspace(1e-4, 1e3, 9)
     o["family1_is_milgrom"] = float(np.max(abs(gn_law("family1", x) / x / (np.sqrt(1 + 1 / (4 * x * x)) - 1 / (2 * x)) - 1)))
@@ -320,8 +339,8 @@ def a0_z():
                 mass = dm[i] * d.get("sys", T.Z["mass_dex"] * L)
                 gas = kap * k["gas_dex_per_z"] * k["gas_share"] * L * d["z"] if tilt else 0 * d["z"]
                 gv = 2 * dv[i] * k["velocity_dex"] * L if incl else 0.0
-                if d["kind"] == "a0":                                        # published a0 : a0 ~ g_obs^2 / g_bar
-                    r = d["y"] - la + d["lev"] * (mass + gas - 2 * gv)
+                if d["kind"] == "a0":                                        # published a0 ~ g_obs^2 / g_bar ; baryons too low by exp(mass + gas) make it too high
+                    r = d["y"] - la - d["lev"] * (mass + gas) + 2 * gv
                     t += float(np.sum((r / d["sy"]) ** 2))
                     continue
                 lu = d["lg"] + gv - la
@@ -336,8 +355,9 @@ def a0_z():
         best = None
         for a in (0.0, 0.4):
             p = np.r_[a, np.zeros(2 * n + 1), np.full(len(g), -2.0)]
-            for _ in range(4):
+            for _ in range(6):
                 r = minimize(f, p, method="Powell", options={"xtol": 1e-6, "ftol": 1e-10, "maxiter": 40000})
+                r = min((r, minimize(f, r.x, method="BFGS")), key=lambda q: q.fun)
                 p = r.x
             if best is None or r.fun < best.fun:
                 best = r
@@ -347,7 +367,7 @@ def a0_z():
     for lab, names, kw in [("round38_errors", full, dict(tilt=False, incl=False)), ("plus_inclination", full, dict(tilt=False)), ("plus_gas", full, dict(incl=False)), ("official", full, {})] + [(f"without_{x}", [n for n in full if n != x], {}) for x in ("muse", "rc100", "kross")]:
         c, pc, n = m2(names, "constant", **kw)
         h, ph, _ = m2(names, "hubble", **kw)
-        o[lab] = {"delta_constant_minus_hubble": c - h, "mass_offsets_dex_constant": (pc[1:1 + n] * 0.15).tolist(), "mass_offsets_dex_hubble": (ph[1:1 + n] * 0.15).tolist(), "names": names, "gas_tilt_sigma": [float(pc[1 + 2 * n]), float(ph[1 + 2 * n])], "a0_today": [float(math.exp(pc[0])), float(math.exp(ph[0]))]}
+        o[lab] = {"delta_constant_minus_hubble": c - h, "mass_offsets_sigma_constant": pc[1:1 + n].tolist(), "mass_offsets_sigma_hubble": ph[1:1 + n].tolist(), "velocity_offsets_sigma": [pc[1 + n:1 + 2 * n].tolist(), ph[1 + n:1 + 2 * n].tolist()], "names": names, "gas_tilt_sigma": [float(pc[1 + 2 * n]), float(ph[1 + 2 * n])], "a0_today": [float(math.exp(pc[0])), float(math.exp(ph[0]))]}
     return o
 
 
