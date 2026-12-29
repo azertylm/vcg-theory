@@ -1,0 +1,205 @@
+{
+ "script": "scripts/107_tour40_bulles_reliques_v90.py",
+ "bubbles": {
+  "mass_g": 1e+20,
+  "temperature_gev": 434893.70596358157,
+  "energy_share": 1.344729937877312e-15,
+  "horizon_frequency_hz": 0.011523438657614897,
+  "alpha": {
+   "0.5": {
+    "beta_over_h": 3.7821502685546875,
+    "duration_in_hubble_times": 0.2643998596021253,
+    "beta_over_h_compared_at_same_size": 4.7231597900390625,
+    "dark_matter_times_if_10_percent_slower": 878.0872703981455,
+    "dark_matter_times_if_10_percent_faster": 0.00017359105708969708,
+    "ln_share_change_if_compared_at_same_size": 13.4714344232926,
+    "sound": {
+     "peak_hz": 0.3159391778800551,
+     "omega_h2": 1.1467052630603274e-08,
+     "snr_lisa": 45.53290691272671,
+     "lifetime_factor": 1.0
+    },
+    "bubbles": {
+     "peak_hz": 0.0630030758228648,
+     "omega_h2": 9.832053524061412e-09,
+     "snr_lisa": 3325.552910890672
+    }
+   },
+   "1.0": {
+    "beta_over_h": 5.2642669677734375,
+    "duration_in_hubble_times": 0.18995997089846636,
+    "beta_over_h_compared_at_same_size": 6.4071502685546875,
+    "dark_matter_times_if_10_percent_slower": 6987.47951704015,
+    "dark_matter_times_if_10_percent_faster": 1.4355510481550025e-05,
+    "ln_share_change_if_compared_at_same_size": 14.623724638369385,
+    "sound": {
+     "peak_hz": 0.43974672073911064,
+     "omega_h2": 3.746239842144724e-08,
+     "snr_lisa": 55.56304505325336,
+     "lifetime_factor": 1.0
+    },
+    "bubbles": {
+     "peak_hz": 0.0876921823228285,
+     "omega_h2": 1.1419025587722288e-08,
+     "snr_lisa": 1571.1566405156916
+    }
+   },
+   "3.0": {
+    "beta_over_h": 6.9078826904296875,
+    "duration_in_hubble_times": 0.1447621572070729,
+    "beta_over_h_compared_at_same_size": 8.257766723632812,
+    "dark_matter_times_if_10_percent_slower": 17854.992703347758,
+    "dark_matter_times_if_10_percent_faster": 9.95117334054461e-07,
+    "ln_share_change_if_compared_at_same_size": 16.40838149811066,
+    "sound": {
+     "peak_hz": 0.5770449673170254,
+     "omega_h2": 8.135600294376658e-08,
+     "snr_lisa": 53.58812120175635,
+     "lifetime_factor": 0.6424600729975338
+    },
+    "bubbles": {
+     "peak_hz": 0.11507154026614366,
+     "omega_h2": 1.4920951012395503e-08,
+     "snr_lisa": 970.3137711469878
+    }
+   },
+   "10.0": {
+    "beta_over_h": 7.7713470458984375,
+    "duration_in_hubble_times": 0.12867782047229254,
+    "beta_over_h_compared_at_same_size": 9.248550415039062,
+    "dark_matter_times_if_10_percent_slower": 31337.37867929394,
+    "dark_matter_times_if_10_percent_faster": 6.937330257801616e-07,
+    "ln_share_change_if_compared_at_same_size": 16.416369022698177,
+    "sound": {
+     "peak_hz": 0.6491738356128316,
+     "omega_h2": 1.092143434897474e-07,
+     "snr_lisa": 50.578195982861516,
+     "lifetime_factor": 0.47859003615248547
+    },
+    "bubbles": {
+     "peak_hz": 0.12945513330057049,
+     "omega_h2": 1.732153335073547e-08,
+     "snr_lisa": 812.5069826292623
+    }
+   },
+   "100.0": {
+    "beta_over_h": 8.159286499023438,
+    "duration_in_hubble_times": 0.12255973608963078,
+    "beta_over_h_compared_at_same_size": 9.600601196289062,
+    "dark_matter_times_if_10_percent_slower": 42403.422658151256,
+    "dark_matter_times_if_10_percent_faster": 4.40740064139685e-07,
+    "ln_share_change_if_compared_at_same_size": 16.514867413186124,
+    "sound": {
+     "peak_hz": 0.6815800762919962,
+     "omega_h2": 1.2680417343824169e-07,
+     "snr_lisa": 50.7589199894516,
+     "lifetime_factor": 0.4198419575554586
+    },
+    "bubbles": {
+     "peak_hz": 0.1359174304184624,
+     "omega_h2": 1.8638781726996866e-08,
+     "snr_lisa": 763.6188289692325
+    }
+   }
+  }
+ },
+ "relics": {
+  "largest_starting_mass_g": 1112971.530567327,
+  "after_evaporation": {
+   "y": 4.3899942970306054e-10,
+   "temperature_after_gev": 24.147004299577794,
+   "largest_holes_over_radiation": 89090504.49505219,
+   "evaporation_s": 5.486677826874557e-10
+  },
+  "g_star_there": 89.7793539015828,
+  "window": [
+   {
+    "mass_g": 0.6,
+    "share_for_all_dark_matter": 2.8740978828922844e-21,
+    "gravitational_wave_limit": 0.001076139919971821,
+    "gemini_limit": 0.00014359617012142035,
+    "allowed": true,
+    "holes_over_radiation": 1.1868159334556048e-16,
+    "rate_of_change_with_share": 0.9999999998613773
+   },
+   {
+    "mass_g": 3.6357675610060074,
+    "share_for_all_dark_matter": 4.287151635605494e-20,
+    "gravitational_wave_limit": 0.0003003564704913127,
+    "gemini_limit": 4.007846752387856e-05,
+    "allowed": true,
+    "holes_over_radiation": 1.5811785030221474e-14,
+    "rate_of_change_with_share": 0.9999999971841416
+   },
+   {
+    "mass_g": 22.031342929439287,
+    "share_for_all_dark_matter": 6.394935008470253e-19,
+    "gravitational_wave_limit": 8.383111498025373e-05,
+    "gemini_limit": 1.1186116995351383e-05,
+    "allowed": true,
+    "holes_over_radiation": 1.4392084797606169e-12,
+    "rate_of_change_with_share": 0.9999999926867336
+   },
+   {
+    "mass_g": 133.50140324709065,
+    "share_for_all_dark_matter": 9.539013017020225e-18,
+    "gravitational_wave_limit": 2.3397717476626782e-05,
+    "gemini_limit": 3.1221057381781797e-06,
+    "allowed": true,
+    "holes_over_radiation": 1.1842034580226082e-10,
+    "rate_of_change_with_share": 1.0000000369998527
+   },
+   {
+    "mass_g": 808.9667854575904,
+    "share_for_all_dark_matter": 1.4229098262769285e-16,
+    "gravitational_wave_limit": 6.530429462199065e-06,
+    "gemini_limit": 8.713965931534512e-07,
+    "allowed": true,
+    "holes_over_radiation": 1.1747828740066268e-08,
+    "rate_of_change_with_share": 1.0000001070689324
+   },
+   {
+    "mass_g": 4902.02532749669,
+    "share_for_all_dark_matter": 2.1224551102623592e-15,
+    "gravitational_wave_limit": 1.8226781737731215e-06,
+    "gemini_limit": 2.4321150090276216e-07,
+    "allowed": true,
+    "holes_over_radiation": 1.06442380041553e-06,
+    "rate_of_change_with_share": 0.9999989141243216
+   },
+   {
+    "mass_g": 29704.37444823722,
+    "share_for_all_dark_matter": 3.165822897280196e-14,
+    "gravitational_wave_limit": 5.087193337557639e-07,
+    "gemini_limit": 6.788164497787716e-08,
+    "allowed": true,
+    "holes_over_radiation": 9.620679762451087e-05,
+    "rate_of_change_with_share": 0.9998935700948206
+   },
+   {
+    "mass_g": 179997.00173146103,
+    "share_for_all_dark_matter": 4.758625240827044e-13,
+    "gravitational_wave_limit": 1.4198631676220537e-07,
+    "gemini_limit": 1.8946134158124534e-08,
+    "allowed": true,
+    "holes_over_radiation": 0.008759674556260854,
+    "rate_of_change_with_share": 0.990392306598838
+   },
+   {
+    "mass_g": 1090712.0999559804,
+    "share_for_all_dark_matter": 8.157451914512052e-11,
+    "gravitational_wave_limit": 3.962914874663716e-08,
+    "gemini_limit": 5.287968487720623e-09,
+    "allowed": true,
+    "holes_over_radiation": 7.238908176315346,
+    "rate_of_change_with_share": 0.06087435076189094
+   }
+  ],
+  "neighbours": {
+   "per_km3": 3.27629843802472e-05,
+   "flux_per_m2_yr_sr": 0.024683049408792585,
+   "crossings_of_a_person_per_year": 0.3101763467634267
+  },
+  "all_allowed": true
+ }
+}

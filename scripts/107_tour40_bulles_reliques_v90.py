@@ -41,9 +41,7 @@ def history(alpha, bh, ti=None, n=6000, before=None):
     ti : no bubble before that time."""
     Hn = math.sqrt(1 + 1 / alpha)
     beta = bh * Hn
-    t0 = -(before or 12.0) / beta
-    if alpha < 50:                                                           # do not start before the radiation era allows it
-        t0 = max(t0, -0.45 / Hn * math.log1p(1.0) / 1.0 if alpha < 1 else t0)
+    t0 = max(-(before or 12.0) / beta, -0.97 * math.asinh(math.sqrt(alpha)) / 2)     # a = 0 at -asinh(sqrt(alpha)) / 2 : stay after it
     t = np.linspace(t0, 14 / beta + 6.0 / Hn, n)
     dt = t[1] - t[0]
     a = np.empty(n)
@@ -70,42 +68,45 @@ def history(alpha, bh, ti=None, n=6000, before=None):
     return {"t": t, "a": a, "rho": F + rr, "F": F, "G": G, "Hn": Hn, "beta": beta, "eta": eta}
 
 
-def share(alpha, bh, dc=None):
-    """ln of the probability that one horizon volume is late enough to reach the threshold, and the delay needed."""
+def share(alpha, bh, dc=None, same="time"):
+    """ln of the probability that one horizon volume is late enough to reach the threshold, and the delay needed.
+    same = "time" : densities compared at the same time (old method) ; "size" : at the same expansion factor. The gap shows the ambiguity."""
     dc = dc or U["threshold"]
     b = history(alpha, bh)
 
-    def peak(ti):
+    def excess(ti):
         x = history(alpha, bh, ti)
-        d = x["rho"] / np.interp(np.log(x["a"]), np.log(b["a"]), b["rho"]) - 1
-        ok = x["F"] < 0.5
-        i = int(np.argmax(np.where(ok | (np.cumsum(ok) > 0), d, -1)))
-        return float(d.max()), i, x
+        return x, x["rho"] / (b["rho"] if same == "time" else np.interp(np.log(x["a"]), np.log(b["a"]), b["rho"])) - 1
     lo, hi = 0.0, 12 / b["beta"]
-    if peak(hi)[0] < dc:
+    if excess(hi)[1].max() < dc:
         return None
     for _ in range(26):
         c = 0.5 * (lo + hi)
-        lo, hi = (lo, c) if peak(c)[0] >= dc else (c, hi)
-    d, _, x = peak(hi)
-    i = int(np.argmax(x["rho"] / np.interp(np.log(x["a"]), np.log(b["a"]), b["rho"]) - 1))
-    vol = 4 * math.pi / 3 * (x["a"] / x["a"][i]) ** 3 * x["rho"][i] ** -1.5   # physical volume, at each time, of the region that is one horizon at collapse
+        lo, hi = (lo, c) if excess(c)[1].max() >= dc else (c, hi)
+    x, d = excess(hi)
+    i = int(np.argmax(d >= 0.999 * dc))                                      # first moment at the threshold
+    rh = 1 / (x["a"][i] * math.sqrt(x["rho"][i]))                            # horizon then, plus what a bubble can cross : past light cone (their eq. 13)
+    vol = 4 * math.pi / 3 * (rh + np.maximum(x["eta"][i] - x["eta"], 0)) ** 3
     k = x["t"] <= hi
-    ex = np.trapezoid(b["G"][k] * vol[k], b["t"][k])
+    ex = np.trapezoid(b["G"][k] * b["a"][k] ** 3 * vol[k], b["t"][k])
     return -float(ex), hi * b["Hn"], float(np.sqrt(x["rho"][i]))
 
 
-def needed(alpha, target):
-    f = lambda b: share(alpha, b)[0] - math.log(target)                      # noqa: E731
-    lo, hi = 2.5, 14.0
-    while share(alpha, lo) is None and lo < 6:
+def published_fit(bh, dc):
+    """ln P of Gouttenoire and Volansky 2023, eq. 15, strong transitions."""
+    return -1.024 * bh**0.6921 * (1 + dc) ** (0.8831 * bh)
+
+
+def needed(alpha, target, same="time"):
+    lo, hi = 2.0, 16.0
+    f = lambda b: (share(alpha, b, same=same) or (-1e9,))[0]                 # noqa: E731
+    while f(lo) < math.log(target) and lo < 6:
         lo += 0.5
-    if share(alpha, lo) is None or f(lo) < 0:
+    if f(lo) < math.log(target):
         return None
-    for _ in range(18):
+    for _ in range(16):
         c = 0.5 * (lo + hi)
-        s = share(alpha, c)
-        lo, hi = (c, hi) if s is not None and s[0] > math.log(target) else (lo, c)
+        lo, hi = (c, hi) if f(c) > math.log(target) else (lo, c)
     return 0.5 * (lo + hi)
 
 
@@ -125,7 +126,8 @@ def waves(alpha, bh, T):
     bw = 1.67e-5 / bh**2 * (alpha / (1 + alpha)) ** 2 * c * 0.11 / 1.42 * 3.8 * x**2.8 / (1 + 2.8 * x**3.8)
     fh = 2.6e-8 * T * (g / 100) ** (1 / 6)                                    # horizon size at that time : steeper slope below
     bw = np.where(f < fh, bw * (f / fh) ** 0.2, bw)
-    snr = lambda y: float(math.sqrt(B.B["lisa"]["years"] * B.YR * np.trapezoid((y / B.lisa(f)) ** 2, f)))    # noqa: E731
+    ok = f < 0.5                                                             # band of LISA
+    snr = lambda y: float(math.sqrt(B.B["lisa"]["years"] * B.YR * np.trapezoid((y[ok] / B.lisa(f[ok])) ** 2, f[ok])))    # noqa: E731
     return {"sound": {"peak_hz": fs, "omega_h2": float(sw.max()), "snr_lisa": snr(sw), "lifetime_factor": life}, "bubbles": {"peak_hz": fb, "omega_h2": float(bw.max()), "snr_lisa": snr(bw)}}
 
 
@@ -138,7 +140,8 @@ def bubbles():
             o["alpha"][str(al)] = None
             continue
         s1, s2 = share(al, x * 0.9), share(al, x * 1.1)
-        o["alpha"][str(al)] = {"beta_over_h": x, "duration_in_hubble_times": 1 / x, "dark_matter_times_if_10_percent_slower": math.exp(min(s1[0] - math.log(b["energy_share"]), 700)), "dark_matter_times_if_10_percent_faster": math.exp(s2[0] - math.log(b["energy_share"])) if s2 else 0.0, **waves(al, x, b["temperature_gev"])}
+        same = share(al, x, same="size")
+        o["alpha"][str(al)] = {"beta_over_h": x, "duration_in_hubble_times": 1 / x, "beta_over_h_compared_at_same_size": needed(al, b["energy_share"], "size"), "dark_matter_times_if_10_percent_slower": math.exp(min(s1[0] - math.log(b["energy_share"]), 700)), "dark_matter_times_if_10_percent_faster": math.exp(s2[0] - math.log(b["energy_share"])) if s2 else 0.0, "ln_share_change_if_compared_at_same_size": (same[0] - math.log(b["energy_share"])) if same else None, **waves(al, x, b["temperature_gev"])}
     return o
 
 
@@ -237,6 +240,7 @@ def checks():
     i = int(np.argmin(abs(h["F"] - 0.99)))
     b = 7.0
     o["false_vacuum_share"] = {"value": float(-math.log(h["F"][i])), "expected": 8 * math.pi / (b * (b + 1) * (b + 2) * (b + 3)) * math.exp(b * h["t"][i])}
+    o["old_method_against_published_fit"] = [{"beta_over_h": x, "ln_share": share(1e3, x)[0], "published": published_fit(x, U["threshold"])} for x in (4.0, 5.0, 6.0, 7.0, 8.0)]
     j = -1
     o["energy_after"] = {"radiation_only_slope": float(np.log(h["rho"][j] / h["rho"][-400]) / np.log(h["a"][j] / h["a"][-400])), "expected": -4.0}
     o["g_star"] = {"1e4_gev": gstar(1e4), "expected": 106.75, "10_gev": gstar(10.0), "expected_10_gev": 86.25}

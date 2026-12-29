@@ -4,6 +4,33 @@
   "value": 0.009993901183747636,
   "expected": 0.009995948062509792
  },
+ "old_method_against_published_fit": [
+  {
+   "beta_over_h": 4.0,
+   "ln_share": -3.9552237880464203,
+   "published": -9.93120639582639
+  },
+  {
+   "beta_over_h": 5.0,
+   "ln_share": -7.0502632399739165,
+   "published": -16.090795319977435
+  },
+  {
+   "beta_over_h": 6.0,
+   "ln_share": -11.955258749410653,
+   "published": -25.344453655354364
+  },
+  {
+   "beta_over_h": 7.0,
+   "ln_share": -19.624618882110664,
+   "published": -39.14901950602358
+  },
+  {
+   "beta_over_h": 8.0,
+   "ln_share": -31.461637012817906,
+   "published": -59.61577564627495
+  }
+ ],
  "energy_after": {
   "radiation_only_slope": -3.9999999999999827,
   "expected": -4.0

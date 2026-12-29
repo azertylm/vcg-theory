@@ -842,7 +842,7 @@ round40:
     mass_g: 1.0e+20
     threshold: 0.45
     alphas: [0.5, 1.0, 3.0, 10.0, 100.0]
-    published: "beta/H below about 7 (Gouttenoire and Volansky 2023, arXiv:2305.04942) ; overestimate according to Franciolini, Gouttenoire and Jinno 2026, PRL 136, 171404 ; defended by Ai and Xie, PRD, doi 10.1103/djx9-rph9"
+    published: "ln P = -1.024 (b)^0.6921 (1 + dc)^(0.8831 b), beta/H below about 7 (Gouttenoire and Volansky 2023, arXiv:2305.04942) ; overestimate according to Franciolini, Gouttenoire and Jinno 2026, PRL 136, 171404 ; defended by Ai and Xie, PRD, doi 10.1103/djx9-rph9"
   relics:
     page_total: 4.38e-3                   # -dM/dt in hbar c^4 / (G M)^2, all Standard Model species
     dm_over_entropy_gev: 4.39e-10
