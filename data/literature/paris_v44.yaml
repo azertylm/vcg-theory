@@ -775,3 +775,32 @@ round38:
     mass_dex: 0.15
     kross_errors_dex: {stars: 0.2, gas: 0.3}
     hi_radius_over_h2: 2.0
+round39:
+  source: "ideas of Valentin Richaud (inertia, black holes, energy of the Big Bang) ; laws proposed by Gemini after Milgrom 1999 (astro-ph/9805346) ; note V89"
+  planck2018: {h: 0.674, omega_lambda: 0.6847, omega_m: 0.3153, omega_dm: 0.265, omega_b: 0.0493, z_eq: 3402.0}
+  a0_ref: 1.2e-10
+  vacuum:
+    speeds_km_s: [30.0, 100.0, 200.0, 300.0]
+    a_over_a0: [0.1, 0.3, 1.0, 3.0, 10.0]
+    gaps_a_lambda: [1.0e-3, 1.0e+7]
+    universal_max_spread: 0.10
+  saturn: {semi_major_axis_au: 9.537, period_yr: 29.457, precession_mas_cy: -0.32, err: 0.47, source: "Pitjeva and Pitjev 2013, MNRAS 432, 3431, as tabulated in arXiv:1601.00947 and arXiv:1612.03783"}
+  sparc: {upsilon_disk: 0.5, upsilon_bulge: 0.7, upsilon_dex: 0.10, quality_max: 2, inclination_min: 30.0, k_rd: 2.0, bootstrap: 4000, fail: 9.0}
+  binaries: {galactic_field: 1.917e-10, calibration_kau: [0.5, 2.0], bins_kau: [2.0, 5.0, 10.0, 20.0], semi_axis_over_projected: 1.0}
+  a0_z_extra: {velocity_dex: 0.03, gas_dex_per_z: 0.15, gas_share: 0.5}
+  black_holes:
+    window_g: [1.0e+17, 1.0e+22]
+    window_source: "arXiv:2601.06024 and arXiv:2606.12775 (reviews, 2026)"
+    collapse_share: 0.2          # part of the horizon mass that collapses (Carr 1975)
+    g_star: 106.75
+    g_star_s_today: 3.91
+    omega_r_h2: 4.18e-5
+    t_cmb_k: 2.7255
+    threshold: [0.45, 0.55, 0.65]   # density contrast at horizon crossing, usual range
+    width: [0.1, 0.5, 1.0]          # log-normal width of the ripples, ln k
+    local_density_gev_cm3: 0.4
+    speed_km_s: 300.0
+    hawking_t0_g: 5.0e+14           # mass that evaporates in the age of the Universe
+    lisa: {arm_m: 2.5e+9, f_star_hz: 0.01909, p_oms_m: 1.5e-11, p_acc_ms2: 3.0e-15, years: 4.0, source: "Robson, Cornish and Liu 2019, CQG 36, 105011"}
+    lisa_confusion: {a: 9.0e-45, alpha: 0.138, beta: -221.0, kappa: 521.0, gamma: 1680.0, f_knee_hz: 0.00113}
+    snr_min: 10.0
