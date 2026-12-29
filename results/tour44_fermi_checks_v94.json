@@ -18,6 +18,10 @@
   "median_ln_S_over_C": -23.630721506953037,
   "share_S_over_C_above_20": 0.0
  },
+ "sensitivity_recovered": {
+  "value": 4.0056517628131626e-26,
+  "expected": 4e-26
+ },
  "limit_of_a_null_galaxy": {
   "value": 1.6309950719928252e-26,
   "expected": 1.6462077633154328e-26

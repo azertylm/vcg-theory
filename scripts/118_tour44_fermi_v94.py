@@ -116,24 +116,35 @@ def checks():
             T = invented(logj, sens, rng=rng, **a)
             p.append(shuffled(T, logj, 200, int(rng.integers(1e9)))["p"]); r.append(duel(T, bx)["ln_S_over_0"] - duel(T, bx)["ln_C_over_0"])
         out[name] = {"median_p": float(np.median(p)), "share_p_below_0.05": float(np.mean(np.array(p) <= 0.05)), "median_ln_S_over_C": float(np.median(r)), "share_S_over_C_above_20": float(np.mean(np.array(r) > math.log(20)))}
-    T = invented(np.array([18.0]), np.array([1e-26]), 0.0, np.random.default_rng(3)) * 0
+    q = invented(np.full(30, 18.0), np.full(30, 4e-26), 5e-26, np.random.default_rng(3)).repeat(40, 1)
+    out["sensitivity_recovered"] = {"value": float(np.median(sensitivities(q, 5))), "expected": 4e-26}
     s = 10 ** LS; T = (-(s / 1e-26) ** 2)[None, None, :].repeat(40, 1)
     out["limit_of_a_null_galaxy"] = {"value": float(limits(T)[10]), "expected": 1e-26 * math.sqrt(2.71)}
     out["empty_galaxy_saturates"] = {"value": float(may_be_empty(np.full((1, 1, 1), -500.0), np.array([0.2]))[0, 0, 0]), "expected": 2 * math.log(0.2)}
     return out
 
 
+def sensitivities(T, m):
+    """error on sigma v from each real galaxy alone at mass index m : distance between the maximum of its table and a drop of 1.
+    Two earlier versions fitted a parabola and were wrong (rounding, then the soft tail left by the uncertainty on J) ; they made every
+    galaxy look nearly blind. The verdict never used this function."""
+    w = []
+    for t in T[:, m, :]:
+        j = int(np.argmax(t)); k = np.where(t[j:] < t[j] - 1)[0]
+        if not len(k):
+            w.append(1e-22); continue
+        k = j + k[0]; f = (t[k - 1] - (t[j] - 1)) / (t[k - 1] - t[k])
+        top = 10 ** LS[j] if t[j] > 0.05 else 0.0
+        w.append(max(10 ** (LS[k - 1] + f * STEP) - top, 1e-28))
+    return np.array(w)
+
+
 def power(T, logj, m, sv, n=200, seed=5):
     """share of simulated true signals that pass p <= 0.05 and <= 0.01, with the sensitivity of each real galaxy at the preferred mass"""
-    rng = np.random.default_rng(seed); s = 10 ** LS; w = []
-    for t in T[:, m, :]:
-        k = (t > -6) & (s > 1e-28)
-        A = np.stack([s[k], -s[k] ** 2], 1); x = np.linalg.lstsq(A / 1e-26, t[k], rcond=None)[0] if k.sum() > 3 else [0, 0]
-        b = x[1] / 1e-26
-        w.append(1 / math.sqrt(b) if b > 0 else 1e-22)                      # error on sigma v from this galaxy alone
-    sens = np.array(w) * 10 ** (logj - 18)
-    p = np.array([shuffled(invented(logj, sens, sv, rng, scatter=0.25), logj, 200, int(rng.integers(1e9)))["p"] for _ in range(n)])
-    return {"p_below_0.05": float(np.mean(p <= 0.05)), "p_below_0.01": float(np.mean(p <= 0.01)), "median_p": float(np.median(p))}
+    rng = np.random.default_rng(seed); sens = sensitivities(T, m) * 10 ** (logj - 18)
+    r = [invented(logj, sens, sv, rng, scatter=0.25) for _ in range(n)]
+    p = np.array([shuffled(t, logj, 200, int(rng.integers(1e9)))["p"] for t in r])
+    return {"p_below_0.05": float(np.mean(p <= 0.05)), "p_below_0.01": float(np.mean(p <= 0.01)), "median_p": float(np.median(p)), "median_TS": float(np.median([peak(t)[0] for t in r]))}
 
 
 def main():

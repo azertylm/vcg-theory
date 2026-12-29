@@ -1,0 +1,22 @@
+{
+ "magnitude": {
+  "mine": 23.026082946777656,
+  "gemini": 22.9
+ },
+ "electrons": {
+  "mine_at_22.9": 4913.406564799865,
+  "gemini": 5190.0
+ },
+ "large_disc_geometric": {
+  "value": 1.2020549935254103,
+  "expected": 1.2018504251546631
+ },
+ "printed_formula_equals_round_43": {
+  "printed": 3.596719665728353,
+  "round_43": 3.5943745420432855
+ },
+ "pass_is_a_cube": {
+  "value": 0.5955556571761387,
+  "article": 0.596
+ }
+}

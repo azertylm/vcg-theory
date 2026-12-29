@@ -1,0 +1,270 @@
+{
+ "script": "scripts/119_tour44_controles_fermi_v94.py",
+ "all_20000_shuffles": {
+  "observed": 17.19600020069629,
+  "p": 0.009399530023498826,
+  "median_shuffled": 2.9584960191810623,
+  "top_5_percent": 12.646030583391054
+ },
+ "removed": {
+  "Willman 1": {
+   "TS": 7.565999967162497,
+   "mass_gev": 142.5102670302998,
+   "sigmav": 1.0811807510766121e-26,
+   "p_shuffle": 0.05298675331167208,
+   "S_over_C": 6.334697614882306,
+   "ln_S_over_0": 1.0178330049356825
+  },
+  "Carina III": {
+   "TS": 11.434999776189215,
+   "mass_gev": 142.5102670302998,
+   "sigmav": 1.3664483492953244e-26,
+   "p_shuffle": 0.03749062734316421,
+   "S_over_C": 8.440570545949544,
+   "ln_S_over_0": 2.914822811813207
+  },
+  "Willman 1 et Carina III": {
+   "TS": 2.1820000461302698,
+   "mass_gev": 112.53355826007646,
+   "sigmav": 8.554672535565685e-27,
+   "p_shuffle": 0.31917020744813795,
+   "S_over_C": 1.5450259126204942,
+   "ln_S_over_0": -0.8594475698054411
+  }
+ },
+ "tau_without_willman_1": {
+  "TS": 7.782999799004756,
+  "mass_gev": 34.55107294592218,
+  "sigmav": 4.2375871606040546e-27,
+  "p_shuffle": 0.08372906773306674,
+  "S_over_C": 6.0025113870117615,
+  "ln_S_over_0": 0.6854428803936772
+ },
+ "may_be_empty": {
+  "S_over_C": 41.91980741917326,
+  "TS": 16.720391048399232
+ },
+ "willman_1_J_lower": {
+  "0.3": {
+   "TS": 16.065249926038106,
+   "mass_gev": 180.47217668271702,
+   "sigmav": 1.7269832906594397e-26,
+   "p_shuffle": 0.014496375906023495,
+   "S_over_C": 30.317531035391973,
+   "ln_S_over_0": 4.814280184943849
+  },
+  "0.6": {
+   "TS": 14.496900105779112,
+   "mass_gev": 142.5102670302998,
+   "sigmav": 1.3664483492953244e-26,
+   "p_shuffle": 0.0284928767808048,
+   "S_over_C": 14.338237938124392,
+   "ln_S_over_0": 3.979506989244065
+  },
+  "1.0": {
+   "TS": 11.621333368743578,
+   "mass_gev": 142.5102670302998,
+   "sigmav": 1.7269832906594397e-26,
+   "p_shuffle": 0.07023244188952762,
+   "S_over_C": 4.2871823103586095,
+   "ln_S_over_0": 2.553231221888686
+  }
+ },
+ "S_over_C_with_flux_prior": {
+  "all": 37.54283470846595,
+  "without_willman_1": 3.121412770521791,
+  "benchmark": 5.629942320827281,
+  "measured": 0.7309826304788394
+ },
+ "simulations": {
+  "nothing": {
+   "rule_passed": 0.001,
+   "p_below_0.01": 0.007,
+   "S_over_C_above_20": 0.001,
+   "TS_above_10": 0.0,
+   "TS_above_17": 0.0,
+   "median_TS": 0.0005626997630004678
+  },
+  "eight_ordinary_sources": {
+   "rule_passed": 0.0,
+   "p_below_0.01": 0.015,
+   "S_over_C_above_20": 0.0,
+   "TS_above_10": 0.243,
+   "TS_above_17": 0.104,
+   "median_TS": 4.608476709528277
+  },
+  "true_signal": {
+   "rule_passed": 0.213,
+   "p_below_0.01": 0.282,
+   "S_over_C_above_20": 0.28,
+   "TS_above_10": 0.29,
+   "TS_above_17": 0.08,
+   "median_TS": 6.281143293314386
+  }
+ },
+ "brightest_expected": [
+  {
+   "name": "Carina_III",
+   "log10_J": 19.7,
+   "J_error_dex": 0.6,
+   "TS_at_common_fit": 5.820000171661377,
+   "own_best_TS": 5.935999870300293,
+   "own_mass_gev": 228.54638641349908
+  },
+  {
+   "name": "Sagittarius",
+   "log10_J": 19.6,
+   "J_error_dex": 0.2,
+   "TS_at_common_fit": -0.19300000369548798,
+   "own_best_TS": 0.15299999713897705,
+   "own_mass_gev": 70.17038286703826
+  },
+  {
+   "name": "Willman_1",
+   "log10_J": 19.53,
+   "J_error_dex": 0.5,
+   "TS_at_common_fit": 10.11299991607666,
+   "own_best_TS": 10.869000434875488,
+   "own_mass_gev": 289.4266124716752
+  },
+  {
+   "name": "Ursa_Major_II",
+   "log10_J": 19.44,
+   "J_error_dex": 0.4,
+   "TS_at_common_fit": 1.2009999752044678,
+   "own_best_TS": 1.3919999599456787,
+   "own_mass_gev": 112.53355826007646
+  },
+  {
+   "name": "Segue_1",
+   "log10_J": 19.12,
+   "J_error_dex": 0.53,
+   "TS_at_common_fit": -1.1039999723434448,
+   "own_best_TS": 0.003000000026077032,
+   "own_mass_gev": 2.571913809059345
+  },
+  {
+   "name": "Cetus_II",
+   "log10_J": 19.1,
+   "J_error_dex": 0.6,
+   "TS_at_common_fit": -0.48899999260902405,
+   "own_best_TS": 0.08100000023841858,
+   "own_mass_gev": 2.571913809059345
+  },
+  {
+   "name": "Horologium_I",
+   "log10_J": 19.0,
+   "J_error_dex": 0.81,
+   "TS_at_common_fit": -0.48399999737739563,
+   "own_best_TS": 0.12200000137090683,
+   "own_mass_gev": 17.012542798525892
+  },
+  {
+   "name": "Coma_Berenices",
+   "log10_J": 19.0,
+   "J_error_dex": 0.35,
+   "TS_at_common_fit": -0.8820000290870667,
+   "own_best_TS": -0.0,
+   "own_mass_gev": 1.0
+  },
+  {
+   "name": "Tucana_II",
+   "log10_J": 18.97,
+   "J_error_dex": 0.54,
+   "TS_at_common_fit": -0.4099999964237213,
+   "own_best_TS": 0.5590000152587891,
+   "own_mass_gev": 17.012542798525892
+  },
+  {
+   "name": "Draco_II",
+   "log10_J": 18.93,
+   "J_error_dex": 1.54,
+   "TS_at_common_fit": -0.26899999380111694,
+   "own_best_TS": 1.0829999446868896,
+   "own_mass_gev": 4.1246263829013525
+  },
+  {
+   "name": "Tucana_V",
+   "log10_J": 18.9,
+   "J_error_dex": 0.6,
+   "TS_at_common_fit": 0.5839999914169312,
+   "own_best_TS": 0.6779999732971191,
+   "own_mass_gev": 2.571913809059345
+  },
+  {
+   "name": "Reticulum_II",
+   "log10_J": 18.9,
+   "J_error_dex": 0.38,
+   "TS_at_common_fit": 3.0230000019073486,
+   "own_best_TS": 5.307000160217285,
+   "own_mass_gev": 142.5102670302998
+  },
+  {
+   "name": "Draco",
+   "log10_J": 18.83,
+   "J_error_dex": 0.12,
+   "TS_at_common_fit": -1.062999963760376,
+   "own_best_TS": -0.0,
+   "own_mass_gev": 1.0
+  },
+  {
+   "name": "Pictor_II",
+   "log10_J": 18.83,
+   "J_error_dex": 0.6,
+   "TS_at_common_fit": -0.36800000071525574,
+   "own_best_TS": -0.0,
+   "own_mass_gev": 1.0
+  }
+ ],
+ "special_eight": [
+  {
+   "name": "Antlia_II",
+   "log10_J": 16.5,
+   "TS_at_common_fit": -0.0020000000949949026,
+   "own_best_TS": 0.050999999046325684
+  },
+  {
+   "name": "Bootes_I",
+   "log10_J": 18.17,
+   "TS_at_common_fit": 0.13300000131130219,
+   "own_best_TS": 1.3209999799728394
+  },
+  {
+   "name": "Bootes_III",
+   "log10_J": 18.65,
+   "TS_at_common_fit": -0.45899999141693115,
+   "own_best_TS": -0.0
+  },
+  {
+   "name": "Crater_II",
+   "log10_J": 15.35,
+   "TS_at_common_fit": 0.0,
+   "own_best_TS": 6.309999942779541
+  },
+  {
+   "name": "Horologium_II",
+   "log10_J": 18.4,
+   "TS_at_common_fit": -0.3070000112056732,
+   "own_best_TS": -0.0
+  },
+  {
+   "name": "Sagittarius",
+   "log10_J": 19.6,
+   "TS_at_common_fit": -0.19300000369548798,
+   "own_best_TS": 0.15299999713897705
+  },
+  {
+   "name": "Virgo_I",
+   "log10_J": 18.1,
+   "TS_at_common_fit": -0.010999999940395355,
+   "own_best_TS": 1.065000057220459
+  },
+  {
+   "name": "Willman_1",
+   "log10_J": 19.53,
+   "TS_at_common_fit": 10.11299991607666,
+   "own_best_TS": 10.869000434875488
+  }
+ ],
+ "rank_correlation_J_TS": -0.2584873949579832
+}
