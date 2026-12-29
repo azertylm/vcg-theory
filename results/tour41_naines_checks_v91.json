@@ -1,0 +1,30 @@
+{
+ "published_triangulum": {
+  "density": 160.60458132506255,
+  "expected_density": 161.0,
+  "merit": 0.9536487040314425,
+  "expected_merit": 0.95
+ },
+ "eddington_plummer_worst_error": 1.2131846469864982e-05,
+ "power_law_recovered": 2.6645352591003757e-15,
+ "simulated_dwarfs": [
+  {
+   "true_f": 0.0,
+   "n": 12,
+   "best_f": 0.0,
+   "chi2_f1": 30.03671343554182,
+   "chi2_f0": -0.0,
+   "limit_95": 0.2,
+   "bayes_f0_over_f1": 3329579.9663545243
+  },
+  {
+   "true_f": 1.0,
+   "n": 12,
+   "best_f": 1.0,
+   "chi2_f1": -0.0,
+   "chi2_f0": 30.90948906297743,
+   "limit_95": 1.2000000000000002,
+   "bayes_f0_over_f1": 1.9412869306696314e-07
+  }
+ ]
+}

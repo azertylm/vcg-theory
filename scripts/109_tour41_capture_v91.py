@@ -5,6 +5,8 @@ Usage: python3 scripts/109_tour41_capture_v91.py checks | python3 scripts/109_to
 Capture: the phase-space density of slow dark matter is conserved while the cloud contracts (Liouville), so the number of
 black holes that sink into the star in a time t is N = 8 pi^2 f0 t * integral of eps(J) J dJ, with eps the specific energy
 lost per passage. The protocol of note V91 wrote 4 pi^2: 'checks' measures the coefficient without using either number.
+Correction made after the first run (which gave 3.2 times the published capture): the stars move as fast as the dark matter,
+so the relative dispersion is sqrt(2) times larger. The first values are kept under N_stars_at_rest.
 """
 import json, os, sys
 import numpy as np, yaml
@@ -60,9 +62,9 @@ def eps(s, J, m, n=400):
     return 2 * float(np.sum(F * np.sqrt(v2) / np.sqrt(np.maximum(vr2(x), 1e-300)) * dx))
 
 
-def capture(mstar, rstar, m, rho_gev, sig3_km_s, years, n=None, nJ=60):
+def capture(mstar, rstar, m, rho_gev, sig3_km_s, years, n=None, nJ=60, stars_move=True):
     s = star(mstar, rstar, n)
-    f0 = rho_gev * GEV / m * (3 / (2 * np.pi * (sig3_km_s * 1e5)**2))**1.5
+    f0 = rho_gev * GEV / m * (3 / (2 * np.pi * (sig3_km_s * 1e5 * (np.sqrt(2) if stars_move else 1.0))**2))**1.5
     Jm = s["R"] * np.sqrt(2 * G * s["M"] / s["R"])
     u, w = np.polynomial.legendre.leggauss(nJ)
     J, wJ = 0.5 * Jm * (u + 1), 0.5 * Jm * w
@@ -168,7 +170,7 @@ def main():
     out = {"capture": {}, "destruction": {}, "by_mass": {}}
     for M, R in zip(A["star_masses"], A["radii_rsun"]):
         c = capture(M, R, 1e19, ref["density_gev_cm3"], ref["sigma_3d_km_s"], A["years"])
-        out["capture"][str(M)] = {**c, "published": float(nu(M)), "ratio": c["N"] / float(nu(M))}
+        out["capture"][str(M)] = {**c, "published": float(nu(M)), "ratio": c["N"] / float(nu(M)), "N_stars_at_rest": c["N"] * 2**1.5, "ratio_stars_at_rest": c["N"] * 2**1.5 / float(nu(M))}
     for m in B["masses_g"]:
         c = capture(0.8, 0.76, m, ref["density_gev_cm3"], ref["sigma_3d_km_s"], A["years"])
         out["by_mass"][f"{m:.0e}"] = {k: c[k] for k in ("N", "widest_orbit_au")}
