@@ -90,6 +90,7 @@ REQUIRED = [
     "docs/NOTE_V85_TOUR_35_UNIVERS_SIMULE.md",
     "docs/NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md",
     "docs/NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md",
+    "docs/NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -168,6 +169,8 @@ REQUIRED = [
     "scripts/95_tour36_regle_action_v86.py", "scripts/96_tour36_controles_v86.py", "scripts/piston_v86.c", "tests/test_paris_v86.py",
     "results/tour37_controles_v87.json", "results/tour37_elan_v87.json", "results/tour37_controles_apres_coup_v87.json",
     "scripts/97_tour37_elan_v87.py", "scripts/98_tour37_controles_v87.py", "tests/test_paris_v87.py",
+    "data/literature/highz_a0.npz", "results/tour38_controles_v88.json", "results/tour38_inertie_v88.json", "results/tour38_controles_apres_coup_v88.json",
+    "scripts/99_tour38_inertie_v88.py", "scripts/100_tour38_controles_v88.py", "tests/test_paris_v88.py",
 ]
 
 
