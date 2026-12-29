@@ -1,0 +1,16 @@
+{
+ "script": "scripts/106_tour40_mars_v90.py",
+ "mars_distance_range_au": [
+  1.381404786326733,
+  1.6660158949320136
+ ],
+ "symplectic_error": 2.4081441772712684e-10,
+ "linear_against_direct_1e24_g": {
+  "rms_direct_m": 92.56587385350612,
+  "rms_difference_m": 0.018466213911151406
+ },
+ "passages_1e20_30_au_10_years": {
+  "mean": 68.89666666666666,
+  "expected_flux_estimate": 62.96638373006049
+ }
+}
