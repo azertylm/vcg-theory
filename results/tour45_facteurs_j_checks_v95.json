@@ -1,0 +1,33 @@
+{
+ "carina_3_as_published": {
+  "mine": 19.695434773276627,
+  "published": 19.7
+ },
+ "population_recovered": {
+  "mean": 0.48000000000000004,
+  "expected_mean": 0.5,
+  "scatter": 0.12999999999999998,
+  "expected_scatter": 0.15
+ },
+ "unchanged_J_gives_round_44": 17.19600020069629,
+ "names_not_in_catalogue": [
+  "Canes_Venatici_I",
+  "Carina",
+  "Draco",
+  "Fornax",
+  "Leo_I",
+  "Leo_II",
+  "Sagittarius_II",
+  "Sextans",
+  "Ursa_Minor",
+  "Bootes_IV",
+  "Cetus_II",
+  "Cetus_III",
+  "Pictor_I",
+  "Antlia_II",
+  "Crater_II",
+  "Horologium_II",
+  "Sagittarius",
+  "Virgo_I"
+ ]
+}
