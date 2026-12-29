@@ -1,8 +1,10 @@
 # Note V95 — Tour 45 : l'excès de Fermi tient-il, et que disent les sursauts gamma ?
 
-[← V94](NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V94](NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V96 →](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)
 
 *Réponse et propositions de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
+
+**Correction du 29 décembre 2026 ([tour 46](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)) :** j'écrivais ne pas avoir trouvé d'étude des archives des sondes lointaines. Elle existe : Marani et al. 1999, sur 60 sursauts, sans limite utile. La recherche de blazars est terminée : aucun à moins de 0,2° des deux galaxies.
 
 ## 1. Protocole et engagements avant le calcul
 
