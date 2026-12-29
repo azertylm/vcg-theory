@@ -804,3 +804,48 @@ round39:
     lisa: {arm_m: 2.5e+9, f_star_hz: 0.01909, p_oms_m: 1.5e-11, p_acc_ms2: 3.0e-15, years: 4.0, source: "Robson, Cornish and Liu 2019, CQG 36, 105011"}
     lisa_confusion: {a: 9.0e-45, alpha: 0.138, beta: -221.0, kappa: 521.0, gamma: 1680.0, f_knee_hz: 0.00113}
     snr_min: 10.0
+round40:
+  source: "tests of primordial black holes with public data ; list and predictions by Gemini, round 40 ; note V90"
+  local_halo: {density_gev_cm3: 0.4, sun_kpc: 8.178, r_s_kpc: 20.0, v_circ_km_s: 220.0, v_sun_km_s: 232.0, v_escape_km_s: 544.0, source: "standard values, adopted ; Sun distance GRAVITY 2019"}
+  hawking:
+    page_photon_power: 3.36e-5            # hbar c^6 / (G M)^2, no spin (Page 1976, as quoted by Gemini, round 40)
+    superradiance_max: 0.044              # largest amplification of light, extreme spin (Press and Teukolsky 1974)
+    spins: [0.0, 0.9]
+    published_limit_g: 4.0e+17            # Berteaud et al. 2022, arXiv:2202.07483
+    spi_file: data/literature/spi_nfw_2022.npz
+    spi_source: "Zenodo 6505275 (CC BY 4.0), spec_0030-8000keV_NFW.fits.gz md5 0cd3ecbb6372c18f954ac9ea98b05e2f and spectral_response_0030-8000keV.rmf.fits.gz md5 53421e485753cedc3440ec3eda90be88"
+  subaru:
+    hours: 39.3
+    stars_millions: [0.68, 2.3, 11.8, 36.6, 31.8]      # 22 to 26 mag, arXiv:2602.05840, table IX
+    stars_source: "arXiv:2602.05840 and arXiv:2604.00111 (all candidates are variable stars)"
+    radii_rsun: {official: [4.0, 15.0], small: [2.0, 5.0], one: [1.0, 1.0]}
+    amplification: 1.34
+    efficiency: {official: 0.5, low: 0.3, high: 0.7}
+    duration_hours: [0.07, 5.0]
+    distance_kpc: 770.0
+    impact_kpc: 5.0
+    l_b_deg: [121.17, -21.57]
+    andromeda: {rho_s_msun_kpc3: 4.96e+6, r_s_kpc: 25.0, v_circ_km_s: 250.0, source: "adopted, NFW halo of 1.6e12 Msun as in Niikura et al. 2019"}
+    wavelength_m: 6.0e-7
+    events_95: 3.0
+  mars:
+    years: [10.0, 20.0]
+    rms_m: 1.0
+    points: 20985
+    span_years: 17.7
+    rms_source: "INPOP21a, table of residuals (MRO/MO, 2002.14 to 2019.7) ; Pitjeva and Pitjev 2018, arXiv:1811.05191 (about 1 m ; Cassini 21 m)"
+    masses_g: [1.0e+17, 1.0e+18, 1.0e+19, 1.0e+20, 1.0e+21, 1.0e+22]
+    asteroids: {n: 300, mass_error: 0.30, a_au: [2.1, 3.3], ecc: 0.15, incl_deg: 9.0, largest_msun: 4.7e-10, slope: 1.0}
+    snr_min: 5.0
+  loeb: {limit_msun_per_year: 5.0e-14, range_g: [6.0e+18, 1.0e+22], source: "Loeb 2024, arXiv:2408.10799, from Pitjeva et al. 2021", cassini_rms_m: 21.0, cassini_years: 13.0, cassini_points: 200}
+  bubbles:
+    mass_g: 1.0e+20
+    threshold: 0.45
+    alphas: [0.5, 1.0, 3.0, 10.0, 100.0]
+    published: "beta/H below about 7 (Gouttenoire and Volansky 2023, arXiv:2305.04942) ; overestimate according to Franciolini, Gouttenoire and Jinno 2026, PRL 136, 171404 ; defended by Ai and Xie, PRD, doi 10.1103/djx9-rph9"
+  relics:
+    page_total: 4.38e-3                   # -dM/dt in hbar c^4 / (G M)^2, all Standard Model species
+    dm_over_entropy_gev: 4.39e-10
+    inflation_min_g: 0.6
+    gravitational_wave_limit: {beta: 1.1e-6, at_g: 1.0e+4, power: -0.7083333, source: "Domenech et al. 2021, as written in arXiv:2503.14332, eq. 3.13"}
+  hubble: {mass_g: 1.0e+19, sigma: 3.7, f95: 0.55, extended_g: [1.0e+18, 1.0e+20], source: "arXiv:2503.03352, Triangulum II, one galaxy"}

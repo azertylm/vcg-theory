@@ -1,0 +1,33 @@
+{
+ "script": "scripts/105_tour40_hawking_subaru_v90.py",
+ "photon_power_no_spin": {
+  "value": 3.367025252083535e-05,
+  "expected": 3.36e-05
+ },
+ "largest_amplification_extreme_spin": {
+  "value": 0.04366243057536445,
+  "expected": 0.044
+ },
+ "two_equations_agree": [
+  1.0002069559388256,
+  1.0000004016802846,
+  0.9999999711613674,
+  0.9998021784762278
+ ],
+ "eigenvalue_small_c": {
+  "value": -0.010055075099869642,
+  "expected": -0.01
+ },
+ "disc_centre": {
+  "value": 2.2216765108397967,
+  "expected": 2.23606797749979
+ },
+ "threshold_point_source": {
+  "u": 1.0022999284230543,
+  "expected": 1.0
+ },
+ "largest_star_size": {
+  "rho": 2.037890433832585,
+  "expected_below": 2.2422426466543746
+ }
+}
