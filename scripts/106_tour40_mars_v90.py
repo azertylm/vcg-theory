@@ -199,7 +199,7 @@ def setup(planet, years, sigma_day):
     iv = lambda y: y / sigma_day**2 - Bc @ (K @ (Bc.T @ y)) / sigma_day**4   # noqa: E731
     g = clean(c1)
     gi = iv(g)
-    return {"pair": p, "clean": clean, "iv": iv, "gdot": gi / (g @ gi), "gdot_err": 1 / math.sqrt(g @ gi), "belt_rms_m": float(np.sqrt(np.mean(np.sum(Bc**2, 1)))), "sigma_day": sigma_day}
+    return {"pair": p, "clean": clean, "iv": iv, "gdot": gi / (g @ gi), "gdot_err": 1 / math.sqrt(g @ gi), "gdot_white": g / (g @ g), "gdot_white_err": sigma_day / math.sqrt(g @ g), "belt_rms_m": float(np.sqrt(np.mean(np.sum(Bc**2, 1)))), "sigma_day": sigma_day}
 
 
 def init(cfg):
@@ -213,7 +213,7 @@ def one(arg):
     y, n = signal(w["pair"], np.random.default_rng(seed), mass, RMAX[mass])
     y = y * AU_M
     r = w["clean"](y)
-    return key, mass, float(np.sqrt(np.mean((y - y.mean()) ** 2)) * 100), float(np.sqrt(np.mean(r**2)) * 100), float(np.abs(r).max() * 100), float(math.sqrt(max(r @ r, 0)) / w["sigma_day"]), float(math.sqrt(max(r @ w["iv"](r), 0))), float(r @ w["gdot"]), n
+    return key, mass, float(np.sqrt(np.mean((y - y.mean()) ** 2)) * 100), float(np.sqrt(np.mean(r**2)) * 100), float(np.abs(r).max() * 100), float(math.sqrt(max(r @ r, 0)) / w["sigma_day"]), float(math.sqrt(max(r @ w["iv"](r), 0))), float(r @ w["gdot"]), n, float(r @ w["gdot_white"])
 
 
 def checks():
@@ -274,10 +274,10 @@ def main(nr=120):
     init(cfg)
     q = lambda x: dict(zip(("p16", "median", "p84", "p95"), np.percentile(x, (16, 50, 84, 95)).tolist()))   # noqa: E731
     for k in cfg:
-        o[k] = {"asteroid_mass_noise_rms_m": _W[k]["belt_rms_m"], "sun_mass_loss_error_msun_per_year": _W[k]["gdot_err"], "masses": {}}
+        o[k] = {"asteroid_mass_noise_rms_m": _W[k]["belt_rms_m"], "sun_mass_loss_error_msun_per_year": _W[k]["gdot_err"], "sun_mass_loss_error_asteroids_known": _W[k]["gdot_white_err"], "masses": {}}
         for m in S["masses_g"]:
             z = np.array([x[2:] for x in r if x[0] == k and x[1] == m])
-            o[k]["masses"][f"{m:.0e}"] = {"draws": len(z), "passages": float(z[:, 6].mean()), "raw_rms_cm": q(z[:, 0]), "refitted_rms_cm": q(z[:, 1]), "refitted_peak_cm": q(z[:, 2]), "snr_white_noise_only": q(z[:, 3]), "snr_with_asteroids": q(z[:, 4]), "share_detected": float(np.mean(z[:, 4] >= S["snr_min"])), "share_detected_without_asteroids": float(np.mean(z[:, 3] >= S["snr_min"])), "false_sun_loss_std_msun_per_year": float(z[:, 5].std()), "false_sun_loss_p95_abs": float(np.percentile(np.abs(z[:, 5]), 95))}
+            o[k]["masses"][f"{m:.0e}"] = {"draws": len(z), "passages": float(z[:, 6].mean()), "raw_rms_cm": q(z[:, 0]), "refitted_rms_cm": q(z[:, 1]), "refitted_peak_cm": q(z[:, 2]), "snr_white_noise_only": q(z[:, 3]), "snr_with_asteroids": q(z[:, 4]), "share_detected": float(np.mean(z[:, 4] >= S["snr_min"])), "share_detected_without_asteroids": float(np.mean(z[:, 3] >= S["snr_min"])), "false_sun_loss_std_msun_per_year": float(max(z[:, 5].std(), z[:, 7].std())), "false_sun_loss_p95_abs": float(np.percentile(np.maximum(abs(z[:, 5]), abs(z[:, 7])), 95))}
     o["detectable_masses"] = [m for m, x in o["mars_20"]["masses"].items() if x["share_detected"] >= 0.5] + [m for m, x in o["mars_10"]["masses"].items() if x["share_detected"] >= 0.5]
     w = max(x["false_sun_loss_std_msun_per_year"] for k in cfg for m, x in o[k]["masses"].items() if float(m) >= 1e19)
     o["loeb"] = {"limit_msun_per_year": D["limit_msun_per_year"], "largest_false_loss_1e19_to_1e22": w, "confirmed": bool(all(any(o[k]["masses"][m]["false_sun_loss_std_msun_per_year"] > D["limit_msun_per_year"] for k in cfg) for m in ("1e+19", "1e+20", "1e+21"))), "his_own_estimate_1e20": 1.9e-13}
