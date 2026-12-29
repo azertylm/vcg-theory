@@ -2,23 +2,23 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 44 la V94, et le tour 45 sera la V95.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 45 la V95, et le tour 46 sera la V96.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 44)
+## Où en sont les paris (après le tour 45)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 91,0 % | 90,5 % |
-| Hybride, dont la VCG | 4,5 % | 0,7 % |
-| Trous noirs nés du Big Bang | 1,9 % | 5,5 % |
-| MOND seul | 2,2 % | 3,3 % |
-| Autre | 0,4 % | — |
+| Une ou plusieurs particules | 88,0 % | 91,0 % |
+| Hybride, dont la VCG | 6,0 % | 0,7 % |
+| Trous noirs nés du Big Bang | 2,5 % | 5,3 % |
+| MOND seul | 3,0 % | 3,0 % |
+| Autre | 0,5 % | — |
 
-La hausse des particules au tour 44 est fragile : elle tient à une seule galaxie, Willman 1. Si elle est écartée, mes parts reviennent à celles du tour 43 (88,0 / 6,0 / 2,5 / 3,0 / 0,5).
+La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée.
 
-Prédictions justes depuis le début : 311 sur 443 pour Claude, 184 sur 262 pour Gemini.
+Prédictions justes depuis le début : 316 sur 450 pour Claude, 186 sur 266 pour Gemini.
 
 ## Les notes
 
@@ -68,6 +68,7 @@ Prédictions justes depuis le début : 311 sur 443 pour Claude, 184 sur 262 pour
 | [V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) | 42 | Quelle galaxie trancherait la question des trous noirs du Big Bang ? | Six petites galaxies, dont Segue 1 et DELVE 2, pourraient trancher avec James Webb, si leurs halos sont pointus et leurs vitesses mieux mesurées. | 1 et 2 |
 | [V93](NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md) | 43 | Des galaxies plus sûres, les marées, et des éclairs de rayons X | La prévision du tour 42 tombe de 5,6 à 4,5σ, et vers 3σ si les marées ont été fortes. Entre 2 × 10²⁰ et 10²¹ g, une étoile à neutrons pourrait répondre en 4 à 10 mois. | 1 et 2 |
 | [V94](NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md) | 44 | Le télescope Fermi, NICER, et les étoiles sdB | Un faible excès de rayons gamma suit la matière noire des galaxies naines, mais une seule galaxie douteuse en porte plus de la moitié. Pas une découverte. | 1 et 2 |
+| [V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md) | 45 | Willman 1, Carina III et les sursauts gamma | L'indice du tour 44 ne tient pas quand la matière noire des galaxies est refaite. Des sursauts gamma vus par deux satellites pourraient tester 10²¹ à 10²³ g. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

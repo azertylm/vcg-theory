@@ -97,6 +97,7 @@ REQUIRED = [
     "docs/NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md",
     "docs/NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md",
     "docs/NOTE_V94_TOUR_44_FERMI_ET_LES_PARTICULES.md",
+    "docs/NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -192,6 +193,8 @@ REQUIRED = [
     "data/literature/fermi_dsph_2026.npz", "results/tour44_fermi_v94.json", "results/tour44_fermi_checks_v94.json", "results/tour44_controles_fermi_v94.json",
     "results/tour44_nicer_sdb_v94.json", "results/tour44_nicer_sdb_checks_v94.json", "results/tour44_controles_v94.json",
     "scripts/118_tour44_fermi_v94.py", "scripts/119_tour44_controles_fermi_v94.py", "scripts/120_tour44_nicer_sdb_v94.py", "scripts/121_tour44_controles_v94.py", "tests/test_paris_v94.py",
+    "results/tour45_facteurs_j_v95.json", "results/tour45_facteurs_j_checks_v95.json", "results/tour45_catalogue_fermi_v95.json", "results/tour45_sursauts_v95.json", "results/tour45_sursauts_checks_v95.json", "results/tour45_controles_v95.json",
+    "scripts/122_tour45_facteurs_j_v95.py", "scripts/123_tour45_catalogue_fermi_v95.py", "scripts/124_tour45_sursauts_v95.py", "scripts/125_tour45_controles_v95.py", "tests/test_paris_v95.py",
 ]
 
 

@@ -1,8 +1,10 @@
 # Note V94 — Tour 44 : le télescope Fermi voit-il la matière noire ?
 
-[← V93](NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V93](NOTE_V93_TOUR_43_GALAXIES_SURES_ET_RAYONS_X.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V95 →](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md)
 
 *Réponse et propositions de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
+
+**Mise à jour du 29 décembre 2026 ([tour 45](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md)) :** l'indice ci-dessous ne tient pas. Avec la matière noire des galaxies naines recalculée, S/C passe de 53 à 3,4 et p_J de 0,0085 à 0,037. Mes parts sont revenues à 88,0 / 6,0 / 3,0 / 2,5 / 0,5.
 
 ## 1. Protocole et engagements avant le calcul
 
