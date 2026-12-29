@@ -91,6 +91,7 @@ REQUIRED = [
     "docs/NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md",
     "docs/NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md",
     "docs/NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md",
+    "docs/NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -171,6 +172,9 @@ REQUIRED = [
     "scripts/97_tour37_elan_v87.py", "scripts/98_tour37_controles_v87.py", "tests/test_paris_v87.py",
     "data/literature/highz_a0.npz", "results/tour38_controles_v88.json", "results/tour38_inertie_v88.json", "results/tour38_controles_apres_coup_v88.json",
     "scripts/99_tour38_inertie_v88.py", "scripts/100_tour38_controles_v88.py", "tests/test_paris_v88.py",
+    "results/tour39_vide_v89.json", "results/tour39_vide_checks_v89.json", "results/tour39_sparc_v89.json", "results/tour39_sparc_checks_v89.json",
+    "results/tour39_trous_noirs_v89.json", "results/tour39_trous_noirs_checks_v89.json", "results/tour39_controles_v89.json",
+    "scripts/101_tour39_vide_v89.py", "scripts/102_tour39_sparc_v89.py", "scripts/103_tour39_trous_noirs_v89.py", "scripts/104_tour39_controles_v89.py", "tests/test_paris_v89.py",
 ]
 
 

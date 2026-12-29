@@ -352,12 +352,12 @@ def a0_z():
                 w = d["sy"] ** 2 + (sl * d["sg"]) ** 2 + sc[i] ** 2
                 t += float(np.sum(r * r / w + np.log(w)))
             return t
-        best = None
-        for a in (0.0, 0.4):
-            p = np.r_[a, np.zeros(2 * n + 1), np.full(len(g), -2.0)]
-            for _ in range(6):
+        best, rng = None, np.random.default_rng(39)
+        for i in range(14):                                                    # many starts : the surface has several valleys
+            p = np.r_[0.4 * (i % 2), rng.normal(0, 1.2 * (i > 1), 2 * n + 1), np.full(len(g), -2.0 + 1.5 * (i % 3 == 2))]
+            for _ in range(3):
+                p = minimize(f, p, method="BFGS", options={"maxiter": 400}).x
                 r = minimize(f, p, method="Powell", options={"xtol": 1e-6, "ftol": 1e-10, "maxiter": 40000})
-                r = min((r, minimize(f, r.x, method="BFGS")), key=lambda q: q.fun)
                 p = r.x
             if best is None or r.fun < best.fun:
                 best = r
@@ -367,7 +367,7 @@ def a0_z():
     for lab, names, kw in [("round38_errors", full, dict(tilt=False, incl=False)), ("plus_inclination", full, dict(tilt=False)), ("plus_gas", full, dict(incl=False)), ("official", full, {})] + [(f"without_{x}", [n for n in full if n != x], {}) for x in ("muse", "rc100", "kross")]:
         c, pc, n = m2(names, "constant", **kw)
         h, ph, _ = m2(names, "hubble", **kw)
-        o[lab] = {"delta_constant_minus_hubble": c - h, "mass_offsets_sigma_constant": pc[1:1 + n].tolist(), "mass_offsets_sigma_hubble": ph[1:1 + n].tolist(), "velocity_offsets_sigma": [pc[1 + n:1 + 2 * n].tolist(), ph[1 + n:1 + 2 * n].tolist()], "names": names, "gas_tilt_sigma": [float(pc[1 + 2 * n]), float(ph[1 + 2 * n])], "a0_today": [float(math.exp(pc[0])), float(math.exp(ph[0]))]}
+        o[lab] = {"m2lnL": [c, h], "delta_constant_minus_hubble": c - h, "mass_offsets_sigma_constant": pc[1:1 + n].tolist(), "mass_offsets_sigma_hubble": ph[1:1 + n].tolist(), "velocity_offsets_sigma": [pc[1 + n:1 + 2 * n].tolist(), ph[1 + n:1 + 2 * n].tolist()], "names": names, "gas_tilt_sigma": [float(pc[1 + 2 * n]), float(ph[1 + 2 * n])], "a0_today": [float(math.exp(pc[0])), float(math.exp(ph[0]))]}
     return o
 
 
@@ -399,7 +399,13 @@ def main():
 
 
 if __name__ == "__main__":
-    res, fn = (checks(), OUT_C) if sys.argv[1:] == ["checks"] else (main(), OUT)
+    if sys.argv[1:] == ["a0z"]:                                              # only volet F, the rest of the file unchanged
+        with open(OUT, encoding="utf-8") as fh:
+            res, fn = json.load(fh), OUT
+        res["a0_z"] = a0_z()
+        print(json.dumps({k: (v["delta_constant_minus_hubble"], v["m2lnL"]) for k, v in res["a0_z"].items()}, indent=1))
+    else:
+        res, fn = (checks(), OUT_C) if sys.argv[1:] == ["checks"] else (main(), OUT)
     with open(fn, "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=1)
     print(json.dumps(res, indent=1)[:12000])

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Note V89, tour 39 : contrôles faits APRÈS avoir vu les résultats des scripts 101 à 103.
 
-    python scripts/104_tour39_controles_v89.py            # environ 10 min
+    python scripts/104_tour39_controles_v89.py            # environ 12 min
 Sortie : results/tour39_controles_v89.json
 
 1. Volet B : balayage fin des écarts d'énergie, et pente de la température lue avec l'accélération (Newton demande 1).
@@ -48,7 +48,7 @@ def fine_scan():
 def sparc_job(kind):
     S.start()
     lim = lambda x, a, b: math.exp(np.clip(x, a, b))                           # noqa: E731
-    al0 = S.AL
+    al0 = S.AL = V.A_LAMBDA / 1e-10                                          # reset : the same worker may have just run another job
 
     def tot(al, n, s, t):
         S.AL = al
@@ -62,6 +62,9 @@ def sparc_job(kind):
     elif kind == "vacuum_h73":
         f = lambda q: tot(al0 * 73.0 / 67.4, lim(q[0], -1, 3), lim(q[1], -8, 0), lim(q[2], -8, 0))   # noqa: E731
         x0 = [math.log(6), -3, -2.1]
+    elif kind == "vacuum_other_start":                                       # is there a second minimum at small n ?
+        f = lambda q: tot(al0, lim(q[0], -1, 3), lim(q[1], -8, 0), lim(q[2], -8, 0))                 # noqa: E731
+        x0 = [math.log(1.5), -3, -1.5]
     else:                                                                    # no correlation between points
         law = kind.split("_")[-1]
         f = lambda q: S.total(law, lim(q[0], -4, 4), lim(q[1], -8, 0), 1e-4)                         # noqa: E731
@@ -122,7 +125,7 @@ def top_hat():
 def main():
     o = {"script": "scripts/104_tour39_controles_v89.py", "fine_scan": fine_scan(), "binaries": binaries(), "top_hat": top_hat()}
     with mp.get_context("fork").Pool(2) as p:
-        o["sparc"] = dict(p.map(sparc_job, ["two_free", "standard_n2", "vacuum_h73", "uncorrelated_mcgaugh", "uncorrelated_vacuum", "uncorrelated_standard", "uncorrelated_milgrom1999"], chunksize=1))
+        o["sparc"] = dict(p.map(sparc_job, ["two_free", "standard_n2", "vacuum_h73", "vacuum_other_start", "uncorrelated_mcgaugh", "uncorrelated_vacuum", "uncorrelated_standard", "uncorrelated_milgrom1999"], chunksize=1))
     return o
 
 

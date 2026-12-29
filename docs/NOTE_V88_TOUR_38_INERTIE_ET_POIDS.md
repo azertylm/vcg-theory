@@ -1,6 +1,8 @@
 # Note V88 — Tour 38 : l'inertie, la gravité et les trous noirs peuvent-ils peser autant que la matière noire ?
 
-[← V87](NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V87](NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V89 →](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)
+
+> **Mise à jour (tour 39) :** avec les erreurs d'inclinaison et de gaz moléculaire, le verdict du volet D sur a₀(z) ne tient plus (Δ = +4,0, indécis).
 
 *Idée de Valentin Richaud, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
 
