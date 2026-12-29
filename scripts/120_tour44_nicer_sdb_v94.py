@@ -56,10 +56,14 @@ def electrons(mag):
     return 10 ** (-0.4 * (mag + 48.6)) / 6.62607e-27 * S["width_um"] / S["wavelength_um"] * S["area_m2"] * 1e4 * S["exposure_s"]
 
 
-def events(M, floor=0.0, halo=None, sigma=None, stars=None, nx=48, nu=36):
-    """events above the threshold during the campaign, with the exact magnification of a finite source in wave optics"""
+def events(M, floor=0.0, halo=None, sigma=None, stars=None, nx=48, nu=36, noise=None, frames=0):
+    """events above the threshold during the campaign, with the exact magnification of a finite source in wave optics.
+    The first committed run read the brightness at the middle of each exposure ; a black hole can cross the star in less than 30 s, so the
+    brightness is now averaged over the 28 s of the exposure, at two positions of the peak (middle of a frame, and between two frames)."""
     halo = halo or X.X["halo"]; sigma = sigma or S["threshold_sigma"]
     m = ab_magnitude(); F = electrons(m); B = (electrons(S["sky"]) + electrons(S["cloud"])) * S["aperture_arcsec2"]
+    if noise:                                                                                               # sky noise set by an official depth
+        F, B = noise
     w = X.wave_parameter(M, S["wavelength_um"] * 1e-4); band = [w * z for z in np.linspace(0.87, 1.15, 5)]
     x, rho = X.sight(S["distance_kpc"], S["l"], S["b"], halo, nx); rE = X.einstein(M, x, S["distance_kpc"])
     v = math.sqrt(math.pi) / 2 * halo["v0_km_s"] * 1e5; ud = np.zeros(nx); best, dA = 0.0, 0.0
@@ -68,9 +72,16 @@ def events(M, floor=0.0, halo=None, sigma=None, stars=None, nx=48, nu=36):
         r = R * x[i] / rE[i]; tE = rE[i] / v; um = max(1.5, 1.5 * r)
         n = int(math.ceil((um + r) * tE / S["cadence_s"])) + 2
         tt = np.arange(-n, n + 1) * S["cadence_s"]
+        ug = np.linspace(0, 2 * (um + r), 900); ag = finite(band, r, ug)
+        sub = (np.arange(40) + 0.5) / 40 * S["exposure_s"] - S["exposure_s"] / 2
         for u0 in np.linspace(0, um, nu):
-            A = finite(band, r, np.sqrt(u0**2 + (tt / tE) ** 2))
-            sn = math.sqrt(float(np.sum((F * (A - 1)) ** 2 / (F * np.maximum(A, 0) + B + (floor * F) ** 2))))
+            both = []
+            for phase in (0.0, 0.5):
+                u = np.sqrt(u0**2 + ((tt[:, None] + phase * S["cadence_s"] + sub) / tE) ** 2)
+                A = np.where(u < ug[-1], np.interp(u, ug, ag), 1.0).mean(axis=1)
+                each = F * (A - 1) / np.sqrt(F * np.maximum(A, 0) + B + (floor * F) ** 2)
+                both.append(math.sqrt(float(np.sum(each**2))) if not frames or np.sum(each >= 3) >= frames else 0.0)
+            sn = 0.5 * sum(both)
             if u0 == 0 and sn > best:
                 best, dA = sn, float(A.max() - 1)
             if sn >= sigma:

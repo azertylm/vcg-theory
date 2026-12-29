@@ -948,6 +948,8 @@ round44:
     sky: 22.2
     cloud: 23.5
     aperture_arcsec2: 0.5
+    official_depth_g: 24.5                                           # post hoc : Rubin key numbers, 5 sigma, one visit, lsst.org
+    crowded_depth_g: 23.75                                           # post hoc : adopted, half the sensitivity in the crowded field of the Cloud
     masses_g: [2.0e+22, 5.0e+22, 1.0e+23, 3.5e+23]
     gemini_events: {"1e+23": 14.0, "3.5e+23": 5.3, "2e+22": 35.0}
     counts: {local_density_pc3: 6.15e-7, local_stellar_msun_pc3: 0.040, cloud_stellar_msun: 4.6e+8, source: "Dawson et al. 2024, A&A 686, A25 ; local stellar density and mass of the Small Magellanic Cloud adopted"}
