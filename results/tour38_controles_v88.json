@@ -1,0 +1,27 @@
+{
+ "script": "scripts/99_tour38_inertie_v88.py",
+ "sun_check_h_at_y1": 0.6321205565771333,
+ "expected": 0.6321205588285577,
+ "truth_constant": {
+  "delta": {
+   "min": -116.34785171564837,
+   "median": -79.92980185240887,
+   "max": -42.4337470365615
+  },
+  "gamma_mean": 0.022702957358178896,
+  "gamma_std": 0.11162150418289948,
+  "right_verdict_share": 1.0,
+  "wrong_verdict_share": 0.0
+ },
+ "truth_hubble": {
+  "delta": {
+   "min": 49.84947175182367,
+   "median": 75.18342565454745,
+   "max": 98.60139856050648
+  },
+  "gamma_mean": 1.0749744032565896,
+  "gamma_std": 0.09892550580512866,
+  "right_verdict_share": 1.0,
+  "wrong_verdict_share": 0.0
+ }
+}
