@@ -1,0 +1,16 @@
+{
+ "no_black_holes_no_signal": 0.0,
+ "grows_as_number_of_stars": {
+  "ratio": 3.999995109883559,
+  "expected": 4.0
+ },
+ "against_simulated_counts": {
+  "mean": 33.5709760550487,
+  "asimov": 33.62475608811858
+ },
+ "dwarfs": {
+  "n": 57,
+  "measured_within_100_kpc": 20
+ },
+ "cusp_factor_of_triangulum": 0.5772378768819685
+}
