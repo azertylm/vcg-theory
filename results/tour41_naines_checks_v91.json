@@ -5,7 +5,16 @@
   "merit": 0.9536487040314425,
   "expected_merit": 0.95
  },
- "eddington_plummer_worst_error": 1.2131846469864982e-05,
+ "eddington_plummer_worst_error": 5.042847792458005e-06,
+ "cusp_slope_in_energy": {
+  "measured": -2.5000000493980092,
+  "expected": -2.5
+ },
+ "cusp_converges_for_large_halo": {
+  "3000.0": 0.5058106417424661,
+  "10000.0": 0.5033129282629295,
+  "30000.0": 0.5025983260463747
+ },
  "power_law_recovered": 2.6645352591003757e-15,
  "simulated_dwarfs": [
   {

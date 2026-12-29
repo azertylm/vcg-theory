@@ -27,36 +27,47 @@ def catalogue():
 
 
 # ---- phase-space density of a halo, by Eddington inversion ---------------------------------------------------------------
-def eddington(rho, pot, r):
-    """isotropic distribution function f(E) of a density rho in a potential pot (positive), both sampled on radii r (increasing)"""
-    psi, d = pot[::-1], rho[::-1]
-    d1 = np.gradient(d, psi); d2 = np.gradient(d1, psi)
-    F2 = interp1d(psi, d2, bounds_error=False, fill_value=0.0)
-    u, w = np.polynomial.legendre.leggauss(400); u, w = 0.5 * (u + 1), 0.5 * w
-    E = np.geomspace(psi[0] * 1.02, psi[-1] * 0.9995, 500)
-    f = [np.sum(F2(psi[0] + (e - psi[0]) * (1 - u**2)) * 2 * np.sqrt(e - psi[0]) * w) + d1[0] / np.sqrt(max(e - psi[0], 1e-30)) for e in E]
-    return E, np.maximum(np.array(f), 0) / (np.sqrt(8) * np.pi**2)
+def shape(kind):
+    """density, enclosed mass / 4 pi, central potential minus potential / (4 pi G), in units of the scale radius and density"""
+    lg = np.log1p
+    if kind == "cusp":                                                       # NFW
+        return (lambda x: 1 / (x * (1 + x)**2), lambda x: np.where(x < 1e-3, x**2 / 2 - 2 * x**3 / 3 + 0.75 * x**4, lg(x) - x / (1 + x)),
+                lambda x: np.where(x < 1e-3, x / 2 - x**2 / 3 + x**3 / 4, 1 - lg(x) / x))
+    if kind == "core":
+        m = lambda x: np.where(x < 1e-2, x**3 / 3 - 0.75 * x**4 + 1.2 * x**5, lg(x) - x * (3 * x + 2) / (2 * (1 + x)**2))
+        return (lambda x: 1 / (1 + x)**3, m, lambda x: 0.5 - m(x) / x - (1 + 2 * x) / (2 * (1 + x)**2))
+    m = lambda x: x**3 / (3 * (1 + x**2)**1.5)                               # Plummer, for the check
+    return lambda x: (1 + x**2)**-2.5, m, lambda x: np.where(x < 1e-3, x**2 / 6 - x**4 / 8, (1 - (1 + x**2)**-0.5) / 3)
 
 
-def halo_merit(sig, rproj, rs, cored=False):
-    """merit factor for a ΛCDM cusp (or a cored halo) of scale rs holding the same mass inside the half-light radius"""
-    r = np.geomspace(1e-3 * rproj, 300 * rs, 6000); x = r / rs
-    shape = 1 / (x * (1 + x)**2) if not cored else 1 / (1 + x)**3
-    m = np.concatenate([[0], np.cumsum(0.5 * (shape[1:] * r[1:]**2 + shape[:-1] * r[:-1]**2) * np.diff(r))]) * 4 * np.pi
-    m += 4 * np.pi * shape[0] * r[0]**3 / (2 if not cored else 3)
-    A = 930 * sig**2 * rproj / np.interp(4 / 3 * rproj, r, m)
-    rho, m = A * shape, A * m
-    g = GP * m / r**2
-    pot = np.concatenate([np.cumsum((0.5 * (g[1:] + g[:-1]) * np.diff(r))[::-1])[::-1], [0]]) + GP * m[-1] / r[-1]
-    E, f = eddington(rho, pot, r)
-    fE = interp1d(np.log(E), f, bounds_error=False, fill_value=(0.0, f[-1]))
-    rng = np.random.default_rng(7); n = 20000
-    q = rng.uniform(0, 1, n); rs_ = rproj / np.sqrt(q**(-2 / 3) - 1)             # Plummer sphere of stars, projected half-light radius rproj
+def eddington(kind, xe, n=800):
+    """isotropic distribution function at the energy of a body at rest at xe ; units: scale density, scale radius, 4 pi G = 1"""
+    rho, m, dpot = shape(kind)
+    drdp = lambda x: -((rho(x * 1.0001) - rho(x * 0.9999)) / (0.0002 * x)) * x**2 / m(x)       # d rho / d psi
+    u, w = np.polynomial.legendre.leggauss(n); u, w = 0.5 * (u + 1), 0.5 * w
+    f = []
+    for x0 in np.atleast_1d(xe):
+        S = np.log(1e5 * max(1.0, x0) / x0)
+        x = x0 * np.exp(S * u**2)
+        h = -(drdp(x * 1.001) - drdp(x * 0.999)) / (0.002 * x)
+        f.append(np.sum(w * h * x * 2 * S * u / np.sqrt(np.maximum(dpot(x) - dpot(x0), 1e-300))))
+    return np.array(f) / (np.sqrt(8) * np.pi**2)
+
+
+def halo_merit(sig, rproj, rs, kind="cusp", n=40000):
+    """merit factor of a halo of scale rs holding the same mass inside the half-light radius, averaged over the moving stars"""
+    rho, m, dpot = shape(kind)
+    A = 930 * sig**2 * rproj / (4 * np.pi * rs**3 * float(m(np.array(4 / 3 * rproj / rs))))          # Msun / pc3
+    unit = 4 * np.pi * GP * A * rs**2                                                                # (km/s)^2
+    xe = np.geomspace(1e-4 * rproj / rs, 1e3, 160)
+    lf, le = np.log(np.maximum(eddington(kind, xe), 1e-300)), np.log(dpot(xe))
+    rng = np.random.default_rng(7)
+    r = rproj / np.sqrt(rng.uniform(0, 1, n)**(-2 / 3) - 1)                                          # Plummer sphere of stars
     v2 = np.sum(rng.normal(0, sig, (n, 3))**2, axis=1)
-    e = np.interp(rs_, r, pot) - 0.5 * v2
-    fbar = np.mean(np.where(e > 0, fE(np.log(np.maximum(e, 1e-12))), 0.0))
-    ref = 100 / GEV * (3 / (2 * np.pi * 49.0))**1.5
-    return float(fbar / ref)
+    e = dpot(r / rs) + 0.5 * v2 / unit
+    top = float(dpot(np.array(1e12)))
+    f = np.where(e < top, np.exp(np.interp(np.log(e), le, lf)), 0.0) * A / unit**1.5
+    return float(np.mean(f) / (100 / GEV * (3 / (2 * np.pi * 49.0))**1.5))
 
 
 # ---- part C -----------------------------------------------------------------------------------------------------------
@@ -145,11 +156,13 @@ def checks():
     out = {}
     rho, eta = merit(T["published"]["sigma_los_km_s"], 0.75 * T["rhalf_pc"])
     out["published_triangulum"] = {"density": float(rho), "expected_density": T["published"]["density_gev_cm3"], "merit": float(eta), "expected_merit": T["published"]["merit"]}
-    r = np.geomspace(1e-3, 3e3, 8000); pot = 1 / np.sqrt(1 + r**2); rho = 3 / (4 * np.pi) * (1 + r**2)**-2.5
-    E, f = eddington(rho, pot, r)
-    exact = 24 * np.sqrt(2) / (7 * np.pi**3) * E**3.5
-    k = (E > 0.05) & (E < 0.95)
-    out["eddington_plummer_worst_error"] = float(np.max(np.abs(f[k] / exact[k] - 1)))
+    xe = np.geomspace(0.05, 20, 60); psi = (1 + xe**2)**-0.5 / 3
+    # Plummer: f = 24 sqrt(2) / (7 pi^3) E^3.5 for G = M = a = 1, i.e. density 3 / 4 pi and potential unit 1/3 here
+    exact = 24 * np.sqrt(2) / (7 * np.pi**3) * (3 * psi)**3.5 / (3 / (4 * np.pi)) * 3**1.5
+    out["eddington_plummer_worst_error"] = float(np.max(np.abs(eddington("plummer", xe) / exact - 1)))
+    x = np.array([1e-4, 1e-3]); fc = eddington("cusp", x)
+    out["cusp_slope_in_energy"] = {"measured": float(np.log(fc[1] / fc[0]) / np.log(shape("cusp")[2](x[1]) / shape("cusp")[2](x[0]))), "expected": -2.5}
+    out["cusp_converges_for_large_halo"] = {str(rs): halo_merit(3.4, 16.0, rs) for rs in (3e3, 1e4, 3e4)}
     A0, X, tab = shift_table([0.2, 0.8])
     out["power_law_recovered"] = float(np.max(np.abs(tab[:, 0] - A0)))
     rng = np.random.default_rng(5); C = []
@@ -171,8 +184,8 @@ def main():
     out["part_c"]["prior_dwarfs"] = {"n": len(s), "median_km_s": float(np.exp(P1[0])), "scatter_ln": P1[1]}
     out["part_c"]["P1"], out["part_c"]["P2"] = bayes(P1, T["slope_per_f_eta"]), bayes(None, T["slope_per_f_eta"])
     out["part_c"]["merit_by_sigma"] = {str(x): {"density": float(merit(x, 16.0, T["stars_msun"])[0]), "merit": float(merit(x, 16.0, T["stars_msun"])[1])} for x in (0.13, 0.15, 0.2, 0.5, 1.0, 2.0, 3.4, 5.0)}
-    out["part_c"]["halo"] = {f"cusp_rs_{rs}": halo_merit(3.4, 16.0, rs) for rs in (100, 300, 1000)}
-    out["part_c"]["halo"].update({f"core_rs_{rs}": halo_merit(3.4, 16.0, rs, True) for rs in (100, 300)})
+    out["part_c"]["halo"] = {f"cusp_rs_{rs}": halo_merit(3.4, 16.0, rs) for rs in (50, 100, 300, 1000)}
+    out["part_c"]["halo"].update({f"core_rs_{rs}": halo_merit(3.4, 16.0, rs, "core") for rs in (100, 300)})
     out["part_c"]["halo"]["published"] = float(merit(3.4, 16.0)[1])
     d8, d10 = slopes_data(False), slopes_data(True)
     out["part_d"]["galaxies"] = d10
