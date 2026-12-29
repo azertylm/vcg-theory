@@ -1,0 +1,2152 @@
+{
+ "gemini_first_order": {
+  "dust_over_baryons": {
+   "20.0": 0.00122673,
+   "100.0": 0.076245
+  },
+  "gravity_change": {
+   "20.0": 0.000613365,
+   "100.0": 0.0381225
+  }
+ },
+ "early_late": [
+  {
+   "inverse_mu_mpc": 22.3,
+   "lambda": 1.0,
+   "density_z1100_over_today": 1.99992,
+   "w_max": 0.207106,
+   "z_w_max": 45.3872
+  },
+  {
+   "inverse_mu_mpc": 0.223,
+   "lambda": 30.0,
+   "density_z1100_over_today": 1.15928,
+   "w_max": 0.0504316,
+   "z_w_max": 601.777
+  }
+ ],
+ "window": [
+  {
+   "inverse_mu_mpc": 9.5585,
+   "s_max": 5.62341e-06,
+   "t_large": 0.917235,
+   "t_large_regimes": {
+    "mond": 0.918138,
+    "newton": 0.795603
+   },
+   "t_large_double_steps": 0.917235,
+   "galaxies": 0.914286,
+   "galaxies_double_steps": 0.914286,
+   "galaxies_weaker_external_field": 0.891429,
+   "hold": {
+    "0.0": 3.87836e-06,
+    "0.5": 1.45949e-06,
+    "1.0": 3.71858e-07,
+    "2.0": 3.58495e-08
+   },
+   "share_held": {
+    "0.0": 0.914286,
+    "0.5": 0.708571,
+    "1.0": 0.468571,
+    "2.0": 0.0114286
+   },
+   "share_from_depth_today": 0.914286
+  },
+  {
+   "inverse_mu_mpc": 16.9338,
+   "s_max": 1e-05,
+   "t_large": 0.927745,
+   "t_large_regimes": {
+    "mond": 0.928516,
+    "newton": 0.786712
+   },
+   "t_large_double_steps": 0.927745,
+   "galaxies": 0.971429,
+   "galaxies_double_steps": 0.971429,
+   "galaxies_weaker_external_field": 0.96,
+   "hold": {
+    "0.0": 5.0079e-06,
+    "0.5": 1.10711e-06,
+    "1.0": 2.27368e-07,
+    "2.0": 2.05992e-08
+   },
+   "share_held": {
+    "0.0": 0.977143,
+    "0.5": 0.68,
+    "1.0": 0.285714,
+    "2.0": 0.0
+   },
+   "share_from_depth_today": 0.977143
+  },
+  {
+   "inverse_mu_mpc": 30.0,
+   "s_max": 1.77828e-05,
+   "t_large": 0.94082,
+   "t_large_regimes": {
+    "mond": 0.941403,
+    "newton": 0.818725
+   },
+   "t_large_double_steps": 0.94082,
+   "galaxies": 0.977143,
+   "galaxies_double_steps": 0.977143,
+   "galaxies_weaker_external_field": 0.965714,
+   "hold": {
+    "0.0": 5.10384e-06,
+    "0.5": 7.10023e-07,
+    "1.0": 1.32858e-07,
+    "2.0": 1.17841e-08
+   },
+   "share_held": {
+    "0.0": 0.977143,
+    "0.5": 0.628571,
+    "1.0": 0.154286,
+    "2.0": 0.0
+   },
+   "share_from_depth_today": 0.977143
+  }
+ ],
+ "history": {
+  "n": 3577,
+  "median_depth": {
+   "0.0": 4.09901e-07,
+   "0.5": 4.0164e-07,
+   "1.0": 3.94694e-07,
+   "2.0": 3.80847e-07
+  },
+  "p90_depth": {
+   "0.0": 3.71629e-06,
+   "0.5": 3.66775e-06,
+   "1.0": 3.62027e-06,
+   "2.0": 3.53204e-06
+  },
+  "by_redshift": {
+   "0.0": {
+    "n_galaxies": 1441,
+    "n_window": 147,
+    "best_t_large": 0.959761,
+    "t_small_there": 0.853142,
+    "best_t_small": 0.853142,
+    "at": [
+     3000.0,
+     0.00681292
+    ],
+    "a_stop_k02": 0.680504
+   },
+   "0.5": {
+    "n_galaxies": 1276,
+    "n_window": 0,
+    "best_t_large": 0.895837,
+    "t_small_there": 0.759332,
+    "best_t_small": 0.759332,
+    "at": [
+     3000.0,
+     0.014678
+    ],
+    "a_stop_k02": 0.481627
+   },
+   "1.0": {
+    "n_galaxies": 1146,
+    "n_window": 0,
+    "best_t_large": 0.834721,
+    "t_small_there": 0.689169,
+    "best_t_small": 0.689169,
+    "at": [
+     3000.0,
+     0.0261016
+    ],
+    "a_stop_k02": 0.377076
+   },
+   "2.0": {
+    "n_galaxies": 955,
+    "n_window": 0,
+    "best_t_large": 0.764526,
+    "t_small_there": 0.538729,
+    "best_t_small": 0.605482,
+    "at": [
+     3.0,
+     8.25404e-06
+    ],
+    "a_stop_k02": 0.267316
+   }
+  }
+ },
+ "families": {
+  "rows": [
+   {
+    "kind": "step",
+    "p1": 100.0,
+    "p2": 3e-06,
+    "t_large": 0.970631,
+    "t_small": 0.891248,
+    "drift": 3.74793e-06,
+    "galaxies": {
+     "share_ok": 0.811429,
+     "median_effect": 0.00274236,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.38737,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 100.0,
+    "p2": 1e-05,
+    "t_large": 0.961634,
+    "t_small": 0.88332,
+    "drift": 1.07479e-05,
+    "galaxies": {
+     "share_ok": 0.817143,
+     "median_effect": 0.00263456,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.38737,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 100.0,
+    "p2": 3e-05,
+    "t_large": 0.953658,
+    "t_small": 0.876145,
+    "drift": 3.07479e-05,
+    "galaxies": {
+     "share_ok": 1.0,
+     "median_effect": 0.00229154,
+     "p90_effect": 0.00878474,
+     "collapsed": 0.0,
+     "full": 1.0,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.30333,
+     "dust_over_supply_200kpc": 0.0537746
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": true,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 300.0,
+    "p2": 3e-06,
+    "t_large": 0.972199,
+    "t_small": 0.891212,
+    "drift": 3.74793e-06,
+    "galaxies": {
+     "share_ok": 0.805714,
+     "median_effect": 0.00825444,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.38737,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 300.0,
+    "p2": 1e-05,
+    "t_large": 0.96258,
+    "t_small": 0.882787,
+    "drift": 1.07479e-05,
+    "galaxies": {
+     "share_ok": 0.817143,
+     "median_effect": 0.00794325,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.37582,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 300.0,
+    "p2": 3e-05,
+    "t_large": 0.954062,
+    "t_small": 0.875169,
+    "drift": 3.07479e-05,
+    "galaxies": {
+     "share_ok": 0.988571,
+     "median_effect": 0.00690927,
+     "p90_effect": 0.0263741,
+     "collapsed": 0.0,
+     "full": 1.0,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.61987,
+     "dust_over_supply_200kpc": 0.161886
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": true,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 1000.0,
+    "p2": 3e-06,
+    "t_large": 0.974599,
+    "t_small": 0.891988,
+    "drift": 3.74792e-06,
+    "galaxies": {
+     "share_ok": 0.777143,
+     "median_effect": 0.0271771,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.47469,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 1000.0,
+    "p2": 1e-05,
+    "t_large": 0.964398,
+    "t_small": 0.88308,
+    "drift": 1.07479e-05,
+    "galaxies": {
+     "share_ok": 0.788571,
+     "median_effect": 0.0263394,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.4613,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 1000.0,
+    "p2": 3e-05,
+    "t_large": 0.955337,
+    "t_small": 0.875039,
+    "drift": 3.07479e-05,
+    "galaxies": {
+     "share_ok": 0.92,
+     "median_effect": 0.0229386,
+     "p90_effect": 0.086509,
+     "collapsed": 0.0,
+     "full": 1.0,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.14413,
+     "dust_over_supply_200kpc": 0.535966
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": true,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 3000.0,
+    "p2": 3e-06,
+    "t_large": 0.977035,
+    "t_small": 0.89276,
+    "drift": 3.74792e-06,
+    "galaxies": {
+     "share_ok": 0.588571,
+     "median_effect": 0.0799928,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 3000.0,
+    "p2": 1e-05,
+    "t_large": 0.966296,
+    "t_small": 0.88333,
+    "drift": 1.07479e-05,
+    "galaxies": {
+     "share_ok": 0.594286,
+     "median_effect": 0.0764438,
+     "p90_effect": 12.7853,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 3000.0,
+    "p2": 3e-05,
+    "t_large": 0.956651,
+    "t_small": 0.874835,
+    "drift": 3.07478e-05,
+    "galaxies": {
+     "share_ok": 0.68,
+     "median_effect": 0.0677652,
+     "p90_effect": 0.248202,
+     "collapsed": 0.0,
+     "full": 1.0,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.47609,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 10000.0,
+    "p2": 3e-06,
+    "t_large": 0.979824,
+    "t_small": 0.893334,
+    "drift": 3.7479e-06,
+    "galaxies": {
+     "share_ok": 0.234286,
+     "median_effect": 0.252774,
+     "p90_effect": 13.5846,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 10000.0,
+    "p2": 1e-05,
+    "t_large": 0.968474,
+    "t_small": 0.883121,
+    "drift": 1.07478e-05,
+    "galaxies": {
+     "share_ok": 0.251429,
+     "median_effect": 0.243257,
+     "p90_effect": 12.7853,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "step",
+    "p1": 10000.0,
+    "p2": 3e-05,
+    "t_large": 0.957989,
+    "t_small": 0.873949,
+    "drift": 3.07476e-05,
+    "galaxies": {
+     "share_ok": 0.28,
+     "median_effect": 0.21554,
+     "p90_effect": 0.727995,
+     "collapsed": 0.0,
+     "full": 1.0,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": 1.0,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 1e-09,
+    "t_large": 0.896221,
+    "t_small": 0.0245485,
+    "drift": 2.10255e-05,
+    "galaxies": {
+     "share_ok": 0.0171429,
+     "median_effect": 3.63363,
+     "p90_effect": 16.5521,
+     "collapsed": 0.0228571,
+     "full": 0.977143,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 3.16228e-09,
+    "t_large": 0.701306,
+    "t_small": 0.0158253,
+    "drift": 6.64884e-05,
+    "galaxies": {
+     "share_ok": 0.0857143,
+     "median_effect": 0.789246,
+     "p90_effect": 15.2732,
+     "collapsed": 0.0,
+     "full": 1.0,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 1e-08,
+    "t_large": 0.290217,
+    "t_small": 0.00297103,
+    "drift": 0.000210255,
+    "galaxies": {
+     "share_ok": 0.48,
+     "median_effect": 0.109857,
+     "p90_effect": 7.01626,
+     "collapsed": 0.0,
+     "full": 0.988571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 5.72867,
+     "median_02r500": 11.2617,
+     "collapsed": 9,
+     "full": 3
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 3.16228e-08,
+    "t_large": 0.0416683,
+    "t_small": 0.000950381,
+    "drift": 0.000664884,
+    "galaxies": {
+     "share_ok": 0.76,
+     "median_effect": 0.0113018,
+     "p90_effect": 1.0983,
+     "collapsed": 0.0,
+     "full": 0.845714,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.49265,
+     "dust_over_supply_200kpc": 0.923726
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 1e-07,
+    "t_large": 0.0111991,
+    "t_small": 0.000397809,
+    "drift": 0.00210255,
+    "galaxies": {
+     "share_ok": 0.891429,
+     "median_effect": 0.000440808,
+     "p90_effect": 0.148276,
+     "collapsed": 0.0,
+     "full": 0.377143,
+     "median_mass_over_supply": 0.053434
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.75914,
+     "dust_over_supply_200kpc": 0.240099
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 3.16228e-07,
+    "t_large": 0.00171522,
+    "t_small": 0.000950636,
+    "drift": 0.00664884,
+    "galaxies": {
+     "share_ok": 0.982857,
+     "median_effect": 6.92487e-05,
+     "p90_effect": 0.0142926,
+     "collapsed": 0.0,
+     "full": 0.194286,
+     "median_mass_over_supply": 0.0109666
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 2.88469,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.18156,
+     "dust_over_supply_200kpc": 0.0309316
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 1e-06,
+    "t_large": 0.000221123,
+    "t_small": 0.000751261,
+    "drift": 0.0210255,
+    "galaxies": {
+     "share_ok": 1.0,
+     "median_effect": 1.4169e-05,
+     "p90_effect": 0.000531843,
+     "collapsed": 0.0,
+     "full": 0.0628571,
+     "median_mass_over_supply": 0.00312493
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 5.03675,
+     "median_02r500": 0.226805,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.00647,
+     "dust_over_supply_200kpc": 0.000762641
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 3.16228e-06,
+    "t_large": 0.00055603,
+    "t_small": 0.000889019,
+    "drift": 0.0664884,
+    "galaxies": {
+     "share_ok": 1.0,
+     "median_effect": 4.08511e-06,
+     "p90_effect": 6.91881e-05,
+     "collapsed": 0.0,
+     "full": 0.0,
+     "median_mass_over_supply": 0.000954821
+    },
+    "clusters": {
+     "n_ok": 10,
+     "median_r500": 1.04671,
+     "median_02r500": 0.0267863,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.00159,
+     "dust_over_supply_200kpc": 0.000197738
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": true
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 2,
+    "p2": 1e-05,
+    "t_large": 0.000690711,
+    "t_small": 0.000539104,
+    "drift": 0.210255,
+    "galaxies": {
+     "share_ok": 1.0,
+     "median_effect": 1.26291e-06,
+     "p90_effect": 1.89948e-05,
+     "collapsed": 0.0,
+     "full": 0.0,
+     "median_mass_over_supply": 0.00029873
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 0.175137,
+     "median_02r500": 0.00390799,
+     "collapsed": 0,
+     "full": 8
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.00047,
+     "dust_over_supply_200kpc": 5.58977e-05
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 1e-09,
+    "t_large": 0.997432,
+    "t_small": 0.937905,
+    "drift": 7.47927e-07,
+    "galaxies": {
+     "share_ok": 0.0,
+     "median_effect": 8.36408,
+     "p90_effect": 24.9391,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 3.16228e-09,
+    "t_large": 0.991906,
+    "t_small": 0.818046,
+    "drift": 2.36515e-06,
+    "galaxies": {
+     "share_ok": 0.0,
+     "median_effect": 7.48493,
+     "p90_effect": 17.3287,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 1e-08,
+    "t_large": 0.974661,
+    "t_small": 0.538593,
+    "drift": 7.47927e-06,
+    "galaxies": {
+     "share_ok": 0.0171429,
+     "median_effect": 3.86403,
+     "p90_effect": 14.7944,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 3.16228e-08,
+    "t_large": 0.922339,
+    "t_small": 0.155777,
+    "drift": 2.36515e-05,
+    "galaxies": {
+     "share_ok": 0.28,
+     "median_effect": 0.319027,
+     "p90_effect": 15.0396,
+     "collapsed": 0.0514286,
+     "full": 0.885714,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 1e-07,
+    "t_large": 0.776755,
+    "t_small": 0.00193265,
+    "drift": 7.47927e-05,
+    "galaxies": {
+     "share_ok": 0.668571,
+     "median_effect": 0.0118444,
+     "p90_effect": 7.16034,
+     "collapsed": 0.0457143,
+     "full": 0.571429,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55789,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 3.16228e-07,
+    "t_large": 0.461287,
+    "t_small": 0.000569903,
+    "drift": 0.000236515,
+    "galaxies": {
+     "share_ok": 0.862857,
+     "median_effect": 0.000147557,
+     "p90_effect": 0.333477,
+     "collapsed": 0.0114286,
+     "full": 0.297143,
+     "median_mass_over_supply": 0.0184952
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.84488,
+     "dust_over_supply_200kpc": 0.280603
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 1e-06,
+    "t_large": 0.0983582,
+    "t_small": 0.000237413,
+    "drift": 0.000747928,
+    "galaxies": {
+     "share_ok": 0.96,
+     "median_effect": 3.01147e-05,
+     "p90_effect": 0.00947174,
+     "collapsed": 0.0,
+     "full": 0.137143,
+     "median_mass_over_supply": 0.00483411
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 4.62731,
+     "median_02r500": 9.09658,
+     "collapsed": 12,
+     "full": 1
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.01332,
+     "dust_over_supply_200kpc": 0.00190475
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 3.16228e-06,
+    "t_large": 0.00338442,
+    "t_small": 0.0002299,
+    "drift": 0.00236516,
+    "galaxies": {
+     "share_ok": 1.0,
+     "median_effect": 6.3355e-06,
+     "p90_effect": 0.000150711,
+     "collapsed": 0.0,
+     "full": 0.0285714,
+     "median_mass_over_supply": 0.00144686
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 6.91602,
+     "median_02r500": 0.928494,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.0026,
+     "dust_over_supply_200kpc": 0.00032917
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 3,
+    "p2": 1e-05,
+    "t_large": 0.000165998,
+    "t_small": 0.000570261,
+    "drift": 0.00747929,
+    "galaxies": {
+     "share_ok": 1.0,
+     "median_effect": 1.91449e-06,
+     "p90_effect": 3.08826e-05,
+     "collapsed": 0.0,
+     "full": 0.0,
+     "median_mass_over_supply": 0.000449492
+    },
+    "clusters": {
+     "n_ok": 9,
+     "median_r500": 1.13887,
+     "median_02r500": 0.0319892,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.00073,
+     "dust_over_supply_200kpc": 8.79836e-05
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 1e-09,
+    "t_large": 0.999672,
+    "t_small": 0.991846,
+    "drift": 5.16902e-08,
+    "galaxies": {
+     "share_ok": 0.0,
+     "median_effect": 8.36408,
+     "p90_effect": 24.9391,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 3.16228e-09,
+    "t_large": 0.998962,
+    "t_small": 0.974625,
+    "drift": 1.63459e-07,
+    "galaxies": {
+     "share_ok": 0.0,
+     "median_effect": 8.36408,
+     "p90_effect": 24.9391,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 1e-08,
+    "t_large": 0.996725,
+    "t_small": 0.923595,
+    "drift": 5.16902e-07,
+    "galaxies": {
+     "share_ok": 0.0,
+     "median_effect": 8.36408,
+     "p90_effect": 24.9391,
+     "collapsed": 0.0514286,
+     "full": 0.948571,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 3.16228e-08,
+    "t_large": 0.98971,
+    "t_small": 0.790106,
+    "drift": 1.63459e-06,
+    "galaxies": {
+     "share_ok": 0.00571429,
+     "median_effect": 7.48493,
+     "p90_effect": 19.5754,
+     "collapsed": 0.0514286,
+     "full": 0.942857,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 1e-07,
+    "t_large": 0.968111,
+    "t_small": 0.530948,
+    "drift": 5.16902e-06,
+    "galaxies": {
+     "share_ok": 0.171429,
+     "median_effect": 2.21792,
+     "p90_effect": 14.3233,
+     "collapsed": 0.0514286,
+     "full": 0.834286,
+     "median_mass_over_supply": 1.0
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": true,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 3.16228e-07,
+    "t_large": 0.905149,
+    "t_small": 0.232859,
+    "drift": 1.63459e-05,
+    "galaxies": {
+     "share_ok": 0.651429,
+     "median_effect": 0.00128882,
+     "p90_effect": 14.3235,
+     "collapsed": 0.0514286,
+     "full": 0.365714,
+     "median_mass_over_supply": 0.0437998
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 2.55907,
+     "dust_over_supply_200kpc": 1.0
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": true,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 1e-06,
+    "t_large": 0.747446,
+    "t_small": 0.0519626,
+    "drift": 5.16902e-05,
+    "galaxies": {
+     "share_ok": 0.845714,
+     "median_effect": 6.63694e-05,
+     "p90_effect": 1.19023,
+     "collapsed": 0.0514286,
+     "full": 0.177143,
+     "median_mass_over_supply": 0.00860912
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.89182,
+     "dust_over_supply_200kpc": 0.292765
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": false,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 3.16228e-06,
+    "t_large": 0.467536,
+    "t_small": 0.000789054,
+    "drift": 0.000163459,
+    "galaxies": {
+     "share_ok": 0.948571,
+     "median_effect": 1.28579e-05,
+     "p90_effect": 0.000578016,
+     "collapsed": 0.0228571,
+     "full": 0.0571429,
+     "median_mass_over_supply": 0.00246212
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.00551,
+     "dust_over_supply_200kpc": 0.000661015
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   },
+   {
+    "kind": "power",
+    "p1": 5,
+    "p2": 1e-05,
+    "t_large": 0.183885,
+    "t_small": 0.000126498,
+    "drift": 0.000516902,
+    "galaxies": {
+     "share_ok": 1.0,
+     "median_effect": 3.25937e-06,
+     "p90_effect": 5.97557e-05,
+     "collapsed": 0.0,
+     "full": 0.0,
+     "median_mass_over_supply": 0.000753921
+    },
+    "clusters": {
+     "n_ok": 0,
+     "median_r500": 8.13338,
+     "median_02r500": 16.0361,
+     "collapsed": 0,
+     "full": 12
+    },
+    "far": {
+     "n": 33,
+     "velocity_ratio_200kpc": 1.00128,
+     "dust_over_supply_200kpc": 0.000162992
+    },
+    "held_at_z1": null,
+    "pass": {
+     "galaxies": true,
+     "large": false,
+     "small": false,
+     "clusters": false
+    }
+   }
+  ],
+  "step": {
+   "n": 15,
+   "n_galaxies": 3,
+   "n_galaxies_large": 3,
+   "n_galaxies_small": 3,
+   "n_all": 0,
+   "best_t_large": 0.955337,
+   "velocity_ratio_200kpc": [
+    1.30333,
+    2.14413
+   ]
+  },
+  "power": {
+   "n": 27,
+   "n_galaxies": 9,
+   "n_galaxies_large": 0,
+   "n_galaxies_small": 0,
+   "n_all": 0,
+   "best_t_large": 0.467536,
+   "velocity_ratio_200kpc": null
+  }
+ },
+ "soft_steps": [
+  {
+   "density": 10.0,
+   "depth": 1e-05,
+   "t_large": 0.968384,
+   "t_small": 0.896251,
+   "drift": 1.07479e-05,
+   "galaxies": {
+    "share_ok": 0.817143,
+    "median_effect": 0.000236315,
+    "p90_effect": 13.5846,
+    "collapsed": 0.0514286,
+    "full": 0.948571,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 2.38737,
+    "0.4": 2.5712
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 10.0,
+   "depth": 2e-05,
+   "t_large": 0.964912,
+   "t_small": 0.893112,
+   "drift": 2.07479e-05,
+   "galaxies": {
+    "share_ok": 1.0,
+    "median_effect": 0.00020667,
+    "p90_effect": 0.000809715,
+    "collapsed": 0.0,
+    "full": 1.0,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 1.04005,
+    "0.4": 1.36087
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 10.0,
+   "depth": 3e-05,
+   "t_large": 0.962899,
+   "t_small": 0.891284,
+   "drift": 3.07479e-05,
+   "galaxies": {
+    "share_ok": 1.0,
+    "median_effect": 0.000204314,
+    "p90_effect": 0.000797217,
+    "collapsed": 0.0,
+    "full": 1.0,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 1.03959,
+    "0.4": 1.3576
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 30.0,
+   "depth": 1e-05,
+   "t_large": 0.962788,
+   "t_small": 0.886853,
+   "drift": 1.07479e-05,
+   "galaxies": {
+    "share_ok": 0.817143,
+    "median_effect": 0.000769196,
+    "p90_effect": 13.5846,
+    "collapsed": 0.0514286,
+    "full": 0.948571,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 2.38737,
+    "0.4": 2.5712
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 30.0,
+   "depth": 2e-05,
+   "t_large": 0.958323,
+   "t_small": 0.882827,
+   "drift": 2.07479e-05,
+   "galaxies": {
+    "share_ok": 1.0,
+    "median_effect": 0.000676325,
+    "p90_effect": 0.00261468,
+    "collapsed": 0.0,
+    "full": 1.0,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 1.11627,
+    "0.4": 1.77809
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 30.0,
+   "depth": 3e-05,
+   "t_large": 0.955737,
+   "t_small": 0.880482,
+   "drift": 3.07479e-05,
+   "galaxies": {
+    "share_ok": 1.0,
+    "median_effect": 0.000669131,
+    "p90_effect": 0.00257688,
+    "collapsed": 0.0,
+    "full": 1.0,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 1.11516,
+    "0.4": 1.77333
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 100.0,
+   "depth": 1e-05,
+   "t_large": 0.961634,
+   "t_small": 0.88332,
+   "drift": 1.07479e-05,
+   "galaxies": {
+    "share_ok": 0.817143,
+    "median_effect": 0.00263456,
+    "p90_effect": 13.5846,
+    "collapsed": 0.0514286,
+    "full": 0.948571,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 2.38737,
+    "0.4": 2.90499
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 100.0,
+   "depth": 2e-05,
+   "t_large": 0.95658,
+   "t_small": 0.878787,
+   "drift": 2.07479e-05,
+   "galaxies": {
+    "share_ok": 1.0,
+    "median_effect": 0.00231576,
+    "p90_effect": 0.00891001,
+    "collapsed": 0.0,
+    "full": 1.0,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 1.30569,
+    "0.4": 2.40993
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  },
+  {
+   "density": 100.0,
+   "depth": 3e-05,
+   "t_large": 0.953658,
+   "t_small": 0.876145,
+   "drift": 3.07479e-05,
+   "galaxies": {
+    "share_ok": 1.0,
+    "median_effect": 0.00229154,
+    "p90_effect": 0.00878474,
+    "collapsed": 0.0,
+    "full": 1.0,
+    "median_mass_over_supply": 1.0
+   },
+   "clusters": {
+    "n_ok": 0,
+    "median_r500": 8.13338,
+    "median_02r500": 16.0361,
+    "collapsed": 0,
+    "full": 12
+   },
+   "velocity_ratio": {
+    "0.2": 1.30333,
+    "0.4": 2.40338
+   },
+   "share_held": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  }
+ ],
+ "wells": {
+  "galaxies": [
+   2.99823e-08,
+   3.38497e-08,
+   3.64866e-08,
+   3.96592e-08,
+   4.25932e-08,
+   4.72569e-08,
+   5.26316e-08,
+   5.77077e-08,
+   6.62613e-08,
+   7.03412e-08,
+   7.44605e-08,
+   7.60835e-08,
+   7.82579e-08,
+   8.2977e-08,
+   8.54156e-08,
+   8.70306e-08,
+   8.91116e-08,
+   9.34138e-08,
+   9.96341e-08,
+   1.05791e-07,
+   1.11517e-07,
+   1.14732e-07,
+   1.15587e-07,
+   1.20321e-07,
+   1.25212e-07,
+   1.27874e-07,
+   1.3118e-07,
+   1.36848e-07,
+   1.4062e-07,
+   1.43021e-07,
+   1.50864e-07,
+   1.55035e-07,
+   1.60466e-07,
+   1.63088e-07,
+   1.70498e-07,
+   1.77157e-07,
+   1.80693e-07,
+   1.91299e-07,
+   1.99799e-07,
+   2.00767e-07,
+   2.01379e-07,
+   2.083e-07,
+   2.11925e-07,
+   2.13299e-07,
+   2.14623e-07,
+   2.17961e-07,
+   2.21016e-07,
+   2.22583e-07,
+   2.24604e-07,
+   2.30802e-07,
+   2.37367e-07,
+   2.37435e-07,
+   2.50065e-07,
+   2.56169e-07,
+   2.56532e-07,
+   2.65979e-07,
+   2.68458e-07,
+   2.71414e-07,
+   2.71754e-07,
+   2.76347e-07,
+   2.78225e-07,
+   2.83897e-07,
+   2.86461e-07,
+   2.87938e-07,
+   2.94484e-07,
+   2.96159e-07,
+   2.96864e-07,
+   3.0165e-07,
+   3.05742e-07,
+   3.10935e-07,
+   3.26094e-07,
+   3.26879e-07,
+   3.33946e-07,
+   3.34901e-07,
+   3.39904e-07,
+   3.42258e-07,
+   3.48081e-07,
+   3.52096e-07,
+   3.54113e-07,
+   3.74126e-07,
+   3.74592e-07,
+   3.77186e-07,
+   3.90604e-07,
+   3.94711e-07,
+   4.01899e-07,
+   4.0462e-07,
+   4.0878e-07,
+   4.09901e-07,
+   4.17731e-07,
+   4.25409e-07,
+   4.34814e-07,
+   4.36657e-07,
+   4.63701e-07,
+   4.64566e-07,
+   4.90508e-07,
+   5.07515e-07,
+   5.17008e-07,
+   5.25087e-07,
+   5.34601e-07,
+   5.34861e-07,
+   5.67457e-07,
+   5.88251e-07,
+   6.02493e-07,
+   6.11105e-07,
+   6.40379e-07,
+   6.4969e-07,
+   6.53348e-07,
+   6.5974e-07,
+   6.71185e-07,
+   7.01534e-07,
+   7.33855e-07,
+   7.74076e-07,
+   7.96118e-07,
+   8.11107e-07,
+   9.0473e-07,
+   9.73746e-07,
+   9.99974e-07,
+   1.01958e-06,
+   1.03009e-06,
+   1.20059e-06,
+   1.20882e-06,
+   1.32441e-06,
+   1.36724e-06,
+   1.4712e-06,
+   1.49363e-06,
+   1.60572e-06,
+   1.69415e-06,
+   1.73565e-06,
+   1.74482e-06,
+   1.77209e-06,
+   1.78597e-06,
+   1.79358e-06,
+   1.88244e-06,
+   2.15968e-06,
+   2.2675e-06,
+   2.28309e-06,
+   2.30371e-06,
+   2.48097e-06,
+   2.49231e-06,
+   2.53221e-06,
+   2.5494e-06,
+   2.56149e-06,
+   2.59833e-06,
+   2.59906e-06,
+   2.71242e-06,
+   2.73134e-06,
+   2.73262e-06,
+   2.74256e-06,
+   2.74322e-06,
+   2.92709e-06,
+   2.97527e-06,
+   3.20405e-06,
+   3.25252e-06,
+   3.25485e-06,
+   3.55299e-06,
+   3.57e-06,
+   3.69711e-06,
+   3.72908e-06,
+   3.75972e-06,
+   3.77103e-06,
+   3.99934e-06,
+   4.07061e-06,
+   4.09733e-06,
+   4.10316e-06,
+   4.19893e-06,
+   4.24061e-06,
+   4.4469e-06,
+   4.46257e-06,
+   4.57104e-06,
+   4.752e-06,
+   4.97067e-06,
+   5.13765e-06,
+   5.18262e-06,
+   5.4343e-06,
+   5.96439e-06
+  ],
+  "clusters": [
+   6.28831e-05,
+   6.96591e-05,
+   7.16221e-05,
+   7.55679e-05,
+   8.20411e-05,
+   8.59119e-05,
+   8.60099e-05,
+   0.000101443,
+   0.000104553,
+   0.000113092,
+   0.000114355,
+   0.000115611
+  ],
+  "gap": 10.5431
+ }
+}
