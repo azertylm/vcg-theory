@@ -94,6 +94,7 @@ REQUIRED = [
     "docs/NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md",
     "docs/NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md",
     "docs/NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md",
+    "docs/NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -182,6 +183,8 @@ REQUIRED = [
     "scripts/105_tour40_hawking_subaru_v90.py", "scripts/106_tour40_mars_v90.py", "scripts/107_tour40_bulles_reliques_v90.py", "scripts/108_tour40_controles_v90.py", "tests/test_paris_v90.py",
     "results/tour41_capture_v91.json", "results/tour41_capture_checks_v91.json", "results/tour41_naines_v91.json", "results/tour41_naines_checks_v91.json", "results/tour41_controles_v91.json",
     "scripts/109_tour41_capture_v91.py", "scripts/110_tour41_naines_v91.py", "scripts/111_tour41_controles_v91.py", "tests/test_paris_v91.py",
+    "data/literature/lvdb_mw_faint_dwarfs_v1.1.3.csv", "results/tour42_bulles_v92.json", "results/tour42_bulles_checks_v92.json", "results/tour42_galaxies_v92.json", "results/tour42_galaxies_checks_v92.json", "results/tour42_controles_v92.json",
+    "scripts/112_tour42_bulles_v92.py", "scripts/113_tour42_galaxies_v92.py", "scripts/114_tour42_controles_v92.py", "tests/test_paris_v92.py",
 ]
 
 

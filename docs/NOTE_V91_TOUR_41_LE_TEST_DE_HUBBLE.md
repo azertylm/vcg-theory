@@ -1,6 +1,6 @@
 # Note V91 — Tour 41 : le télescope Hubble a-t-il déjà exclu les trous noirs du Big Bang ?
 
-[← V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V92 →](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md)
 
 *Suite du tour 40, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
 

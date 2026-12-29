@@ -4,6 +4,8 @@
 
 *Idée de Valentin Richaud, réponse de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
 
+**Mise à jour du 29 décembre 2026 ([tour 42](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md)) :** l'exclusion de Loeb avait déjà été réfutée par Cline en 2024 ([arXiv:2409.01993](https://arxiv.org/abs/2409.01993)) ; je l'avais manqué, le résultat du volet D n'est donc pas nouveau. Le calcul des bulles du volet E est confirmé par un second calcul, à 5 % près.
+
 ## 1. Protocole et engagements avant le calcul
 
 *Écrit le 29 décembre 2026, avant tout code du tour 40.*
