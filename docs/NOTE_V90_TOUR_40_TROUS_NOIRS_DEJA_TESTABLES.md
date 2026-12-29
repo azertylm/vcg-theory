@@ -74,3 +74,149 @@ La fenêtre du tour 39 compte 5 facteurs dix (10¹⁷ à 10²² g). Une plage es
 **Prédictions de Gemini, notées ici :** M_min = 1,5 × 10¹⁷ g, de 0,8 à 2,5 (80 %) ; M_max = 4 × 10²² g, de 2 à 8 (75 %) ; Mars, écart médian de 1 à 15 cm (75 %) ; β/H de 5 à 10, pic entre 0,1 et 1 Hz, amplitude de 10⁻⁹ à 10⁻⁷ (70 %) ; LISA au-dessus de 10 pour les bulles, entre 1 et 30 pour le plasma (65 %) ; plafond des reliques à 1,0 × 10⁶ g (question, sans confiance). Sa prédiction sur le champ externe de SPARC n'est pas testée : la table de Chae et al. 2021 n'est pas accessible.
 
 **Déjà connu, donc pas à l'aveugle :** les limites publiées citées plus haut ; Q1, Q3, Q7 et Q9 s'appuient dessus.
+
+## 2. Résultats
+
+*Écrit le 29 décembre 2026, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **Non, on ne peut pas encore les exclure.** Des trous noirs nés du Big Bang, de 2,7 × 10¹⁷ à 3,5 × 10²³ g, peuvent toujours faire toute la matière noire. La fenêtre est même **plus large** que les 5 facteurs dix habituels : elle en compte 6.
+- **La distance Terre–Mars ne les verra pas.** Une fois les orbites réajustées, l'effet typique est de 0,35 mm en dix ans, quand la mesure est précise à un mètre.
+- **Une exclusion publiée ne tient pas dans mon calcul :** celle d'A. Loeb surestime l'effet d'environ 110 fois.
+- **Le seul vrai danger pour l'idée vient d'un article de 2025 avec le télescope Hubble,** sur une seule petite galaxie. S'il est confirmé, il ferme deux facteurs dix, en plein milieu.
+- **Survivre n'est pas être prouvé.** Aucun signe positif n'existe : les douze candidats annoncés en 2026 sont très probablement des étoiles variables.
+
+### A. Le bas de la fenêtre : la lueur de Hawking
+
+Mon calcul retrouve deux valeurs connues : la puissance lumineuse d'un trou noir immobile (3,37 × 10⁻⁵ pour 3,36 × 10⁻⁵ attendu) et l'amplification maximale de la lumière par la rotation (4,4 % pour 4,4 % attendu).
+
+| | Masse la plus basse permise |
+| :--- | --: |
+| **Trou noir immobile, spectre de SPI (officiel)** | **2,7 × 10¹⁷ g** |
+| Rotation de 0,9 | 9,9 × 10¹⁷ g |
+| Publié avec les mêmes données, immobile (Berteaud et al. 2022) | 4 × 10¹⁷ g |
+| Gemini | 1,5 × 10¹⁷ g |
+
+L'article publié fait mieux que moi car il ajuste en même temps les étoiles, le gaz et l'antimatière de la Galaxie. Je n'utilise que la part en forme de halo ; avec elle seule, les auteurs trouvent environ 2 × 10¹⁷ g.
+
+### B. Le haut : Subaru
+
+| Hypothèse | Masse la plus haute permise |
+| :--- | --: |
+| **Étoiles de 4 à 15 rayons solaires (officiel)** | **3,5 × 10²³ g** |
+| Étoiles de 2 à 5 rayons | 1,7 × 10²³ g |
+| Étoiles d'un rayon | 8,7 × 10²² g |
+| Efficacité de 0,3 à 0,7 | inchangé |
+| Gemini | 4 × 10²² g |
+
+Aucun éclair n'est retenu, selon la relecture de Mróz et Udalski. La taille des étoiles décide de tout : un petit trou noir devant une grosse étoile ne l'éclaire presque pas. Mon chiffre rejoint la mise à jour de 2026, qui contraint au-dessus de 10⁻¹⁰ M☉, soit 2 × 10²³ g. **Entre 10²² et 10²³ g, la fenêtre est donc ouverte,** alors que le tour 39 la fermait.
+
+### C. La distance Terre–Mars
+
+40 à 120 décennies simulées par masse, 368 trous noirs suivis à chaque fois pour 10²⁰ g. La méthode est vérifiée contre une intégration directe, à 0,02 % près.
+
+| Masse | Écart avant réajustement, 10 ans | Écart après | 20 ans, après | Cas sur 20 le plus fort, 20 ans |
+| :--- | --: | --: | --: | --: |
+| 10¹⁷ g | 0,70 mm | 0,15 mm | 0,31 mm | 0,77 mm |
+| 10¹⁸ g | 1,5 mm | 0,27 mm | 0,70 mm | 2,5 mm |
+| 10¹⁹ g | 1,7 mm | 0,33 mm | 1,3 mm | 7,6 mm |
+| 10²⁰ g | 1,8 mm | 0,35 mm | 1,3 mm | 2,1 cm |
+| 10²¹ g | 1,2 mm | 0,29 mm | 0,78 mm | 1,2 cm |
+| 10²² g | 0,37 mm | 0,10 mm | 0,60 mm | 1,1 cm |
+
+- **Rien n'est détectable,** à aucune masse. Même si toutes les masses d'astéroïdes étaient connues, il faudrait mesurer 24 fois mieux pendant 20 ans \*. Avec les astéroïdes tels qu'ils sont, 6 000 fois mieux.
+- **Gemini avait prévu 1 à 15 cm.** Son calcul compte une impulsion pleine et ne réajuste pas les orbites. Il l'avait d'ailleurs signalé lui-même.
+- L'article de Tran et al. (2024) ne réajuste pas non plus les orbites. Il annonce une détection possible par décennie, avec un seuil bien plus optimiste que le mien ; je ne la retrouve pas.
+
+### D. L'exclusion de Loeb
+
+Loeb compte les trous noirs qui entrent et sortent d'une sphère de 50 fois la distance Terre–Soleil, et traite cette masse comme si elle s'ajoutait au Soleil. Je retrouve bien son chiffre : 1,9 × 10⁻¹³ M☉ par an pour 10²⁰ g \*.
+
+**Mais une masse située hors de l'orbite de Mars ne tire presque pas Mars vers le Soleil.** Dans la simulation, la fausse perte de masse que verraient les éphémérides est de 1,7 × 10⁻¹⁵ M☉ par an. C'est 110 fois moins, et 29 fois sous la limite mesurée. Avec Saturne, le résultat est le même. À toutes les masses, la marge est d'au moins 7.
+
+**Critère non atteint : l'exclusion n'est pas confirmée.** Réserve : mon modèle n'a que le Soleil, la Terre et une planète à la fois, et une ceinture d'astéroïdes fictive. Loeb écrit lui-même qu'il faut des simulations détaillées.
+
+### E. Les bulles du Big Bang
+
+Pour 10²⁰ g, à 4,3 × 10⁵ GeV, avec l'ancienne méthode :
+
+| Force de la transition α | Durée β/H qu'il faut | Signal de LISA, bulles | Signal de LISA, plasma |
+| :--- | --: | --: | --: |
+| 0,5 | 3,8 | 3 326 | 46 |
+| 1 | 5,3 | 1 571 | 56 |
+| 3 | 6,9 | 970 | 54 |
+| 10 | 7,8 | 813 | 51 |
+| 100 | 8,2 | 764 | 51 |
+
+- **LISA verrait ces ondes,** bulles comme plasma. Le pic tombe entre 0,09 et 0,7 Hz, comme Gemini l'annonçait. Les simples rides, elles, culminent près de 0,01 Hz : on saurait les distinguer. (Il donnait 3 mHz pour les rides ; la bonne fréquence d'horizon est 11,5 mHz.)
+- **Le réglage est extrême :** une transition 10 % plus lente donne 3 × 10⁴ fois trop de matière noire ; 10 % plus rapide, un million de fois trop peu.
+- **Mon calcul ne retrouve pas exactement la formule publiée :** à transition forte, j'obtiens 8,2 et la formule donne 6,7 \*. Je n'ai pas trouvé l'origine de l'écart. Les conclusions sur LISA ne changent pas.
+- **La méthode elle-même est contestée.** Franciolini, Gouttenoire et Jinno (Phys. Rev. Lett., avril 2026), dont l'un des auteurs de l'ancienne méthode, concluent que ces transitions lentes ne semblent pas donner de trous noirs en nombre observable. Un autre article défend le mécanisme. Mon calcul montre une partie du problème \* : selon que l'on compare les densités au même instant ou à la même taille, la durée passe de 7,8 à 9,2.
+
+### F. Les reliques de Planck, l'idée de Gemini
+
+De micro-trous noirs, d'un gramme à une tonne, s'évaporent en un éclair. S'il en reste un grain de la masse de Planck, ces grains pourraient être la matière noire.
+
+- **Plafond confirmé :** masse de départ d'au plus 1,11 × 10⁶ g (Gemini : 1,0 à 1,05 × 10⁶).
+- **La limite des ondes gravitationnelles ne ferme rien.** Le coefficient de Gemini est 7,5 fois trop sévère ; même avec le sien, toute la fenêtre reste ouverte, de 0,6 g à une tonne, soit 6 facteurs dix.
+- **Presque impossible à tester :** il passerait un grain à travers chacun de nous tous les 3 ans environ, sans aucun effet s'il est neutre.
+- **Le point faible :** rien ne prouve que l'évaporation s'arrête. C'est une hypothèse sur la gravité quantique, pas un calcul.
+
+### Hubble, le test à surveiller
+
+Dans une galaxie naine très dense, un trou noir de 10¹⁹ g finit par tomber dans une étoile et la détruit, surtout si elle est lourde. L'article (arXiv:2503.03352) compare le nombre d'étoiles légères et lourdes de Triangulum II. Il exclut que ces trous noirs soient toute la matière noire à 3,7σ, et plus de 55 % à 2σ. Les auteurs disent que l'extension de 10¹⁸ à 10²⁰ g est marginale, et avec des hypothèses plus larges la limite à 2σ disparaît (1,2). Une seule galaxie, une seule équipe : selon ma règle, cela ne compte pas encore.
+
+### Le décompte et les parts
+
+| Ce que l'on compte \* | Facteurs dix ouverts, de 10¹⁷ à 10²² g |
+| :--- | --: |
+| **Mon calcul (officiel)** | **4,6** |
+| Avec la limite publiée de SPI | 4,4 |
+| Trous noirs tournant à 0,9 | 4,0 |
+| Si Hubble est confirmé | 2,6 |
+
+- **Les miennes : inchangées,** 88,0 particules / 6,0 hybride / 3,0 MOND / 2,5 trous noirs du Big Bang / 0,5 autre.
+- **Celles de Gemini :** sa première ligne s'applique, **91,0 / 0,7 / 5,0 / 3,3** (trous noirs de 6 à 5).
+
+### Les prédictions
+
+**Les miennes : 6 sur 10**
+
+| | Prédiction | Mesure | Juste ? |
+| :--- | :--- | --: | :-: |
+| Q1 | M_min sans rotation : de 3 à 6 × 10¹⁷ g | 2,7 × 10¹⁷ g | **non** |
+| Q2 | Rotation : M_min monte d’au moins 1,5 fois | × 3,7 | oui |
+| Q3 | M_max : de 2 à 20 × 10²² g | 3,5 × 10²³ g | **non** |
+| Q4 | Mars : écart médian de 0,1 à 2 cm | 0,35 mm | **non** |
+| Q5 | Aucune masse détectable avec Mars | aucune | oui |
+| Q6 | L’exclusion de Loeb n’est pas confirmée | non confirmée | oui |
+| Q7 | Bulles, transition forte : β/H de 5 à 8 | 8,2 | **non** |
+| Q8 | LISA voit la queue des bulles à plus de 10 | au moins 764 | oui |
+| Q9 | Reliques : plafond de 0,5 à 1,5 × 10⁶ g | 1,1 × 10⁶ g | oui |
+| Q10 | Au moins 4 facteurs dix ouverts | 4,6 | oui |
+
+**Celles de Gemini : 1 sur 5.** Juste : la durée, la fréquence et la force des ondes des bulles (β/H de 5,3 à 7,8, à 10 % près sur l'amplitude haute et la fréquence basse). Fausses : le bas de la fenêtre (1,5 pour 2,7 × 10¹⁷), le haut (4 pour 35 × 10²²), Mars, et LISA pour le plasma (au plus 30 annoncé, 56 trouvé).
+
+**Depuis le début :** 291 sur 412 pour moi, 178 sur 249 pour Gemini.
+
+### Limites
+
+- **Volet A :** une seule composante du ciel, halo de forme fixée, photons directs seulement.
+- **Volet B :** efficacité constante, tailles d'étoiles reprises d'une fourchette publiée, halos classiques.
+- **Volets C et D :** trajectoires en ligne droite, astéroïdes fictifs, une planète à la fois. Un vrai ajustement d'éphémérides en compte des centaines.
+- **Volet E :** méthode contestée, et mon exposant vaut environ la moitié de celui de la formule publiée.
+- Trous noirs tous de même masse, répartis comme la matière noire. Aucune dérivation vérifiée par un tiers.
+
+### Fichiers
+
+- `scripts/105_tour40_hawking_subaru_v90.py` → [`results/tour40_bords_v90.json`](../results/tour40_bords_v90.json) et [`results/tour40_bords_checks_v90.json`](../results/tour40_bords_checks_v90.json) : volets A et B.
+- `scripts/106_tour40_mars_v90.py` → [`results/tour40_mars_v90.json`](../results/tour40_mars_v90.json) et [`results/tour40_mars_checks_v90.json`](../results/tour40_mars_checks_v90.json) : volets C et D.
+- `scripts/107_tour40_bulles_reliques_v90.py` → [`results/tour40_bulles_v90.json`](../results/tour40_bulles_v90.json) et [`results/tour40_bulles_checks_v90.json`](../results/tour40_bulles_checks_v90.json) : volets E et F.
+- `scripts/108_tour40_controles_v90.py` → [`results/tour40_controles_v90.json`](../results/tour40_controles_v90.json) : contrôles après coup.
+- `data/literature/spi_nfw_2022.npz` : composante de halo du spectre de SPI (Zenodo 6505275, CC BY 4.0).
+- `tests/test_paris_v90.py` ; protocole figé par empreinte.
+
+### Références
+
+Page 1976 ; Press et Teukolsky 1974 ; Berteaud et al. 2022 (arXiv:2202.07483) ; Niikura et al. 2019 ; Sugiyama et al. 2026 (arXiv:2602.05840) ; Mróz et Udalski 2026 (arXiv:2604.00111) ; arXiv:2605.19332 ; arXiv:2503.03352 ; Loeb 2024 (arXiv:2408.10799) ; Tran et al. 2024 (arXiv:2312.17217) ; INPOP21a ; Gouttenoire et Volansky 2023 (arXiv:2305.04942) ; Franciolini, Gouttenoire et Jinno 2026 (Phys. Rev. Lett. 136, 171404) ; Ai et Xie (doi 10.1103/djx9-rph9) ; Caprini et al. 2016 ; Huber et Konstandin 2008 ; limite des ondes d'après arXiv:2503.14332.

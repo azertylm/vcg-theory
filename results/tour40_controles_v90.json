@@ -1,0 +1,67 @@
+{
+ "script": "scripts/108_tour40_controles_v90.py",
+ "open_decades": {
+  "mine": 4.574645025812751,
+  "with_published_spi_limit": 4.3979400086720375,
+  "spinning_holes": 4.0050401334751315,
+  "if_hubble_counts": 2.5746450258127513,
+  "up_to_subaru": 6.117397953430283
+ },
+ "mars": {
+  "precision_gain_needed_20_years_if_asteroids_known": 24.237909442507146,
+  "precision_gain_needed_with_asteroids": 5778.411816659821,
+  "one_day_error_needed_mm_20_years": 22.899821661963912,
+  "gemini_low_estimate_over_mine_10_years": 28.56376494927872
+ },
+ "loeb": {
+  "his_estimate_recomputed_1e20": 1.9279139866112604e-13,
+  "simulation_1e20": 1.7476033278082433e-15,
+  "ratio": 110.31759644387687,
+  "margin_below_limit_1e20": 28.610611575515538,
+  "margin_below_limit_any_mass": 6.973817282744633
+ },
+ "bubbles": {
+  "beta_over_h_published_formula": 6.688062485623622,
+  "mine_strongest": 8.159286499023438,
+  "waves": {
+   "sound": {
+    "peak_hz": 0.5586824460377234,
+    "omega_h2": 1.887292247985921e-07,
+    "snr_lisa": 136.93268595957147,
+    "lifetime_factor": 0.5121977887272097
+   },
+   "bubbles": {
+    "peak_hz": 0.11140977432682085,
+    "omega_h2": 2.7740923358942188e-08,
+    "snr_lisa": 1972.9672602911428
+   }
+  },
+  "beta_over_h_range_by_convention": [
+   7.7713470458984375,
+   9.248550415039062
+  ]
+ },
+ "relics": {
+  "gemini_limit_over_published": 0.1334363380230151,
+  "decades_open": 6.26833280498822
+ },
+ "frozen_at_half_mass": [
+  {
+   "mass_g": 100.0,
+   "share_at_birth": 2.689459875754625e-24,
+   "temperature_gev": 434893705963581.56
+  },
+  {
+   "mass_g": 100000.0,
+   "share_at_birth": 8.504818883018077e-23,
+   "temperature_gev": 13752546509164.701
+  },
+  {
+   "mass_g": 100000000.0,
+   "share_at_birth": 2.689459875754626e-21,
+   "temperature_gev": 434893705963.5816
+  }
+ ],
+ "fall_through_neptune_orbit_days": 347.0993805516204,
+ "check_numpy": "2.5.3"
+}

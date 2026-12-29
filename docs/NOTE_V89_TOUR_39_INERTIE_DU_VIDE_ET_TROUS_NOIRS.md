@@ -1,6 +1,6 @@
 # Note V89 — Tour 39 : l'inertie peut-elle naître du vide ? Et la matière noire, de trous noirs du Big Bang ?
 
-[← V88](NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V88](NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V90 →](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md)
 
 *Idées de Valentin Richaud, réponse de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
 

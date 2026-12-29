@@ -92,6 +92,7 @@ REQUIRED = [
     "docs/NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md",
     "docs/NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md",
     "docs/NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md",
+    "docs/NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -175,6 +176,9 @@ REQUIRED = [
     "results/tour39_vide_v89.json", "results/tour39_vide_checks_v89.json", "results/tour39_sparc_v89.json", "results/tour39_sparc_checks_v89.json",
     "results/tour39_trous_noirs_v89.json", "results/tour39_trous_noirs_checks_v89.json", "results/tour39_controles_v89.json",
     "scripts/101_tour39_vide_v89.py", "scripts/102_tour39_sparc_v89.py", "scripts/103_tour39_trous_noirs_v89.py", "scripts/104_tour39_controles_v89.py", "tests/test_paris_v89.py",
+    "data/literature/spi_nfw_2022.npz", "results/tour40_bords_v90.json", "results/tour40_bords_checks_v90.json", "results/tour40_mars_v90.json", "results/tour40_mars_checks_v90.json",
+    "results/tour40_bulles_v90.json", "results/tour40_bulles_checks_v90.json", "results/tour40_controles_v90.json",
+    "scripts/105_tour40_hawking_subaru_v90.py", "scripts/106_tour40_mars_v90.py", "scripts/107_tour40_bulles_reliques_v90.py", "scripts/108_tour40_controles_v90.py", "tests/test_paris_v90.py",
 ]
 
 
