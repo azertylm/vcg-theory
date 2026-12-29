@@ -1,6 +1,6 @@
 # Note V90 — Tour 40 : peut-on déjà exclure les trous noirs nés du Big Bang ?
 
-[← V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md)
+[← V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V91 →](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md)
 
 *Idée de Valentin Richaud, réponse de Gemini, calcul de Claude (IA). Travail exploratoire, non relu. Ce tour ne teste pas la VCG.*
 

@@ -2,11 +2,11 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 40 la V90, et le tour 41 sera la V91.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 41 la V91, et le tour 42 sera la V92.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 40)
+## Où en sont les paris (après le tour 41)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
@@ -16,7 +16,7 @@ La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque to
 | MOND seul | 3,0 % | 3,3 % |
 | Autre | 0,5 % | — |
 
-Prédictions justes depuis le début : 291 sur 412 pour Claude, 178 sur 249 pour Gemini.
+Prédictions justes depuis le début : 297 sur 420 pour Claude, 178 sur 249 pour Gemini (qui n'a pas parié au tour 41).
 
 ## Les notes
 
@@ -62,6 +62,7 @@ Prédictions justes depuis le début : 291 sur 412 pour Claude, 178 sur 249 pour
 | [V88](NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md) | 38 | Le poids de l'inertie, de la gravité et des trous noirs (idée de Valentin) | 0,16 % de la matière noire au mieux. L'inertie modifiée ne semble pas suivre l'expansion, mais les relevés se contredisent. | 1 et 2 |
 | [V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md) | 39 | L'inertie née du vide, et les trous noirs nés du Big Bang (idées de Valentin et de Gemini) | L'inertie du vide simple est fermée : orbite, valeur et lumière. Les trous noirs du Big Bang restent permis, et LISA pourra trancher. | 1 et 2 |
 | [V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md) | 40 | Peut-on déjà exclure les trous noirs nés du Big Bang ? | Non : ils restent permis de 3 × 10¹⁷ à 3 × 10²³ g. Mars ne les verra pas, et une exclusion publiée ne tient pas dans mon calcul. Hubble est à surveiller. | 1 et 2 |
+| [V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md) | 41 | Le télescope Hubble a-t-il déjà exclu les trous noirs du Big Bang ? | Pas encore : le test tient sur sa première étape, mais personne n'a pu mesurer la matière noire de Triangulum II. Les données penchent quand même contre eux. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 
