@@ -17,19 +17,21 @@
   "expected": 0.1,
   "below_tenth": 0.039875,
   "expected_tenth": 0.03,
+  "median_flux_long": 0.6036232340375529,
+  "median_flux_short": 3.3824186734158292,
   "mean_radius_at_z1_rsun": 17.483040329379143
  },
  "published_results": {
   "l2_k1_unity_msun": {
-   "mine": 2.013440879031693e-15,
+   "mine": 5.028992139685286e-16,
    "published": 6e-15
   },
   "l2_k10_unity_msun": {
-   "mine": 2.803166178866309e-13,
+   "mine": 1.5705301631126413e-15,
    "published": 1e-14
   },
   "au_best_limit": {
-   "mine": 0.0010305642608135423,
+   "mine": 0.0010943025702166587,
    "published": 0.001
   }
  },

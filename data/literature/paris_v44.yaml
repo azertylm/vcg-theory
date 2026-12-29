@@ -968,8 +968,9 @@ round45:
     long: {share: 0.93, t90_median_s: 45.0, t90_dex: 0.5, z_median: 1.6, z_ln: 0.6, variability_s: 0.045}
     short: {share: 0.07, t90_median_s: 0.3, t90_dex: 0.5, z_median: 0.5, z_ln: 0.5, variability_s: 0.010}
     z_range: [0.05, 8.0]
-    flux_median: 0.6                                                 # photons / cm2 / s, 15-150 keV, mean over T90 ; adopted
+    flux_median: 0.6                                                 # long bursts ; the first run also used it for short bursts, by mistake
     flux_dex: 0.45
+    trigger: {signal_to_noise: 7.0, slope: 1.0, max_ratio: 300.0}    # after the first validation : a burst must be detected ; adopted
     lorentz: 300.0
     variability_dex: 0.5
     detector: {area_cm2: 1300.0, background_area_cm2: 2400.0, background: 10.0, threshold: 5.0, calibration: 0.05, source: "Fedderke and Sibiryakov 2025, arXiv:2411.12947 (Swift/BAT class)"}

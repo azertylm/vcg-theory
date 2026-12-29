@@ -56,9 +56,13 @@ def bursts(n, seed=45):
     out["t90"] = pick("t90_median_s") * 10 ** (pick("t90_dex") * rng.normal(size=n))
     out["z"] = np.clip(pick("z_median") * np.exp(pick("z_ln") * rng.normal(size=n)), *D["z_range"])
     out["variability"] = pick("variability_s") * 10 ** (D["variability_dex"] * rng.normal(size=n))                    # rest frame
-    out["flux"] = D["flux_median"] * 10 ** (D["flux_dex"] * rng.normal(size=n))
+    # A burst must trigger the detector to be in a catalogue. The first validation forgot it, and most short bursts were invisible. Long bursts
+    # keep the flux of the protocol, never under the trigger level ; short bursts start at that level, with numbers falling as 1 / flux.
+    d = D["detector"]; low = D["trigger"]["signal_to_noise"] * np.sqrt(d["background"] * d["background_area_cm2"] / out["t90"]) / d["area_cm2"]
+    short = low * np.minimum(rng.random(n) ** (-1 / D["trigger"]["slope"]), D["trigger"]["max_ratio"])
+    out["flux"] = np.where(lon, np.maximum(D["flux_median"] * 10 ** (D["flux_dex"] * rng.normal(size=n)), low), short)
     out["tilt"] = np.sqrt(1 - rng.random(n) ** 2); out["long"] = lon
-    d = D["detector"]; s = out["flux"] * d["area_cm2"] * out["t90"]; b = d["background"] * d["background_area_cm2"] * out["t90"]
+    s = out["flux"] * d["area_cm2"] * out["t90"]; b = d["background"] * d["background_area_cm2"] * out["t90"]
     out["S"], out["B"], out["quality"] = s, b, s / np.sqrt(s + b)
     return out
 
@@ -116,7 +120,7 @@ def checks():
     out["edge_of_a_disc_against_brute_force"] = {"value": disc(u, r), "brute_force": float(np.mean((w * w + 2) / (w * np.sqrt(w * w + 4))))}
     out["table_error"] = float(max(abs(mu(np.array([a]), np.array([b]))[0] / disc(a, b) - 1) for a, b in ((0.3, 0.7), (1.1, 0.33), (2.2, 5.0), (0.05, 0.021), (3.0, 2.95))))
     g = bursts(40000); s = C * g["t90"] / (1 + g["z"]) / RSUN
-    out["sizes"] = {"below_rsun": float(np.mean(s <= 1)), "expected": D["size_check"]["below_rsun"], "below_tenth": float(np.mean(s <= 0.1)), "expected_tenth": D["size_check"]["below_tenth_rsun"], "mean_radius_at_z1_rsun": float(np.mean(0.5 * C * g["t90"]) / 2 / RSUN * 2)}
+    out["sizes"] = {"below_rsun": float(np.mean(s <= 1)), "expected": D["size_check"]["below_rsun"], "below_tenth": float(np.mean(s <= 0.1)), "expected_tenth": D["size_check"]["below_tenth_rsun"], "median_flux_long": float(np.median(g["flux"][g["long"]])), "median_flux_short": float(np.median(g["flux"][~g["long"]])), "mean_radius_at_z1_rsun": float(np.mean(0.5 * C * g["t90"]) / 2 / RSUN * 2)}
     P, n = D["published"], D["published"]["number"]; g = bursts(1200); grid = np.geomspace(1e18, 1e21, 13)
     a = crossing(grid, [mean_depth(m, g, D["baselines_km"]["l2"], 1.0).mean() for m in grid], n)
     b = crossing(grid, [mean_depth(m, g, D["baselines_km"]["l2"], 10.0).mean() for m in grid], n)
