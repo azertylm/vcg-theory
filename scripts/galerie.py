@@ -101,15 +101,15 @@ CARDS = [
                "Always answering \"hidden mass\" would do better: the rule failed. Its answers were published before we read the masses. This is the main obstacle today.")},
      ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
     ("passe", {
-        "fr": ("Deux exigences qui s'opposent", "Une bonne théorie doit garder les galaxies sans poussière, hier aussi, et laisser grandir les structures. Chaque fonction essayée réussit l'une et rate l'autre.",
+        "fr": ("Deux exigences qui s'opposent", "Une bonne théorie doit garder les galaxies et leurs abords sans poussière, hier aussi, et laisser grandir les structures. Aucune fonction essayée ne réussit les deux.",
                "L'escalier avait passé un calcul simplifié. Avec de vraies structures, il les freine trop. Gemini l'avait prévu, et la simulation lui donne raison."),
-        "en": ("Two demands that pull apart", "A good theory must keep galaxies free of dust, in the past too, and let structures grow. Each function we tried meets one demand and misses the other.",
+        "en": ("Two demands that pull apart", "A good theory must keep galaxies and their surroundings free of dust, in the past too, and let structures grow. No function we tried does both.",
                "The staircase had passed a simplified calculation. With real structures, it slows them too much. Gemini had foreseen this, and the simulation proves it right.")},
      ["NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
     ("conditions", {
-        "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et trois à moitié.",
+        "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et quatre à moitié.",
                "Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour."),
-        "en": ("Six conditions for a theory that holds", "The old version meets two of them. The new one meets one, and three only partly.",
+        "en": ("Six conditions for a theory that holds", "The old version meets two of them. The new one meets one, and four only partly.",
                "These conditions are written down for everyone to see. The page on the current state of VCG is updated after each round.")},
      ["VCG_EN_COURS.md"]),
     ("un_et_un", {
@@ -419,18 +419,18 @@ def lookback(z):
 
 def passe():
     z = "1.0"
-    w = max(res("tour47_controles_apres_coup_v97.json")["window"], key=lambda q: q["t_large"])["share_held"][z]
+    b = res("tour49_dbi_v99.json")["best_tidy"]
+    w, g = b["galaxies"][z], b["t_sheets"]
     s = res("tour49_nappes_v99.json")
     e = max(s["rows"], key=lambda q: q["t"])
     d = next(q for q in res("tour48_escalier_v98.json")["rows_z10" if e["z_top"] > 5 else "rows"] if all(q[k] == e[k] for k in ("spacing", "height", "width")))["galaxies"][z]
-    g = res("tour49_exemples_publies_v99.json")["cases"]["round47_best"]["sheets"]["0.15-0.25"]
     goal, ago = LIT["round49"]["sim"]["t_min"], lookback(float(z))
 
     def draw(f, lang):
         ax = axes(f, (0.31, 0.2, 0.62, 0.46), "x")
         n = {"fr": [f"Galaxies sans poussière\nil y a {num(ago, 0, lang)} milliards d'années", "Taille des structures\naujourd'hui"], "en": [f"Galaxies free of dust\n{num(ago, 0, lang)} billion years ago", "Size of structures\ntoday"]}[lang]
-        t = {"fr": ("Fonction la plus simple", "Fonction en escalier", "100 % : toutes les galaxies, ou autant qu'avec une matière noire froide", "but : 90 %"),
-             "en": ("Simplest function", "Staircase function", "100%: every galaxy, or as much as with cold dark matter", "goal: 90%")}[lang]
+        t = {"fr": ("Meilleure fonction lisse", "Meilleur escalier", "100 % : toutes les galaxies, ou autant qu'avec une matière noire froide", "but : 90 %"),
+             "en": ("Best smooth function", "Best staircase", "100%: every galaxy, or as much as with cold dark matter", "goal: 90%")}[lang]
         for i, (a, b) in enumerate(((w, d), (g, e["t"]))):
             for dy, v, col, name in ((-0.19, a, ORANGE, t[0]), (0.19, b, BLUE, t[1])):
                 hbar(ax, i + dy, 1, CARD, 0.32)

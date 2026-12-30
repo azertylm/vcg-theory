@@ -72,7 +72,7 @@ En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V
 
 ![Deux exigences qui s'opposent](img/galerie/09_passe_fr.png)
 
-Une bonne théorie doit garder les galaxies sans poussière, hier aussi, et laisser grandir les structures. Chaque fonction essayée réussit l'une et rate l'autre. L'escalier avait passé un calcul simplifié. Avec de vraies structures, il les freine trop. Gemini l'avait prévu, et la simulation lui donne raison.
+Une bonne théorie doit garder les galaxies et leurs abords sans poussière, hier aussi, et laisser grandir les structures. Aucune fonction essayée ne réussit les deux. L'escalier avait passé un calcul simplifié. Avec de vraies structures, il les freine trop. Gemini l'avait prévu, et la simulation lui donne raison.
 
 En savoir plus : [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
@@ -80,7 +80,7 @@ En savoir plus : [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V98](NOT
 
 ![Six conditions pour une théorie qui tienne](img/galerie/10_conditions_fr.png)
 
-L'ancienne version en remplit deux. La nouvelle en remplit une, et trois à moitié. Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour.
+L'ancienne version en remplit deux. La nouvelle en remplit une, et quatre à moitié. Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour.
 
 En savoir plus : [La VCG en cours](VCG_EN_COURS.md)
 

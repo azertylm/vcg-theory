@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 48. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 49. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -23,6 +23,7 @@ Ce que la théorie dit vraiment, et là où elle bloque.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 49 | [L'escalier avec de vraies structures, et le filtre du Système solaire](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) | L'escalier est écarté : 83 % de la taille normale au mieux. Mais sans linéariser, la fenêtre des fonctions lisses passe de 3 à 11 réglages. Le filtre se branche sur la version à un seul champ. |
 | 48 | [Une preuve d'impossibilité, et la règle de la profondeur](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) | Une fonction en escalier garde les galaxies propres, même dans le passé : la preuve de Gemini est incomplète. Mais la règle de la profondeur échoue sur 32 groupes et elliptiques. |
 | 47 | [La VCG avec un seul champ](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) | La règle de phase sort de l'équation : la profondeur du puits de gravité. Elle marche dans les galaxies d'aujourd'hui, pas dans leur passé. Fenêtre étroite. |
 | 36 | [La règle de phase que l'action contient déjà](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md) | La polarisation ne peut pas chasser la poussière des galaxies : l'action V38.3 est à changer. |

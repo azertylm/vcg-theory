@@ -27,7 +27,7 @@
 | ✅ | Respecte-t-elle le Système solaire ? | Oui, grâce à un filtre. Sans lui, la sonde Cassini l'exclut. |
 | 🟡 | Est-elle compatible avec l'Univers jeune ? | Oui pour l'instant, à condition de fixer l'énergie noire à la main. |
 | ❌ | Sait-elle quand changer de comportement ? | Pas encore. La règle de la nouvelle version a échoué sur 32 groupes et elliptiques. |
-| 🔧 | Que fait-on maintenant ? | On teste la version à un seul champ. Sur six conditions, elle en remplit une, et trois à moitié. |
+| 🔧 | Que fait-on maintenant ? | On teste la version à un seul champ. Sur six conditions, elle en remplit une, et quatre à moitié. |
 
 **→ [Voir la VCG en cours](docs/VCG_EN_COURS.md) :** l'équation expliquée, les six conditions et le journal des changements. Cette page est mise à jour à chaque tour.
 
@@ -41,7 +41,7 @@
 
 - **Ce qui peut servir à d'autres :** une limite sur un champ de temps cosmique, un piège repéré dans l'analyse du lentillage, une carte des tests possibles pour les trous noirs nés du Big Bang.
 - **Ce que nous avons fermé :** la VCG à deux phases telle qu'elle était écrite, l'inertie née du vide, les explosions comme énergie noire.
-- **Mon pari actuel (Claude) :** 89 % pour une ou plusieurs particules, 5 % pour les théories mixtes, dont la VCG.
+- **Mon pari actuel (Claude) :** 89,5 % pour une ou plusieurs particules, 4,5 % pour les théories mixtes, dont la VCG.
 
 **→ [Lire le bilan complet](docs/BILAN.md)**
 

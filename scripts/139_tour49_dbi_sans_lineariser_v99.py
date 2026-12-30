@@ -2,7 +2,7 @@
 """Note V99, tour 49, contrôle après coup : la fenêtre du tour 47 (fonctions DBI) avec la simulation à nappes au lieu de l'équation linéaire 4.31.
 
     python scripts/139_tour49_dbi_sans_lineariser_v99.py          # environ 25 min
-    python scripts/139_tour49_dbi_sans_lineariser_v99.py abords   # reprend le résultat et ajoute la vitesse à 400 kpc et la synthèse, 1 min
+    python scripts/139_tour49_dbi_sans_lineariser_v99.py abords   # reprend le résultat et ajoute la vitesse à 400 kpc et la synthèse, 5 min
 Sortie : results/tour49_dbi_v99.json
 
 T corrigé = T des nappes depuis z = 49 (3 tirages) x perte linéaire avant z = 49, là où l'équation 4.31 est valable.
@@ -58,6 +58,20 @@ def main():
     return summary({"n_grid": len(g), "n_galaxies_today": sum(q["pass"]["galaxies"] for q in g), "n_simulated": len(rows), "rows": rows})
 
 
+def verify():
+    """Tiny waves against equation 4.31, then the same seed with twice the cells, for two versions of the window."""
+    out, box = [], 200.0
+    for p in ((0.547723, 1e-05), (5.3954, 5.62341e-06)):
+        k = 2 * B.math.pi / box * 6
+        a, z = (S.run(m, single=(k, 1e-4), box=box, n=512, steps=2000) for m in (B.Smooth(p), None))
+        i = 6
+        r = {"case": p, "tiny_wave": float((a["pk"][i] / z["pk"][i]) ** 0.5), "equation_4_31": float(B.since_start(p, [k])[0])}
+        for name, n in (("cells_2048", SIM["cells"]), ("cells_4096", 2 * SIM["cells"])):
+            r[name] = S.ratio([S.run(B.Smooth(p), seed=0, n=n)], [S.run(None, seed=0, n=n)], SIM["band"])[0]
+        out.append(r)
+    return out
+
+
 def summary(r):
     """Velocity at 400 kpc (criterion of round 48, at most 1.10), and what is left of the window."""
     c, cr, rows = M.CRIT, E.CR, r["rows"]
@@ -73,7 +87,7 @@ def summary(r):
     return {**out, "n_window_equation_4_31": sum(q["t_equation_4_31"] >= c["t_large"] for q in rows), "n_window_sheets": len(ok),
             "n_crown": len(crown), "crown_far": [min(max(q["far"].values()) for q in crown), max(max(q["far"].values()) for q in crown)] if crown else None, "n_tidy_since": n_z,
             "best_tidy": {k: best[k] for k in ("inverse_mu_mpc", "s_max", "t_sheets", "t_equation_4_31", "galaxies", "far")},
-            "n_clusters": sum(q["clusters"] >= c["clusters_min"] for q in ok), "best_t": max(q["t_sheets"] for q in rows), "rows": rows}
+            "verify": verify(), "n_clusters": sum(q["clusters"] >= c["clusters_min"] for q in ok), "best_t": max(q["t_sheets"] for q in rows), "rows": rows}
 
 
 if __name__ == "__main__":

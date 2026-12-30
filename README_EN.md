@@ -24,7 +24,7 @@
 | ✅ | Does it respect the Solar System? | Yes, thanks to a filter. Without it, the Cassini probe rules it out. |
 | 🟡 | Is it compatible with the young Universe? | Yes so far, with dark energy put in by hand. |
 | ❌ | Does it know when to switch behaviour? | Not yet. The new version's rule failed on 32 galaxy groups and ellipticals. |
-| 🔧 | What now? | We are testing the one-field version. Of six conditions, it meets one, and three only partly. |
+| 🔧 | What now? | We are testing the one-field version. Of six conditions, it meets one, and four only partly. |
 
 ![Measured gravity in 145 galaxies compared with the VCG law and with Newton](docs/img/sparc_loi_en.png)
 
@@ -32,7 +32,7 @@
 
 ## Has this advanced human knowledge?
 
-Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 89% for one or several particles and 5% for hybrid theories, VCG included.
+Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 89.5% for one or several particles and 4.5% for hybrid theories, VCG included.
 
 The full review is in French: [docs/BILAN.md](docs/BILAN.md).
 

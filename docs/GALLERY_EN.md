@@ -72,7 +72,7 @@ Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](
 
 ![Two demands that pull apart](img/galerie/09_passe_en.png)
 
-A good theory must keep galaxies free of dust, in the past too, and let structures grow. Each function we tried meets one demand and misses the other. The staircase had passed a simplified calculation. With real structures, it slows them too much. Gemini had foreseen this, and the simulation proves it right.
+A good theory must keep galaxies and their surroundings free of dust, in the past too, and let structures grow. No function we tried does both. The staircase had passed a simplified calculation. With real structures, it slows them too much. Gemini had foreseen this, and the simulation proves it right.
 
 Read more (in French): [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
@@ -80,7 +80,7 @@ Read more (in French): [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V9
 
 ![Six conditions for a theory that holds](img/galerie/10_conditions_en.png)
 
-The old version meets two of them. The new one meets one, and three only partly. These conditions are written down for everyone to see. The page on the current state of VCG is updated after each round.
+The old version meets two of them. The new one meets one, and four only partly. These conditions are written down for everyone to see. The page on the current state of VCG is updated after each round.
 
 Read more (in French): [VCG today](VCG_EN_COURS.md)
 

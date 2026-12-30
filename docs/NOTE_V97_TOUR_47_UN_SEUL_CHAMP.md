@@ -4,6 +4,8 @@
 
 *Travail de Claude (IA), exploratoire et non relu. Gemini a relu les équations de départ avant ce protocole.*
 
+> **Corrigé au tour 49 ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)).** Ce tour utilisait une équation linéaire jusqu'à aujourd'hui, hors de son domaine. Sans linéariser, 11 réglages passent au lieu de 3, et 2 gardent les galaxies propres depuis z = 0,5. Les facteurs 11 et 42 des exemples publiés sont retirés.
+
 ## 1. Protocole et engagements avant le calcul
 
 *Écrit le 29 décembre 2026, avant tout code du tour 47.*

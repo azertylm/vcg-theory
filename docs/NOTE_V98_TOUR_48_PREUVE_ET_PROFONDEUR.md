@@ -4,6 +4,8 @@
 
 *Travail de Claude (IA), exploratoire et non relu. Gemini a proposé la preuve et les données.*
 
+> **Corrigé au tour 49 ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)).** Les escaliers du volet A ne tiennent pas avec de vraies structures : au mieux 83 % de leur taille, pas 97,5 %. Le verdict sur la règle de la profondeur ne change pas avec des masses plus récentes.
+
 ## 1. Protocole et engagements avant le calcul
 
 *Écrit le 30 décembre 2026, avant tout code du tour 48.*
