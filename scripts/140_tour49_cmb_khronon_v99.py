@@ -2,7 +2,8 @@
 """Note V99, complément du tour 49 : la fonction DBI de Blanchet et Skordis (2024) face à Planck PR4, au lentillage et à DESI DR2.
 
     python scripts/140_tour49_cmb_khronon_v99.py checks     # environ 2 min
-    python scripts/140_tour49_cmb_khronon_v99.py            # environ 1 h sur deux coeurs
+    python scripts/140_tour49_cmb_khronon_v99.py            # environ 2 h sur deux coeurs
+    python scripts/140_tour49_cmb_khronon_v99.py loin       # 20 min : premier exemple publié, sans les bas multipôles, dont la vraisemblance n'est pas définie si loin
 Sortie : results/tour49_cmb_v99.json. Hors audit : demande CLASS v3.4.5 avec patches/class_v3.4.5_khronon_dbi.patch (CLASS_KDBI) et les données du tour 11.
 
 La matière noire froide est remplacée par le fluide de leurs équations 4.34 et 4.35, avec la vitesse du son 4.31. Tout est linéaire.
@@ -68,12 +69,17 @@ def likes():
     return _K
 
 
+NO_LOW = []
+
+
 def chi2(s, n=(1.0, 1.0, 1.0), parts=False):
     """n : absolute calibration (0.0025), TE and EE calibrations (0.01)."""
     k = likes()
     r = {"cmb": L.chi2(k["cs"], k["cs"].theory(s), k["cs"].cal(*n)) + ((n[0] - 1) / 0.0025) ** 2 + ((n[1] - 1) / 0.01) ** 2 + ((n[2] - 1) / 0.01) ** 2,
          "low": -2 * float(k["lt"].loglike(s["tt"][2:30], np.array(n[0]))) - 2 * float(k["le"].loglike(s["ee"][2:30], np.array(n[0]))),
          "lensing": L.chi2(k["pr4"], k["pr4"].theory(s)), "bao": L.chi2(k["bao"], s["bao"])}
+    if NO_LOW:
+        r["low"] = 0.0
     t = sum(r.values())
     t = t if np.isfinite(t) else 1e9
     return (t, r) if parts else t
@@ -96,7 +102,7 @@ def fit(model=None, p=START, rounds=6, tol=0.05, jac=None):
     p, best, own = np.array(p, float), None, jac is None
     for i in range(rounds):
         s0 = spectra(p, model)
-        if own and i < 4:
+        if own and (i < 4 or NO_LOW):
             jac = slopes(p, model)
 
         def total(y):
@@ -159,6 +165,16 @@ def checks():
 if __name__ == "__main__":
     if sys.argv[1:] == ["checks"]:
         print(json.dumps(checks(), indent=1))
+        sys.exit()
+    if sys.argv[1:] == ["loin"]:
+        out = json.load(open(OUT, encoding="utf-8"))
+        NO_LOW.append(1)
+        n, m = next(iter(PUBLISHED.items()))
+        cold = sum(v for k, v in out["cold"]["parts"].items() if k != "low")
+        q = fit(m, out["cold"]["p"], 9, tol=20.0)
+        out["models"][n]["without_low_l"] = {"delta_chi2": q["chi2"] - cold, "p": q["p"], "same_parameters_as_cold": chi2(spectra(out["cold"]["p"], m), out["cold"]["cal"]) - cold}
+        json.dump(json.loads(json.dumps(out, default=float)), open(OUT, "w", encoding="utf-8"), indent=1)
+        print(json.dumps(out["models"][n], indent=1, default=float))
         sys.exit()
     if not checks()["ok"]:
         sys.exit("contrôles en échec")
