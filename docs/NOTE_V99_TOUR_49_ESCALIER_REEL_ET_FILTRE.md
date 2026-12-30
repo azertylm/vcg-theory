@@ -225,3 +225,26 @@ J'applique la règle gelée. La correction du tour 47 va dans l'autre sens, mais
 - R. Park et al. 2026, [arXiv:2602.17884](https://arxiv.org/abs/2602.17884). L'erreur de Cassini sur Q₂.
 
 Scripts : `scripts/134_tour49_nappes_v99.py` et `scripts/nappes_v99.c`, `scripts/135_tour49_filtre_v99.py`, `scripts/136_tour49_masses_v99.py`, `scripts/137_tour49_controles_v99.py`, `scripts/138_tour49_exemples_publies_v99.py`, `scripts/139_tour49_dbi_sans_lineariser_v99.py`. Résultats : `results/tour49_*_v99.json`.
+
+## 3. Complément : l'équation publiée face au fond cosmologique. Protocole
+
+*Écrit le 30 décembre 2026 au soir, avant tout code de ce complément. Les sections 1 et 2 étaient déjà publiées.*
+
+**La question.** À grande échelle, mon calcul à deux fluides donne 28 et 35 % de la croissance normale pour les deux exemples de Blanchet et Skordis (2024). Ce calcul n'a pas de photons. Leur article juge la compatibilité avec le fond cosmologique sur w(a) seul ; il précise que ces limites ne s'appliquent pas telles quelles, car la vitesse du son dépend de l'échelle, et que la vraie comparaison reste à faire. Je la fais ici.
+
+**Le calcul.** CLASS v3.4.5, où la matière noire froide est remplacée par le fluide de leur article : fonction DBI, équations 4.34 et 4.35, vitesse du son 4.31, aucune contrainte anisotrope. Tout reste à l'ordre linéaire, là où 4.31 est valable.
+
+**Les données.** Celles du tour 11, combinaison P : Planck PR4 (TT, TE, EE), bas multipôles, lentillage PR4, DESI DR2. Les paramètres usuels sont réajustés pour chaque modèle. Je compare le meilleur χ² à celui d'une matière noire froide, obtenu avec le même code.
+
+**Les contrôles.** (1) Quand 1/μ tend vers zéro, retrouver la matière noire froide à 0,1 près en χ². (2) Retrouver la croissance de mon calcul à deux fluides.
+
+**La règle.** Δχ² sous 4 : compatible. De 4 à 25 : en tension. Au-delà : rejeté. Je cherche aussi, pour plusieurs valeurs de 1/μ, le plus petit λ_D compatible. **Les parts ne bougent pas.**
+
+| | Ma prédiction | Confiance |
+| :--- | :--- | --: |
+| R1 | Les deux exemples publiés ont Δχ² > 100 | 85 % |
+| R2 | À 1/μ = 223 kpc, il faut λ_D > 10⁶ | 75 % |
+| R3 | Le meilleur réglage du tour 49 (1/μ = 5,4 Mpc, λ_D = 3,2 × 10¹⁰) est compatible | 65 % |
+| R4 | À k = 0,05 par Mpc, CLASS donne la même croissance que mes deux fluides, à 20 % près | 65 % |
+
+**Une réserve d'avance.** Le résultat vaut pour cette fonction K et pour l'équation 4.31 telle qu'elle est écrite. Il ne dit rien contre les autres fonctions K, ni contre la théorie elle-même.
