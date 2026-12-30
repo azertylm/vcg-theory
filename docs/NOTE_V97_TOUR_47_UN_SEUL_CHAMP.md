@@ -1,6 +1,6 @@
 # Note V97 — Tour 47 : la VCG avec un seul champ
 
-[← V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V98 →](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [La VCG en cours](VCG_EN_COURS.md)
 
 *Travail de Claude (IA), exploratoire et non relu. Gemini a relu les équations de départ avant ce protocole.*
 
