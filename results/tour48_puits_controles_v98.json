@@ -1,0 +1,15 @@
+{
+ "newton_depth": 0.970303,
+ "deep_mond_velocity": 1.1067,
+ "source_inverse": 6.85113e-07,
+ "source_inverse_mcgaugh": 4.23014e-07,
+ "half_mass_projected": 1.8153,
+ "sparc_deepest": 5.96439e-06,
+ "sparc_p90": 3.71629e-06,
+ "sparc_share_below_hold": 0.977143,
+ "clusters_baryons_only": [
+  3.72835e-05,
+  5.71659e-05
+ ],
+ "ok": true
+}
