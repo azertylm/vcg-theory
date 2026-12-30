@@ -178,6 +178,28 @@ def filter_after():
             "dwarfs_at_max": [{"r_half_pc": h, "mass": m, "with_filter": f.plummer(h, m, lo)["with_filter"], "without_filter": f.plummer(h, m, lo)["without_filter"]} for h, m in ((20, 1e3), (40, 1e3), (100, 1e5))]}
 
 
+def round47_again():
+    """After the fact: the DBI versions of round 47 with J_Y read where it belongs (free-falling dust, J_Y = -1) instead of the mean cosmic gravity."""
+    E = S.E
+    g = json.load(open(os.path.join(BASE, "results", "tour47_un_champ_v97.json"), encoding="utf-8"))["grid"]
+    c = M.CRIT
+    E.set_grid()
+    out, n_old, n_t = [], 0, 0
+    for q in g:
+        n_old += q["pass"]["galaxies"] and q["pass"]["large"]
+        if q["drift"] > c["density_drift"]:
+            continue
+        kf = M.DBI(q["inverse_mu_mpc"], q["s_max"])
+        t = [float(v) for v in E.transfer(kf, M.GR["k_per_mpc"], "mond")]
+        t2 = dict(zip(map(str, M.GR["k_per_mpc"]), t))
+        n_t += t2[str(c["k_large"])] >= c["t_large"]
+        if t2[str(c["k_large"])] >= c["t_large"] and q["pass"]["galaxies"]:
+            out.append({"inverse_mu_mpc": q["inverse_mu_mpc"], "s_max": q["s_max"], "t_large": t2[str(c["k_large"])], "t_small": t2[str(c["k_small"])], "clusters": q["clusters"]["n_ok"],
+                        "galaxies": {str(z): E.galaxies(kf, z) for z in (0.0, 0.5, 1.0)}})
+    full = [q for q in out if q["t_small"] >= c["t_small"] and q["clusters"] >= c["clusters_min"]]
+    return {"n_grid": len(g), "n_growth": int(n_t), "n_growth_and_galaxies": len(out), "n_growth_and_galaxies_round47": int(n_old), "n_four_criteria": len(full), "rows": out}
+
+
 def _job(a):
     kind, arg, p = a
     if kind == "sphere":
@@ -209,7 +231,7 @@ def main():
                                                                          "ratio_half": get("sphere", key(q), c)["contrast_half"] / get("sphere", None, c)["contrast_half"],
                                                                          "worst": get("sphere", key(q), c)["worst"]} for c in cases]})
     out["sphere_best"] = [{"delta": c[0], "radius": c[1], **{f"{n}{k}": float(fn([q["ratios"][i]["ratio" + k] for q in out["sphere"]])) for k in ("", "_half") for n, fn in (("best", max), ("median", np.median), ("worst", min))}} for i, c in enumerate(cases)]
-    out["filter"] = filter_after()
+    out["filter"], out["round47_again"] = filter_after(), round47_again()
     return out
 
 
@@ -217,8 +239,8 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["checks"]:
         print(json.dumps(M.rnd(check_sphere()), indent=1))
         sys.exit()
-    if sys.argv[1:] == ["filtre"]:
-        print(json.dumps(M.rnd(filter_after()), indent=1))
+    if sys.argv[1:] in (["filtre"], ["tour47"]):
+        print(json.dumps(M.rnd(filter_after() if sys.argv[1] == "filtre" else round47_again()), indent=1))
         sys.exit()
     res = M.rnd(main())
     json.dump(res, open(RES("controles_apres_coup"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
