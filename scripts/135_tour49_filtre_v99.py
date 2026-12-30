@@ -115,9 +115,9 @@ def smoothing(rr, rd, h, lam2):
     return np.trapezoid(w * sm, np.log(k), axis=1) / np.trapezoid(w / (1 + kh), np.log(k), axis=1) - 1
 
 
-def sparc(length_pc, scale=None, bound=False):
+def sparc(length_pc, scale=None, bound=False, points=False):
     """Relative change of g at the SPARC radii. Smoothed part: (1 - mu) g, with lam2 = 2 l^2 (1 - mu) ; bound: deep regime everywhere."""
-    out = []
+    out, info = [], []
     for line in open(os.path.join(BASE, "data", "sparc", "SPARC_Lelli2016c.mrt"), encoding="utf-8"):
         c = line.split()
         f = os.path.join(BASE, "data", "sparc", (c[0] if c else "") + "_rotmod.dat")
@@ -129,7 +129,10 @@ def sparc(length_pc, scale=None, bound=False):
         y = v2[m] * 1e6 / (r[m] * 1e3 * PC) / A0_B
         part = np.ones(m.sum()) if bound else psi_hb(y) / (y + psi_hb(y))             # 1 - mu
         out += list(np.abs(part * smoothing(r[m], rd, Q["scale_height_kpc"] if scale is None else scale(rd), 2 * length_pc**2 / 1e6 * part)))
+        info += list(np.c_[r[m], d[m, 2] / np.maximum(d[m, 1], 1e-9)])
     o = np.array(out)
+    if points:
+        return o, np.array(info)                                     # radius (kpc) and relative error of the observed velocity
     return {"points": len(o), "max": float(o.max()), "p99": float(np.quantile(o, 0.99)), "median": float(np.median(o)), "share_above": float(np.mean(o > Q["sparc_change"]))}
 
 

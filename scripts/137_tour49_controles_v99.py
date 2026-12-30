@@ -154,6 +154,30 @@ def check_sphere():
     return out
 
 
+def filter_after():
+    """After the fact: for which lengths do the four conditions hold, and where does 40 pc fail ?"""
+    s = importlib.util.spec_from_file_location("t135", os.path.join(BASE, "scripts", "135_tour49_filtre_v99.py"))
+    f = importlib.util.module_from_spec(s)
+    s.loader.exec_module(f)
+    q = f.Q
+    lo, hi = 1.0, 40.0
+    for _ in range(30):
+        mid = math.sqrt(lo * hi)
+        lo, hi = (mid, hi) if f.sparc(mid)["max"] < q["sparc_change"] else (lo, mid)
+    small = (f.quadrupole(f.PC) / (1.8e-27 / q["q2_margin"])) ** (1 / 3)                # Q2 goes as length^-3
+    ch, info = f.sparc(q["length_pc"], points=True)
+    bad = ch > q["sparc_change"]
+    dv = 0.5 * ch / info[:, 1]                                       # change of the velocity over its error
+    a = f.G_EXT / f.A0_B
+    par = float(f.psi_of_x(a)[1])
+    per = float(f.psi_of_x(a)[0]) / a
+    strength, mass = 2 / 3 * per / (1 - per) + par / (3 * (1 - par)), 2 * per                                   # deep in the galactic field ; smoothing length l sqrt(2 (1 - mu))
+    x = 20e3 * 1.495978707e11 / f.PC / (lo * math.sqrt(mass))
+    return {"max_length_pc": lo, "min_length_pc": small, "q2_at_max": f.quadrupole(lo * f.PC), "points_above": int(bad.sum()), "radius_max_above_kpc": float(info[bad, 0].max()), "radius_median_above_kpc": float(np.median(info[bad, 0])),
+            "share_within_1_sigma": float(np.mean(dv[bad] < 1)), "worst_in_sigma": float(dv.max()), "binary_boost_unfiltered": strength, "binary_boost_20kau": strength * (1 - (1 + x) * math.exp(-x)),
+            "dwarfs_at_max": [{"r_half_pc": h, "mass": m, "with_filter": f.plummer(h, m, lo)["with_filter"], "without_filter": f.plummer(h, m, lo)["without_filter"]} for h, m in ((20, 1e3), (40, 1e3), (100, 1e5))]}
+
+
 def _job(a):
     kind, arg, p = a
     if kind == "sphere":
@@ -185,12 +209,16 @@ def main():
                                                                          "ratio_half": get("sphere", key(q), c)["contrast_half"] / get("sphere", None, c)["contrast_half"],
                                                                          "worst": get("sphere", key(q), c)["worst"]} for c in cases]})
     out["sphere_best"] = [{"delta": c[0], "radius": c[1], **{f"{n}{k}": float(fn([q["ratios"][i]["ratio" + k] for q in out["sphere"]])) for k in ("", "_half") for n, fn in (("best", max), ("median", np.median), ("worst", min))}} for i, c in enumerate(cases)]
+    out["filter"] = filter_after()
     return out
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["checks"]:
         print(json.dumps(M.rnd(check_sphere()), indent=1))
+        sys.exit()
+    if sys.argv[1:] == ["filtre"]:
+        print(json.dumps(M.rnd(filter_after()), indent=1))
         sys.exit()
     res = M.rnd(main())
     json.dump(res, open(RES("controles_apres_coup"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
