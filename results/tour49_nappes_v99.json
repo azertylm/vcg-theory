@@ -1,0 +1,438 @@
+{
+ "n": 14,
+ "n_growth": 0,
+ "n_both": 0,
+ "verdict": "out",
+ "odds": [
+  89.5,
+  4.5,
+  3.0,
+  2.5,
+  0.5
+ ],
+ "best_t": 0.834408,
+ "worst_t": 0.637846,
+ "best_t_large": 0.939235,
+ "rows": [
+  {
+   "spacing": 1.2,
+   "height": 3e-05,
+   "width": 0.01,
+   "z_top": 2.0,
+   "t_linear": 0.935133,
+   "worst_residual": 0.000999762,
+   "bad_steps": 0,
+   "t": 0.792084,
+   "t_err": 0.0245826,
+   "t_large": 0.834506,
+   "t_large_err": 0.0078474,
+   "t_small": 0.660508,
+   "t_small_err": 0.0267965,
+   "t_baryons": 0.966632,
+   "early": {
+    "z": 2.07811,
+    "fraction": 0.678942,
+    "over_baryons": 20.0183,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 2.07811,
+    "fraction": 0.316972,
+    "over_baryons": 9.10533,
+    "share_below": 0.0114286
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 1.5,
+   "height": 3e-05,
+   "width": 0.01,
+   "z_top": 2.0,
+   "t_linear": 0.966536,
+   "worst_residual": 0.000999762,
+   "bad_steps": 0,
+   "t": 0.808925,
+   "t_err": 0.0206274,
+   "t_large": 0.872642,
+   "t_large_err": 0.00654529,
+   "t_small": 0.683874,
+   "t_small_err": 0.0251852,
+   "t_baryons": 0.967999,
+   "early": {
+    "z": 2.15446,
+    "fraction": 0.666787,
+    "over_baryons": 19.6595,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 2.15446,
+    "fraction": 0.297892,
+    "over_baryons": 8.29725,
+    "share_below": 0.0114286
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 1.5,
+   "height": 3e-05,
+   "width": 0.03,
+   "z_top": 2.0,
+   "t_linear": 0.916683,
+   "worst_residual": 0.000999762,
+   "bad_steps": 0,
+   "t": 0.804797,
+   "t_err": 0.0206883,
+   "t_large": 0.866961,
+   "t_large_err": 0.00679395,
+   "t_small": 0.679751,
+   "t_small_err": 0.0256839,
+   "t_baryons": 0.967389,
+   "early": {
+    "z": 2.15446,
+    "fraction": 0.666787,
+    "over_baryons": 19.6595,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 2.15446,
+    "fraction": 0.297892,
+    "over_baryons": 8.29725,
+    "share_below": 0.0114286
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 2.0,
+   "height": 3e-05,
+   "width": 0.01,
+   "z_top": 2.0,
+   "t_linear": 0.975007,
+   "worst_residual": 0.000999762,
+   "bad_steps": 0,
+   "t": 0.830992,
+   "t_err": 0.0161476,
+   "t_large": 0.898763,
+   "t_large_err": 0.00604796,
+   "t_small": 0.735122,
+   "t_small_err": 0.0233802,
+   "t_baryons": 0.969141,
+   "early": {
+    "z": 2.56359,
+    "fraction": 0.602905,
+    "over_baryons": 17.7736,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 2.56359,
+    "fraction": 0.208482,
+    "over_baryons": 5.71633,
+    "share_below": 0.0114286
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 2.0,
+   "height": 3e-05,
+   "width": 0.03,
+   "z_top": 2.0,
+   "t_linear": 0.938685,
+   "worst_residual": 0.000999762,
+   "bad_steps": 0,
+   "t": 0.824156,
+   "t_err": 0.0162906,
+   "t_large": 0.893276,
+   "t_large_err": 0.00637826,
+   "t_small": 0.729719,
+   "t_small_err": 0.0241784,
+   "t_baryons": 0.967448,
+   "early": {
+    "z": 2.56359,
+    "fraction": 0.602905,
+    "over_baryons": 17.7736,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 2.56359,
+    "fraction": 0.208482,
+    "over_baryons": 5.71633,
+    "share_below": 0.0114286
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 1.5,
+   "height": 3e-06,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.932793,
+   "worst_residual": 0.000999944,
+   "bad_steps": 0,
+   "t": 0.750974,
+   "t_err": 0.00955301,
+   "t_large": 0.899325,
+   "t_large_err": 0.0118401,
+   "t_small": 0.806201,
+   "t_small_err": 0.0536425,
+   "t_baryons": 0.927047,
+   "early": {
+    "z": 11.187,
+    "fraction": 0.0147117,
+    "over_baryons": 0.467464,
+    "share_below": 0.0857143
+   },
+   "early_1e10": {
+    "z": 11.187,
+    "fraction": 3.68581e-09,
+    "over_baryons": 1.02966e-07,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 1.5,
+   "height": 6e-06,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.925649,
+   "worst_residual": 0.000999443,
+   "bad_steps": 0,
+   "t": 0.691459,
+   "t_err": 0.00675392,
+   "t_large": 0.841872,
+   "t_large_err": 0.0141931,
+   "t_small": 0.780335,
+   "t_small_err": 0.0472422,
+   "t_baryons": 0.9085,
+   "early": {
+    "z": 11.187,
+    "fraction": 0.0147117,
+    "over_baryons": 0.467464,
+    "share_below": 0.0857143
+   },
+   "early_1e10": {
+    "z": 11.187,
+    "fraction": 3.68581e-09,
+    "over_baryons": 1.02966e-07,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 1.5,
+   "height": 1e-05,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.920414,
+   "worst_residual": 0.000999417,
+   "bad_steps": 0,
+   "t": 0.662669,
+   "t_err": 0.0162574,
+   "t_large": 0.802617,
+   "t_large_err": 0.0141286,
+   "t_small": 0.754455,
+   "t_small_err": 0.047768,
+   "t_baryons": 0.899723,
+   "early": {
+    "z": 11.187,
+    "fraction": 0.0147117,
+    "over_baryons": 0.467464,
+    "share_below": 0.0857143
+   },
+   "early_1e10": {
+    "z": 11.187,
+    "fraction": 3.68581e-09,
+    "over_baryons": 1.02966e-07,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 1.5,
+   "height": 3e-05,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.909311,
+   "worst_residual": 0.000999872,
+   "bad_steps": 0,
+   "t": 0.637846,
+   "t_err": 0.0258727,
+   "t_large": 0.764625,
+   "t_large_err": 0.0109152,
+   "t_small": 0.73061,
+   "t_small_err": 0.0515805,
+   "t_baryons": 0.889834,
+   "early": {
+    "z": 11.187,
+    "fraction": 0.0147117,
+    "over_baryons": 0.467464,
+    "share_below": 0.0857143
+   },
+   "early_1e10": {
+    "z": 11.187,
+    "fraction": 3.68581e-09,
+    "over_baryons": 1.02966e-07,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 2.0,
+   "height": 3e-06,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.959502,
+   "worst_residual": 0.000999739,
+   "bad_steps": 0,
+   "t": 0.834408,
+   "t_err": 0.00989864,
+   "t_large": 0.939235,
+   "t_large_err": 0.00851886,
+   "t_small": 0.881239,
+   "t_small_err": 0.0452074,
+   "t_baryons": 0.954585,
+   "early": {
+    "z": 10.3137,
+    "fraction": 0.0247808,
+    "over_baryons": 0.777737,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 10.3137,
+    "fraction": 5.72338e-08,
+    "over_baryons": 1.57011e-06,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 2.0,
+   "height": 3e-06,
+   "width": 0.03,
+   "z_top": 10.0,
+   "t_linear": 0.906634,
+   "worst_residual": 0.000999088,
+   "bad_steps": 0,
+   "t": 0.830919,
+   "t_err": 0.0105369,
+   "t_large": 0.939002,
+   "t_large_err": 0.00852443,
+   "t_small": 0.872041,
+   "t_small_err": 0.0457018,
+   "t_baryons": 0.953491,
+   "early": {
+    "z": 10.3137,
+    "fraction": 0.0247808,
+    "over_baryons": 0.777737,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 10.3137,
+    "fraction": 5.72338e-08,
+    "over_baryons": 1.57011e-06,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 2.0,
+   "height": 6e-06,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.955253,
+   "worst_residual": 0.000999813,
+   "bad_steps": 0,
+   "t": 0.79146,
+   "t_err": 0.00531665,
+   "t_large": 0.90044,
+   "t_large_err": 0.0110254,
+   "t_small": 0.875311,
+   "t_small_err": 0.0520071,
+   "t_baryons": 0.940683,
+   "early": {
+    "z": 10.3137,
+    "fraction": 0.0247808,
+    "over_baryons": 0.777737,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 10.3137,
+    "fraction": 5.72338e-08,
+    "over_baryons": 1.57011e-06,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 2.0,
+   "height": 1e-05,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.952167,
+   "worst_residual": 0.000999798,
+   "bad_steps": 0,
+   "t": 0.770178,
+   "t_err": 0.0112018,
+   "t_large": 0.872374,
+   "t_large_err": 0.0110436,
+   "t_small": 0.884261,
+   "t_small_err": 0.0486152,
+   "t_baryons": 0.933209,
+   "early": {
+    "z": 10.3137,
+    "fraction": 0.0247808,
+    "over_baryons": 0.777737,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 10.3137,
+    "fraction": 5.72338e-08,
+    "over_baryons": 1.57011e-06,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  },
+  {
+   "spacing": 2.0,
+   "height": 3e-05,
+   "width": 0.01,
+   "z_top": 10.0,
+   "t_linear": 0.945704,
+   "worst_residual": 0.000999532,
+   "bad_steps": 0,
+   "t": 0.751417,
+   "t_err": 0.0192866,
+   "t_large": 0.845109,
+   "t_large_err": 0.0085145,
+   "t_small": 0.876432,
+   "t_small_err": 0.0473237,
+   "t_baryons": 0.92597,
+   "early": {
+    "z": 10.3137,
+    "fraction": 0.0247808,
+    "over_baryons": 0.777737,
+    "share_below": 0.0
+   },
+   "early_1e10": {
+    "z": 10.3137,
+    "fraction": 5.72338e-08,
+    "over_baryons": 1.57011e-06,
+    "share_below": 1.0
+   },
+   "pass_growth": false,
+   "pass_early": false
+  }
+ ]
+}
