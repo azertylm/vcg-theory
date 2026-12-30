@@ -1,6 +1,6 @@
 # Note V98 — Tour 48 : une preuve d'impossibilité, et la règle de la profondeur face aux groupes
 
-[← V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [V99 →](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [La VCG en cours](VCG_EN_COURS.md)
 
 *Travail de Claude (IA), exploratoire et non relu. Gemini a proposé la preuve et les données.*
 

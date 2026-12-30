@@ -1107,6 +1107,12 @@ round48_masses:                                                      # read afte
     NGC 5128: [11.0, 5.7, 2.4]
     NGC 5846: [11.3, 5.7, 2.5]
   gc_mond_ml: {NGC 821: 6.0, NGC 1023: 3.2, NGC 1399: 42.0, NGC 1400: 5.0, NGC 1407: 11.0, NGC 2768: 6.0, NGC 3115: 8.0, NGC 3377: 4.7, NGC 4278: 12.0, NGC 4365: 18.0, NGC 4472: 20.0, NGC 4486: 31.0, NGC 4494: 2.0, NGC 4526: 5.0, NGC 4649: 9.0, NGC 5128: 6.9, NGC 5846: 17.0}
+round49:
+  source: "note V99 ; Lacey and Cole 1993 for the progenitor mass fraction ; Cassini error from Park et al. 2026 (arXiv:2602.17884)"
+  sim: {box_mpc: 400.0, cells: 2048, sheets_per_cell: 2, seeds: 6, z_start: 49.0, k_max: 2.0, steps: 2000, band: [0.15, 0.25], band_large: [0.03, 0.07], band_small: [0.8, 1.2], t_min: 0.90}
+  early: {m_min: 1.0e+7, m_min_control: 1.0e+10, share_max: 0.20, delta_c: 1.686}
+  filter: {length_pc: 40.0, q2_margin: 1000.0, x_range: [1.0e-3, 1.0e+3], growth_change: 1.0e-3, sparc_change: 0.01, scale_height_kpc: 0.3}
+  odds: {out: [89.5, 4.5, 3.0, 2.5, 0.5], weaker: [89.0, 5.0, 3.0, 2.5, 0.5], survives: [88.5, 5.5, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
