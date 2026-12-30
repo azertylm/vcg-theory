@@ -68,13 +68,13 @@ With a single field, a deep gravity well should hide mass, and a shallow one sho
 
 Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Keeping galaxies clean, in the past too
+## 9. Two demands that pull apart
 
-![Keeping galaxies clean, in the past too](img/galerie/09_passe_en.png)
+![Two demands that pull apart](img/galerie/09_passe_en.png)
 
-Dust must not pile up in galaxies. The simplest function fails at this in the past. A staircase function succeeds, but it is made by hand. Gemini thought it had proved this impossible. A counterexample exists. Still, nobody knows a physical reason for such a staircase.
+A good theory must keep galaxies free of dust, in the past too, and let structures grow. Each function we tried meets one demand and misses the other. The staircase had passed a simplified calculation. With real structures, it slows them too much. Gemini had foreseen this, and the simulation proves it right.
 
-Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+Read more (in French): [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
 ## 10. Six conditions for a theory that holds
 

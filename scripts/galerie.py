@@ -101,11 +101,11 @@ CARDS = [
                "Always answering \"hidden mass\" would do better: the rule failed. Its answers were published before we read the masses. This is the main obstacle today.")},
      ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
     ("passe", {
-        "fr": ("Garder les galaxies propres, hier aussi", "La poussière ne doit pas s'entasser dans les galaxies. La fonction la plus simple y échoue dans le passé. Une fonction en escalier y arrive, mais elle est faite à la main.",
-               "Gemini pensait avoir démontré que c'était impossible. Un contre-exemple existe. Personne ne connaît pourtant de raison physique à un tel escalier."),
-        "en": ("Keeping galaxies clean, in the past too", "Dust must not pile up in galaxies. The simplest function fails at this in the past. A staircase function succeeds, but it is made by hand.",
-               "Gemini thought it had proved this impossible. A counterexample exists. Still, nobody knows a physical reason for such a staircase.")},
-     ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
+        "fr": ("Deux exigences qui s'opposent", "Une bonne théorie doit garder les galaxies sans poussière, hier aussi, et laisser grandir les structures. Chaque fonction essayée réussit l'une et rate l'autre.",
+               "L'escalier avait passé un calcul simplifié. Avec de vraies structures, il les freine trop. Gemini l'avait prévu, et la simulation lui donne raison."),
+        "en": ("Two demands that pull apart", "A good theory must keep galaxies free of dust, in the past too, and let structures grow. Each function we tried meets one demand and misses the other.",
+               "The staircase had passed a simplified calculation. With real structures, it slows them too much. Gemini had foreseen this, and the simulation proves it right.")},
+     ["NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
     ("conditions", {
         "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et trois à moitié.",
                "Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour."),
@@ -418,26 +418,31 @@ def lookback(z):
 
 
 def passe():
-    w = max(res("tour47_controles_apres_coup_v97.json")["window"], key=lambda q: q["t_large"])["share_held"]
-    e = max((q for q in res("tour48_escalier_v98.json")["rows_z10"] if all(q["pass"].values())), key=lambda q: q["t_cosmic"][0])["galaxies"]
-    zs = sorted(w, key=float)
-    t0 = [lookback(float(z)) for z in zs]
+    z = "1.0"
+    w = max(res("tour47_controles_apres_coup_v97.json")["window"], key=lambda q: q["t_large"])["share_held"][z]
+    s = res("tour49_nappes_v99.json")
+    e = max(s["rows"], key=lambda q: q["t"])
+    d = next(q for q in res("tour48_escalier_v98.json")["rows_z10" if e["z_top"] > 5 else "rows"] if all(q[k] == e[k] for k in ("spacing", "height", "width")))["galaxies"][z]
+    g = res("tour49_exemples_publies_v99.json")["cases"]["round47_best"]["sheets"]["0.15-0.25"]
+    goal, ago = LIT["round49"]["sim"]["t_min"], lookback(float(z))
 
     def draw(f, lang):
-        ax = axes(f, (0.31, 0.2, 0.62, 0.5), "x")
-        n = {"fr": ["Aujourd'hui"] + [f"Il y a {num(t, 0, lang)} milliards d'années" for t in t0[1:]], "en": ["Today"] + [f"{num(t, 0, lang)} billion years ago" for t in t0[1:]]}[lang]
-        g = {"fr": ("Fonction la plus simple", "Fonction en escalier"), "en": ("Simplest function", "Staircase function")}[lang]
-        for i, z in enumerate(zs):
-            for dy, v, col, name in ((-0.19, w[z], ORANGE, g[0]), (0.19, e[z], BLUE, g[1])):
+        ax = axes(f, (0.31, 0.2, 0.62, 0.46), "x")
+        n = {"fr": [f"Galaxies sans poussière\nil y a {num(ago, 0, lang)} milliards d'années", "Taille des structures\naujourd'hui"], "en": [f"Galaxies free of dust\n{num(ago, 0, lang)} billion years ago", "Size of structures\ntoday"]}[lang]
+        t = {"fr": ("Fonction la plus simple", "Fonction en escalier", "100 % : toutes les galaxies, ou autant qu'avec une matière noire froide", "but : 90 %"),
+             "en": ("Simplest function", "Staircase function", "100%: every galaxy, or as much as with cold dark matter", "goal: 90%")}[lang]
+        for i, (a, b) in enumerate(((w, d), (g, e["t"]))):
+            for dy, v, col, name in ((-0.19, a, ORANGE, t[0]), (0.19, b, BLUE, t[1])):
                 hbar(ax, i + dy, 1, CARD, 0.32)
                 hbar(ax, i + dy, v, col, 0.32)
-                ax.text(v + 0.012, i + dy, pct(v, 0, lang), color=INK, fontsize=18, fontweight="bold", va="center")
+                ax.text(1.02, i + dy, ("✓ " if v >= goal else "× ") + pct(v, 0, lang), color=INK, fontsize=19, fontweight="bold", va="center", family="DejaVu Sans")
                 if i == 0:
                     ax.scatter([], [], s=160, marker="s", color=col, label=name)
+        ax.axvline(goal, color=INK, lw=2, ls=(0, (5, 4)), zorder=5)
         rows(ax, n)
-        ax.set_xlim(0, 1.1)
-        ax.set_xticks([0, 0.25, 0.5, 0.75, 1], [pct(q, 0, lang) for q in (0, 0.25, 0.5, 0.75, 1)])
-        label(ax, {"fr": "Galaxies où la poussière reste diffuse", "en": "Galaxies where the dust stays diffuse"}[lang])
+        ax.set_xlim(0, 1.16)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, goal], [pct(q, 0, lang) for q in (0, 0.25, 0.5, 0.75)] + [t[3]])
+        label(ax, t[2])
         legend(ax, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2)
     return {}, draw
 

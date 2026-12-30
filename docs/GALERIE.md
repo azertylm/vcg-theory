@@ -68,13 +68,13 @@ Avec un seul champ, un puits de gravité profond devrait cacher de la masse, et 
 
 En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Garder les galaxies propres, hier aussi
+## 9. Deux exigences qui s'opposent
 
-![Garder les galaxies propres, hier aussi](img/galerie/09_passe_fr.png)
+![Deux exigences qui s'opposent](img/galerie/09_passe_fr.png)
 
-La poussière ne doit pas s'entasser dans les galaxies. La fonction la plus simple y échoue dans le passé. Une fonction en escalier y arrive, mais elle est faite à la main. Gemini pensait avoir démontré que c'était impossible. Un contre-exemple existe. Personne ne connaît pourtant de raison physique à un tel escalier.
+Une bonne théorie doit garder les galaxies sans poussière, hier aussi, et laisser grandir les structures. Chaque fonction essayée réussit l'une et rate l'autre. L'escalier avait passé un calcul simplifié. Avec de vraies structures, il les freine trop. Gemini l'avait prévu, et la simulation lui donne raison.
 
-En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+En savoir plus : [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
 ## 10. Six conditions pour une théorie qui tienne
 
