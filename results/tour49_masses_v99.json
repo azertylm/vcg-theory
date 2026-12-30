@@ -1,0 +1,185 @@
+{
+ "round48": {
+  "n": 23,
+  "n_missing": 20,
+  "n_enough": 3,
+  "right": 16,
+  "share": 0.695652,
+  "share_missing": 0.75,
+  "share_enough": 0.333333,
+  "all_phi0": 0.869565,
+  "all_phi1": 0.130435,
+  "auc_depth": 0.516667,
+  "auc_mass": 0.6,
+  "verdict": "failure"
+ },
+ "round49": {
+  "n": 25,
+  "n_missing": 22,
+  "n_enough": 3,
+  "right": 18,
+  "share": 0.72,
+  "share_missing": 0.772727,
+  "share_enough": 0.333333,
+  "all_phi0": 0.88,
+  "all_phi1": 0.12,
+  "auc_depth": 0.545455,
+  "auc_mass": 0.606061,
+  "verdict": "failure"
+ },
+ "verdict_changed": false,
+ "objects": {
+  "NGC 533": {
+   "old": {
+    "phase": 0,
+    "measured": 1,
+    "decided": false,
+    "ratio": 1.42708,
+    "r_kpc": 262.0,
+    "m_total": 13000000000000.0,
+    "m_baryons": 1833900000000.0,
+    "depth": 1.72856e-05
+   },
+   "new": {
+    "phase": 0,
+    "measured": 0,
+    "decided": true,
+    "ratio": 3.28254,
+    "r_kpc": 207.0,
+    "m_total": 13923800000000.0,
+    "m_baryons": 1252770000000.0,
+    "depth": 1.59531e-05
+   }
+  },
+  "NGC 5129": {
+   "old": {
+    "phase": 0,
+    "measured": 1,
+    "decided": false,
+    "ratio": 1.11343,
+    "r_kpc": 226.0,
+    "m_total": 8400000000000.0,
+    "m_baryons": 1365860000000.0,
+    "depth": 1.69536e-05
+   },
+   "new": {
+    "phase": 0,
+    "measured": 0,
+    "decided": true,
+    "ratio": 2.51421,
+    "r_kpc": 174.0,
+    "m_total": 8297350000000.0,
+    "m_baryons": 867286000000.0,
+    "depth": 1.51113e-05
+   }
+  },
+  "NGC 720": {
+   "old": {
+    "phase": 0,
+    "measured": 0,
+    "decided": true,
+    "ratio": 3.87763,
+    "r_kpc": 31.0,
+    "m_total": 874587000000.0,
+    "m_baryons": 122169000000.0,
+    "depth": 5.66138e-06
+   },
+   "new": {
+    "phase": 0,
+    "measured": 0,
+    "decided": true,
+    "ratio": 2.55598,
+    "r_kpc": 31.0,
+    "m_total": 691944000000.0,
+    "m_baryons": 129877000000.0,
+    "depth": 7.6003e-06
+   }
+  },
+  "RGH 80": {
+   "old": {
+    "phase": 0,
+    "measured": 1,
+    "decided": true,
+    "ratio": 0.697341,
+    "r_kpc": 397.0,
+    "m_total": 18500000000000.0,
+    "m_baryons": 3694580000000.0,
+    "depth": 2.11093e-05
+   },
+   "new": {
+    "phase": 0,
+    "measured": 1,
+    "decided": true,
+    "ratio": 0.697341,
+    "r_kpc": 397.0,
+    "m_total": 18500000000000.0,
+    "m_baryons": 3694580000000.0,
+    "depth": 2.11093e-05
+   }
+  }
+ },
+ "inputs": {
+  "NGC 533": {
+   "r": 207.0,
+   "total": 13923800000000.0,
+   "gas": 431639000000.0
+  },
+  "NGC 5129": {
+   "r": 174.0,
+   "total": 8297350000000.0,
+   "gas": 207434000000.0
+  },
+  "NGC 720": {
+   "r": 31.0,
+   "total": 691944000000.0,
+   "gas": 40866200000.0,
+   "gas_radius": 102.051,
+   "r_vir": 376.46,
+   "m_2500_recovered": 1.09767
+  }
+ },
+ "controls": {
+  "radius_minus_1_sigma": {
+   "n": 25,
+   "n_missing": 22,
+   "n_enough": 3,
+   "right": 18,
+   "share": 0.72,
+   "share_missing": 0.772727,
+   "share_enough": 0.333333,
+   "all_phi0": 0.88,
+   "all_phi1": 0.12,
+   "auc_depth": 0.545455,
+   "auc_mass": 0.606061,
+   "verdict": "failure"
+  },
+  "radius_plus_1_sigma": {
+   "n": 25,
+   "n_missing": 22,
+   "n_enough": 3,
+   "right": 18,
+   "share": 0.72,
+   "share_missing": 0.772727,
+   "share_enough": 0.333333,
+   "all_phi0": 0.88,
+   "all_phi1": 0.12,
+   "auc_depth": 0.545455,
+   "auc_mass": 0.606061,
+   "verdict": "failure"
+  },
+  "old_baryons": {
+   "n": 24,
+   "n_missing": 21,
+   "n_enough": 3,
+   "right": 17,
+   "share": 0.708333,
+   "share_missing": 0.761905,
+   "share_enough": 0.333333,
+   "all_phi0": 0.875,
+   "all_phi1": 0.125,
+   "auc_depth": 0.52381,
+   "auc_mass": 0.603175,
+   "verdict": "failure"
+  }
+ }
+}
