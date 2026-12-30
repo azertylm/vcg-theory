@@ -122,12 +122,31 @@ def auc(x, y):
     return None if not len(a) or not len(b) else float(np.mean([(p > q) + 0.5 * (p == q) for p in a for q in b]))
 
 
+def mnfw(x):
+    return np.log(1 + x) - x / (1 + x)
+
+
+def totals():
+    """Published total mass inside the radius of comparison (Msun)."""
+    m, ob, out = M.LIT["round48_masses"], objects(), {}
+    for n, v in m["groups"].items():
+        out[n] = v * 1e13
+    for n, (mv, rv, c, ml) in m["xray"].items():
+        lk, re, sc = P["xray_ellipticals"][n][1:]
+        ms = ml * lk * 1e11
+        k = n + ("" if sc else " (X)")
+        r = ob[k]["rm"]
+        out[k] = float((mv * 1e12 - ms) * mnfw(r * 1e3 / (rv / c)) / mnfw(c) + hernquist(ms, re, r))
+    for n, (ls, lr, rs) in m["gc"].items():
+        r = ob[n]["rm"]
+        out[n] = float(4 * math.pi * 10**lr * 10 ** (3 * rs) * mnfw(r * 1e3 / 10**rs) + hernquist(10**ls, P["gc_galaxies"][n][2], r))
+    return out
+
+
 def compare(o=OFFICIAL, border=W["border"], decided=True):
-    mt, ob, ph, rows = M.LIT["round48_masses"], objects(o), phases(o), {}
+    mt, ob, ph, rows = totals(), objects(o), phases(o), {}
     for n, q in ob.items():
-        if n not in mt["total"]:
-            continue
-        m, em = mt["total"][n]                                       # total mass inside r_m, relative error (published)
+        m = mt[n]                                                    # total mass inside r_m
         r = q["rm"]
         g = M.G * m / r**2
         gb = M.G * ph[n]["m_baryons"] / r**2

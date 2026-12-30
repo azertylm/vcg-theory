@@ -1084,6 +1084,29 @@ round48:
     NGC 4486: [16.0, 10.8, 5.8, 4.4, 8.5, 29.99, C]
     NGC 4526: [17.0, 10.4, 2.7, 3.9, 7.4, 6.74, C]
     NGC 4649: [17.0, 10.8, 5.1, 4.6, 9.0, 21.45, C]
+round48_masses:                                                      # read after the predicted phases were pushed (commit 6d490be)
+  source: "groups: Gastaldello et al. 2007, table 4 (total mass inside r_Delta, 1e13 Msun ; the 16 values agree with Delta x critical density to 1 %) ; xray: Humphrey et al. 2006, tables 4 and 5 (total M_vir in 1e12 Msun, R_vir in kpc, c, fitted M*/L_K) ; gc: Bilek et al. 2019, table 5 (isotropic NFW fits: log M*, log rho_s in Msun/kpc3, log r_s in kpc) and table 6 (isotropic MOND fits: M/L_B) ; read through a page summary, NGC 4486 garbled in the source"
+  groups: {NGC 5044: 1.85, NGC 1550: 1.42, NGC 2563: 0.92, A 262: 3.59, NGC 533: 1.30, MKW 4: 3.21, IC 1860: 2.36, NGC 5129: 0.84, NGC 4325: 1.32, ESO 552-020: 5.51, AWM 4: 7.38, ESO 306-017: 5.97, RGH 80: 1.85, MS 0116.3-0115: 4.92, A 2717: 10.68, RXJ 1159.8+5531: 6.13}
+  xray: {NGC 720: [6.6, 480, 18.0, 0.77], NGC 1407: [16.0, 650, 18.0, 0.52], NGC 4125: [6.2, 470, 10.0, 0.72], NGC 4261: [67.0, 1040, 3.7, 1.2], NGC 4472: [33.0, 820, 13.0, 0.51], NGC 4649: [35.0, 840, 21.0, 0.90], NGC 6482: [7.1, 500, 18.0, 0.73]}
+  gc:
+    NGC 821: [11.1, 6.3, 1.8]
+    NGC 1023: [11.0, 6.2, 1.5]
+    NGC 1399: [11.3, 5.4, 2.9]
+    NGC 1400: [11.0, 6.2, 1.8]
+    NGC 1407: [11.5, 5.5, 2.6]
+    NGC 2768: [11.4, 6.2, 1.9]
+    NGC 3115: [11.0, 6.2, 1.9]
+    NGC 3377: [10.6, 6.5, 1.5]
+    NGC 4278: [11.1, 6.3, 2.0]
+    NGC 4365: [11.5, 5.6, 2.7]
+    NGC 4472: [11.6, 5.7, 2.9]
+    NGC 4486: [11.5, 7.0, 1.8]
+    NGC 4494: [10.8, 6.1, 1.6]
+    NGC 4526: [11.0, 6.1, 1.9]
+    NGC 4649: [11.5, 5.7, 2.5]
+    NGC 5128: [11.0, 5.7, 2.4]
+    NGC 5846: [11.3, 5.7, 2.5]
+  gc_mond_ml: {NGC 821: 6.0, NGC 1023: 3.2, NGC 1399: 42.0, NGC 1400: 5.0, NGC 1407: 11.0, NGC 2768: 6.0, NGC 3115: 8.0, NGC 3377: 4.7, NGC 4278: 12.0, NGC 4365: 18.0, NGC 4472: 20.0, NGC 4486: 31.0, NGC 4494: 2.0, NGC 4526: 5.0, NGC 4649: 9.0, NGC 5128: 6.9, NGC 5846: 17.0}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
