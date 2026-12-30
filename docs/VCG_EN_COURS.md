@@ -75,6 +75,7 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 - **L'escalier ne tient pas.** Avec de vraies structures, il les freine trop : 83 % de leur taille normale au mieux, pour un but de 90 %. Gemini l'avait prévu.
 - **Les fonctions lisses s'en sortent mieux que prévu.** Mon calcul du tour 47 exagérait le frein. Refait sans simplifier, 11 réglages passent au lieu de 3, et 2 gardent les galaxies propres depuis 5 milliards d'années. Il faut maintenant remonter plus loin.
+- **L'équation passe le test du fond cosmologique**, la première lumière de l'Univers, avec les mêmes réglages. Les deux exemples de l'article d'origine, eux, ne passent pas dans mon calcul.
 - **Le filtre du Système solaire est récupéré.** Il reste à choisir sa longueur, entre 0,7 et 6,5 parsecs.
 
 ![Meilleure fonction lisse et meilleur escalier face aux deux exigences](img/galerie/09_passe_fr.png)
@@ -117,4 +118,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 29 décembre | Début de la reconstruction avec un seul champ |
 | 30 décembre | [Tour 47](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) : la profondeur du puits remplace l'interrupteur. Fenêtre étroite, passé des galaxies non résolu |
 | 30 décembre | [Tour 48](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) : le passé des galaxies a une solution, artificielle. La règle de la profondeur échoue sur les groupes et les elliptiques |
-| 30 décembre | [Tour 49](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) : l'escalier est écarté, les fonctions lisses reviennent, le filtre du Système solaire est récupéré |
+| 30 décembre | [Tour 49](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) : l'escalier est écarté, les fonctions lisses reviennent, le filtre du Système solaire est récupéré, l'équation passe le test du fond cosmologique |

@@ -202,7 +202,7 @@ REQUIRED = [
     "scripts/126_tour46_ulysses_v96.py", "scripts/127_tour46_figure_v96.py", "scripts/128_tour46_controles_v96.py", "tests/test_paris_v96.py", "scripts/129_tour47_un_champ_v97.py", "scripts/130_tour47_controles_v97.py", "tests/test_paris_v97.py",
     "scripts/131_tour48_escalier_v98.py", "scripts/132_tour48_profondeur_v98.py", "scripts/133_tour48_controles_v98.py", "tests/test_paris_v98.py",
     "scripts/134_tour49_nappes_v99.py", "scripts/nappes_v99.c", "scripts/135_tour49_filtre_v99.py", "scripts/136_tour49_masses_v99.py",
-    "scripts/137_tour49_controles_v99.py", "scripts/138_tour49_exemples_publies_v99.py", "scripts/139_tour49_dbi_sans_lineariser_v99.py", "tests/test_paris_v99.py",
+    "scripts/137_tour49_controles_v99.py", "scripts/138_tour49_exemples_publies_v99.py", "scripts/139_tour49_dbi_sans_lineariser_v99.py", "scripts/140_tour49_cmb_khronon_v99.py", "patches/class_v3.4.5_khronon_dbi.patch", "tests/test_paris_v99.py",
 ]
 
 

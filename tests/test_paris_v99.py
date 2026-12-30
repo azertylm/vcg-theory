@@ -11,6 +11,7 @@ import pytest
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOTE = os.path.join(BASE, "docs", "NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md")
+COMPLEMENT = "11947fa55e1b5af46efd0b0d19f7fa6ded4c1fbb32e77b6e59c109d44b5a7288"
 PROTOCOL = "d52eb09c1035cd2fa6d2e9171cc046145c8e27d2f9b47324241b4576c3a469e0"
 
 
@@ -97,3 +98,15 @@ def test_round_47_window_without_linearising():
     assert r["n_window_equation_4_31"] == 3 and len(ok) == r["n_window_sheets"] == 11 and len(tidy) == r["n_tidy_since"]["0.0"] == 7
     assert r["n_tidy_since"]["0.5"] == 2 and r["n_tidy_since"]["1.0"] == 0 and max(q["galaxies"]["1.0"] for q in tidy) < 0.90
     assert all(abs(q["tiny_wave"] / q["equation_4_31"] - 1) < 0.01 and abs(q["cells_4096"] / q["cells_2048"] - 1) < 0.01 for q in r["verify"])
+
+
+def test_microwave_background_complement():
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    assert hashlib.sha256(t[t.index("## 3. Complément"):t.index("## 4. Complément")].strip().encode()).hexdigest() == COMPLEMENT
+    d = _result("cmb")
+    m = d["models"]
+    assert m["223 kpc, lambda 30"]["delta_chi2"] > 1000 and m["22.3 Mpc, lambda 1"]["without_low_l"]["delta_chi2"] > 1000
+    assert all(abs(m[k]["delta_chi2"]) < 4 for k in ("16.9 Mpc, lambda 3.2e9", "5.4 Mpc, lambda 3.2e10"))
+    assert min(q["lambda"] for q in d["scan"] if q["delta_chi2"] < 4) == 1e9
+    assert all(q["delta_chi2"] > 25 for q in d["scan"] if q["lambda"] <= 1e7)

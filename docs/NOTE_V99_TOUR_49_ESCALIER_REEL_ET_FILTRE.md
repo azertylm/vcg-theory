@@ -144,7 +144,7 @@ L'équation 4.31 de Blanchet et Skordis ne vaut qu'à l'ordre linéaire, à gran
 
 **Ce qui coince encore.** Les 4 réglages où 1/μ est le plus petit (moins de 2 Mpc) gardent les galaxies propres jusqu'à z = 2, mais ils entassent la poussière en couronne : à 400 kpc, la vitesse est 1,7 à 2,8 fois trop grande. Dans les 12 amas, la poussière s'effondre pour les 11 réglages, comme il le faut ; je ne sais toujours pas calculer où elle s'arrête.
 
-**Les deux exemples publiés.** À grande échelle (k = 0,05 par Mpc), là où l'équation 4.31 s'applique, mon calcul à deux fluides donne encore 28 % (1/μ = 22,3 Mpc, λ = 1) et 35 % (223 kpc, λ = 30) de la croissance normale. Pour le second, la perte se fait surtout avant z = 49. Je ne sais pas si c'est réel ou si mon calcul, sans photons, oublie quelque chose. Les facteurs 11 et 42 du tour 47 sont retirés : ils venaient d'un mauvais choix pour J_Y.
+**Les deux exemples publiés.** À grande échelle (k = 0,05 par Mpc), là où l'équation 4.31 s'applique, mon calcul à deux fluides donne encore 28 % (1/μ = 22,3 Mpc, λ = 1) et 35 % (223 kpc, λ = 30) de la croissance normale. Pour le second, la perte se fait surtout avant z = 49. Je ne sais pas si c'est réel ou si mon calcul, sans photons, oublie quelque chose. *(Tranché le soir même avec un code complet : section 4.)* Les facteurs 11 et 42 du tour 47 sont retirés : ils venaient d'un mauvais choix pour J_Y.
 
 **Contrôles de cette surprise :** sur des ondes minuscules, la simulation retrouve l'équation 4.31 à 0,02 % près ; avec deux fois plus de cellules, le résultat bouge de 0,04 %. Mêmes réserves que pour l'escalier : une seule dimension, et trois tirages.
 
@@ -248,3 +248,60 @@ Scripts : `scripts/134_tour49_nappes_v99.py` et `scripts/nappes_v99.c`, `scripts
 | R4 | À k = 0,05 par Mpc, CLASS donne la même croissance que mes deux fluides, à 20 % près | 65 % |
 
 **Une réserve d'avance.** Le résultat vaut pour cette fonction K et pour l'équation 4.31 telle qu'elle est écrite. Il ne dit rien contre les autres fonctions K, ni contre la théorie elle-même.
+
+## 4. Complément : résultats
+
+*Écrit le 30 décembre 2026 au soir, après le calcul.*
+
+- **Les deux exemples de l'article ne passent pas.** Leur vitesse du son est trop grande, même après réajustement des paramètres.
+- **Mais la même équation passe très bien avec un λ_D beaucoup plus grand.** Deux réglages du tour 49 font jeu égal avec la matière noire froide sur Planck, le lentillage et DESI.
+- **Une coïncidence à creuser.** Le fond cosmologique demande un λ_D d'au moins 10⁹ environ. Les galaxies demandent moins de 3 × 10¹⁰ environ. La fenêtre existe, et elle place la limite de la poussière entre les galaxies et les amas.
+
+| Réglage | Δχ² avec une matière noire froide, paramètres réajustés | Croissance à k = 0,05 par Mpc | Verdict |
+| :--- | --: | --: | :--- |
+| Article : 1/μ = 22,3 Mpc, λ_D = 1 | +11 700 au mieux (sans les bas multipôles) | 26 % | rejeté |
+| Article : 1/μ = 223 kpc, λ_D = 30 | +1 737 | 37 % | rejeté |
+| Tour 49 : 1/μ = 16,9 Mpc, λ_D = 3,2 × 10⁹ | **+0,9** | 97 % | compatible |
+| Tour 49 : 1/μ = 5,4 Mpc, λ_D = 3,2 × 10¹⁰ | **+1,2** | 98 % | compatible |
+
+La première ligne est le meilleur ajustement que j'ai trouvé, si loin des données que la recherche n'est pas garantie complète.
+
+**Pourquoi les exemples échouent.** Dans le premier, la poussière a une forte pression vers z = 45 (w = 0,21) : l'expansion elle-même change. Dans le second, c'est vers z = 600 (w = 0,05), et la vitesse du son efface les petites structures. L'article prévenait que juger sur w(a) seul ne suffisait pas.
+
+### Quel λ_D faut-il ?
+
+| 1/μ | 10⁴ | 10⁵ | 10⁶ | 10⁷ | 10⁸ | 10⁹ | 10¹⁰ | 10¹¹ |
+| :--- | --: | --: | --: | --: | --: | --: | --: | --: |
+| 223 kpc | 331 | 184 | 97 | 49 | 20 | 8,9 | 4,0 | 1,7 |
+| 1 Mpc | 582 | 356 | 196 | 100 | 48 | 19 | 6,4 | 2,6 |
+| 5,4 Mpc | 762 | 476 | 255 | 117 | 49 | 14 | 3,5 | 0,6 |
+| 22,3 Mpc | 578 | 299 | 125 | 46 | 10,0 | 1,7 | 0,2 | −0,9 |
+
+*Δχ² après réajustement. Sous 4 : compatible. Au-dessus de 25 : rejeté.*
+
+Aucune valeur de 1/μ testée n'est compatible sous λ_D = 10⁹. Elles sont toutes rejetées à 10⁷ et en dessous.
+
+### La fenêtre, et ce qu'elle veut dire
+
+Avec cette fonction K, l'horloge du khronon ne peut pas s'écarter de plus de 1/√λ_D. Or la poussière au repos dans un puits de gravité s'écarte de la profondeur du puits, |Φ|/c². Elle ne tient donc au repos que dans les puits moins profonds que 1/√λ_D. Ailleurs, elle s'effondre et se comporte comme une matière noire froide.
+
+- Le fond cosmologique impose 1/√λ_D ≲ 3 × 10⁻⁵ (λ_D ≳ 10⁹).
+- Nos 175 galaxies ont des puits jusqu'à 6,0 × 10⁻⁶. Pour qu'elles restent propres, il faut λ_D ≲ 3 × 10¹⁰.
+- Nos 12 amas commencent à 6,3 × 10⁻⁵ : dans toute la fenêtre, la poussière s'y effondre, ce qui est voulu.
+
+**Ce qui ne va pas encore.** Les réglages compatibles ne gardent pas les galaxies propres il y a 8 milliards d'années : 76 % au mieux. Et cette règle, la profondeur du puits, se trompe sur les groupes et les elliptiques (tour 48). La fenêtre est donc une piste, pas une solution.
+
+### Verdicts : 4 sur 4
+
+| | Prédiction | Résultat | Verdict |
+| :--- | :--- | :--- | :-: |
+| R1 | Les deux exemples à Δχ² > 100 | 1 737 et bien plus | ✓ |
+| R2 | À 223 kpc, il faut λ_D > 10⁶ | 10¹⁰ | ✓ |
+| R3 | 1/μ = 5,4 Mpc, λ_D = 3,2 × 10¹⁰ : compatible | +1,2 | ✓ |
+| R4 | Même croissance que mes deux fluides à 20 % près (k = 0,05) | 26 contre 28 %, 37 contre 35 % | ✓ |
+
+**À ne pas oublier.** Calcul linéaire, une seule famille de fonctions K, équation 4.31 reprise telle quelle. Rien n'est relu par un spécialiste. L'équation et la théorie sont de L. Blanchet et C. Skordis ; seule la comparaison est de nous. Je n'ai pas cherché à fond si quelqu'un l'a déjà publiée.
+
+**Antécédent de méthode.** Remplacer la matière noire froide par un fluide dans CLASS a déjà été fait pour d'autres fluides ([arXiv:1805.06202](https://arxiv.org/abs/1805.06202)).
+
+**Contrôles.** Avec 1/μ presque nul, le code retrouve la matière noire froide à 0,004 près en χ². Le correctif de CLASS est public : `patches/class_v3.4.5_khronon_dbi.patch`. Script : `scripts/140_tour49_cmb_khronon_v99.py`. Résultats : `results/tour49_cmb_v99.json`.

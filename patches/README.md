@@ -47,3 +47,26 @@ python scripts/40_tour12_robustesse_v44.py         # 5 min
 python scripts/41_tour13_entrainement_v44.py c2 360 && python scripts/41_tour13_entrainement_v44.py w 360   # 1 h 40
 python scripts/43_tour13_tau_v44.py                # 25 min
 ```
+
+# Correctif de CLASS pour la poussière du khronon (Note V99, complément du tour 49)
+
+`class_v3.4.5_khronon_dbi.patch` remplace la matière noire froide par le fluide de Blanchet et Skordis (2024, arXiv:2404.06584), avec leur fonction DBI :
+K(Q) = (2μ²/λ_D) [1 − √(1 − λ_D (Q − 1)²)]. Le fond suit ρ = Q K_Q − K ; les ondulations suivent leurs équations 4.34 et 4.35, avec la vitesse du son 4.31.
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| `fluid_equation_of_state` | `KDBI`, avec `use_ppf = no` |
+| `Omega_fld` | densité de la poussière (garder `omega_cdm` très petit, par exemple 10⁻⁶, pour la jauge synchrone) |
+| `khr_mu` | μ en 1/Mpc |
+| `khr_lambda` | λ_D |
+| `khr_jy` | −J_Y, soit 1 en cosmologie linéaire |
+
+Limites : ordre linéaire seulement ; `mPk` de CLASS ne compte pas ce fluide, il faut additionner `d_b` et `d_fld` (voir le script).
+
+```bash
+git clone --branch v3.4.5 https://github.com/lesgourg/class_public class_gdm
+cd class_gdm && git apply /chemin/vcg-theory/patches/class_v3.4.5_khronon_dbi.patch && pip install --no-deps --no-build-isolation --target ../py_gdm . && cd ..
+export CLASS_KDBI=$PWD/py_gdm TOUR11_DATA=/chemin/donnees
+python scripts/140_tour49_cmb_khronon_v99.py checks    # 2 min
+```
+

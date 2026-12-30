@@ -15,7 +15,7 @@
 | | Résultat | Pourquoi il compte | Est-ce nouveau ? |
 | --: | :--- | :--- | :--- |
 | 1 | **La VCG à deux phases ne peut pas marcher telle quelle.** La poussée qui devait vider les galaxies atteint au mieux 48 % du nécessaire ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). | Il évite de chercher des années dans une impasse. La formule vaut pour toute loi du même type. | Non vérifié |
-| 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Aucune fonction essayée ne garde les galaxies propres depuis 8 milliards d'années tout en laissant grandir les structures ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). | Non vérifié ; équation publiée en 2024 |
+| 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Aucune fonction essayée ne garde les galaxies propres depuis 8 milliards d'années tout en laissant grandir les structures. L'équation passe en revanche le test du fond cosmologique, avec un réglage différent de ceux de l'article ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). | Non vérifié ; équation publiée en 2024 |
 | 3 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
 | 4 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
 | 5 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
@@ -25,7 +25,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 334 justes sur 480 pour Claude, 190 sur 274 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 338 justes sur 484 pour Claude, 190 sur 274 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».

@@ -18,7 +18,7 @@ La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque to
 
 La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point. Au tour 49, la fonction en escalier est écartée : un demi-point de moins.
 
-Prédictions justes depuis le début : 334 sur 480 pour Claude, 190 sur 274 pour Gemini.
+Prédictions justes depuis le début : 338 sur 484 pour Claude, 190 sur 274 pour Gemini.
 
 ## Les notes
 
@@ -72,7 +72,7 @@ Prédictions justes depuis le début : 334 sur 480 pour Claude, 190 sur 274 pour
 | [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md) | 46 | Les archives des sondes lointaines | Les 60 sursauts comparés en 1999 ne donnent aucune limite sur les trous noirs du Big Bang. 700 pourraient en donner une, si les sursauts sont assez petits. | 1 et 2 |
 | [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) | 47 | La VCG avec un seul champ | La règle de phase sort de l'équation : la profondeur du puits de gravité. Elle marche dans les galaxies d'aujourd'hui, pas dans leur passé. Fenêtre étroite. | 1 et 2 |
 | [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) | 48 | Une preuve d'impossibilité, et la règle de la profondeur | Une fonction en escalier garde les galaxies propres, même dans le passé : la preuve de Gemini est incomplète. Mais la règle de la profondeur échoue sur 32 groupes et elliptiques. | 1 et 2 |
-| [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) | 49 | L'escalier avec de vraies structures, et le filtre du Système solaire | L'escalier est écarté : 83 % de la taille normale au mieux. Mais sans linéariser, la fenêtre des fonctions lisses passe de 3 à 11 réglages. Le filtre se branche sur la version à un seul champ. | 1 et 2 |
+| [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) | 49 | L'escalier avec de vraies structures, et le filtre du Système solaire | L'escalier est écarté : 83 % de la taille normale au mieux. Mais sans linéariser, la fenêtre des fonctions lisses passe de 3 à 11 réglages. Le filtre se branche sur la version à un seul champ. Complément : face au fond cosmologique, l'équation passe si λ_D ≳ 10⁹. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 
