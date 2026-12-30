@@ -1,0 +1,23 @@
+{
+ "transfer_dbi": [
+  0.94082,
+  0.824057
+ ],
+ "transfer_dbi_round47": 0.94082,
+ "transfer_without_steps": 0.997433,
+ "n_steps": 6,
+ "last_step": 45.2548,
+ "height_ratio": 1.00005,
+ "width_share": 0.88078,
+ "index_no_self_gravity": 0.613336,
+ "index_smooth_dust": 0.3,
+ "plateau": [
+  1.41421,
+  1.49406
+ ],
+ "g_rms_today_over_a0": 0.0132526,
+ "z_g_rms_is_a0": 57.7882,
+ "filaments_strong_pressure": 0.953459,
+ "phi_rms": 2.2138e-05,
+ "ok": true
+}
