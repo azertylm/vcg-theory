@@ -60,21 +60,21 @@ Elle devait chasser la poussière hors des galaxies. La poussée disponible atte
 
 En savoir plus : [V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)
 
-## 8. La nouvelle règle : la profondeur du puits de gravité
+## 8. La règle de la profondeur, mise à l'épreuve
 
-![La nouvelle règle : la profondeur du puits de gravité](img/galerie/08_profondeur_fr.png)
+![La règle de la profondeur, mise à l'épreuve](img/galerie/08_profondeur_fr.png)
 
-Avec un seul champ, c'est elle qui décide. Peu profond : la gravité est renforcée. Très profond : le champ s'écoule comme une matière noire. Les galaxies et les amas de nos listes sont bien séparés. Ce n'est pas encore un test réussi : les groupes de galaxies, entre les deux, restent à vérifier.
+Avec un seul champ, un puits de gravité profond devrait cacher de la masse, et un puits peu profond non. Sur 23 mesures nettes, 16 suivent la règle. Répondre toujours « masse cachée » ferait mieux : la règle a échoué. Ses réponses étaient publiées avant que nous lisions les masses. C'est l'obstacle principal aujourd'hui.
 
-En savoir plus : [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. La règle marche aujourd'hui, pas dans le passé
+## 9. Garder les galaxies propres, hier aussi
 
-![La règle marche aujourd'hui, pas dans le passé](img/galerie/09_passe_fr.png)
+![Garder les galaxies propres, hier aussi](img/galerie/09_passe_fr.png)
 
-Part des galaxies où la poussière tient au repos, dans la meilleure version testée. Il y a 8 milliards d'années, il n'en reste que 15 %. C'est le principal obstacle actuel. Pour que les galaxies se forment, la poussière doit s'agglomérer ; pour que la loi marche, elle ne doit pas s'y trouver.
+La poussière ne doit pas s'entasser dans les galaxies. La fonction la plus simple y échoue dans le passé. Une fonction en escalier y arrive, mais elle est faite à la main. Gemini pensait avoir démontré que c'était impossible. Un contre-exemple existe. Personne ne connaît pourtant de raison physique à un tel escalier.
 
-En savoir plus : [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
 ## 10. Six conditions pour une théorie qui tienne
 

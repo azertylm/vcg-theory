@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 30 décembre après le tour 47. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 30 décembre après le tour 48. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -15,7 +15,7 @@
 | | Résultat | Pourquoi il compte | Est-ce nouveau ? |
 | --: | :--- | :--- | :--- |
 | 1 | **La VCG à deux phases ne peut pas marcher telle quelle.** La poussée qui devait vider les galaxies atteint au mieux 48 % du nécessaire ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). | Il évite de chercher des années dans une impasse. La formule vaut pour toute loi du même type. | Non vérifié |
-| 2 | **Avec un seul champ, la profondeur du puits de gravité décide.** Mais faire grandir les structures et garder les galaxies sans poussière s'opposent ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)). | Il dit où chercher, et ce qui bloque. Les exemples publiés de cette équation font grandir les structures 11 et 42 fois trop peu dans mon calcul simplifié. | Non vérifié ; équation publiée en 2024 |
+| 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Les exemples publiés de cette équation font grandir les structures 11 et 42 fois trop peu dans mon calcul simplifié. | Non vérifié ; équation publiée en 2024 |
 | 3 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
 | 4 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
 | 5 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
@@ -25,7 +25,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 327 justes sur 465 pour Claude, 188 sur 271 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 329 justes sur 473 pour Claude, 189 sur 273 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -52,17 +52,18 @@
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 88,0 % | 91,0 % |
-| Théories mixtes, dont la VCG | 6,0 % | 0,7 % |
+| Une ou plusieurs particules | 89,0 % | 82,0 % |
+| Théories mixtes, dont la VCG | 5,0 % | 9,0 % |
 | MOND seul | 3,0 % | 3,0 % |
-| Trous noirs nés du Big Bang | 2,5 % | 5,3 % |
-| Autre | 0,5 % | — |
+| Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
+| Autre | 0,5 % | 1,5 % |
 
 ## Ce que nous avons abandonné
 
 - La baisse de 18 % du lentillage loin des galaxies ([V76](NOTE_V76_TOUR_26_BORD_DE_LA_BULLE.md)).
 - Le bilan d'énergie qui devait trier les galaxies, k = 141 ([V80](NOTE_V80_TOUR_30_REGLE_K141_NAINES.md)).
 - La poussière chassée des galaxies par la polarisation ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)).
+- La règle de la profondeur du puits, sous sa forme simple ([V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)).
 - Une ancienne loi pour le Système solaire et plusieurs chiffres des versions V30 à V37 ([registre](REGISTRE_CORRECTIONS_V30_V38.3.md)).
 
 ## Nos erreurs les plus instructives

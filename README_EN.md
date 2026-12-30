@@ -14,7 +14,7 @@
 
 **The VCG idea.** Do not choose. A single field tied to time would do both: it flows like dust in clusters, and it strengthens gravity in quiet galaxies.
 
-**Where we are.** The gravity law describes galaxies well. But the equation meant to switch from one behaviour to the other does not work, as we showed ourselves. **VCG is being rebuilt** with one field instead of two. The depth of the gravity well then decides.
+**Where we are.** The gravity law describes galaxies well. But the equation meant to switch from one behaviour to the other does not work, as we showed ourselves. **VCG is being rebuilt** with one field instead of two. The rule that comes with it, the depth of the gravity well, has just failed on galaxy groups and ellipticals.
 
 ## VCG today
 
@@ -23,7 +23,7 @@
 | ✅ | Does it describe how galaxies rotate? | Yes, almost as well as the best known law, on 145 galaxies. Some dark-matter haloes still do better. |
 | ✅ | Does it respect the Solar System? | Yes, thanks to a filter. Without it, the Cassini probe rules it out. |
 | 🟡 | Is it compatible with the young Universe? | Yes so far, with dark energy put in by hand. |
-| 🟡 | Does it know when to switch behaviour? | The old version does not. The new one has a rule, which works in today's galaxies but not in their past. |
+| ❌ | Does it know when to switch behaviour? | Not yet. The new version's rule failed on 32 galaxy groups and ellipticals. |
 | 🔧 | What now? | We are testing the one-field version. Of six conditions, it meets one, and three only partly. |
 
 ![Measured gravity in 145 galaxies compared with the VCG law and with Newton](docs/img/sparc_loi_en.png)
@@ -32,7 +32,7 @@
 
 ## Has this advanced human knowledge?
 
-Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 88% for one or several particles and 6% for hybrid theories, VCG included.
+Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 89% for one or several particles and 5% for hybrid theories, VCG included.
 
 The full review is in French: [docs/BILAN.md](docs/BILAN.md).
 

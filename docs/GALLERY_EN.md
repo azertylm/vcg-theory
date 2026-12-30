@@ -60,21 +60,21 @@ It had to push the dust out of galaxies. The available push reaches at most 48% 
 
 Read more (in French): [V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)
 
-## 8. The new rule: the depth of the gravity well
+## 8. The depth rule, put to the test
 
-![The new rule: the depth of the gravity well](img/galerie/08_profondeur_en.png)
+![The depth rule, put to the test](img/galerie/08_profondeur_en.png)
 
-With a single field, depth decides. Shallow: gravity is strengthened. Very deep: the field flows like dark matter. The galaxies and clusters in our lists are well separated. This is not yet a passed test: galaxy groups, in between, remain to be checked.
+With a single field, a deep gravity well should hide mass, and a shallow one should not. Of 23 clear measurements, 16 follow the rule. Always answering "hidden mass" would do better: the rule failed. Its answers were published before we read the masses. This is the main obstacle today.
 
-Read more (in French): [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. The rule works today, not in the past
+## 9. Keeping galaxies clean, in the past too
 
-![The rule works today, not in the past](img/galerie/09_passe_en.png)
+![Keeping galaxies clean, in the past too](img/galerie/09_passe_en.png)
 
-Share of galaxies where the dust stays at rest, in the best version tested. 8 billion years ago, only 15% are left. This is the main obstacle today. For galaxies to form, the dust must clump; for the law to work, it must not be there.
+Dust must not pile up in galaxies. The simplest function fails at this in the past. A staircase function succeeds, but it is made by hand. Gemini thought it had proved this impossible. A counterexample exists. Still, nobody knows a physical reason for such a staircase.
 
-Read more (in French): [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
 ## 10. Six conditions for a theory that holds
 

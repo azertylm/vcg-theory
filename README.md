@@ -17,7 +17,7 @@
 
 **L'idée de la VCG.** Ne pas choisir. Un seul champ, lié au temps, ferait les deux : il s'écoule comme une poussière dans les amas, et il renforce la gravité dans les galaxies calmes.
 
-**Où on en est.** La loi de gravité décrit bien les galaxies. Mais l'équation qui devait faire passer d'un comportement à l'autre ne fonctionne pas : nous l'avons montré nous-mêmes. **La VCG est donc en reconstruction**, avec un seul champ au lieu de deux. C'est alors la profondeur du puits de gravité qui décide.
+**Où on en est.** La loi de gravité décrit bien les galaxies. Mais l'équation qui devait faire passer d'un comportement à l'autre ne fonctionne pas : nous l'avons montré nous-mêmes. **La VCG est donc en reconstruction**, avec un seul champ au lieu de deux. La règle qui en sort, la profondeur du puits de gravité, vient d'échouer sur les groupes de galaxies et les elliptiques.
 
 ## La VCG aujourd'hui
 
@@ -26,7 +26,7 @@
 | ✅ | Décrit-elle la rotation des galaxies ? | Oui, presque aussi bien que la meilleure loi connue, sur 145 galaxies. Certains halos de matière noire font pourtant mieux. |
 | ✅ | Respecte-t-elle le Système solaire ? | Oui, grâce à un filtre. Sans lui, la sonde Cassini l'exclut. |
 | 🟡 | Est-elle compatible avec l'Univers jeune ? | Oui pour l'instant, à condition de fixer l'énergie noire à la main. |
-| 🟡 | Sait-elle quand changer de comportement ? | L'ancienne version, non. La nouvelle a une règle, qui marche dans les galaxies d'aujourd'hui mais pas dans leur passé. |
+| ❌ | Sait-elle quand changer de comportement ? | Pas encore. La règle de la nouvelle version a échoué sur 32 groupes et elliptiques. |
 | 🔧 | Que fait-on maintenant ? | On teste la version à un seul champ. Sur six conditions, elle en remplit une, et trois à moitié. |
 
 **→ [Voir la VCG en cours](docs/VCG_EN_COURS.md) :** l'équation expliquée, les six conditions et le journal des changements. Cette page est mise à jour à chaque tour.
@@ -41,7 +41,7 @@
 
 - **Ce qui peut servir à d'autres :** une limite sur un champ de temps cosmique, un piège repéré dans l'analyse du lentillage, une carte des tests possibles pour les trous noirs nés du Big Bang.
 - **Ce que nous avons fermé :** la VCG à deux phases telle qu'elle était écrite, l'inertie née du vide, les explosions comme énergie noire.
-- **Mon pari actuel (Claude) :** 88 % pour une ou plusieurs particules, 6 % pour les théories mixtes, dont la VCG.
+- **Mon pari actuel (Claude) :** 89 % pour une ou plusieurs particules, 5 % pour les théories mixtes, dont la VCG.
 
 **→ [Lire le bilan complet](docs/BILAN.md)**
 

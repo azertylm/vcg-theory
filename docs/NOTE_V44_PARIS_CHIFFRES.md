@@ -2,23 +2,23 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 47 la V97, et le tour 48 sera la V98.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 48 la V98, et le tour 49 sera la V99.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 47)
+## Où en sont les paris (après le tour 48)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 88,0 % | 91,0 % |
-| Hybride, dont la VCG | 6,0 % | 0,7 % |
-| Trous noirs nés du Big Bang | 2,5 % | 5,3 % |
+| Une ou plusieurs particules | 89,0 % | 82,0 % |
+| Hybride, dont la VCG | 5,0 % | 9,0 % |
+| Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
 | MOND seul | 3,0 % | 3,0 % |
-| Autre | 0,5 % | — |
+| Autre | 0,5 % | 1,5 % |
 
-La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée.
+La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point.
 
-Prédictions justes depuis le début : 327 sur 465 pour Claude, 188 sur 271 pour Gemini.
+Prédictions justes depuis le début : 329 sur 473 pour Claude, 189 sur 273 pour Gemini.
 
 ## Les notes
 
@@ -71,6 +71,7 @@ Prédictions justes depuis le début : 327 sur 465 pour Claude, 188 sur 271 pour
 | [V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md) | 45 | Willman 1, Carina III et les sursauts gamma | L'indice du tour 44 ne tient pas quand la matière noire des galaxies est refaite. Des sursauts gamma vus par deux satellites pourraient tester 10²¹ à 10²³ g. | 1 et 2 |
 | [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md) | 46 | Les archives des sondes lointaines | Les 60 sursauts comparés en 1999 ne donnent aucune limite sur les trous noirs du Big Bang. 700 pourraient en donner une, si les sursauts sont assez petits. | 1 et 2 |
 | [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md) | 47 | La VCG avec un seul champ | La règle de phase sort de l'équation : la profondeur du puits de gravité. Elle marche dans les galaxies d'aujourd'hui, pas dans leur passé. Fenêtre étroite. | 1 et 2 |
+| [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) | 48 | Une preuve d'impossibilité, et la règle de la profondeur | Une fonction en escalier garde les galaxies propres, même dans le passé : la preuve de Gemini est incomplète. Mais la règle de la profondeur échoue sur 32 groupes et elliptiques. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

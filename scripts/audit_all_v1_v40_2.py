@@ -100,7 +100,7 @@ REQUIRED = [
     "docs/NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md",
     "README_EN.md", "docs/GALERIE.md", "docs/GALLERY_EN.md", "scripts/galerie.py", "docs/README.md", "docs/BILAN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "scripts/index_notes.py", "scripts/figures_accueil.py", "docs/img/vcg_idee_fr.svg", "docs/img/vcg_idee_en.svg", "docs/img/sparc_loi_fr.png", "docs/img/sparc_loi_en.png",
     "docs/NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md",
-    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/img/puits_fr.png", "docs/img/puits_en.png",
+    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "docs/img/groupes_v98_fr.png", "docs/img/puits_fr.png", "docs/img/puits_en.png",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -200,6 +200,7 @@ REQUIRED = [
     "scripts/122_tour45_facteurs_j_v95.py", "scripts/123_tour45_catalogue_fermi_v95.py", "scripts/124_tour45_sursauts_v95.py", "scripts/125_tour45_controles_v95.py", "tests/test_paris_v95.py",
     "data/literature/marani1999_fig2.csv", "results/tour46_ulysses_v96.json", "results/tour46_ulysses_checks_v96.json", "results/tour46_figure_v96.json", "results/tour46_controles_v96.json",
     "scripts/126_tour46_ulysses_v96.py", "scripts/127_tour46_figure_v96.py", "scripts/128_tour46_controles_v96.py", "tests/test_paris_v96.py", "scripts/129_tour47_un_champ_v97.py", "scripts/130_tour47_controles_v97.py", "tests/test_paris_v97.py",
+    "scripts/131_tour48_escalier_v98.py", "scripts/132_tour48_profondeur_v98.py", "scripts/133_tour48_controles_v98.py", "tests/test_paris_v98.py",
 ]
 
 

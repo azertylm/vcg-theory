@@ -95,17 +95,17 @@ CARDS = [
                "We showed this ourselves in round 36. The equation had to change.")},
      ["NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md"]),
     ("profondeur", {
-        "fr": ("La nouvelle règle : la profondeur du puits de gravité", "Avec un seul champ, c'est elle qui décide. Peu profond : la gravité est renforcée. Très profond : le champ s'écoule comme une matière noire.",
-               "Les galaxies et les amas de nos listes sont bien séparés. Ce n'est pas encore un test réussi : les groupes de galaxies, entre les deux, restent à vérifier."),
-        "en": ("The new rule: the depth of the gravity well", "With a single field, depth decides. Shallow: gravity is strengthened. Very deep: the field flows like dark matter.",
-               "The galaxies and clusters in our lists are well separated. This is not yet a passed test: galaxy groups, in between, remain to be checked.")},
-     ["NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
+        "fr": ("La règle de la profondeur, mise à l'épreuve", "Avec un seul champ, un puits de gravité profond devrait cacher de la masse, et un puits peu profond non. Sur {nd} mesures nettes, {nr} suivent la règle.",
+               "Répondre toujours « masse cachée » ferait mieux : la règle a échoué. Ses réponses étaient publiées avant que nous lisions les masses. C'est l'obstacle principal aujourd'hui."),
+        "en": ("The depth rule, put to the test", "With a single field, a deep gravity well should hide mass, and a shallow one should not. Of {nd} clear measurements, {nr} follow the rule.",
+               "Always answering \"hidden mass\" would do better: the rule failed. Its answers were published before we read the masses. This is the main obstacle today.")},
+     ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
     ("passe", {
-        "fr": ("La règle marche aujourd'hui, pas dans le passé", "Part des galaxies où la poussière tient au repos, dans la meilleure version testée. Il y a {t1} milliards d'années, il n'en reste que {p1}.",
-               "C'est le principal obstacle actuel. Pour que les galaxies se forment, la poussière doit s'agglomérer ; pour que la loi marche, elle ne doit pas s'y trouver."),
-        "en": ("The rule works today, not in the past", "Share of galaxies where the dust stays at rest, in the best version tested. {t1} billion years ago, only {p1} are left.",
-               "This is the main obstacle today. For galaxies to form, the dust must clump; for the law to work, it must not be there.")},
-     ["NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
+        "fr": ("Garder les galaxies propres, hier aussi", "La poussière ne doit pas s'entasser dans les galaxies. La fonction la plus simple y échoue dans le passé. Une fonction en escalier y arrive, mais elle est faite à la main.",
+               "Gemini pensait avoir démontré que c'était impossible. Un contre-exemple existe. Personne ne connaît pourtant de raison physique à un tel escalier."),
+        "en": ("Keeping galaxies clean, in the past too", "Dust must not pile up in galaxies. The simplest function fails at this in the past. A staircase function succeeds, but it is made by hand.",
+               "Gemini thought it had proved this impossible. A counterexample exists. Still, nobody knows a physical reason for such a staircase.")},
+     ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
     ("conditions", {
         "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et trois à moitié.",
                "Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour."),
@@ -379,24 +379,34 @@ def blocage():
 
 
 def profondeur():
-    w = res("tour47_controles_apres_coup_v97.json")["wells"]
-    g, c = np.array(w["galaxies"]), np.array(w["clusters"])
+    d = res("tour48_profondeur_v98.json")
+    q = [v for v in d["rows"].values() if v["score"]]
+    hold = LIT["round48"]["hold"]
+    border = LIT["round48"]["wells"]["border"]
 
     def draw(f, lang):
-        ax = axes(f, (0.06, 0.2, 0.88, 0.52), "x")
-        rng = np.random.default_rng(47)
-        t = {"fr": ("Profondeur du puits de gravité (en unités de c²)", f"{len(g)} galaxies", "gravité renforcée", f"{len(c)} amas de galaxies", "matière noire", "à vérifier :\ngroupes de galaxies,\ngrandes elliptiques"),
-             "en": ("Depth of the gravity well (in units of c²)", f"{len(g)} galaxies", "stronger gravity", f"{len(c)} galaxy clusters", "dark matter", "to be checked:\ngalaxy groups,\nlarge ellipticals")}[lang]
-        ax.axvspan(g.max(), c.min(), color=CARD, lw=0)
-        ax.scatter(g, rng.uniform(-0.5, 0.5, len(g)), s=95, color=BLUE, alpha=0.75, lw=0)
-        ax.scatter(c, rng.uniform(-0.5, 0.5, len(c)), s=190, color=ORANGE, lw=0)
-        for x, a, b in ((np.median(g), t[1], t[2]), (2.6e-4, t[3], t[4])):
-            ax.text(x, 1.05, a, color=INK, ha="center", fontsize=23, fontweight="bold", va="center")
-            ax.text(x, 0.80, b, color=INK2, ha="center", fontsize=18, va="center")
-        ax.text(math.sqrt(g.max() * c.min()), 0, t[5], color=INK2, ha="center", va="center", fontsize=17, linespacing=1.4)
-        ax.set(xscale="log", ylim=(-0.65, 1.25), xlim=(1.8e-8, 1.6e-3), yticks=[])
-        label(ax, t[0])
-    return {}, draw
+        ax = axes(f, (0.1, 0.17, 0.84, 0.55))
+        t = {"fr": ("Profondeur du puits de gravité (en unités de c²)", "Masse nécessaire / masse visible", "groupes de galaxies", "elliptiques et lenticulaires", "mesure peu nette", "la règle prévoit :\npas de masse cachée", "la règle prévoit :\nmasse cachée", "il manque de la masse", "la matière visible suffit"),
+             "en": ("Depth of the gravity well (in units of c²)", "Mass needed / visible mass", "galaxy groups", "ellipticals and lenticulars", "unclear measurement", "the rule predicts:\nno hidden mass", "the rule predicts:\nhidden mass", "mass is missing", "visible matter is enough")}[lang]
+        ax.axvline(hold, color=INK2, lw=2, ls=(0, (5, 4)))
+        ax.axhline(border, color=INK2, lw=2, ls=(0, (5, 4)))
+        for s, col, name in ((("group",), ORANGE, t[2]), (("xray", "gc"), BLUE, t[3])):
+            for dec in (True, False):
+                v = [x for x in q if x["set"] in s and x["decided"] == dec]
+                ax.scatter([x["depth"] for x in v], [x["ratio"] for x in v], s=190, color=col if dec else "none", edgecolor=col, lw=2.2, label=name if dec else None, zorder=3)
+        ax.scatter([], [], s=190, color="none", edgecolor=INK2, lw=2.2, label=t[4])
+        ax.set(xscale="log", yscale="log", xlim=(1.1e-6, 4e-5), ylim=(0.33, 11))
+        ax.set_yticks([0.5, 1, 2, 5, 10], [num(x, 1 if x < 1 else 0, lang) for x in (0.5, 1, 2, 5, 10)])
+        ax.set_xticks([2e-6, 5e-6, 1e-5, 2e-5], [f"{num(x, 0, lang)} × 10{e}" for x, e in ((2, "⁻⁶"), (5, "⁻⁶"), (1, "⁻⁵"), (2, "⁻⁵"))])
+        ax.minorticks_off()
+        ax.text(hold / 1.06, 9.6, t[5], color=INK, fontsize=16, ha="right", va="top", linespacing=1.3)
+        ax.text(hold * 1.06, 9.6, t[6], color=INK, fontsize=16, ha="left", va="top", linespacing=1.3)
+        ax.text(1.14e-6, border * 1.06, t[7], color=INK2, fontsize=15, va="bottom")
+        ax.text(1.14e-6, border / 1.07, t[8], color=INK2, fontsize=15, va="top")
+        label(ax, t[0], t[1])
+        legend(ax, loc="lower left")
+    o = d["official"]
+    return {"nd": o["n"], "nr": o["right"]}, draw
 
 
 def lookback(z):
@@ -409,21 +419,27 @@ def lookback(z):
 
 def passe():
     w = max(res("tour47_controles_apres_coup_v97.json")["window"], key=lambda q: q["t_large"])["share_held"]
+    e = max((q for q in res("tour48_escalier_v98.json")["rows_z10"] if all(q["pass"].values())), key=lambda q: q["t_cosmic"][0])["galaxies"]
     zs = sorted(w, key=float)
-    t0, v = [lookback(float(z)) for z in zs], [w[z] for z in zs]
+    t0 = [lookback(float(z)) for z in zs]
 
     def draw(f, lang):
         ax = axes(f, (0.31, 0.2, 0.62, 0.5), "x")
         n = {"fr": ["Aujourd'hui"] + [f"Il y a {num(t, 0, lang)} milliards d'années" for t in t0[1:]], "en": ["Today"] + [f"{num(t, 0, lang)} billion years ago" for t in t0[1:]]}[lang]
-        for i, x in enumerate(v):
-            hbar(ax, i, 1, CARD, 0.56)
-            hbar(ax, i, x, BLUE, 0.56)
-            ax.text(x + 0.015, i, pct(x, 0, lang), color=INK, fontsize=21, fontweight="bold", va="center")
+        g = {"fr": ("Fonction la plus simple", "Fonction en escalier"), "en": ("Simplest function", "Staircase function")}[lang]
+        for i, z in enumerate(zs):
+            for dy, v, col, name in ((-0.19, w[z], ORANGE, g[0]), (0.19, e[z], BLUE, g[1])):
+                hbar(ax, i + dy, 1, CARD, 0.32)
+                hbar(ax, i + dy, v, col, 0.32)
+                ax.text(v + 0.012, i + dy, pct(v, 0, lang), color=INK, fontsize=18, fontweight="bold", va="center")
+                if i == 0:
+                    ax.scatter([], [], s=160, marker="s", color=col, label=name)
         rows(ax, n)
         ax.set_xlim(0, 1.1)
         ax.set_xticks([0, 0.25, 0.5, 0.75, 1], [pct(q, 0, lang) for q in (0, 0.25, 0.5, 0.75, 1)])
-        label(ax, {"fr": "Galaxies où la poussière tient au repos", "en": "Galaxies where the dust stays at rest"}[lang])
-    return {"t1": t0[2], "p1": v[2]}, draw
+        label(ax, {"fr": "Galaxies où la poussière reste diffuse", "en": "Galaxies where the dust stays diffuse"}[lang])
+        legend(ax, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2)
+    return {}, draw
 
 
 def conditions():
