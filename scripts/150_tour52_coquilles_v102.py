@@ -2,8 +2,8 @@
 """Note V102, tour 52, volet A2 : la poussière du khronon suivie dans 175 galaxies, de z = 49 à aujourd'hui. MOND se forme-t-il ?
 
     python scripts/150_tour52_coquilles_v102.py checks    # environ 5 min : cas connus, et calage du moment cinétique sur la matière noire froide
-    python scripts/150_tour52_coquilles_v102.py           # environ 1 h : les 175 galaxies, cinq modèles
-    python scripts/150_tour52_coquilles_v102.py variantes # environ 1 h, après
+    python scripts/150_tour52_coquilles_v102.py           # environ 1 h : les 175 galaxies, la fonction de Gemini et la matière noire froide
+    python scripts/150_tour52_coquilles_v102.py variantes # environ 1 h 30 : une galaxie sur cinq, autres fonctions, variantes prévues, contrôles après coup
 Sorties : results/tour52_coquilles_controles_v102.json, tour52_coquilles_v102.json, tour52_coquilles_variantes_v102.json. Hors audit, gcc.
 """
 import ctypes
@@ -358,7 +358,7 @@ def digest(rows):
             "bad_steps": int(sum(q["stat"]["bad"] for q in rows)), "verdict": "forms" if abs(p[1]) <= ok[0] and s <= ok[1] else "fails" if abs(p[1]) > no[0] or s > no[1] else "open"}
 
 
-def galaxies(models=("gemini_51", "cold", "best_51", "best_50", "dbi_5.4"), kw=None, names=None, tag=""):
+def galaxies(models=("gemini_51", "cold"), kw=None, names=None, tag=""):
     c = json.load(open(RES("coquilles_controles"), encoding="utf-8"))["calibrate"]                 # both numbers come from cold matter alone
     j, share = c["j"], float(np.mean([q["m200_over_m0"] for q in c["final"]]))
     names, out = names or list(galaxy_table()), {"j": j, "share200": share, "summary": {}, "rows": {}}
@@ -372,9 +372,40 @@ def galaxies(models=("gemini_51", "cold", "best_51", "best_50", "dbi_5.4"), kw=N
     return out
 
 
+def variants():
+    """Every fifth galaxy, sorted by mass. First the planned variants, then the controls added after the fact (friction)."""
+    g = galaxy_table()
+    names = sorted(g, key=lambda n: g[n]["mbar"])[2::5]
+    q = {"reference": {}, "galaxy_in_place_at_z2": {"full_from": 2.0}, "free_gas": {"hold": False}, "double": {"n": 2 * Q["n_dust"], "steps": 2 * Q["steps"]},
+         **{f"friction_{x}_gyr": {"fric_gyr": x, "z_fric": 40.0 ** (1 / 3) - 1} for x in (10.0, 3.0, 1.0, 0.3)},
+         "friction_3.0_gyr_always": {"fric_gyr": 3.0, "z_fric": Q["z_start"]}}
+    out = {"names": names, "after_the_fact": [k for k in q if k.startswith("friction")] + ["compact_galaxy_at_rest", "budget"], "summary": {}, "rows": {}}
+    q = {**{k: ("gemini_51", v) for k, v in q.items()}, **{m: (m, {}) for m in ("cold", "best_51", "best_50", "dbi_5.4")}}
+    for k, (m, kw) in q.items():
+        r = galaxies((m,), kw, names, k)
+        out["summary"][k], out["rows"][k] = r["summary"][m], [{x: v for x, v in u.items() if x != "points"} for u in r["rows"][m]]
+        json.dump(M.rnd(json.loads(json.dumps(out, default=float))), open(RES("coquilles_variantes"), "w", encoding="utf-8"), ensure_ascii=False)
+    out["compact_galaxy_at_rest"] = check_equilibrium(3.0)
+    out["budget"] = budget()
+    return out
+
+
+def budget():
+    """How much dust the law of MOND needs around each galaxy, over what its halo has ever received."""
+    r = {}
+    for k in ("last", *EXTRA):
+        v = []
+        for g in galaxy_table().values():
+            x = g["r"][-1] if k == "last" else k
+            b = float(np.interp(x, *g["gal"]))
+            v.append(b * (float(M.nu(M.G * b / (x / 1e3) ** 2 / M.A0)) - 1) / (g["m0"] * M.OD / M.OM))
+        r[str(k)] = np.percentile(v, (16, 50, 84)).tolist()
+    return r
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "galaxies"
-    r = {"checks": checks, "galaxies": galaxies}[what]()
+    r = {"checks": checks, "galaxies": galaxies, "variantes": variants}[what]()
     r = M.rnd(json.loads(json.dumps(r, default=float)))
-    json.dump(r, open(RES({"checks": "coquilles_controles"}.get(what, "coquilles")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(r, open(RES({"checks": "coquilles_controles", "variantes": "coquilles_variantes"}.get(what, "coquilles")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in r.items() if k != "rows"}, indent=1, ensure_ascii=False)[:3000])
