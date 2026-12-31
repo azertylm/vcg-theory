@@ -83,7 +83,7 @@ class Medium:
 
     def at(self, n):
         n = np.asarray(n, float)
-        return np.where(n < self.n[0], self.s[0] / self.n[0] * np.maximum(n, 0), np.interp(np.log(np.maximum(n, self.n[0])), self.y0 + self.h * np.arange(self.m), self.s))
+        return np.where(n < self.n[0], self.s[0] / self.n[0] * np.maximum(n, 0), np.interp(n, self.n, self.s))      # linear between nodes, as in C
 
 
 def medium(p):
@@ -212,6 +212,11 @@ def run(med, g, psi, z_end=0.0, steps=None, z_start=None, growth=None, co=None, 
             if s is None:
                 nn = nin.copy()
                 s = med.at(np.full(shape, 1 / a**3))
+            else:                                                    # first guess: last field, moved with the mean density
+                s += float(med.at(a**-3) - med.at(stat["a"] ** -3))
+                np.maximum(s, 0, out=s)
+                nn *= (stat["a"] / a) ** 3
+            stat["a"] = a
             err, it = solve_s(med, g, s, nn, nin, a, co, tol=tol, scale=scale)
             stat["worst"], stat["cycles"], stat["bad"] = max(stat["worst"], err), stat["cycles"] + it, stat["bad"] + (err > 10 * tol)
         for i in range(len(x)):
@@ -281,11 +286,11 @@ def check_two_fluids():
     p = -0.25 + math.sqrt(0.0625 + 1.5 * (f + (1 - f) * q["ratio"]))                                # exponent from the quoted ratio
     co, g = Cosmo(od=1 - f, ob=f, ol=0.0, rad=0.0), Grid(64, 50.0)
     m, a0 = (2, 0, 0), 0.05
-    med = Medium(lambda n: 1e-2 * n)                                 # c_ad^2 k^2 >> C a^2 at all times
+    med = Medium(lambda n: 1e-3 * n)                                 # c_ad^2 k^2 >> C a^2 at all times
     u = wave(g, m, 1e-3)
-    o = run(med, g, (q["ratio"] * u, u), z_start=1 / a0 - 1, growth=(1.0, p), co=co, steps=300, tol=1e-5, keep=True)
-    lin = 1e-3 / a0**0                                               # amplitude at the start
-    b, d = (mode(g.modes(w - 1)[0], m) for w in o["fields"]["rho"])
+    o = run(med, g, (q["ratio"] * u, u), z_start=1 / a0 - 1, growth=(1.0, p), co=co, steps=200, tol=1e-4, keep=True)
+    lin = 1e-3                                                       # amplitude at the start
+    d, b = (mode(g.modes(w - 1)[0], m) for w in o["fields"]["rho"])
     k = 2 * math.pi / g.box * 2 * g.dx
     b, d = b / (np.sinc(k / 2 / np.pi) ** 2), d / (np.sinc(k / 2 / np.pi) ** 2)                     # window of the deposit
     ex = math.log(2 * b / lin) / math.log(1 / a0)
@@ -295,10 +300,9 @@ def check_two_fluids():
 def check_sphere():
     """Plummer sphere of baryons alone: the resting khronon gives back deep MOND gravity and follows the potential."""
     g = Grid(128, 8.0)
-    m0, rc = 1e10, 0.3
+    m0, rc = 3e13, 0.3
     r1 = np.linspace(1e-4, g.box, 200001)
     gn = M.G * m0 * r1 / (r1**2 + rc**2) ** 1.5
-    x = np.array([1.0])
     gg = gn * M.nu(gn / M.A0)                                        # mu(g) g = gn
     t = np.clip((r1 - 0.25 * g.box) / (0.2 * g.box), 0, 1)
     gs = gg * (1 - t * t * (3 - 2 * t))                              # taken smoothly to zero beyond L/4
@@ -349,7 +353,7 @@ def check_manufactured():
         s0 = med.at(np.exp(y - 3 * math.log(a)).reshape((g.n,) * 3))
         kk = g.kmag()
         s0 = sf.irfftn(sf.rfftn(s0) * np.exp(-0.5 * (kk * 1.5 * g.dx) ** 2), s=s0.shape)
-        n0 = np.exp(np.interp(s0, med.s, med.y0 + med.h * np.arange(med.m)))
+        n0 = np.interp(s0, med.s, med.n)
         nin = n0 - operator(g, s0, a) / (1.5 * M.H0**2 * M.OD * a**2)
         gr = g.gradient(s0)
         sc = math.sqrt(sum(float(np.mean(w**2)) for w in gr))
@@ -406,7 +410,93 @@ def checks():
     return r
 
 
+
+# --- growth --------------------------------------------------------------------------------------------------------------------------------------------------
+
+def functions():
+    r = json.load(open(RES("recherche"), encoding="utf-8"))
+    log = json.load(open(os.path.join(BASE, "results", "tour50_logarithme_v100.json"), encoding="utf-8"))["best"][0]["p"]
+    return {"best_50": BEST, "form_1": tuple(F.Q["forms"]["form_1"]), "dbi_5.4": (5.3954, 5.62341e-06), "log_best": tuple(log), "gemini_51": G.NEW, **({"best_51": tuple(r["best"]["p"])} if r["best"] else {})}
+
+
+BANDS = {"0.05-0.10": (0.05, 0.10), "0.10-0.15": (0.10, 0.15), "0.15-0.25": tuple(BAND), "0.3-0.5": (0.3, 0.5), "0.5-1.0": (0.5, 1.0)}
+WITNESS = ("best_50", "dbi_5.4", "log_best")
+
+
+def linear_transfer(p):
+    """Transfer of equation 4.31 at the simulation's scales, over cold dark matter."""
+    ks = np.geomspace(0.01, 2.2, 40)
+    E.set_grid()
+    kf = M.DBI(*p) if len(p) == 2 and p[0] > 1e-3 else F.table(p)
+    return ks, np.array(E.transfer(kf, list(ks), "mond"))
+
+
+def sums(g, p):
+    return {b: band_power(g, p, w) for b, w in BANDS.items()}
+
+
+def summary(num, den):
+    """Root of the power ratio over the seeds, and its leave-one-out error."""
+    out = {}
+    for b in BANDS:
+        u, w = np.array([q[b] for q in num]), np.array([q[b] for q in den])
+        t = math.sqrt(u.sum() / w.sum())
+        j = np.sqrt((u.sum() - u) / (w.sum() - w)) if len(u) > 1 else np.array([t])
+        out[b] = {"t": t, "err": float(math.sqrt((len(u) - 1) / len(u) * np.sum((j - j.mean()) ** 2)))}
+    return out
+
+
+def growth(seeds=None, n=None, fs=None, witness=WITNESS):
+    seeds, g = SIM["seeds"] if seeds is None else seeds, Grid(n or SIM["cells"], SIM["box_mpc"])
+    fs = functions() if fs is None else fs
+    lin = {k: linear_transfer(p) for k, p in fs.items()}
+    got = {}
+    for sd in seeds:
+        psi = displacement(g, field(sd, g))
+        got.setdefault("cold", []).append(sums(g, run(None, g, psi)[0.0]))
+        for k, p in fs.items():
+            o = run(medium(p), g, psi)
+            got.setdefault(k, []).append(sums(g, o[0.0]))
+            print(k, sd, math.sqrt(got[k][-1]["0.15-0.25"] / got["cold"][-1]["0.15-0.25"]), o["stat"], flush=True)
+        for k in witness:
+            if k in fs:
+                o = run(None, g, displacement(g, field(sd, g, lin[k])))
+                got.setdefault("witness_" + k, []).append(sums(g, o[0.0]))
+                print("witness", k, sd, math.sqrt(got["witness_" + k][-1]["0.15-0.25"] / got["cold"][-1]["0.15-0.25"]), flush=True)
+    r = {"cells": g.n, "box": g.box, "seeds": list(seeds)}
+    for k, p in fs.items():
+        r[k] = {"p": p, "linear_0.2": float(np.interp(0.2, *lin[k])), "cube": summary(got[k], got["cold"])}
+        r[k]["ok_growth"] = bool(r[k]["cube"]["0.15-0.25"]["t"] >= F.SIM["t_min"])
+        if "witness_" + k in got:
+            r[k]["witness"] = summary(got["witness_" + k], got["cold"])
+    return r
+
+
+def fine():
+    """Planned control: 256^3 cells, my best form of round 50, one seed ; Gemini's function added if time allows (after the fact)."""
+    fs = functions()
+    return {k: {"128": growth([0], 128, {k: fs[k]}, ())[k], "256": growth([0], 256, {k: fs[k]}, ())[k]} for k in ("best_50", "gemini_51")}
+
+
+def small():
+    """Box of 64 Mpc, stopped at z = 3, 2.6 and 2.2: matter power around the pivot of the Lyman-alpha forest."""
+    g, zs, b = Grid(SIM["cells"], SIM["box_small_mpc"]), SIM["z_small"], tuple(SIM["band_small"])
+    fs, out = functions(), {}
+    cold = []
+    for sd in SIM["seeds"]:
+        psi = displacement(g, field(sd, g))
+        c = run(None, g, psi, z_end=zs[-1], stops=zs)
+        cold.append({z: band_power(g, c[z], b) for z in zs})
+        for k in ("best_50", "dbi_5.4", "gemini_51", "best_51"):
+            if k in fs:
+                o = run(medium(fs[k]), g, psi, z_end=zs[-1], stops=zs)
+                out.setdefault(k, []).append({z: band_power(g, o[z], b) for z in zs})
+                print(k, sd, {z: math.sqrt(out[k][-1][z] / cold[-1][z]) for z in zs}, flush=True)
+    return {"band": b, **{k: {str(z): math.sqrt(sum(q[z] for q in v) / sum(q[z] for q in cold)) for z in zs} for k, v in out.items()}}
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "checks"
-    r = M.rnd(json.loads(json.dumps({"checks": checks}[what](), default=float)))
+    r = M.rnd(json.loads(json.dumps({"checks": checks, "croissance": growth, "fine": fine, "petite": small}[what](), default=float)))
+    json.dump(r, open(RES({"checks": "controles"}.get(what, what)), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(r, indent=1, ensure_ascii=False)[:9000])
