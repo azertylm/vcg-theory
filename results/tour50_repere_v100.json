@@ -1,0 +1,85 @@
+{
+ "gemini_formula_ratio": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   0.999498
+  ],
+  [
+   1.0,
+   0.949847
+  ]
+ ],
+ "tests": [
+  {
+   "test": "Earth orbit",
+   "length_pc": 0.7,
+   "alpha": 4.79682e-11,
+   "alpha1": -1.91873e-10,
+   "alpha2": -2.39841e-11,
+   "margin": 521178.0
+  },
+  {
+   "test": "Earth orbit",
+   "length_pc": 6.5,
+   "alpha": 5.56318e-13,
+   "alpha1": -2.22527e-12,
+   "alpha2": -2.78159e-13,
+   "margin": 44938300.0
+  },
+  {
+   "test": "Neptune orbit",
+   "length_pc": 0.7,
+   "alpha": 4.31714e-08,
+   "alpha1": -1.72686e-07,
+   "alpha2": -2.15852e-08,
+   "margin": 579.087
+  },
+  {
+   "test": "Neptune orbit",
+   "length_pc": 6.5,
+   "alpha": 5.00686e-10,
+   "alpha1": -2.00274e-09,
+   "alpha2": -2.50343e-10,
+   "margin": 49931.5
+  },
+  {
+   "test": "Sun spin",
+   "length_pc": 0.7,
+   "alpha": 1.03719e-15,
+   "alpha1": -4.14877e-15,
+   "alpha2": -5.18596e-16,
+   "margin": 192828000.0
+  },
+  {
+   "test": "Sun spin",
+   "length_pc": 6.5,
+   "alpha": 1.2029e-17,
+   "alpha1": -4.81159e-17,
+   "alpha2": -6.01449e-18,
+   "margin": 16626500000.0
+  },
+  {
+   "test": "pulsars",
+   "length_pc": 0.7,
+   "alpha": 4.79682e-15,
+   "alpha1": -1.91873e-14,
+   "alpha2": -2.39841e-15,
+   "margin": 667108.0
+  },
+  {
+   "test": "pulsars",
+   "length_pc": 6.5,
+   "alpha": 5.56318e-17,
+   "alpha1": -2.22527e-16,
+   "alpha2": -2.78159e-17,
+   "margin": 57521100.0
+  }
+ ],
+ "worst_margin": 579.087,
+ "respected": true,
+ "neptune_scale_against_sun_limit": 4.6328
+}

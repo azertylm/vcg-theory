@@ -74,6 +74,11 @@ def lyman(p, model=None):
     return {"k_1_mpc": kp, "delta2": d2, "slope": slope, "chi2": ((d2 - LY["delta2"]) / LY["delta2_err"]) ** 2 + ((slope - LY["slope"]) / LY["slope_err"]) ** 2}
 
 
+def ratio_z3(p, model):
+    """Amplitude at the pivot, z = 3, over cold dark matter with the same parameters (equation 4.31)."""
+    return math.sqrt(lyman(p, model)["delta2"] / lyman(p)["delta2"])
+
+
 def checks():
     kf = F.M.DBI(16.8702, 1.77828e-05)
     i0 = 3 * (T.START[1] - T.TINY) * (100 / 299792.458) ** 2                               # charge density today for these parameters, as in CLASS
@@ -96,7 +101,7 @@ def main():
     out = {"checks": chk, "cold": {"chi2": cold["chi2"], "lyman": ref}, "dbi": {}, "forms": {}}
     for n, m in T.BEST.items():
         ly = lyman(old["models"][n]["p"], m)
-        out["dbi"][n] = {"delta_chi2_background": old["models"][n]["delta_chi2"], "lyman": ly, "delta_chi2_lyman": ly["chi2"] - ref["chi2"]}
+        out["dbi"][n] = {"delta_chi2_background": old["models"][n]["delta_chi2"], "lyman": ly, "delta_chi2_lyman": ly["chi2"] - ref["chi2"], "linear_z3": ratio_z3(p0, m)}
         print(n, out["dbi"][n], flush=True)
     forms = {n: q["p"] for n, q in json.load(open(RES("tour50_formes_v100.json"), encoding="utf-8"))["forms"].items() if n != "form_3"}
     forms.update({f"search_{i + 1}": q["p"] for i, q in enumerate(json.load(open(RES("tour50_recherche_v100.json"), encoding="utf-8"))["final"])})
@@ -107,7 +112,7 @@ def main():
             n = next(k for k, v in path.items() if v == m)
             ly = lyman(q["p"], m)
             out["forms"][n] = {"p_form": forms[n], "delta_chi2_background": q["chi2"] - cold["chi2"], "parts": {k: q["parts"][k] - cold["parts"][k] for k in q["parts"]}, "p": q["p"], "lyman": ly,
-                               "delta_chi2_lyman": ly["chi2"] - ref["chi2"], "growth": T.growth(q["p"], m)}
+                               "delta_chi2_lyman": ly["chi2"] - ref["chi2"], "growth": T.growth(q["p"], m), "linear_z3": ratio_z3(p0, m)}
             print(n, out["forms"][n], flush=True)
     for q in [*out["dbi"].values(), *out["forms"].values()]:
         q["ok_background"], q["ok_lyman"] = bool(q["delta_chi2_background"] < 4), bool(q["delta_chi2_lyman"] < LY["limit"])
