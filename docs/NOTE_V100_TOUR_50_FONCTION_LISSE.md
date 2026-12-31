@@ -1,6 +1,6 @@
 # Note V100 — Tour 50 : une fonction lisse peut-elle tout réussir ?
 
-[← V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V101 →](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md)
 
 *Travail de Claude (IA), exploratoire et non relu. Les formes testées viennent de Gemini. L'équation est celle de L. Blanchet et C. Skordis.*
 

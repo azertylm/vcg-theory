@@ -1127,6 +1127,15 @@ round50:
   profile_kpc: [50.0, 75.0, 100.0, 150.0, 200.0, 300.0, 400.0]
   frame: {length_pc: [0.7, 6.5], alpha1: 1.0e-4, alpha2: 1.0e-7, alpha2_pulsar: 1.6e-9, alpha1_pulsar: 4.0e-5, margin: 100.0}
   odds: {all: [89.0, 5.0, 3.0, 2.5, 0.5], three: [89.5, 4.5, 3.0, 2.5, 0.5], none: [90.0, 4.0, 3.0, 2.5, 0.5]}
+round51:
+  source: "note V101 ; function and test cases of Gemini (round 51), rebuilt from his numbers ; warm dark matter: Viel et al. 2012 (arXiv:1107.4094), equations 1 and 2 ; Lyman-alpha, z <= 3.4: Chaves-Montero et al. 2026 (arXiv:2601.21432), table 5, through a page summary"
+  sim: {box_mpc: 256.0, cells: 128, seeds: [0, 1], z_start: 49.0, steps: 200, fine: 256, box_small_mpc: 64.0, z_small: [3.0, 2.6, 2.2], band_small: [0.5, 1.0]}
+  gemini: [1.75e-6, 3.5, 6.5e-6, 40.0, 0.09]
+  grid: {s1: [1.5e-6, 1.75e-6, 2.0e-6, 2.25e-6], n1: [2.5, 3.5, 5.0], s2: [5.0e-6, 6.5e-6, 8.0e-6], n2: [35.0, 40.0, 45.0], sigma: [0.09, 0.15]}
+  two_fluids: {fb: 0.16, exponent: 0.6133, ratio: 0.3515}
+  warm: {m_kev: 0.5, z: 1.0, band_h: [1.0, 3.0], box_h: 25.0, linear: {nu: 1.12, alpha: 0.049, mass: 1.11, omega: 0.11, h: 1.22}, nonlinear: {alpha: 0.0476, mass: 1.85, z: 1.3, nu: 3.0, l: 0.6, s: 0.4}}
+  lyman_low: {delta2: 0.411, delta2_err: 0.043, slope: -2.295, slope_err: 0.030, z: [2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4], limit: 4.0}
+  odds: {all: [89.0, 5.0, 3.0, 2.5, 0.5], three: [89.5, 4.5, 3.0, 2.5, 0.5], none: [90.0, 4.0, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
