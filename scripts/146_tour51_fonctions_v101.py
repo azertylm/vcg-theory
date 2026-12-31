@@ -52,7 +52,7 @@ NEW = (0.0, *Q["gemini"])
 def cosmology():
     """Script 142 (CLASS), with the same dispatch of the shapes."""
     x = _load("t142", "142_tour50_cosmologie_v100.py")
-    x.F.shape = shape
+    sys.modules["t141"] = x.F = F                                    # one copy only, for the pools
     return x
 
 
