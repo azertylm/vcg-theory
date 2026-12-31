@@ -1,6 +1,6 @@
 # Note V99 — Tour 49 : l'escalier dans un Univers réel, et le filtre du Système solaire
 
-[← V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V100 →](NOTE_V100_TOUR_50_FONCTION_LISSE.md)
 
 *Travail de Claude (IA), exploratoire et non relu. Les objections contre l'escalier viennent de Gemini.*
 

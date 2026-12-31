@@ -1118,6 +1118,15 @@ round49_masses:                                                      # read afte
   ellipticals: {NGC 720: {m_vir: 3.1e+12, log_c_vir: 1.43, overdensity: 102.0, h0: 70.0, mstar_over_lk: 0.54, gas_2500: 0.027, log_m_2500: 12.18}}
   groups: {NGC 533: {r_2500: 207.0, r_err: 18.0, gas_2500: 0.031, z: 0.0185}, NGC 5129: {r_2500: 174.0, r_err: 7.0, gas_2500: 0.025, z: 0.0230}}
   groups_cosmology: {h0: 73.0, om: 0.24}
+round50:
+  source: "note V100 ; forms of Gemini (round 50) ; Lyman-alpha: Chaves-Montero et al. 2026 (arXiv:2601.21432), abstract, pivot 0.009 s/km at z = 3 ; preferred frame: Bonetti and Barausse 2015 (arXiv:1502.05554), limits of the Sun and of pulsars as quoted there and in arXiv:2602.00867"
+  forms: {form_1: [1.5e-6, 1.5, 6.5e-6, 120.0, 12.0], form_2: [1.4e-6, 1.5, 6.5e-6, 500.0, 8.0], variant: [1.4e-6, 1.5, 6.5e-6, 800.0, 10.0], form_3: [1.6e-6, 2.0]}
+  grid: {s1: [1.0e-6, 1.3e-6, 1.6e-6, 2.0e-6], n1: [1.0, 1.5, 3.0], s2: [5.0e-6, 6.5e-6, 8.5e-6], n2: [60.0, 250.0, 1000.0, 4000.0], p: [4.0, 8.0, 12.0]}
+  search: {keep: 12, seeds: [0, 1], final: 2, final_seeds: [10, 11, 12, 13, 14, 15]}
+  lyman: {delta2: 0.379, delta2_err: 0.032, slope: -2.309, slope_err: 0.019, k_s_km: 0.009, z: 3.0, limit: 4.0}
+  profile_kpc: [50.0, 75.0, 100.0, 150.0, 200.0, 300.0, 400.0]
+  frame: {length_pc: [0.7, 6.5], alpha1: 1.0e-4, alpha2: 1.0e-7, alpha2_pulsar: 1.6e-9, alpha1_pulsar: 4.0e-5, margin: 100.0}
+  odds: {all: [89.0, 5.0, 3.0, 2.5, 0.5], three: [89.5, 4.5, 3.0, 2.5, 0.5], none: [90.0, 4.0, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
