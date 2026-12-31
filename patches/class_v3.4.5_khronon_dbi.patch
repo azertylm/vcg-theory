@@ -1,5 +1,5 @@
 diff --git a/include/background.h b/include/background.h
-index ab1b19c..5a06f52 100644
+index ab1b19c..d91fa72 100644
 --- a/include/background.h
 +++ b/include/background.h
 @@ -15,7 +15,7 @@
@@ -11,17 +11,23 @@ index ab1b19c..5a06f52 100644
  
  
  /** list of possible parametrizations of the varying fundamental constants */
-@@ -115,6 +115,9 @@ struct background
+@@ -115,6 +115,15 @@ struct background
    double wa_fld;   /**< \f$ wa_{DE} \f$: fluid equation of state parameter derivative */
    double cs2_fld;  /**< \f$ c^2_{s~DE} \f$: sound speed of the fluid in the frame comoving with the fluid (so, this is
                        not [delta p/delta rho] in the synchronous or newtonian gauge!) */
 +  double khr_mu;      /**< khronon DBI function: mu in 1/Mpc (fluid_equation_of_state = KDBI) */
 +  double khr_lambda;  /**< khronon DBI function: lambda_D */
++  int khr_n;          /**< size of the table s(n), 0 for the DBI function */
++  double khr_lnmin;   /**< first ln n of the table ; n = a^-3 */
++  double khr_dln;     /**< step in ln n */
++  double * khr_s;     /**< s = Q - 1 */
++  double * khr_k;     /**< K / I0 = int n ds */
++  double * khr_ds;    /**< ds / dln n */
 +  double khr_jy;      /**< -J_Y in the sound speed, 1 in linear cosmology (eq. 4.31 of 2404.06584) */
    double Omega_EDE;        /**< \f$ wa_{DE} \f$: Early Dark Energy density parameter */
    double * scf_parameters; /**< list of parameters describing the scalar field potential */
    short attractor_ic_scf;  /**< whether the scalar field has attractor initial conditions */
-@@ -426,6 +429,10 @@ extern "C" {
+@@ -426,6 +435,10 @@ extern "C" {
                             double * pvecback
                             );
  
@@ -32,101 +38,8 @@ index ab1b19c..5a06f52 100644
    int background_w_fld(
                         struct background * pba,
                         double a,
-diff --git a/python/classy/cclassy_auto.pxd b/python/classy/cclassy_auto.pxd
-index b476324..e306f76 100644
---- a/python/classy/cclassy_auto.pxd
-+++ b/python/classy/cclassy_auto.pxd
-@@ -79,6 +79,7 @@ cdef extern from 'class.h':
-     cdef enum equation_of_state:
-         CLP
-         EDE
-+        KDBI
- 
-     cdef enum varconst_dependence:
-         varconst_none
-@@ -366,6 +367,9 @@ cdef extern from 'class.h':
-         double w0_fld
-         double wa_fld
-         double cs2_fld
-+        double khr_mu
-+        double khr_lambda
-+        double khr_jy
-         double Omega_EDE
-         double * scf_parameters
-         short attractor_ic_scf
-@@ -1530,6 +1534,8 @@ cdef extern from 'class.h':
-     int background_tau_of_z ( void *pba, double z, double * tau )
-     int background_z_of_tau ( void *pba, double tau, double * z )
-     int background_functions ( void *pba, double a_rel, double * pvecback_B, int return_format, double * pvecback )
-+    int background_khronon (void * pba, double a, double * rho, double * w, double * dw_over_da, double * ca2)
-+    int background_khronon_cs2 (void * pba, double a, double k, double * cs2)
-     int background_w_fld ( void * pba, double a, double * w_fld, double * dw_over_da_fld, double * integral_fld)
-     int background_varconst_of_z ( void* pba, double z, double* alpha, double* me )
-     int background_output_titles (void * pba, char titles[8000] )
-diff --git a/python/classy/classy_auto.pyx b/python/classy/classy_auto.pyx
-index dc1602e..01b5c04 100644
---- a/python/classy/classy_auto.pyx
-+++ b/python/classy/classy_auto.pyx
-@@ -611,6 +611,9 @@ cdef class Ba:
-     @property
-     def EDE(self):
-         return EDE
-+    @property
-+    def KDBI(self):
-+        return KDBI
- 
-     @property
-     def varconst_none(self):
-@@ -717,6 +720,15 @@ cdef class Ba:
-     def cs2_fld(self):
-         return self._internal_struct.cs2_fld
-     @property
-+    def khr_mu(self):
-+        return self._internal_struct.khr_mu
-+    @property
-+    def khr_lambda(self):
-+        return self._internal_struct.khr_lambda
-+    @property
-+    def khr_jy(self):
-+        return self._internal_struct.khr_jy
-+    @property
-     def Omega_EDE(self):
-         return self._internal_struct.Omega_EDE
-     @property
-@@ -1083,6 +1095,31 @@ cdef class Ba:
-         return array_pvecback
- 
- 
-+    def background_khronon(self, double a):
-+        self._check()
-+
-+        cdef double rho
-+        cdef double w
-+        cdef double dw_over_da
-+        cdef double ca2
-+
-+        if background_khronon(&self._internal_struct, a, &rho, &w, &dw_over_da, &ca2)==_FAILURE_:
-+            raise CosmoSevereError(self._internal_struct.error_message)
-+
-+        return rho, w, dw_over_da, ca2
-+
-+
-+    def background_khronon_cs2(self, double a, double k):
-+        self._check()
-+
-+        cdef double cs2
-+
-+        if background_khronon_cs2(&self._internal_struct, a, k, &cs2)==_FAILURE_:
-+            raise CosmoSevereError(self._internal_struct.error_message)
-+
-+        return cs2
-+
-+
-     def background_w_fld(self, double a):
-         self._check()
- 
 diff --git a/source/background.c b/source/background.c
-index d4e99d1..b2ff4a4 100644
+index d4e99d1..16f0ff6 100644
 --- a/source/background.c
 +++ b/source/background.c
 @@ -567,7 +567,7 @@ int background_functions(
@@ -138,7 +51,7 @@ index d4e99d1..b2ff4a4 100644
        pvecback[pba->index_bg_rho_fld] = pba->Omega0_fld * pow(pba->H0,2) * exp(integral_fld);
      }
      else {
-@@ -671,6 +671,49 @@ int background_functions(
+@@ -671,6 +671,75 @@ int background_functions(
  
  }
  
@@ -153,6 +66,32 @@ index d4e99d1..b2ff4a4 100644
 +  double mu2 = pba->khr_mu*pba->khr_mu, wall = 1./sqrt(pba->khr_lambda);
 +  double target = 3.*pba->Omega0_fld*pow(pba->H0,2), I0 = target, f, x, g, s, K, sf, r;
 +  int i;
++
++  if (pba->khr_n > 0) {
++    /* table s(n), linear in ln n ; second pass today to normalise the density */
++    double q[3], y, t;
++    int pass, j;
++    for (pass=0; pass<2; pass++) {
++      y = ((pass == 0 ? 0. : -3.*log(a)) - pba->khr_lnmin)/pba->khr_dln;
++      if (y < 0.) y = 0.;
++      j = (int)y;
++      if (j > pba->khr_n-2) j = pba->khr_n-2;
++      t = MIN(y-j,1.);
++      q[0] = pba->khr_s[j]+t*(pba->khr_s[j+1]-pba->khr_s[j]);
++      q[1] = pba->khr_k[j]+t*(pba->khr_k[j+1]-pba->khr_k[j]);
++      q[2] = pba->khr_ds[j]+t*(pba->khr_ds[j+1]-pba->khr_ds[j]);
++      if (pass == 0) I0 = target/(1.+q[0]-q[1]);
++    }
++    f = I0/(a*a*a);
++    s = q[0];
++    K = I0*q[1];
++    r = (1.+s)*f-K;
++    *rho = r/3.;
++    *w = K/r;
++    *dw_over_da = (q[2]/r-K*(1.+s)/r/r)*(-3.*f/a);   /* f df-derivatives: dK/df = ds/dln f */
++    *ca2 = q[2]/(1.+s);
++    return _SUCCESS_;
++  }
 +
 +  for (i=0; i<=60; i++) {
 +    f = (i<60) ? I0 : I0/(a*a*a);
@@ -188,7 +127,7 @@ index d4e99d1..b2ff4a4 100644
  /**
   * Single place where the fluid equation of state is
   * defined. Parameters of the function are passed through the
-@@ -697,6 +740,18 @@ int background_w_fld(
+@@ -697,6 +766,18 @@ int background_w_fld(
    double dOmega_ede_over_da = 0.;
    double d2Omega_ede_over_da2 = 0.;
    double a_eq, Omega_r, Omega_m;
@@ -207,7 +146,7 @@ index d4e99d1..b2ff4a4 100644
  
    /** - first, define the function w(a) */
    switch (pba->fluid_equation_of_state) {
-@@ -1354,7 +1409,7 @@ int background_indices(
+@@ -1354,7 +1435,7 @@ int background_indices(
  
    /* -> energy density in fluid */
    /* - fluid density, only when w(a) has no analytic integral (see background_w_fld()) */
@@ -216,7 +155,7 @@ index d4e99d1..b2ff4a4 100644
  
    /* -> scalar field and its derivative wrt conformal time (Zuma) */
    class_define_index(pba->index_bi_phi_scf,pba->has_scf,index_bi,1);
-@@ -2446,7 +2501,7 @@ int background_initial_conditions(
+@@ -2446,7 +2527,7 @@ int background_initial_conditions(
      }
    }
  
@@ -225,7 +164,7 @@ index d4e99d1..b2ff4a4 100644
  
      /* rho_fld today */
      rho_fld_today = pba->Omega0_fld * pow(pba->H0,2);
-@@ -2713,7 +2768,7 @@ int background_derivs(
+@@ -2713,7 +2794,7 @@ int background_derivs(
      dy[pba->index_bi_rho_dr] = -4.*y[pba->index_bi_rho_dr]+pba->Gamma_dcdm/H*y[pba->index_bi_rho_dcdm];
    }
  
@@ -235,10 +174,10 @@ index d4e99d1..b2ff4a4 100644
      dy[pba->index_bi_rho_fld] = -3.*(1.+pvecback[pba->index_bg_w_fld])*y[pba->index_bi_rho_fld];
    }
 diff --git a/source/input.c b/source/input.c
-index 5a44148..9b1554f 100644
+index 5a44148..db95165 100644
 --- a/source/input.c
 +++ b/source/input.c
-@@ -3409,6 +3409,12 @@ int input_read_parameters_species(struct file_content * pfc,
+@@ -3409,6 +3409,27 @@ int input_read_parameters_species(struct file_content * pfc,
        else if ((strstr(string1,"EDE") != NULL) || (strstr(string1,"ede") != NULL)) {
          pba->fluid_equation_of_state = EDE;
        }
@@ -247,17 +186,33 @@ index 5a44148..9b1554f 100644
 +        class_read_double("khr_mu",pba->khr_mu);
 +        class_read_double("khr_lambda",pba->khr_lambda);
 +        class_read_double("khr_jy",pba->khr_jy);
++        char khr_path[_ARGUMENT_LENGTH_MAX_];
++        int khr_flag;
++        FILE * khr_file;
++        class_call(parser_read_string(pfc,"khr_table",&khr_path,&khr_flag,errmsg),errmsg,errmsg);
++        if (khr_flag == _TRUE_) {
++          int khr_i;
++          class_open(khr_file,khr_path,"r",errmsg);
++          class_test(fscanf(khr_file,"%d %lf %lf",&(pba->khr_n),&(pba->khr_lnmin),&(pba->khr_dln)) != 3,errmsg,"khr_table: first line is: size, first ln n, step");
++          class_alloc(pba->khr_s,pba->khr_n*sizeof(double),errmsg);
++          class_alloc(pba->khr_k,pba->khr_n*sizeof(double),errmsg);
++          class_alloc(pba->khr_ds,pba->khr_n*sizeof(double),errmsg);
++          for (khr_i=0; khr_i<pba->khr_n; khr_i++)
++            class_test(fscanf(khr_file,"%lf %lf %lf",pba->khr_s+khr_i,pba->khr_k+khr_i,pba->khr_ds+khr_i) != 3,errmsg,"khr_table: three columns expected");
++          fclose(khr_file);
++        }
 +      }
        else {
          class_stop(errmsg,"incomprehensible input '%s' for the field 'fluid_equation_of_state'",string1);
        }
-@@ -6211,6 +6217,9 @@ int input_default_params(struct background *pba,
+@@ -6211,6 +6232,10 @@ int input_default_params(struct background *pba,
    pba->fluid_equation_of_state = CLP;
    pba->w0_fld = -1.;
    pba->cs2_fld = 1.;
 +  pba->khr_mu = 1.;
 +  pba->khr_lambda = 1.;
 +  pba->khr_jy = 1.;
++  pba->khr_n = 0;
    /** 9.a.2.1) 'CLP' case */
    pba->wa_fld = 0.;
    /** 9.a.2.2) 'EDE' case */
