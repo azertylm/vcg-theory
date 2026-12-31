@@ -1,0 +1,113 @@
+{
+ "zeldovich": {
+  "axis": 0.00316843,
+  "diagonal": 0.000818444,
+  "ok": true
+ },
+ "manufactured": {
+  "best": {
+   "force_error": 9.46741e-06,
+   "estimate": 1.54559e-05,
+   "cycles": 4
+  },
+  "dbi": {
+   "force_error": 6.28968e-06,
+   "estimate": 1.09793e-05,
+   "cycles": 4
+  },
+  "gemini": {
+   "force_error": 7.29503e-07,
+   "estimate": 24.4461,
+   "cycles": 100
+  },
+  "ok": true
+ },
+ "sphere": {
+  "x": 0.232245,
+  "potential": [
+   0.00486813,
+   0.0014488,
+   0.00011836,
+   -0.000737769,
+   -0.00145704,
+   -0.00216904,
+   -0.0029717,
+   -0.00385407,
+   -0.00483292,
+   -0.00587492
+  ],
+  "khronon": [
+   0.00233588,
+   0.00109246,
+   0.000453959,
+   0.000160936,
+   4.14239e-05,
+   -1.84313e-05,
+   -4.50093e-05,
+   -6.03723e-05,
+   -6.4864e-05,
+   -2.75811e-05
+  ],
+  "solver_error": 4.90142e-05,
+  "cycles": 8,
+  "ok": true
+ },
+ "two_fluids": {
+  "exponent": 0.61279,
+  "ratio": 0.351435,
+  "from_formula": 0.61336,
+  "ok": true
+ },
+ "warm": {
+  "1.0-1.5": {
+   "here": 0.996279,
+   "published": 0.996102,
+   "linear": 0.977733
+  },
+  "1.5-2.0": {
+   "here": 0.995434,
+   "published": 0.992912,
+   "linear": 0.952507
+  },
+  "2.0-3.0": {
+   "here": 0.991762,
+   "published": 0.987366,
+   "linear": 0.900833
+  },
+  "ok": true
+ },
+ "sheets": {
+  "rows": [
+   {
+    "form": "best",
+    "sigma": 0.001,
+    "sheets": 0.94134,
+    "cube": 0.941418
+   },
+   {
+    "form": "best",
+    "sigma": 1.5,
+    "sheets": 0.974561,
+    "cube": 0.973907,
+    "sheets_2": 0.962687,
+    "cube_2": 0.962894
+   },
+   {
+    "form": "gemini",
+    "sigma": 0.001,
+    "sheets": 0.94818,
+    "cube": 0.948232
+   },
+   {
+    "form": "gemini",
+    "sigma": 1.5,
+    "sheets": 0.970968,
+    "cube": 0.970364,
+    "sheets_2": 0.955617,
+    "cube_2": 0.955496
+   }
+  ],
+  "ok": true
+ },
+ "ok": true
+}
