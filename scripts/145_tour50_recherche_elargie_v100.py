@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Note V100, tour 50, contrôles après coup : une recherche plus large, avec la forêt Lyman-alpha dès le départ, et la famille logarithmique.
 
-    python scripts/145_tour50_recherche_elargie_v100.py          # environ 1 h, après les scripts 141 à 143
+    python scripts/145_tour50_recherche_elargie_v100.py          # environ 35 min, après les scripts 141 à 143
+    python scripts/145_tour50_recherche_elargie_v100.py officielle  # 20 s : forêt Lyman-alpha pour les neuf réglages propres de la recherche officielle
 Sortie : results/tour50_elargi_v100.json. Hors audit : CLASS modifié (CLASS_KDBI) et données du tour 11.
 
 Les meilleurs points de la recherche officielle étaient au bord de la grille. On élargit donc la grille, on garde les réglages qui laissent galaxies et abords
@@ -60,7 +61,27 @@ def main():
     return {"grid": GRID, "n_grid": len(ps), "n_static": len(ok), "n_lyman": sum(q["delta_chi2_lyman"] < 4 for q in two), "two_stage": two, "logarithm": one, "final": last}
 
 
+def official():
+    """Lyman-alpha for every form of the official search that passes tests 2 and 3, same fixed cosmology."""
+    ps = [tuple(q["p"]) for q in json.load(open(RES("tour50_recherche_v100.json"), encoding="utf-8"))["linear_of_all_static"]]
+    old = json.load(open(RES("tour50_recherche_v100.json"), encoding="utf-8"))
+    g = F.Q["grid"]
+    both = set(itertools.product(*GRID.values())) & set(itertools.product(*(g[k] for k in GRID)))
+    with Pool(max(1, os.cpu_count() or 2)) as pool:
+        ly = dict((None if p is None else tuple(p), q) for p, q in pool.map(_ly, [None, *ps], chunksize=1))
+    r = json.load(open(RES("tour50_elargi_v100.json"), encoding="utf-8"))
+    r["official"] = [{"p": p, "delta_chi2_lyman": ly[p]["chi2"] - ly[None]["chi2"]} for p in ps]
+    r["n_distinct"] = r["n_grid"] + old["n_grid"] - len(both)
+    r["n_distinct_static"] = r["n_static"] + len(ps) - sum(p in both for p in ps)
+    return r
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["officielle"]:
+        r = json.loads(json.dumps(F.M.rnd(official()), default=float))
+        json.dump(r, open(RES("tour50_elargi_v100.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        print(r["n_distinct"], r["n_distinct_static"], r["official"])
+        sys.exit()
     r = json.loads(json.dumps(F.M.rnd(main()), default=float))
     json.dump(r, open(RES("tour50_elargi_v100.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(r["n_grid"], r["n_static"], r["n_lyman"])

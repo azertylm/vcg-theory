@@ -130,7 +130,7 @@ Si le volet D change le verdict du tour 48, l'hybride reprend 0,5 aux particules
 
 ### Une correction du tour 47 \*
 
-L'équation 4.31 de Blanchet et Skordis ne vaut qu'à l'ordre linéaire, à grande échelle. Leur article le dit. Au tour 47, je l'ai poussée jusqu'à aujourd'hui à k = 0,2 par Mpc, là où les contrastes ne sont plus petits. J'ai donc refait le calcul sans linéariser.
+L'équation 4.31 de Blanchet et Skordis ne vaut qu'à l'ordre linéaire, à grande échelle. Leur article le dit. Au tour 47, je l'ai poussée jusqu'à aujourd'hui à k = 0,2 par Mpc, là où les contrastes ne sont plus petits. J'ai donc refait le calcul sans linéariser. *(Nuancé au [tour 50](NOTE_V100_TOUR_50_FONCTION_LISSE.md) : la simulation à une dimension cache une partie du retard. Le vrai résultat est sans doute entre les deux colonnes.)*
 
 | | Équation 4.31 | Sans linéariser |
 | :--- | --: | --: |

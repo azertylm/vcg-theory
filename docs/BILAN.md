@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 30 décembre après le tour 49. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 31 décembre après le tour 50. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -15,7 +15,7 @@
 | | Résultat | Pourquoi il compte | Est-ce nouveau ? |
 | --: | :--- | :--- | :--- |
 | 1 | **La VCG à deux phases ne peut pas marcher telle quelle.** La poussée qui devait vider les galaxies atteint au mieux 48 % du nécessaire ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). | Il évite de chercher des années dans une impasse. La formule vaut pour toute loi du même type. | Non vérifié |
-| 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Aucune fonction essayée ne garde les galaxies propres depuis 8 milliards d'années tout en laissant grandir les structures. L'équation passe en revanche le test du fond cosmologique, avec un réglage différent de ceux de l'article ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). | Non vérifié ; équation publiée en 2024 |
+| 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Aucune des 911 fonctions lisses essayées au tour 50 ne réussit mes cinq épreuves ; la meilleure en réussit quatre ([V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md)). L'équation passe en revanche le test du fond cosmologique, avec un réglage différent de ceux de l'article ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). | Non vérifié ; équation publiée en 2024 |
 | 3 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
 | 4 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
 | 5 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
@@ -25,7 +25,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 338 justes sur 484 pour Claude, 190 sur 274 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 343 justes sur 492 pour Claude, 191 sur 276 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -52,8 +52,8 @@
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 89,5 % | 85,0 % |
-| Théories mixtes, dont la VCG | 4,5 % | 6,5 % |
+| Une ou plusieurs particules | 89,5 % | 86,5 % |
+| Théories mixtes, dont la VCG | 4,5 % | 5,0 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
 | Autre | 0,5 % | 1,5 % |
@@ -73,6 +73,7 @@
 - **Une piste annoncée comme nouvelle, publiée depuis 1999.** Gemini l'a vu, pas moi. Leçon : chercher un précédent d'abord.
 - **Un critère de réussite mal choisi,** qui affichait 97 % pour une règle fausse (tour 36). Leçon : tester une règle sur toute la zone utile, pas en un seul point.
 - **Une équation utilisée hors de son domaine.** Au tour 47, j'ai poussé jusqu'à aujourd'hui une formule valable seulement pour de petits contrastes. Elle sous-estimait la croissance, et j'en avais tiré des chiffres trop durs pour une théorie publiée (tour 49). Leçon : relire le domaine de validité d'une formule avant de s'en servir.
+- **Une simulation trop simple.** Au tour 49, mes structures grandissaient mieux que prévu, et je l'ai pris pour une bonne nouvelle. Au tour 50, un témoin montre que la dimension unique de ma simulation cache une partie du retard ([V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md)). Leçon : quand un calcul devient plus favorable, chercher d'abord ce que la méthode cache.
 - **Un télescope crédité du double de sa vraie sensibilité** (tour 44). Leçon : comparer à la valeur officielle.
 
 ## Ce qu'il faudrait pour aller plus loin

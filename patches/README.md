@@ -60,6 +60,7 @@ K(Q) = (2μ²/λ_D) [1 − √(1 − λ_D (Q − 1)²)]. Le fond suit ρ = Q K_Q
 | `khr_mu` | μ en 1/Mpc |
 | `khr_lambda` | λ_D |
 | `khr_jy` | −J_Y, soit 1 en cosmologie linéaire |
+| `khr_table` | facultatif (tour 50) : fichier d'une fonction quelconque, à la place de DBI. Première ligne : nombre de points, premier ln n, pas ; puis trois colonnes : s, K, ds/d ln n. Le script 142 l'écrit |
 
 Limites : ordre linéaire seulement ; `mPk` de CLASS ne compte pas ce fluide, il faut additionner `d_b` et `d_fld` (voir le script).
 
