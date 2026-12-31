@@ -100,7 +100,7 @@ REQUIRED = [
     "docs/NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md",
     "README_EN.md", "docs/GALERIE.md", "docs/GALLERY_EN.md", "scripts/galerie.py", "docs/README.md", "docs/BILAN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "scripts/index_notes.py", "scripts/figures_accueil.py", "docs/img/vcg_idee_fr.svg", "docs/img/vcg_idee_en.svg", "docs/img/sparc_loi_fr.png", "docs/img/sparc_loi_en.png",
     "docs/NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md",
-    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "docs/NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "docs/NOTE_V100_TOUR_50_FONCTION_LISSE.md", "docs/img/groupes_v98_fr.png", "docs/img/puits_fr.png", "docs/img/puits_en.png",
+    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "docs/NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "docs/NOTE_V100_TOUR_50_FONCTION_LISSE.md", "docs/NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md", "docs/img/groupes_v98_fr.png", "docs/img/puits_fr.png", "docs/img/puits_en.png",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -205,6 +205,7 @@ REQUIRED = [
     "scripts/137_tour49_controles_v99.py", "scripts/138_tour49_exemples_publies_v99.py", "scripts/139_tour49_dbi_sans_lineariser_v99.py", "scripts/140_tour49_cmb_khronon_v99.py", "patches/class_v3.4.5_khronon_dbi.patch", "tests/test_paris_v99.py",
     "scripts/141_tour50_formes_v100.py", "scripts/142_tour50_cosmologie_v100.py", "scripts/143_tour50_controles_v100.py", "scripts/144_tour50_saturation_v100.py",
     "scripts/145_tour50_recherche_elargie_v100.py", "tests/test_paris_v100.py",
+    "scripts/146_tour51_fonctions_v101.py", "scripts/147_tour51_simulation_v101.py", "scripts/khronon3d_v101.c", "scripts/148_tour51_controles_v101.py", "tests/test_paris_v101.py",
 ]
 
 

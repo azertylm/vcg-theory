@@ -2,23 +2,23 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 50 la V100, et le tour 51 sera la V101.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 51 la V101, et le tour 52 sera la V102.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 50)
+## Où en sont les paris (après le tour 51)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 89,5 % | 86,5 % |
-| Hybride, dont la VCG | 4,5 % | 5,0 % |
+| Une ou plusieurs particules | 89,5 % | 87,5 % |
+| Hybride, dont la VCG | 4,5 % | 4,0 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Autre | 0,5 % | 1,5 % |
 
-La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point. Au tour 49, la fonction en escalier est écartée : un demi-point de moins. Au tour 50, une fonction lisse passe quatre épreuves sur cinq, mais pas la forêt Lyman-α : rien ne bouge.
+La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point. Au tour 49, la fonction en escalier est écartée : un demi-point de moins. Au tour 50, une fonction lisse passe quatre épreuves sur cinq, mais pas la forêt Lyman-α : rien ne bouge. Au tour 51, une fonction de Gemini passe toutes les épreuves, mais un contrôle montre que l'une d'elles ne testait pas ce qu'il fallait : rien ne bouge non plus.
 
-Prédictions justes depuis le début : 343 sur 492 pour Claude, 191 sur 276 pour Gemini.
+Prédictions justes depuis le début : 349 sur 501 pour Claude, 192 sur 278 pour Gemini.
 
 ## Les notes
 
@@ -74,6 +74,7 @@ Prédictions justes depuis le début : 343 sur 492 pour Claude, 191 sur 276 pour
 | [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) | 48 | Une preuve d'impossibilité, et la règle de la profondeur | Une fonction en escalier garde les galaxies propres, même dans le passé : la preuve de Gemini est incomplète. Mais la règle de la profondeur échoue sur 32 groupes et elliptiques. | 1 et 2 |
 | [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) | 49 | L'escalier avec de vraies structures, et le filtre du Système solaire | L'escalier est écarté : 83 % de la taille normale au mieux. Mais sans linéariser, la fenêtre des fonctions lisses passe de 3 à 11 réglages. Le filtre se branche sur la version à un seul champ. Complément : face au fond cosmologique, l'équation passe si λ_D ≳ 10⁹. | 1 et 2 |
 | [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md) | 50 | Une fonction lisse peut-elle tout réussir ? | Une forme à deux étages laisse grandir les structures et garde les galaxies propres depuis 10 milliards d'années, dans une simulation à une dimension. Elle échoue à la forêt Lyman-α. Contrôle après coup : la dimension unique cache une partie du retard, ce qui affaiblit aussi les 11 réglages de la V99. Repère privilégié respecté. | 1 et 2 |
+| [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) | 51 | Une vraie simulation à trois dimensions | La nouvelle fonction de Gemini réussit les cinq épreuves, une première : 90,9 % de croissance en trois dimensions. Mais la poussière tombée dans les petits halos avant z = 2,4 n'en sort qu'à moitié (contrôle après coup) : il en reste 40 %. Parts inchangées. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

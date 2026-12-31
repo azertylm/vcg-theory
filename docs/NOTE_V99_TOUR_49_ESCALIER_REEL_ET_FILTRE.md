@@ -114,7 +114,7 @@ Si le volet D change le verdict du tour 48, l'hybride reprend 0,5 aux particules
 
 **Pourquoi le calcul linéaire se trompait.** Il faisait franchir chaque marche à tout l'Univers en même temps, très vite. En réalité, chaque région la franchit à son heure. Il y a donc presque toujours des endroits où la poussière bute contre une marche, et la largeur de la marche ne compte presque plus.
 
-**La seconde ligne d'arrêt.** Même un escalier qui aurait passé ce test échouerait sur la dernière ligne du tableau : avant la première marche, trop de poussière est déjà tombée dans de petits halos. Avec des marches jusqu'à z = 2, c'est même près de vingt fois la masse des baryons.
+**La seconde ligne d'arrêt.** Même un escalier qui aurait passé ce test échouerait sur la dernière ligne du tableau : avant la première marche, trop de poussière est déjà tombée dans de petits halos. *(Nuancé au [tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) : une partie de cette poussière ressort ensuite, contrairement à ce que je supposais.)* Avec des marches jusqu'à z = 2, c'est même près de vingt fois la masse des baryons.
 
 **Ce qui n'est pas juste chez Gemini.** Son calcul du choc sur chaque marche prend J_Y = 0. Pour une poussière en chute libre, c'est −1 : le choc est plus faible. Son argument de la barrière, lui, est le bon.
 

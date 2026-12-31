@@ -68,13 +68,13 @@ Avec un seul champ, un puits de gravité profond devrait cacher de la masse, et 
 
 En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Cinq épreuves, deux fonctions
+## 9. Six épreuves, deux fonctions
 
-![Cinq épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
+![Six épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
 
-Quelle fonction choisir pour l'équation à un seul champ ? Chacune des deux meilleures échoue à une épreuve sur cinq, et ce n'est pas la même. Les structures sont simulées dans une seule dimension, ce qui cache une partie de leur retard. En trois dimensions, la première épreuve pourrait échouer aussi.
+La fonction trouvée par Gemini réussit les cinq premières épreuves : c'est une première. La sixième montre ce qui manque encore. Avant z = 2,4, la poussière tombe dans les petits halos comme une matière noire ordinaire. Ensuite, elle n'en sort qu'à moitié. La sixième épreuve a été ajoutée après coup.
 
-En savoir plus : [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md) · [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)
+En savoir plus : [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) · [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md)
 
 ## 10. Six conditions pour une théorie qui tienne
 

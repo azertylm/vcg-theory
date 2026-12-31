@@ -129,6 +129,7 @@ J'ai vérifié pourquoi ma simulation est plus clémente que l'équation simple.
 
 **Ce que cela change :**
 
+- *(Mesuré au [tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) : 91,5 % en trois dimensions pour ma meilleure forme.)*
 - L'épreuve 1 est trop facile dans ma simulation. En trois dimensions, je m'attends à un résultat entre l'équation simple et ma simulation. Je ne sais pas de quel côté des 90 % elle tombe.
 - **Correction du tour 49.** J'avais écrit que l'équation simple « exagérait le frein », et que 11 réglages passaient au lieu de 3. Ce gain vient sans doute surtout de la dimension unique : pour les deux réglages testés ici, le témoin finit plus haut que la vraie simulation. Le nombre 11 ne vaut que pour ma simulation.
 - L'escalier reste écarté dans ma simulation, avec la même réserve qu'au tour 49.

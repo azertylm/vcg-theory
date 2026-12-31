@@ -89,5 +89,4 @@ def test_solver_and_small_wave(sim):
 def test_odds_are_left_unchanged_on_purpose():
     with open(NOTE, encoding="utf-8") as fh:
         t = fh.read()
-    s = open(os.path.join(BASE, "docs", "NOTE_V44_PARIS_CHIFFRES.md"), encoding="utf-8").read()
-    assert "**Je ne l'applique pas.**" in t and "| 89,5 % | 87,5 % |" in s
+    assert "**Je ne l'applique pas.**" in t and "**6 sur 9.**" in t

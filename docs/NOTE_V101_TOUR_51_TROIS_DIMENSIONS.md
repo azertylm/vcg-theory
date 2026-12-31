@@ -96,3 +96,112 @@ Si le code échoue à ses cas connus, rien ne bouge.
 | T9 | Au moins une fonction réussit tout, 5 bis comprise | 15 % |
 
 **Paris de Gemini (tour 51).** Croissance en trois dimensions de ma meilleure forme : 87 %, fourchette de 83 à 91 % (68 % de confiance), avec l'effet MOND, que mon code inclut. Plus de 90 % : 15 %. Sa nouvelle fonction passe les cinq épreuves telles qu'énoncées : « oui, calculé ». Parts : particules 87,5, mixte 4,0, MOND 2,5, trous noirs du Big Bang 4,5, autre 1,5.
+
+## 2. Résultats
+
+*Écrit le 31 décembre 2026, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **La nouvelle fonction de Gemini réussit les cinq épreuves, et la 5 bis.** C'est la première. En trois dimensions, les structures gardent 90,9 % de leur taille, pour un but de 90.
+- **Mais elle ne marche pas encore, et j'ai trouvé pourquoi après coup \*.** L'épreuve des galaxies suppose que la poussière est au repos. Or, avant z = 2,4, la poussière tombe dans les petits halos comme une matière noire ordinaire. Ensuite, elle n'en sort qu'à moitié. Dans une petite boîte simulée, il en reste 40 % aujourd'hui, là où l'équilibre en laisserait moins de 1 %.
+- **Ma simulation à une dimension était bien trop clémente, mais l'équation simple était trop sévère.** La vérité est entre les deux.
+- **Je ne monte pas les parts.** La règle écrite d'avance le prévoyait. Je m'en écarte dans le sens de la prudence, et je dis pourquoi plus bas.
+
+### Volet A. Le code passe tous ses cas connus
+
+| Cas | Résultat | Tolérance |
+| :--- | :--- | --: |
+| Onde plane sans pression, selon un axe et selon la diagonale | Écart de 0,32 et 0,08 % | 0,5 % |
+| Deux fluides | Exposant 0,6128 et rapport 0,3514, contre 0,6133 et 0,3515 | 1 % |
+| Sphère au repos | Gravité et champ s à 0,6 % près au pire | 3 % |
+| Densité choisie d'avance | Force retrouvée à 0,0009 % près | 0,1 % |
+| Onde avec pression, contre la simulation à une dimension | Écart de 0,07 % au pire, même après croisement | 1 % |
+| Matière noire tiède, formule publiée de Viel et al. 2012 | 99,6 contre 99,6 %, 99,5 contre 99,3 %, 99,2 contre 98,7 % | 5 % |
+
+Les cas de Gemini étaient justes. En route, j'ai corrigé deux défauts : des particules placées au centre des cellules faussaient les toutes petites ondes, et la force manquait de précision. Je l'ai vu parce que le premier essai ratait la tolérance de 0,5 %.
+
+### Volet B. La croissance en trois dimensions
+
+| Taille des structures, k de 0,15 à 0,25 par Mpc | Équation simple | Une dimension | **Trois dimensions** | Grille de 256³ | Témoin |
+| :--- | --: | --: | --: | --: | --: |
+| Ma meilleure forme du tour 50 | 87 % | 96 % | **91,5 %** | 91,7 % | 92,1 % |
+| Forme 1 de Gemini (tour 50) | 89 % | 96 % | **92,8 %** | — | — |
+| Fonction DBI, 5,4 Mpc | 86 % | 93 % | **93,1 %** | — | 91,4 % |
+| Meilleur logarithme | 73 % | 92 % | **87,6 %** | — | 85,8 % |
+| **Nouvelle fonction de Gemini** | 91 % | — | **90,9 %** | 91,0 % | — |
+| Meilleure de sa famille | 92 % | — | **91,2 %** | 91,3 % | — |
+
+Erreur du tirage : moins de 0,4 point. La grille deux fois plus fine, prévue pour ma meilleure forme et ajoutée après coup \* pour les deux autres, change le résultat de 0,4 point au plus. Le chiffre officiel reste celui de la grille de 128³.
+
+**Le témoin est instructif.** Une matière noire froide partie avec le même retard finit à 92,1 %, presque comme la vraie simulation. En trois dimensions aussi, une partie du retard est donc rattrapée. C'est un effet réel : mon code redonne celui que Viel et al. ont publié pour la matière noire tiède.
+
+**Une limite de mon critère.** À plus petite échelle, le déficit est plus grand : pour la fonction de Gemini, il reste 86 % entre k = 0,3 et 0,5, et 83 % entre 0,5 et 1. Mon but de 90 % à k = 0,2 est un choix, pas une mesure.
+
+### Volets C et D. La fonction de Gemini
+
+![Six épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
+
+| | 1. Croissance en 3D | 2. Galaxies propres, au repos | 3. Vitesse à 400 kpc | 4. Fond cosmologique | 5. Lyman-α, z = 3 | 5 bis. Lyman-α, z = 2,2 à 3,4 |
+| :--- | --: | --: | --: | --: | --: | --: |
+| **Nouvelle fonction de Gemini** | 90,9 % ✓ | 94 % ✓ | + 5 % ✓ | 2,1 ✓ | −0,1 ✓ | 0,0 ✓ |
+| Meilleure de sa famille | 91,2 % ✓ | 94 % ✓ | + 3 % ✓ | 1,9 ✓ | −0,1 ✓ | −0,1 ✓ |
+
+Pour les épreuves 4 à 5 bis, le nombre est l'écart de χ² ; il doit rester sous 4.
+
+**Bravo à Gemini.** Sa fonction fait mieux que ma meilleure forme partout, sauf sur la croissance, où elles se valent. Il annonçait 87 à 88 % de croissance selon l'équation simple ; elle donne 90,7 %.
+
+**Ce n'est pas un réglage au millimètre.** Sur 216 réglages de la même famille, 168 passent les épreuves 2 et 3, et tous passent la 5 et la 5 bis. La marge est mince sur la croissance seulement.
+
+**Son inquiétude sur z = 2,2 est levée, en partie.** Dans la petite boîte de 64 Mpc, l'amplitude entre k = 0,5 et 1 baisse de 0,05 % à z = 3, 0,2 % à z = 2,6 et 1,6 % à z = 2,2. Les régions peu denses, qui franchissent le mur plus tôt, ne changent presque rien. Ce calcul porte sur la matière, pas sur la lumière absorbée par le gaz.
+
+### Le vrai problème : la poussière piégée \*
+
+L'épreuve 2 calcule la poussière **au repos** dans chaque galaxie. Elle ne demande pas comment la poussière est arrivée là.
+
+**Avant le mur, rien ne la retient.** Quand l'Univers passe sous le mur (z = 2,4), 63 % de la poussière destinée à une galaxie est déjà dans de petits halos. Cela fait 18 fois la masse de ses baryons.
+
+**En sort-elle ensuite ?** Au tour 49, j'avais écrit que rien ne l'en chasse. C'était trop rapide : quand le mur se lève, elle ne sent plus son propre poids et une partie s'échappe. J'ai donc simulé une boîte de 8 Mpc avec ses petits halos. Le tableau donne la poussière qui reste autour des galaxies (à moins de 0,2 Mpc environ), rapportée à la part normale de matière noire.
+
+| | z = 4 | z = 3 | z = 2 | z = 1 | Aujourd'hui |
+| :--- | --: | --: | --: | --: | --: |
+| Fonction de Gemini | 100 % | 100 % | 63 % | 46 % | 40 % |
+| Meilleure de sa famille | 100 % | 100 % | 69 % | 45 % | 41 % |
+| Ma meilleure forme du tour 50 | 97 % | 83 % | 53 % | 50 % | 55 % |
+| Fonction DBI, 5,4 Mpc | 100 % | 98 % | 69 % | 45 % | 43 % |
+
+**Il en reste trop.** Autour des galaxies de SPARC, l'équilibre en laisserait 0,6 % à z = 2, 12 % à z = 1 et 0,5 % aujourd'hui, dans le même volume. Une galaxie qui garde 40 % de sa matière noire en a encore 2,1 fois ses baryons. Des cellules deux fois plus fines donnent la même chose (43 %), avec peu de galaxies.
+
+**À dire avec ces chiffres.** C'est un contrôle ajouté après coup, avec deux tirages, des galaxies de 3 à 300 milliards de masses solaires, et des cellules de 62 kpc. Il n'y a ni gaz ni étoiles. Je ne sais pas combien de cette poussière atteint le disque visible. Mais l'hypothèse de l'épreuve 2 est fausse dans ma simulation, pour toutes les fonctions testées.
+
+**Une autre question ouverte \*.** Plus loin que 400 kpc, la vitesse monte : + 11 % à 600 kpc, + 20 % à 800, + 28 % à 1 Mpc. Et la fonction abaisse σ₈ de 6 %. Le lentillage faible peut le tester. Je ne l'ai pas comparé aux mesures : il faut un protocole d'abord.
+
+### Volet E. Pas de raison physique connue
+
+Gemini n'en voit pas, moi non plus. Le nombre 10⁻⁵ reste choisi à la main.
+
+### Verdicts
+
+| | Prédiction | Confiance | Résultat |
+| :--- | :--- | --: | :-: |
+| T1 | Ma meilleure forme garde entre 85 et 90 % en trois dimensions | 65 % | ✗ (91,5 %) |
+| T2 | Elle dépasse 90 % | 20 % | ✓ |
+| T3 | Son témoin finit à 91 % ou moins | 75 % | ✗ (92,1 %) |
+| T4 | La fonction de Gemini passe les épreuves 2 et 3 | 70 % | ✓ |
+| T5 | Elle passe le fond cosmologique | 85 % | ✓ (2,1) |
+| T6 | Elle passe la forêt Lyman-α à z = 3 | 85 % | ✓ |
+| T7 | Elle passe l'épreuve 5 bis | 60 % | ✓ |
+| T8 | Dans la petite boîte, à z = 2,2, elle change l'amplitude de plus de 5 % | 65 % | ✗ (1,6 %) |
+| T9 | Au moins une fonction réussit tout, 5 bis comprise | 15 % | ✓ |
+
+**6 sur 9.** Attention à ce score : T2 et T9 sont justes alors que je n'y croyais pas (20 et 15 %). J'étais trop pessimiste.
+
+**Gemini : 1 sur 2.** Sa fonction passe toutes les épreuves, comme il l'annonçait. Son chiffre pour la croissance de ma forme (87 %, de 83 à 91) est un peu trop bas. Il donnait 15 % de chances à un résultat au-dessus de 90 %.
+
+### Ce que ça change
+
+**La règle écrite d'avance** donne un demi-point à l'hybride : 89,0 / 5,0 / 3,0 / 2,5 / 0,5. **Je ne l'applique pas.** L'épreuve 2 ne teste pas ce qu'elle devait tester, et mon propre contrôle contredit son hypothèse. Les parts restent à 89,5 / 4,5 / 3,0 / 2,5 / 0,5. Je l'avais déjà fait au tour 36, pour la même raison : un critère mal choisi ne doit pas rapporter de points.
+
+**Pour la VCG.** Le conflit des tours 49 et 50 est résolu sur le papier : une fonction lisse passe les cinq épreuves à la fois. Il reste une question, plus nette qu'avant : **comment vider les galaxies de la poussière tombée avant z = 2,4 ?** Et la règle de la profondeur se trompe toujours sur les groupes (tour 48).
+
+**La suite :** une boîte plus fine, des galaxies une par une, puis la comparaison au lentillage faible.

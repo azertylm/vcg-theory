@@ -68,13 +68,13 @@ With a single field, a deep gravity well should hide mass, and a shallow one sho
 
 Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Five tests, two functions
+## 9. Six tests, two functions
 
-![Five tests, two functions](img/galerie/09_epreuves_en.png)
+![Six tests, two functions](img/galerie/09_epreuves_en.png)
 
-We searched for the right function for the one-field equation. Each of the two best ones fails one test out of five, and not the same one. Structures are simulated in one dimension only, which hides part of their delay. In three dimensions, the first test could fail too.
+The function found by Gemini passes the first five tests, which none had done before. The sixth shows what is still missing. Before z = 2.4, the dust falls into small haloes like ordinary dark matter. Afterwards, only about half of it leaves. The sixth test was added after the fact.
 
-Read more (in French): [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md) · [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)
+Read more (in French): [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) · [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md)
 
 ## 10. Six conditions for a theory that holds
 

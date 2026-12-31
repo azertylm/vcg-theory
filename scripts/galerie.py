@@ -101,11 +101,11 @@ CARDS = [
                "Always answering \"hidden mass\" would do better: the rule failed. Its answers were published before we read the masses. This is the main obstacle today.")},
      ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
     ("epreuves", {
-        "fr": ("Cinq épreuves, deux fonctions", "Quelle fonction choisir pour l'équation à un seul champ ? Chacune des deux meilleures échoue à une épreuve sur cinq, et ce n'est pas la même.",
-               "Les structures sont simulées dans une seule dimension, ce qui cache une partie de leur retard. En trois dimensions, la première épreuve pourrait échouer aussi."),
-        "en": ("Five tests, two functions", "We searched for the right function for the one-field equation. Each of the two best ones fails one test out of five, and not the same one.",
-               "Structures are simulated in one dimension only, which hides part of their delay. In three dimensions, the first test could fail too.")},
-     ["NOTE_V100_TOUR_50_FONCTION_LISSE.md", "NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md"]),
+        "fr": ("Six épreuves, deux fonctions", "La fonction trouvée par Gemini réussit les cinq premières épreuves : c'est une première. La sixième montre ce qui manque encore.",
+               "Avant z = 2,4, la poussière tombe dans les petits halos comme une matière noire ordinaire. Ensuite, elle n'en sort qu'à moitié. La sixième épreuve a été ajoutée après coup."),
+        "en": ("Six tests, two functions", "The function found by Gemini passes the first five tests, which none had done before. The sixth shows what is still missing.",
+               "Before z = 2.4, the dust falls into small haloes like ordinary dark matter. Afterwards, only about half of it leaves. The sixth test was added after the fact.")},
+     ["NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md", "NOTE_V100_TOUR_50_FONCTION_LISSE.md"]),
     ("conditions", {
         "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et quatre à moitié.",
                "Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour."),
@@ -418,32 +418,32 @@ def lookback(z):
 
 
 def epreuves():
-    simple = res("tour49_dbi_v99.json")["best_tidy"]
-    c = res("tour50_cosmologie_v100.json")
-    two = res("tour50_recherche_v100.json")["final"][0]
-    a, b = c["dbi"]["5.4 Mpc, lambda 3.2e10"], c["forms"]["search_1"]
+    simple, f = res("tour49_dbi_v99.json")["best_tidy"], res("tour51_fond_v101.json")["gemini_51"]
+    g, w = res("tour51_recherche_v101.json")["gemini"], res("tour51_croissance_v101.json")
+    a = res("tour50_cosmologie_v100.json")["dbi"]["5.4 Mpc, lambda 3.2e10"]
+    left = [res(n)[k]["0.0"]["dust_over_cosmic"][1] for n, k in (("tour51_boite_dbi_v101.json", "dbi_5.4"), ("tour51_boite_v101.json", "gemini_51"))]
     goal = LIT["round49"]["sim"]["t_min"]
-    val = [(simple["t_sheets"], two["t"]), (min(simple["galaxies"].values()), min(two["galaxies"].values())), (max(simple["far"].values()) - 1, max(two["far"].values()) - 1),
-           (a["delta_chi2_background"], b["delta_chi2_background"]), (a["delta_chi2_lyman"], b["delta_chi2_lyman"])]
-    good = [[v >= goal for v in val[0]], [v >= goal for v in val[1]], [v <= 0.10 for v in val[2]], [a["ok_background"], b["ok_background"]], [a["ok_lyman"], b["ok_lyman"]]]
+    val = [[w[k]["cube"]["0.15-0.25"]["t"] for k in ("dbi_5.4", "gemini_51")], (min(simple["galaxies"].values()), min(g["galaxies"].values())), (max(simple["far"].values()) - 1, max(g["far"].values()) - 1),
+           (a["delta_chi2_background"], f["delta_chi2_background"]), (a["delta_chi2_lyman"], max(0, f["delta_5"])), left]
+    good = [[v >= goal for v in val[0]], [v >= goal for v in val[1]], [v <= 0.10 for v in val[2]], [a["ok_background"], f["ok_4"]], [a["ok_lyman"], f["ok_5"] and f["ok_5b"]], [v < 0.10 for v in val[5]]]
 
     def draw(f, lang):
         ax = blank(f, 16, 7.4)
-        t = {"fr": (["Les structures grandissent", "Galaxies propres depuis 10 milliards d'années", "Rien ne s'entasse autour des galaxies", "Première lumière de l'Univers", "Nuages de gaz il y a plus de 11 milliards d'années"],
-                    ["but : 90 % de leur taille (simulation à une dimension)", "but : 90 % des galaxies", "vitesse à 400 kpc : + 10 % au plus", "écart avec les mesures : 4 au plus", "écart avec les mesures : 4 au plus"], "Fonction simple", "Fonction à deux étages"),
-             "en": (["Structures grow", "Galaxies clean for 10 billion years", "Nothing piles up around galaxies", "First light of the Universe", "Gas clouds over 11 billion years ago"],
-                    ["goal: 90% of their size (one-dimensional simulation)", "goal: 90% of galaxies", "speed at 400 kpc: +10% at most", "gap with measurements: 4 at most", "gap with measurements: 4 at most"], "Simple function", "Two-stage function")}[lang]
-        ax.text(10.6, 6.95, t[2], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
-        ax.text(13.95, 6.95, t[3], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
+        t = {"fr": (["Les structures grandissent", "Galaxies propres depuis 10 milliards d'années", "Rien ne s'entasse autour des galaxies", "Première lumière de l'Univers", "Nuages de gaz il y a plus de 11 milliards d'années", "La poussière déjà piégée s'en va"],
+                    ["but : 90 % de leur taille (simulation à trois dimensions)", "but : 90 % des galaxies, si la poussière est au repos", "vitesse à 400 kpc : + 10 % au plus", "écart avec les mesures : 4 au plus", "écart avec les mesures : 4 au plus", "ce qu'il en reste dans une petite simulation ; il faudrait presque 0"], "Fonction simple", "Fonction de Gemini"),
+             "en": (["Structures grow", "Galaxies clean for 10 billion years", "Nothing piles up around galaxies", "First light of the Universe", "Gas clouds over 11 billion years ago", "Dust trapped earlier leaves"],
+                    ["goal: 90% of their size (three-dimensional simulation)", "goal: 90% of galaxies, if the dust is at rest", "speed at 400 kpc: +10% at most", "gap with measurements: 4 at most", "gap with measurements: 4 at most", "what is left in a small simulation; it should be close to 0"], "Simple function", "Gemini's function")}[lang]
+        ax.text(10.6, 7.1, t[2], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
+        ax.text(13.95, 7.1, t[3], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
         for i, (n, g) in enumerate(zip(t[0], t[1])):
-            y = 5.85 - 1.3 * i
-            ax.add_patch(FancyBboxPatch((0.05, y - 0.55), 15.9, 1.1, boxstyle="round,pad=0,rounding_size=0.14", fc=CARD, ec="none"))
-            ax.text(0.45, y + 0.2, n, color=INK, fontsize=19, va="center")
-            ax.text(0.45, y - 0.24, g, color=INK2, fontsize=15.5, va="center")
+            y = 6.2 - 1.12 * i
+            ax.add_patch(FancyBboxPatch((0.05, y - 0.49), 15.9, 0.98, boxstyle="round,pad=0,rounding_size=0.14", fc=CARD, ec="none"))
+            ax.text(0.45, y + 0.18, n, color=INK, fontsize=18, va="center")
+            ax.text(0.45, y - 0.23, g, color=INK2, fontsize=14.5, va="center")
             for x, v, ok in zip((9.8, 13.15), val[i], good[i]):
-                ax.scatter([x], [y], s=720, color=GOOD if ok else BAD, lw=0)
-                ax.text(x, y, "✓" if ok else "×", color="#ffffff", fontsize=21, fontweight="bold", ha="center", va="center")
-                ax.text(x + 0.5, y, pct(v, 0, lang) if i < 2 else ("+ " if lang == "fr" else "+") + pct(v, 0, lang) if i == 2 else num(v, 1, lang), color=INK, fontsize=19, va="center")
+                ax.scatter([x], [y], s=640, color=GOOD if ok else BAD, lw=0)
+                ax.text(x, y, "✓" if ok else "×", color="#ffffff", fontsize=20, fontweight="bold", ha="center", va="center")
+                ax.text(x + 0.5, y, pct(v, 0, lang) if i in (0, 1, 5) else ("+ " if lang == "fr" else "+") + pct(v, 0, lang) if i == 2 else num(v, 1, lang), color=INK, fontsize=18.5, va="center")
     return {}, draw
 
 

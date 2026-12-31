@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 31 décembre 2026, après le [tour 50](NOTE_V100_TOUR_50_FONCTION_LISSE.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 31 décembre 2026, après le [tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -87,15 +87,23 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 - **Ma simulation est trop clémente.** Elle n'a qu'une dimension, et cela cache une partie du retard des structures. La première épreuve est donc à refaire en trois dimensions.
 - **Le mouvement du Système solaire ne trahit pas le khronon.** L'effet est au moins 579 fois sous les limites (4,6 fois dans la comparaison la plus sévère). Un calcul plus complet reste à faire.
 
-![Cinq épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
-
 *Détails dans la [note V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md).*
+
+**Ce que le tour 51 a trouvé :**
+
+- **Une fonction de Gemini réussit les cinq épreuves.** C'est la première. La croissance est mesurée cette fois dans une simulation à trois dimensions : 90,9 % de la taille normale, pour un but de 90.
+- **Il manque encore une chose.** Il y a plus de 11 milliards d'années, la poussière tombe dans les petits halos, et elle n'en sort ensuite qu'à moitié. Autour des galaxies, il en reste 40 %, alors qu'il faudrait presque 0.
+- **La question est donc plus nette qu'avant :** comment vider les galaxies de cette vieille poussière ?
+
+![Six épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
+
+*Le contrôle sur la vieille poussière a été ajouté après coup, dans une petite boîte simulée. Détails dans la [note V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md).*
 
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
 | :-: | :--- | :-: | :-: | :--- |
-| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | 🟡 | Oui, même il y a 10 milliards d'années, mais avec une fonction faite à la main qui rate une autre épreuve |
+| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | 🟡 | Oui si la poussière est au repos, même il y a 10 milliards d'années. Mais une partie de la vieille poussière reste piégée |
 | 2 | Donner assez de matière noire jusqu'au bord des amas | 🟡 | 🟡 | Dans les amas, elle coule comme il faut. Dans les groupes, plus petits, le tri échoue |
 | 3 | Ne pas s'emballer dans les vides de l'Univers | ❌ | ✅ | Plus de paroi, plus d'emballement |
 | 4 | Avoir un bilan d'énergie positif | ❌ | 🟡 | Plus rien à expulser ; deux instabilités à surveiller |
@@ -108,7 +116,7 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 - Un excès de gravité confirmé dans les étoiles doubles très écartées, si la borne de Saturne tient.
 - Une matière noire détectée en laboratoire, qui rendrait le champ inutile.
-- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 50, une fonction lisse y arrive dans une simulation simple, mais elle freine trop les petites structures anciennes. La question reste ouverte.
+- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 51, une fonction lisse y arrive, à condition que la poussière soit au repos. Or la vieille poussière ne l'est pas. La question reste ouverte.
 - Des groupes ou des elliptiques qui contredisent la règle de la profondeur. **C'est arrivé au tour 48.** La version à un seul champ, avec cette règle, ne tient donc pas en l'état. Il reste à voir si une autre règle sort de l'équation.
 
 Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avant 2035](NOTE_V75_TOUR_25_VCG_REFUTABLE.md).
@@ -129,3 +137,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 30 décembre | [Tour 48](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) : le passé des galaxies a une solution, artificielle. La règle de la profondeur échoue sur les groupes et les elliptiques |
 | 30 décembre | [Tour 49](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) : l'escalier est écarté, les fonctions lisses reviennent, le filtre du Système solaire est récupéré, l'équation passe le test du fond cosmologique |
 | 31 décembre | [Tour 50](NOTE_V100_TOUR_50_FONCTION_LISSE.md) : une fonction lisse réussit quatre épreuves sur cinq, aucune les cinq. La simulation à une dimension est trop clémente |
+| 31 décembre | [Tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) : une fonction de Gemini réussit les cinq épreuves, en trois dimensions. Mais la poussière tombée avant z = 2,4 ne sort qu'à moitié des galaxies |

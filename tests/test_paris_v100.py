@@ -77,5 +77,5 @@ def test_preferred_frame():
 def test_odds_do_not_change():
     import yaml
     o = yaml.safe_load(open(os.path.join(BASE, "data", "literature", "paris_v44.yaml"), encoding="utf-8"))["round50"]["odds"]["three"]
-    t = open(os.path.join(BASE, "docs", "NOTE_V44_PARIS_CHIFFRES.md"), encoding="utf-8").read()
-    assert sum(o) == 100 and "| 89,5 % | 86,5 % |" in t and "343 sur 492 pour Claude, 191 sur 276 pour Gemini" in t
+    t = open(NOTE, encoding="utf-8").read()
+    assert sum(o) == 100 and "**Inchangées.**" in t and "**5 sur 8.**" in t
