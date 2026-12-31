@@ -473,9 +473,10 @@ def growth(seeds=None, n=None, fs=None, witness=WITNESS):
 
 
 def fine():
-    """Planned control: 256^3 cells, my best form of round 50, one seed ; Gemini's function added if time allows (after the fact)."""
-    fs = functions()
-    return {k: {"128": growth([0], 128, {k: fs[k]}, ())[k], "256": growth([0], 256, {k: fs[k]}, ())[k]} for k in ("best_50", "gemini_51")}
+    """Planned control: 256^3 cells, one seed, my best form of round 50. The two functions of Gemini's family are added after the fact, because their margin is thin."""
+    fs = {k: p for k, p in functions().items() if k in ("best_50", "gemini_51", "best_51")}
+    a, b = (growth([0], n, fs, ()) for n in (SIM["cells"], SIM["fine"]))
+    return {k: {"p": p, "128": a[k]["cube"], "256": b[k]["cube"], "change": b[k]["cube"]["0.15-0.25"]["t"] - a[k]["cube"]["0.15-0.25"]["t"]} for k, p in fs.items()}
 
 
 def small():
