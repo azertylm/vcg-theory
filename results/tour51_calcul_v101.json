@@ -9,7 +9,12 @@
   "sigma8_over_cold": 0.923808,
   "z_wall": 2.91487,
   "share_median": 0.550088,
-  "over_baryons_median": 16.2145
+  "over_baryons_median": 16.2145,
+  "dust_over_cosmic_at_rest": {
+   "2.0": 0.0169407,
+   "1.0": 0.00774561,
+   "0.0": 0.00383163
+  }
  },
  "gemini_51": {
   "velocity": {
@@ -21,7 +26,12 @@
   "sigma8_over_cold": 0.940282,
   "z_wall": 2.41995,
   "share_median": 0.62507,
-  "over_baryons_median": 18.4279
+  "over_baryons_median": 18.4279,
+  "dust_over_cosmic_at_rest": {
+   "2.0": 0.00647062,
+   "1.0": 0.118701,
+   "0.0": 0.00466796
+  }
  },
  "best_51": {
   "velocity": {
@@ -33,6 +43,11 @@
   "sigma8_over_cold": 0.948166,
   "z_wall": 2.27107,
   "share_median": 0.648354,
-  "over_baryons_median": 19.1153
+  "over_baryons_median": 19.1153,
+  "dust_over_cosmic_at_rest": {
+   "2.0": 0.00204654,
+   "1.0": 0.120063,
+   "0.0": 0.00312972
+  }
  }
 }

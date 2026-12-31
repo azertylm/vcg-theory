@@ -47,12 +47,18 @@ def simple():
         for x in (400.0, 600.0, 800.0, 1000.0):
             E.CR["far_kpc"] = x
             r[str(int(x))] = E.far(kf, 0.0)
+        rest = {}                                                    # dust at rest around the 175 galaxies, same volume as in the box
+        for x in (2.0, 1.0, 0.0):
+            _, rr, gg = E.grid_z(x)
+            q = E.settle(kf, x, rr, gg, o["supply"], E.GE)
+            y = np.full(len(rr), (3 / (4 * np.pi)) ** (1 / 3) * 5 * 0.0625 / (1 + x))
+            rest[str(x)] = float(np.median(M.at(rr, q["m"], y) / (mb * M.OD / M.OB)))
         z = wall ** (1 / 3) - 1
         d = S.linear_growth(z)[0]
         nu = S.EARLY["delta_c"] * (1 / d - 1) / np.sqrt(2 * np.maximum(s1**2 - s0**2, 1e-12))
         share = erfc(nu)                                             # share of today's supply already in haloes above m_min
         ratio = share * np.array(o["supply"]) / mb
-        out[k] = {"velocity": r, "sigma8_over_cold": s8, "z_wall": z, "share_median": float(np.median(share)), "over_baryons_median": float(np.median(ratio))}
+        out[k] = {"velocity": r, "sigma8_over_cold": s8, "z_wall": z, "share_median": float(np.median(share)), "over_baryons_median": float(np.median(ratio)), "dust_over_cosmic_at_rest": rest}
     E.CR["far_kpc"] = keep
     return out
 
