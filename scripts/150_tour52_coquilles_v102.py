@@ -3,7 +3,7 @@
 
     python scripts/150_tour52_coquilles_v102.py checks    # environ 5 min : cas connus, et calage du moment cinétique sur la matière noire froide
     python scripts/150_tour52_coquilles_v102.py           # environ 1 h : les 175 galaxies, la fonction de Gemini et la matière noire froide
-    python scripts/150_tour52_coquilles_v102.py variantes # environ 1 h 30 : une galaxie sur cinq, autres fonctions, variantes prévues, contrôles après coup
+    python scripts/150_tour52_coquilles_v102.py variantes # environ 1 h 30 : une galaxie sur sept, autres fonctions, variantes prévues, contrôles après coup
 Sorties : results/tour52_coquilles_controles_v102.json, tour52_coquilles_v102.json, tour52_coquilles_variantes_v102.json. Hors audit, gcc.
 """
 import ctypes
@@ -373,9 +373,9 @@ def galaxies(models=("gemini_51", "cold"), kw=None, names=None, tag=""):
 
 
 def variants():
-    """Every fifth galaxy, sorted by mass. First the planned variants, then the controls added after the fact (friction)."""
+    """One galaxy in seven, sorted by mass. First the planned variants, then the controls added after the fact (friction)."""
     g = galaxy_table()
-    names = sorted(g, key=lambda n: g[n]["mbar"])[2::5]
+    names = sorted(g, key=lambda n: g[n]["mbar"])[3::7]
     q = {"reference": {}, "galaxy_in_place_at_z2": {"full_from": 2.0}, "free_gas": {"hold": False}, "double": {"n": 2 * Q["n_dust"], "steps": 2 * Q["steps"]},
          **{f"friction_{x}_gyr": {"fric_gyr": x, "z_fric": 40.0 ** (1 / 3) - 1} for x in (10.0, 3.0, 1.0, 0.3)},
          "friction_3.0_gyr_always": {"fric_gyr": 3.0, "z_fric": Q["z_start"]}}
