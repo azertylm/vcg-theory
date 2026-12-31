@@ -3,7 +3,8 @@
 
     python scripts/148_tour51_controles_v101.py calcul   # moins de 1 min : abords jusqu'à 1 Mpc, poussière déjà tombée avant le mur
     python scripts/148_tour51_controles_v101.py boite    # environ 40 min : une boîte de 8 Mpc avec ses petits halos
-Sorties : results/tour51_calcul_v101.json, tour51_boite_v101.json
+    python scripts/148_tour51_controles_v101.py boite_4mpc    # environ 15 min : cellules deux fois plus fines, même rayon de mesure
+Sorties : results/tour51_calcul_v101.json, tour51_boite_v101.json, tour51_boite_4mpc_v101.json
 
 Avant z = 2,4, la fonction de Gemini est au-dessus de son mur : la poussière est une matière noire froide, et elle tombe dans les petits halos.
 Quand l'Univers passe sous le mur, en sort-elle ?
@@ -65,10 +66,11 @@ def haloes(rho_d, rho_b, dx):
     return d[pk] / b[pk], mb[pk]
 
 
-def box():
+def box(names=("gemini_51", "best_51", "best_50"), **change):
+    BOX.update(change)
     g = N.Grid(BOX["cells"], BOX["box_mpc"])
     out = {}
-    for name in ("gemini_51", "best_51", "best_50"):
+    for name in names:
         p, rows = N.functions()[name], {}
         for sd in BOX["seeds"]:
             def hook(z, rho, s, nn):
@@ -87,6 +89,6 @@ def box():
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    r = M.rnd(json.loads(json.dumps({"calcul": simple, "boite": box}[what](), default=float)))
+    r = M.rnd(json.loads(json.dumps({"calcul": simple, "boite": box, "boite_4mpc": lambda: box(("gemini_51",), box_mpc=4.0, radius_cells=4)}[what](), default=float)))
     json.dump(r, open(RES(what), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(r, indent=1, ensure_ascii=False)[:5000])
