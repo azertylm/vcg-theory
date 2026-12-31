@@ -101,7 +101,7 @@ Si le volet D change le verdict du tour 48, l'hybride reprend 0,5 aux particules
 
 ### Volet A. L'escalier est écarté
 
-![Meilleure fonction lisse et meilleur escalier face aux deux exigences](img/galerie/09_passe_fr.png)
+![Meilleure fonction lisse et meilleur escalier face aux deux exigences](img/tour49_passe_fr.png)
 
 | | Marches jusqu'à z = 2 | Marches jusqu'à z = 10 |
 | :--- | --: | --: |

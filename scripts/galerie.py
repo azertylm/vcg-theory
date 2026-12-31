@@ -100,12 +100,12 @@ CARDS = [
         "en": ("The depth rule, put to the test", "With a single field, a deep gravity well should hide mass, and a shallow one should not. Of {nd} clear measurements, {nr} follow the rule.",
                "Always answering \"hidden mass\" would do better: the rule failed. Its answers were published before we read the masses. This is the main obstacle today.")},
      ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
-    ("passe", {
-        "fr": ("Deux exigences qui s'opposent", "Une bonne théorie doit garder les galaxies et leurs abords sans poussière, hier aussi, et laisser grandir les structures. Aucune fonction essayée ne réussit les deux.",
-               "L'escalier avait passé un calcul simplifié. Avec de vraies structures, il les freine trop. Gemini l'avait prévu, et la simulation lui donne raison."),
-        "en": ("Two demands that pull apart", "A good theory must keep galaxies and their surroundings free of dust, in the past too, and let structures grow. No function we tried does both.",
-               "The staircase had passed a simplified calculation. With real structures, it slows them too much. Gemini had foreseen this, and the simulation proves it right.")},
-     ["NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
+    ("epreuves", {
+        "fr": ("Cinq épreuves, deux fonctions", "Quelle fonction choisir pour l'équation à un seul champ ? Chacune des deux meilleures échoue à une épreuve sur cinq, et ce n'est pas la même.",
+               "Les structures sont simulées dans une seule dimension, ce qui cache une partie de leur retard. En trois dimensions, la première épreuve pourrait échouer aussi."),
+        "en": ("Five tests, two functions", "We searched for the right function for the one-field equation. Each of the two best ones fails one test out of five, and not the same one.",
+               "Structures are simulated in one dimension only, which hides part of their delay. In three dimensions, the first test could fail too.")},
+     ["NOTE_V100_TOUR_50_FONCTION_LISSE.md", "NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md"]),
     ("conditions", {
         "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et quatre à moitié.",
                "Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour."),
@@ -417,33 +417,33 @@ def lookback(z):
     return float(np.trapezoid(1 / ((1 + x) * np.sqrt(om * (1 + x) ** 3 + r["omega_lambda"])), x) * 977.8 / h)
 
 
-def passe():
-    z = "1.0"
-    b = res("tour49_dbi_v99.json")["best_tidy"]
-    w, g = b["galaxies"][z], b["t_sheets"]
-    s = res("tour49_nappes_v99.json")
-    e = max(s["rows"], key=lambda q: q["t"])
-    d = next(q for q in res("tour48_escalier_v98.json")["rows_z10" if e["z_top"] > 5 else "rows"] if all(q[k] == e[k] for k in ("spacing", "height", "width")))["galaxies"][z]
-    goal, ago = LIT["round49"]["sim"]["t_min"], lookback(float(z))
+def epreuves():
+    simple = res("tour49_dbi_v99.json")["best_tidy"]
+    c = res("tour50_cosmologie_v100.json")
+    two = res("tour50_recherche_v100.json")["final"][0]
+    a, b = c["dbi"]["5.4 Mpc, lambda 3.2e10"], c["forms"]["search_1"]
+    goal = LIT["round49"]["sim"]["t_min"]
+    val = [(simple["t_sheets"], two["t"]), (min(simple["galaxies"].values()), min(two["galaxies"].values())), (max(simple["far"].values()) - 1, max(two["far"].values()) - 1),
+           (a["delta_chi2_background"], b["delta_chi2_background"]), (a["delta_chi2_lyman"], b["delta_chi2_lyman"])]
+    good = [[v >= goal for v in val[0]], [v >= goal for v in val[1]], [v <= 0.10 for v in val[2]], [a["ok_background"], b["ok_background"]], [a["ok_lyman"], b["ok_lyman"]]]
 
     def draw(f, lang):
-        ax = axes(f, (0.31, 0.2, 0.62, 0.46), "x")
-        n = {"fr": [f"Galaxies sans poussière\nil y a {num(ago, 0, lang)} milliards d'années", "Taille des structures\naujourd'hui"], "en": [f"Galaxies free of dust\n{num(ago, 0, lang)} billion years ago", "Size of structures\ntoday"]}[lang]
-        t = {"fr": ("Meilleure fonction lisse", "Meilleur escalier", "100 % : toutes les galaxies, ou autant qu'avec une matière noire froide", "but : 90 %"),
-             "en": ("Best smooth function", "Best staircase", "100%: every galaxy, or as much as with cold dark matter", "goal: 90%")}[lang]
-        for i, (a, b) in enumerate(((w, d), (g, e["t"]))):
-            for dy, v, col, name in ((-0.19, a, ORANGE, t[0]), (0.19, b, BLUE, t[1])):
-                hbar(ax, i + dy, 1, CARD, 0.32)
-                hbar(ax, i + dy, v, col, 0.32)
-                ax.text(1.02, i + dy, ("✓ " if v >= goal else "× ") + pct(v, 0, lang), color=INK, fontsize=19, fontweight="bold", va="center", family="DejaVu Sans")
-                if i == 0:
-                    ax.scatter([], [], s=160, marker="s", color=col, label=name)
-        ax.axvline(goal, color=INK, lw=2, ls=(0, (5, 4)), zorder=5)
-        rows(ax, n)
-        ax.set_xlim(0, 1.16)
-        ax.set_xticks([0, 0.25, 0.5, 0.75, goal], [pct(q, 0, lang) for q in (0, 0.25, 0.5, 0.75)] + [t[3]])
-        label(ax, t[2])
-        legend(ax, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2)
+        ax = blank(f, 16, 7.4)
+        t = {"fr": (["Les structures grandissent", "Galaxies propres depuis 10 milliards d'années", "Rien ne s'entasse autour des galaxies", "Première lumière de l'Univers", "Nuages de gaz il y a plus de 11 milliards d'années"],
+                    ["but : 90 % de leur taille (simulation à une dimension)", "but : 90 % des galaxies", "vitesse à 400 kpc : + 10 % au plus", "écart avec les mesures : 4 au plus", "écart avec les mesures : 4 au plus"], "Fonction simple", "Fonction à deux étages"),
+             "en": (["Structures grow", "Galaxies clean for 10 billion years", "Nothing piles up around galaxies", "First light of the Universe", "Gas clouds over 11 billion years ago"],
+                    ["goal: 90% of their size (one-dimensional simulation)", "goal: 90% of galaxies", "speed at 400 kpc: +10% at most", "gap with measurements: 4 at most", "gap with measurements: 4 at most"], "Simple function", "Two-stage function")}[lang]
+        ax.text(10.6, 6.95, t[2], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
+        ax.text(13.95, 6.95, t[3], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
+        for i, (n, g) in enumerate(zip(t[0], t[1])):
+            y = 5.85 - 1.3 * i
+            ax.add_patch(FancyBboxPatch((0.05, y - 0.55), 15.9, 1.1, boxstyle="round,pad=0,rounding_size=0.14", fc=CARD, ec="none"))
+            ax.text(0.45, y + 0.2, n, color=INK, fontsize=19, va="center")
+            ax.text(0.45, y - 0.24, g, color=INK2, fontsize=15.5, va="center")
+            for x, v, ok in zip((9.8, 13.15), val[i], good[i]):
+                ax.scatter([x], [y], s=720, color=GOOD if ok else BAD, lw=0)
+                ax.text(x, y, "✓" if ok else "×", color="#ffffff", fontsize=21, fontweight="bold", ha="center", va="center")
+                ax.text(x + 0.5, y, pct(v, 0, lang) if i < 2 else ("+ " if lang == "fr" else "+") + pct(v, 0, lang) if i == 2 else num(v, 1, lang), color=INK, fontsize=19, va="center")
     return {}, draw
 
 

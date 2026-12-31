@@ -68,13 +68,13 @@ With a single field, a deep gravity well should hide mass, and a shallow one sho
 
 Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Two demands that pull apart
+## 9. Five tests, two functions
 
-![Two demands that pull apart](img/galerie/09_passe_en.png)
+![Five tests, two functions](img/galerie/09_epreuves_en.png)
 
-A good theory must keep galaxies and their surroundings free of dust, in the past too, and let structures grow. No function we tried does both. The staircase had passed a simplified calculation. With real structures, it slows them too much. Gemini had foreseen this, and the simulation proves it right.
+We searched for the right function for the one-field equation. Each of the two best ones fails one test out of five, and not the same one. Structures are simulated in one dimension only, which hides part of their delay. In three dimensions, the first test could fail too.
 
-Read more (in French): [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+Read more (in French): [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md) · [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)
 
 ## 10. Six conditions for a theory that holds
 

@@ -68,13 +68,13 @@ Avec un seul champ, un puits de gravité profond devrait cacher de la masse, et 
 
 En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Deux exigences qui s'opposent
+## 9. Cinq épreuves, deux fonctions
 
-![Deux exigences qui s'opposent](img/galerie/09_passe_fr.png)
+![Cinq épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
 
-Une bonne théorie doit garder les galaxies et leurs abords sans poussière, hier aussi, et laisser grandir les structures. Aucune fonction essayée ne réussit les deux. L'escalier avait passé un calcul simplifié. Avec de vraies structures, il les freine trop. Gemini l'avait prévu, et la simulation lui donne raison.
+Quelle fonction choisir pour l'équation à un seul champ ? Chacune des deux meilleures échoue à une épreuve sur cinq, et ce n'est pas la même. Les structures sont simulées dans une seule dimension, ce qui cache une partie de leur retard. En trois dimensions, la première épreuve pourrait échouer aussi.
 
-En savoir plus : [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) · [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
+En savoir plus : [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md) · [V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)
 
 ## 10. Six conditions pour une théorie qui tienne
 
