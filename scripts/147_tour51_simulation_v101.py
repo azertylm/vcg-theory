@@ -448,16 +448,16 @@ def summary(num, den):
     return out
 
 
-def growth(seeds=None, n=None, fs=None, witness=WITNESS):
+def growth(seeds=None, n=None, fs=None, witness=WITNESS, steps=None):
     seeds, g = SIM["seeds"] if seeds is None else seeds, Grid(n or SIM["cells"], SIM["box_mpc"])
     fs = functions() if fs is None else fs
     lin = {k: linear_transfer(p) for k, p in fs.items()}
     got = {}
     for sd in seeds:
         psi = displacement(g, field(sd, g))
-        got.setdefault("cold", []).append(sums(g, run(None, g, psi)[0.0]))
+        got.setdefault("cold", []).append(sums(g, run(None, g, psi, steps=steps)[0.0]))
         for k, p in fs.items():
-            o = run(medium(p), g, psi)
+            o = run(medium(p), g, psi, steps=steps)
             got.setdefault(k, []).append(sums(g, o[0.0]))
             print(k, sd, math.sqrt(got[k][-1]["0.15-0.25"] / got["cold"][-1]["0.15-0.25"]), o["stat"], flush=True)
         for k in witness:
@@ -477,7 +477,7 @@ def growth(seeds=None, n=None, fs=None, witness=WITNESS):
 def fine():
     """Planned control: 256^3 cells, one seed, my best form of round 50. The two functions of Gemini's family are added after the fact, because their margin is thin."""
     fs = {k: p for k, p in functions().items() if k in ("best_50", "gemini_51", "best_51")}
-    a, b = (growth([0], n, fs, ()) for n in (SIM["cells"], SIM["fine"]))
+    a, b = (growth([0], n, fs, (), 100) for n in (SIM["cells"], SIM["fine"]))           # 100 steps: the time step changes nothing (see the checks of the note)
     return {k: {"p": p, "128": a[k]["cube"], "256": b[k]["cube"], "change": b[k]["cube"]["0.15-0.25"]["t"] - a[k]["cube"]["0.15-0.25"]["t"]} for k, p in fs.items()}
 
 

@@ -35,8 +35,13 @@ def simple():
     s0 = S.sigma_m(m0)
     s1 = S.sigma_m(S.EARLY["m_min"])[0]
     mb = np.array([np.max(g * r**2) for g, r in zip(o["gb"], o["r"])]) / M.G
+    kk = np.geomspace(0.003, 2.2, 400)
+    x8 = kk * 8 / (M.H0 / 100)
+    w8 = (3 * (np.sin(x8) - x8 * np.cos(x8)) / x8**3) ** 2 * S.delta2(kk)
     for k in ("best_50", "gemini_51", "best_51"):
         p = N.functions()[k]
+        ks, t = N.linear_transfer(p)
+        s8 = float(np.sqrt(np.trapezoid(w8 * np.interp(np.log(kk), np.log(ks), t) ** 2, np.log(kk)) / np.trapezoid(w8, np.log(kk))))
         kf, wall, r = F.table(p), p[4 if len(p) == 6 else 3], {}
         for x in (400.0, 600.0, 800.0, 1000.0):
             E.CR["far_kpc"] = x
@@ -46,7 +51,7 @@ def simple():
         nu = S.EARLY["delta_c"] * (1 / d - 1) / np.sqrt(2 * np.maximum(s1**2 - s0**2, 1e-12))
         share = erfc(nu)                                             # share of today's supply already in haloes above m_min
         ratio = share * np.array(o["supply"]) / mb
-        out[k] = {"velocity": r, "z_wall": z, "share_median": float(np.median(share)), "over_baryons_median": float(np.median(ratio))}
+        out[k] = {"velocity": r, "sigma8_over_cold": s8, "z_wall": z, "share_median": float(np.median(share)), "over_baryons_median": float(np.median(ratio))}
     E.CR["far_kpc"] = keep
     return out
 

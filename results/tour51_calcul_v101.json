@@ -6,6 +6,7 @@
    "800": 1.1879,
    "1000": 1.24502
   },
+  "sigma8_over_cold": 0.923808,
   "z_wall": 2.91487,
   "share_median": 0.550088,
   "over_baryons_median": 16.2145
@@ -17,6 +18,7 @@
    "800": 1.19804,
    "1000": 1.27736
   },
+  "sigma8_over_cold": 0.940282,
   "z_wall": 2.41995,
   "share_median": 0.62507,
   "over_baryons_median": 18.4279
@@ -28,6 +30,7 @@
    "800": 1.12936,
    "1000": 1.17508
   },
+  "sigma8_over_cold": 0.948166,
   "z_wall": 2.27107,
   "share_median": 0.648354,
   "over_baryons_median": 19.1153
