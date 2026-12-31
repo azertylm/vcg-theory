@@ -476,7 +476,7 @@ def main():
     des, kids, wide = Survey("des"), Survey("kids"), Survey("des", wide=True)
     sets = {"both": [des, kids], "des": [des], "kids": [kids], "des_wide": [wide]}
     quads = {"cold": cold}
-    for name in ("cold", "gemini_51", "best_51"):
+    for name in ("cold", "gemini_51"):
         quads.setdefault(name, None if name == "cold" else cmb_quadratic(name))
         ra = None if name == "cold" else Ratio(name)
         for k, sv in sets.items():
@@ -484,7 +484,7 @@ def main():
             q = out["fits"][k][name]
             print(k, name, round(q["total"], 2), round(q["total"] - out["fits"][k]["cold"]["total"], 2), {z: round(q[z]["chi2"], 1) for z in ("des", "kids") if z in q}, round(q["cmb_bao"] - cold["chi2"], 2), round(q["log_t"], 2), flush=True)
     for k in sets:
-        out["fits"][k]["delta"] = {n: out["fits"][k][n]["total"] - out["fits"][k]["cold"]["total"] for n in ("gemini_51", "best_51")}
+        out["fits"][k]["delta"] = {n: out["fits"][k][n]["total"] - out["fits"][k]["cold"]["total"] for n in ("gemini_51",)}
     d = out["fits"]["both"]["delta"]["gemini_51"]
     out["official"] = {"delta": d, "verdict": "pass" if d < P["pass"] else "fail" if d > P["fail"] else "open"}
     return out

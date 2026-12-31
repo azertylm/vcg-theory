@@ -2,7 +2,7 @@
 """Note V102, tour 52, volets A1 et C : ce que contiennent les galaxies de la boîte du tour 51, et le rapport des puissances R(k, z) pour le lentillage.
 
     python scripts/149_tour52_boites_v102.py boite     # environ 30 min : poussière totale, poussière nue et masse demandée par MOND autour des galaxies
-    python scripts/149_tour52_boites_v102.py rapport   # environ 1 h : R(k, z), boîtes de 256 et 64 Mpc, deux tirages
+    python scripts/149_tour52_boites_v102.py rapport   # environ 40 min : R(k, z), boîtes de 256 et 64 Mpc, deux tirages
     python scripts/149_tour52_boites_v102.py fin       # environ 1 h : R(k, z), boîte de 64 Mpc et grille de 256^3, un tirage
 Sorties : results/tour52_{boite,rapport,fin}_v102.json. Hors audit, gcc avec OpenMP.
 """
@@ -39,7 +39,7 @@ def around(rho, nn, dx, z):
 def box():
     g, out = N.Grid(BOX["cells"], BOX["box_mpc"]), {}
     fs = N.functions()
-    for name in ("cold", "gemini_51", "best_51", "best_50", "dbi_5.4"):
+    for name in ("cold", "gemini_51"):
         rows = {}
         for sd in BOX["seeds"]:
             def hook(z, rho, s, nn):
@@ -61,7 +61,7 @@ def spectra(g, p, edges):
     return np.histogram(k, edges, weights=p * w)[0], np.histogram(k, edges, weights=k * p * w)[0]
 
 
-def ratio(cells=None, boxes=None, seeds=None, steps=None, names=("gemini_51", "best_51")):
+def ratio(cells=None, boxes=None, seeds=None, steps=None, names=("gemini_51",)):
     fs, out = N.functions(), {}
     for L in boxes or W["boxes_mpc"]:
         g = N.Grid(cells or W["cells"], L)
@@ -88,7 +88,7 @@ def ratio(cells=None, boxes=None, seeds=None, steps=None, names=("gemini_51", "b
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    r = M.rnd(json.loads(json.dumps({"boite": box, "rapport": ratio, "fin": lambda: ratio(256, [64.0], [0], 100, ("gemini_51",))}[what](), default=float)))
+    r = M.rnd(json.loads(json.dumps({"boite": box, "rapport": ratio, "fin": lambda: ratio(256, [64.0], [0], 100)}[what](), default=float)))
     json.dump(r, open(RES(what), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     if what == "rapport":
         os.remove(RES("rapport_partiel"))
