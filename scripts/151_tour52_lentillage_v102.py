@@ -3,8 +3,9 @@
 
     python scripts/151_tour52_lentillage_v102.py prepare   # une fois : extrait les données utiles des deux fichiers publics (astropy)
     python scripts/151_tour52_lentillage_v102.py checks    # environ 15 min : la chaîne redonne-t-elle les résultats publiés ?
-    python scripts/151_tour52_lentillage_v102.py           # environ 20 min : ajustement commun, après les scripts 149 (rapport) et 151 (checks)
-Sorties : results/tour52_lentillage_controles_v102.json, tour52_lentillage_v102.json. Hors audit : CLASS (CLASS_KDBI), données du tour 11, données de lentillage (WL_DATA).
+    python scripts/151_tour52_lentillage_v102.py joint     # environ 20 min : ajustement commun, après les scripts 149 (rapport) et 151 (checks)
+    python scripts/151_tour52_lentillage_v102.py controles # environ 10 min : après coup, petites échelles laissées tranquilles
+Sorties : results/tour52_lentillage_controles_v102.json, tour52_lentillage_v102.json, tour52_lentillage_apres_coup_v102.json. Hors audit : CLASS (CLASS_KDBI), données du tour 11, données de lentillage (WL_DATA).
 
 Données : bibliothèque CosmoSIS (joezuntz/cosmosis-standard-library, commit a51c641c), fichiers likelihood/des-y6/3x2pt et likelihood/KiDS-Legacy. Rien de son code n'est exécuté.
 """
@@ -344,7 +345,7 @@ def checks():
 class Ratio:
     """R(k, z) of the three-dimensional simulation: large box below k_join, small box above, constant beyond k_max ; equation 4.31 on the largest scales, 1 at z = 3 and before."""
 
-    def __init__(self, name, beyond="constant", power=1.0):
+    def __init__(self, name, beyond="constant", cut=None):
         d = OLD("tour52_rapport_v102.json")
         N = _load("t147", "147_tour51_simulation_v101.py")
         ks, tr = N.linear_transfer(N.functions()[name])
@@ -362,7 +363,9 @@ class Ratio:
             if beyond == "slope":
                 sl = np.polyfit(np.log(u[-3:, 0]), np.log(u[-3:, 1]), 1)[0]
                 y = np.where(k > u[-1, 0], u[-1, 1] * (k / u[-1, 0]) ** min(sl, 0), y)
-            rows.append(y**power)
+            if cut:                                                  # control: nothing more happens below this scale
+                y = np.where(k > cut, np.interp(math.log(cut), self.lk, y), y)
+            rows.append(y)
         self.z = np.r_[zs, 3.0]
         self.t = np.log(np.maximum(np.r_[rows, [np.ones_like(k)]], 1e-3))
         self.f = RectBivariateSpline(self.z, self.lk, self.t, kx=1, ky=1)
@@ -490,11 +493,24 @@ def main():
     return out
 
 
+def controls():
+    """After the fact: what if the small scales were left alone? And what if the ratio kept falling beyond the box?"""
+    cold = cmb_quadratic("cold")
+    em, q = Emulator(cold["p"]), cmb_quadratic("gemini_51")
+    sv = [Survey("des"), Survey("kids")]
+    base, out = OLD("tour52_lentillage_v102.json")["fits"]["both"]["cold"]["total"], {}
+    for k, kw in {"cut_0.3": {"cut": 0.3}, "cut_0.1": {"cut": 0.1}, "slope": {"beyond": "slope"}}.items():
+        r = joint(em, q, sv, Ratio("gemini_51", **kw))
+        out[k] = {"delta": r["total"] - base, **{x: r[x]["chi2"] for x in ("des", "kids")}, "log_t": r["log_t"]}
+        print(k, out[k], flush=True)
+    return out
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "joint"
     if what == "prepare":
         print(json.dumps(prepare(), indent=1))
         sys.exit()
-    r = {"checks": checks, "joint": main}[what]()
-    json.dump(json.loads(json.dumps(r, default=float)), open(RES({"checks": "lentillage_controles"}.get(what, "lentillage")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    r = {"checks": checks, "joint": main, "controles": controls}[what]()
+    json.dump(json.loads(json.dumps(r, default=float)), open(RES({"checks": "lentillage_controles", "controles": "lentillage_apres_coup"}.get(what, "lentillage")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(r, indent=1, default=float)[:3000])
