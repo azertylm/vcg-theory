@@ -1138,7 +1138,7 @@ round51:
   odds: {all: [89.0, 5.0, 3.0, 2.5, 0.5], three: [89.5, 4.5, 3.0, 2.5, 0.5], none: [90.0, 4.0, 3.0, 2.5, 0.5]}
 round52:
   source: "note V102 ; halo growth: Giocoli et al. 2013 as quoted in arXiv:1501.01977 ; DES Y6 cosmic shear (arXiv:2602.10065) and KiDS-Legacy (arXiv:2503.19441), read through page summaries ; data files of the CosmoSIS standard library, commit a51c641c"
-  shells: {z_start: 49.0, n_dust: 6000, n_gas: 1500, steps: 8000, cells: 400, r_min_kpc: 1.0, average_gyr: 1.0, alpha: [1.365, 0.65, 2.0], c_masses: [1.0e+11, 1.0e+12]}
+  shells: {z_start: 49.0, n_dust: 20000, n_gas: 3000, steps: 8000, cells: 400, r_min_kpc: 1.0, average_gyr: 1.0, alpha: [1.365, 0.65, 2.0], c_masses: [1.0e+11, 1.0e+12]}
   criterion: {forms: [0.05, 0.10], fails: [0.10, 0.15]}
   free_dust: {z: 2.4, sigma_kms: [15.0, 70.0, 150.0], r_kpc: [50.0, 200.0], gemini_kpc_per_kms: 11.1}
   step: {z: [3.0, 5.0, 10.0, 20.0, 50.0], width: 0.35, limit: 4.0, gemini: {"3": [4.0e-9, 6.0e-9], "10": [1.0e-8, 1.7e-8]}}
