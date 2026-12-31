@@ -4,7 +4,8 @@
     python scripts/150_tour52_coquilles_v102.py checks    # environ 5 min : cas connus, et calage du moment cinétique sur la matière noire froide
     python scripts/150_tour52_coquilles_v102.py           # environ 1 h : les 175 galaxies, la fonction de Gemini et la matière noire froide
     python scripts/150_tour52_coquilles_v102.py variantes # environ 1 h 30 : une galaxie sur sept, autres fonctions, variantes prévues, contrôles après coup
-Sorties : results/tour52_coquilles_controles_v102.json, tour52_coquilles_v102.json, tour52_coquilles_variantes_v102.json. Hors audit, gcc.
+    python scripts/150_tour52_coquilles_v102.py gaz       # environ 5 min : après coup, le gaz invisible de la variante « gaz libre »
+Sorties : results/tour52_coquilles_gaz_v102.json, results/tour52_coquilles_controles_v102.json, tour52_coquilles_v102.json, tour52_coquilles_variantes_v102.json. Hors audit, gcc.
 """
 import ctypes
 import importlib.util
@@ -341,8 +342,10 @@ def one(a):
     mond, dyn = M.nu(gn / M.A0) * gn, gn + M.G * (q["dust"] + q["gas"]) / (rout / 1e3) ** 2
     s, e = np.isin(rout, g["r"]), np.isin(rout, EXTRA)
     lg = np.log10(np.maximum(dyn, 1e-3 * gn) / mond)
+    na = gn + M.G * q["gas"] / (rout / 1e3) ** 2                     # every baryon, seen or not
+    la = np.log10(np.maximum(dyn, 1e-3 * gn) / (M.nu(na / M.A0) * na))
     return {"name": name, "model": model, "m_bar": g["mbar"], "m_halo": g["m0"], "log_dyn_over_mond": float(np.mean(lg[s])), "last_point": float(lg[s][-1]), "extra": lg[e].tolist(),
-            "newton": float(np.mean(np.log10(gn / mond)[s])), "bare_over_baryons": float((q["bare"] / b)[s][-1]), "obs_over_dyn": float(np.mean(np.log10(g["gobs"] / dyn[s]))), "obs_over_mond": float(np.mean(np.log10(g["gobs"] / mond[s]))),
+            "newton": float(np.mean(np.log10(gn / mond)[s])), "bare_over_baryons": float((q["bare"] / b)[s][-1]), "gas_over_visible": float((q["gas"] / b)[s][-1]), "log_dyn_over_mond_all": float(np.mean(la[s])), "obs_over_dyn": float(np.mean(np.log10(g["gobs"] / dyn[s]))), "obs_over_mond": float(np.mean(np.log10(g["gobs"] / mond[s]))),
             "points": np.c_[rout[s], lg[s]].tolist(), "stat": q["stat"]}
 
 
@@ -390,6 +393,15 @@ def variants():
     return out
 
 
+def free_gas():
+    """After the fact: in the planned variant where the other baryons fall freely, how much unseen gas does that put in the galaxy?"""
+    g = galaxy_table()
+    names = sorted(g, key=lambda n: g[n]["mbar"])[3::7]
+    r = galaxies(("gemini_51", "cold"), {"hold": False}, names, "gaz")
+    f = lambda m, k: np.percentile([q[k] for q in r["rows"][m]], (16, 50, 84)).tolist()  # noqa: E731
+    return {"n": len(names), **{m: {"summary": r["summary"][m], "gas_over_visible": f(m, "gas_over_visible"), "log_dyn_over_mond_all": f(m, "log_dyn_over_mond_all")} for m in ("gemini_51", "cold")}}
+
+
 def budget():
     """How much dust the law of MOND needs around each galaxy, over what its halo has ever received."""
     r = {}
@@ -405,7 +417,7 @@ def budget():
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "galaxies"
-    r = {"checks": checks, "galaxies": galaxies, "variantes": variants}[what]()
+    r = {"checks": checks, "galaxies": galaxies, "variantes": variants, "gaz": free_gas}[what]()
     r = M.rnd(json.loads(json.dumps(r, default=float)))
-    json.dump(r, open(RES({"checks": "coquilles_controles", "variantes": "coquilles_variantes"}.get(what, "coquilles")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(r, open(RES({"checks": "coquilles_controles", "variantes": "coquilles_variantes", "gaz": "coquilles_gaz"}.get(what, "coquilles")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in r.items() if k != "rows"}, indent=1, ensure_ascii=False)[:3000])
