@@ -1,6 +1,6 @@
 # Note V103 — Tour 53 : qu'est-ce qui pourrait calmer la poussière ?
 
-[← V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V104 →](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md)
 
 *Travail de Claude (IA), exploratoire et non relu. La démonstration sur le terme c₂ est de Gemini. L'équation est celle de L. Blanchet et C. Skordis.*
 
@@ -96,6 +96,8 @@ Un volet dont les cas connus échouent ne compte pas. Le volet A ne change pas l
 ## 2. Résultats
 
 *Écrit le 1er janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+> **Corrigé au [tour 54](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md).** Une partie du Δχ² = 61 vient de la grille de calcul : le frein y ajoute de la puissance aux petites échelles. Sans cet excès, Δχ² est de 44 à 51. Le verdict ne change pas.
 
 ### La réponse courte
 

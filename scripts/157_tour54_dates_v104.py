@@ -3,12 +3,13 @@
 
     python scripts/157_tour54_dates_v104.py checks      # environ 20 min : la date du tour 53 retrouvée
     python scripts/157_tour54_dates_v104.py galaxies    # environ 1 h : 25 galaxies, cinq dates et le contrôle à frein précoce
-    python scripts/157_tour54_dates_v104.py rapide      # environ 1 h, après coup : frein plus rapide pour les dates tardives
+    python scripts/157_tour54_dates_v104.py freins      # environ 45 min, après coup : frein plus rapide ou plus lent à z_t = 0,7
     python scripts/157_tour54_dates_v104.py rapport     # environ 2 h : R(k, z), cinq dates, mêmes boîtes et mêmes tirages
     python scripts/157_tour54_dates_v104.py fond        # environ 30 min : Planck, lentillage du fond, DESI, puis forêt Lyman-alpha
     python scripts/157_tour54_dates_v104.py lentillage  # environ 30 min : DES et KiDS ajoutés
+    python scripts/157_tour54_dates_v104.py petites_echelles  # environ 20 min, après coup : sans l'excès de puissance que le frein crée sur la grille
     python scripts/157_tour54_dates_v104.py masse       # quelques secondes, volet C : gravité à 200 kpc
-Sorties : results/tour54_{controles,galaxies,galaxies_apres_coup,rapport,fond,lentillage,masse}_v104.json. Hors audit, gcc, CLASS et données des tours 11 et 52. Un calcul coupé reprend où il s'est arrêté.
+Sorties : results/tour54_{controles,galaxies,galaxies_apres_coup,rapport,fond,lentillage,lentillage_apres_coup,masse}_v104.json. Hors audit, gcc, CLASS et données des tours 11 et 52. Un calcul coupé reprend où il s'est arrêté.
 """
 import ctypes
 import importlib.util
@@ -87,12 +88,12 @@ def galaxies():
     return out
 
 
-def faster():
-    """After the fact: does a faster brake save the late dates?"""
+def other_brakes():
+    """After the fact: does a faster or a slower brake save a late date?"""
     out = resume("galaxies_apres_coup", {})
     with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
-        for z in P["faster_brake"]["dates"]:
-            for gyr in P["faster_brake"]["gyr"]:
+        for z in P["other_brakes"]["dates"]:
+            for gyr in P["other_brakes"]["gyr"]:
                 k = f"{name(z)}_brake_{gyr}"
                 if k not in out:
                     out[k] = sample(pool, name(z), z, gyr)
@@ -156,13 +157,17 @@ def background():
     return out
 
 
-def lensing():
+def lensing_tools():
     W = _load("t151", "151_tour52_lentillage_v102.py")
     read, get, new, back = W.OLD, W._load, READ("tour54_rapport_v104.json"), READ("tour54_fond_v104.json")
     W.OLD = lambda n: new if n == "tour52_rapport_v102.json" else back if n == "tour51_fond_v101.json" else read(n)
     W._load = lambda n, fn: N if fn.startswith("147_") else get(n, fn)
     ref = read("tour52_lentillage_v102.json")["fits"]
-    em, out = W.Emulator(W.cmb_quadratic("cold")["p"]), resume("lentillage", {})
+    return W, W.Emulator(W.cmb_quadratic("cold")["p"]), ref
+
+
+def lensing():
+    (W, em, ref), out = lensing_tools(), resume("lentillage", {})
     for z in DATES:
         n = name(z)
         if n not in out:
@@ -175,6 +180,28 @@ def lensing():
             out[n] = {**r, "delta": d, "verdict": "pass" if d < P["limits"]["pass"] else "fail" if d > P["limits"]["fail"] else "open"}
             save(out, "lentillage")
         print(n, {k: round(v["delta"], 1) for k, v in out[n]["fits"].items()}, {k: round(v, 3) for k, v in out[n]["ratio_k1"].items()}, flush=True)
+    return out
+
+
+def lensing_controls():
+    """After the fact. On the grid the brake gathers the dust in the middle of the cells, and R goes above 1 at small scales. What if that excess is taken away?"""
+    (W, em, ref), out = lensing_tools(), resume("lentillage_apres_coup", {})
+    old, read53 = W.OLD, READ("tour53_rapport_v103.json")
+    for n in [name(z) for z in DATES] + ["gemini_51"]:
+        if n == "gemini_51":                                         # round 53, wall at z = 2.4
+            W.OLD = lambda u: read53 if u == "tour52_rapport_v102.json" else READ(u)
+        q = W.cmb_quadratic(n)
+        for k in ("capped_at_1", "frozen_beyond_1", "frozen_beyond_0.5"):
+            if f"{n}_{k}" in out:
+                continue
+            ra = W.Ratio(n, cut=float(k.split("_")[2]) if k.startswith("frozen") else None)
+            ra.t = np.minimum(ra.t, 0.0)
+            ra.f = W.RectBivariateSpline(ra.z, ra.lk, ra.t, kx=1, ky=1)
+            o = W.joint(em, q, [W.Survey("des"), W.Survey("kids")], ra)
+            out[f"{n}_{k}"] = {"delta": o["total"] - ref["both"]["cold"]["total"], "des": o["des"]["chi2"], "kids": o["kids"]["chi2"], "ratio_k1": {str(u): float(ra(u, 1.0)) for u in (0.0, 0.25, 0.5)}}
+            save(out, "lentillage_apres_coup")
+            print(n, k, out[f"{n}_{k}"], flush=True)
+    W.OLD = old
     return out
 
 
@@ -211,6 +238,6 @@ def checks():
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    r = {"checks": checks, "galaxies": galaxies, "rapport": boxes, "fond": background, "lentillage": lensing, "masse": mass, "rapide": faster}[what]()
-    save(r, {"checks": "controles", "rapide": "galaxies_apres_coup"}.get(what, what))
-    print(json.dumps(json.loads(json.dumps({k: v for k, v in r.items() if what not in ("galaxies", "rapport", "rapide")}, default=float)), indent=1)[:2500])
+    r = {"checks": checks, "galaxies": galaxies, "rapport": boxes, "fond": background, "lentillage": lensing, "masse": mass, "freins": other_brakes, "petites_echelles": lensing_controls}[what]()
+    save(r, {"checks": "controles", "freins": "galaxies_apres_coup", "petites_echelles": "lentillage_apres_coup"}.get(what, what))
+    print(json.dumps(json.loads(json.dumps({k: v for k, v in r.items() if what not in ("galaxies", "rapport", "freins")}, default=float)), indent=1)[:2500])

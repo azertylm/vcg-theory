@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 53](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 54](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -43,7 +43,9 @@ S=\int d^4x\,\sqrt{-g}\left\{\frac{M_{\rm Pl}^2}{2}\left[R-2\Lambda-c_2\,\tilde\
 
 **Le défaut est dans φ.** Cet interrupteur est ajouté de l'extérieur, et rien dans l'équation ne sait l'actionner.
 
-## La version en chantier : un seul champ
+## La version à un seul champ, close au tour 54
+
+> **Cette version ne marche pas telle quelle.** Les tours 47 à 54 l'ont suivie pas à pas. Il lui faut un frein sans cause connue, et même avec ce frein, galaxies et cartes du ciel ne passent pas ensemble ([V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md)). Elle ne sera rouverte que si un fait nouveau apparaît.
 
 On supprime l'interrupteur. Le même khronon fait les deux métiers, selon son état :
 
@@ -118,6 +120,16 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 *Détails et réserves dans la [note V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md).*
 
+**Ce que le tour 54 a trouvé :**
+
+- **Aucune date de départ ne convient.** Si la poussière quitte les halos tôt, les galaxies vont bien et les cartes du ciel disent non. Si elle part tard, c'est l'inverse.
+- **L'échec n'est pas énorme :** au mieux, il manque 7 points de gravité dans les galaxies.
+- **Changer de théorie ne suffit pas forcément.** La théorie publiée à deux champs, AeST, suit la même équation que la nôtre quand la poussière bouge. Ce calcul n'est relu par personne.
+
+![Trop tôt pour le ciel, trop tard pour les galaxies](img/tour54_dates_fr.png)
+
+*Détails et réserves dans la [note V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md).*
+
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
@@ -129,13 +141,15 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 | 5 | Dire où se trouve la poussière à chaque instant | ❌ | ❌ | La règle de la profondeur devait le dire ; elle a échoué |
 | 6 | Respecter le Système solaire | ✅ | 🟡 | Le filtre s'y branche, et les deux paramètres vérifiés passent. Reste à choisir sa longueur et à finir un calcul |
 
-**Bilan : mieux que la V38.3 là où elle bloquait, mais pas encore une nouvelle VCG.** Le conflit de fond tient en une phrase : pour que les galaxies se forment, la poussière doit tomber et s'agiter ; pour que la loi des galaxies marche, elle doit y être au repos.
+**Bilan : mieux que la V38.3 là où elle bloquait, mais pas une nouvelle VCG.** Le conflit de fond tient en une phrase : pour que les galaxies se forment, la poussière doit tomber et s'agiter ; pour que la loi des galaxies marche, elle doit y être au repos.
+
+**La porte encore ouverte :** la théorie AeST, dans le cas où son second champ ne suit plus la poussière. C'est le prochain calcul.
 
 ## Ce qui réfuterait la VCG
 
 - Un excès de gravité confirmé dans les étoiles doubles très écartées, si la borne de Saturne tient.
 - Une matière noire détectée en laboratoire, qui rendrait le champ inutile.
-- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 51, une fonction lisse y arrive, à condition que la poussière soit au repos. Au tour 52, elle ne s'y met pas toute seule. La question est devenue : qu'est-ce qui calme la poussière ? Au tour 53, ni le terme c₂ ni des collisions n'y arrivent.
+- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 51, une fonction lisse y arrive, à condition que la poussière soit au repos. Au tour 52, elle ne s'y met pas toute seule. La question est devenue : qu'est-ce qui calme la poussière ? Au tour 53, ni le terme c₂ ni des collisions n'y arrivent. Au tour 54, même avec un frein ajouté à la main, aucune date ne passe toutes les épreuves.
 - La preuve que rien, dans l'équation, ne peut calmer la poussière en quelques milliards d'années.
 - Des groupes ou des elliptiques qui contredisent la règle de la profondeur. **C'est arrivé au tour 48.** La version à un seul champ, avec cette règle, ne tient donc pas en l'état. Il reste à voir si une autre règle sort de l'équation.
 
@@ -160,3 +174,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 31 décembre | [Tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) : une fonction de Gemini réussit les cinq épreuves, en trois dimensions. Mais la poussière tombée avant z = 2,4 ne sort qu'à moitié des galaxies |
 | 1er janvier 2027 | [Tour 52](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) : la gravité modifiée ne se forme pas toute seule, et le lentillage faible rejette la fonction de Gemini. Un frottement de la poussière réglerait le premier point |
 | 1er janvier 2027 | [Tour 53](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) : le terme c₂ et les collisions ne calment pas la poussière. Un frein lent et égal partout le ferait, mais le lentillage faible ne passe pas, même avec lui |
+| 1er janvier 2027 | [Tour 54](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) : aucune date de départ ne passe à la fois les galaxies et le lentillage. La version à un seul champ est close. AeST suit la même équation quand la poussière bouge |

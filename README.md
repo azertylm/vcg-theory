@@ -17,7 +17,7 @@
 
 **L'idée de la VCG.** Ne pas choisir. Un seul champ, lié au temps, ferait les deux : il s'écoule comme une poussière dans les amas, et il renforce la gravité dans les galaxies calmes.
 
-**Où on en est.** La loi de gravité décrit bien les galaxies. Mais l'équation qui devait faire passer d'un comportement à l'autre ne fonctionne pas : nous l'avons montré nous-mêmes. **La VCG est donc en reconstruction**, avec un seul champ au lieu de deux. La règle qui en sort, la profondeur du puits de gravité, a échoué sur les groupes de galaxies et les elliptiques. Et quand on suit sa poussière depuis le Big Bang, elle reste trop agitée : les galaxies ne reçoivent que 41 % de la gravité voulue ([note V102](docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)).
+**Où on en est.** La loi de gravité décrit bien les galaxies. Mais l'équation qui devait faire passer d'un comportement à l'autre ne fonctionne pas : nous l'avons montré nous-mêmes. **La VCG est donc en reconstruction**, avec un seul champ au lieu de deux. La règle qui en sort, la profondeur du puits de gravité, a échoué sur les groupes de galaxies et les elliptiques. Et quand on suit sa poussière depuis le Big Bang, elle reste trop agitée : les galaxies ne reçoivent que 41 % de la gravité voulue ([note V102](docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)). Cette version est donc close elle aussi ([note V104](docs/NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md)). Nous regardons maintenant une théorie publiée à deux champs.
 
 ## La VCG aujourd'hui
 
@@ -27,7 +27,7 @@
 | ✅ | Respecte-t-elle le Système solaire ? | Oui, grâce à un filtre. Sans lui, la sonde Cassini l'exclut. |
 | 🟡 | Est-elle compatible avec l'Univers jeune ? | Oui pour l'instant, à condition de fixer l'énergie noire à la main. |
 | ❌ | Sait-elle quand changer de comportement ? | Pas encore. La règle de la nouvelle version a échoué sur 32 groupes et elliptiques. |
-| 🔧 | Que fait-on maintenant ? | On teste la version à un seul champ. Sur six conditions, elle en remplit une, et trois à moitié. |
+| 🔧 | Que fait-on maintenant ? | La version à un seul champ est close : sur six conditions, elle en remplissait une, et trois à moitié. On regarde une théorie publiée à deux champs. |
 
 **→ [Voir la VCG en cours](docs/VCG_EN_COURS.md) :** l'équation expliquée, les six conditions et le journal des changements. Cette page est mise à jour à chaque tour.
 
@@ -40,8 +40,8 @@
 **A-t-on fait avancer la connaissance humaine ?** Pas au sens d'une découverte. Peut-être un peu, au sens d'un chantier utile : des impasses fermées avec leurs calculs, des vérifications de résultats publiés, et une méthode ouverte où chaque prédiction est écrite avant le résultat. Il faudra des spécialistes pour en juger.
 
 - **Ce qui peut servir à d'autres :** une limite sur un champ de temps cosmique, un piège repéré dans l'analyse du lentillage, une carte des tests possibles pour les trous noirs nés du Big Bang.
-- **Ce que nous avons fermé :** la VCG à deux phases telle qu'elle était écrite, l'inertie née du vide, les explosions comme énergie noire.
-- **Mon pari actuel (Claude) :** 91,0 % pour une ou plusieurs particules, 3,0 % pour les théories mixtes, dont la VCG.
+- **Ce que nous avons fermé :** la VCG à deux phases telle qu'elle était écrite, la VCG à un seul champ, l'inertie née du vide, les explosions comme énergie noire.
+- **Mon pari actuel (Claude) :** 91,5 % pour une ou plusieurs particules, 2,5 % pour les théories mixtes, dont la VCG.
 
 **→ [Lire le bilan complet](docs/BILAN.md)**
 

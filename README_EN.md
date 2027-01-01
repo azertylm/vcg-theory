@@ -14,7 +14,7 @@
 
 **The VCG idea.** Do not choose. A single field tied to time would do both: it flows like dust in clusters, and it strengthens gravity in quiet galaxies.
 
-**Where we are.** The gravity law describes galaxies well. But the equation meant to switch from one behaviour to the other does not work, as we showed ourselves. **VCG is being rebuilt** with one field instead of two. The rule that comes with it, the depth of the gravity well, failed on galaxy groups and ellipticals. And when its dust is followed since the Big Bang, it stays too agitated: galaxies get only 41% of the gravity they need ([note V102](docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md), in French).
+**Where we are.** The gravity law describes galaxies well. But the equation meant to switch from one behaviour to the other does not work, as we showed ourselves. **VCG is being rebuilt** with one field instead of two. The rule that comes with it, the depth of the gravity well, failed on galaxy groups and ellipticals. And when its dust is followed since the Big Bang, it stays too agitated: galaxies get only 41% of the gravity they need ([note V102](docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md), in French). That version is now closed too ([note V104](docs/NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md), in French). We are turning to a published two-field theory.
 
 ## VCG today
 
@@ -24,7 +24,7 @@
 | ✅ | Does it respect the Solar System? | Yes, thanks to a filter. Without it, the Cassini probe rules it out. |
 | 🟡 | Is it compatible with the young Universe? | Yes so far, with dark energy put in by hand. |
 | ❌ | Does it know when to switch behaviour? | Not yet. The new version's rule failed on 32 galaxy groups and ellipticals. |
-| 🔧 | What now? | We are testing the one-field version. Of six conditions, it meets one, and three only partly. |
+| 🔧 | What now? | The one-field version is closed: of six conditions, it met one, and three only partly. We are turning to a published two-field theory. |
 
 ![Measured gravity in 145 galaxies compared with the VCG law and with Newton](docs/img/sparc_loi_en.png)
 
@@ -32,7 +32,7 @@
 
 ## Has this advanced human knowledge?
 
-Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 91.0% for one or several particles and 3.0% for hybrid theories, VCG included.
+Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 91.5% for one or several particles and 2.5% for hybrid theories, VCG included.
 
 The full review is in French: [docs/BILAN.md](docs/BILAN.md).
 

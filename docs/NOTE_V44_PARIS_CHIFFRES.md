@@ -2,23 +2,23 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 53 la V103, et le tour 54 sera la V104.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 54 la V104, et le tour 55 sera la V105.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 53)
+## Où en sont les paris (après le tour 54)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 91,0 % | 89,0 % |
-| Hybride, dont la VCG | 3,0 % | 2,5 % |
+| Une ou plusieurs particules | 91,5 % | 89,5 % |
+| Hybride, dont la VCG | 2,5 % | 2,0 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Autre | 0,5 % | 1,5 % |
 
-La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point. Au tour 49, la fonction en escalier est écartée : un demi-point de moins. Au tour 50, une fonction lisse passe quatre épreuves sur cinq, mais pas la forêt Lyman-α : rien ne bouge. Au tour 51, une fonction de Gemini passe toutes les épreuves, mais un contrôle montre que l'une d'elles ne testait pas ce qu'il fallait : rien ne bouge non plus. Au tour 52, la gravité modifiée ne se forme pas dans 175 galaxies suivies depuis le Big Bang, et le lentillage faible rejette la fonction : l'hybride perd un point. Au tour 53, ni le terme c₂ ni des collisions ne calment la poussière, et le lentillage ne passe pas même avec un frein idéal : un demi-point de moins.
+La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point. Au tour 49, la fonction en escalier est écartée : un demi-point de moins. Au tour 50, une fonction lisse passe quatre épreuves sur cinq, mais pas la forêt Lyman-α : rien ne bouge. Au tour 51, une fonction de Gemini passe toutes les épreuves, mais un contrôle montre que l'une d'elles ne testait pas ce qu'il fallait : rien ne bouge non plus. Au tour 52, la gravité modifiée ne se forme pas dans 175 galaxies suivies depuis le Big Bang, et le lentillage faible rejette la fonction : l'hybride perd un point. Au tour 53, ni le terme c₂ ni des collisions ne calment la poussière, et le lentillage ne passe pas même avec un frein idéal : un demi-point de moins. Au tour 54, aucune date de départ de la poussière ne passe à la fois les galaxies et le lentillage : encore un demi-point de moins, et la version à un seul champ est close.
 
-Prédictions justes depuis le début : 361 sur 518 pour Claude, 198 sur 286 pour Gemini.
+Prédictions justes depuis le début : 366 sur 526 pour Claude, 200 sur 290 pour Gemini.
 
 ## Les notes
 
@@ -77,6 +77,7 @@ Prédictions justes depuis le début : 361 sur 518 pour Claude, 198 sur 286 pour
 | [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) | 51 | Une vraie simulation à trois dimensions | La nouvelle fonction de Gemini réussit les cinq épreuves, une première : 90,9 % de croissance en trois dimensions. Mais la poussière tombée dans les petits halos avant z = 2,4 n'en sort qu'à moitié (contrôle après coup) : il en reste 40 %. Parts inchangées. | 1 et 2 |
 | [V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) | 52 | La gravité modifiée se forme-t-elle toute seule ? | Non : suivies depuis le Big Bang, 175 galaxies ne reçoivent que 41 % de la gravité de MOND ; la matière noire ordinaire en donne 106 %. Le lentillage de DES et KiDS rejette la fonction de Gemini (Δχ² = 120). Après coup, un frottement de 3 milliards d'années fait apparaître MOND. Hybride 4,5 → 3,5 %. Erreur du tour 51 corrigée. | 1 et 2 |
 | [V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) | 53 | Qu'est-ce qui pourrait calmer la poussière ? | Pas le terme c₂, qui la rend instable (il doit être sous 1,1 × 10⁻⁸). Pas des collisions : les petites galaxies se vident, les grandes s'effondrent. Après coup, un frein lent, égal partout, fait apparaître MOND (96 %), mais le lentillage ne passe pas, même avec lui (Δχ² = 61, au lieu de 120). Hybride 3,5 → 3,0 %. | 1 et 2 |
+| [V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) | 54 | Et si la poussière partait plus tard ? | Aucune des cinq dates ne convient : un départ tôt donne la bonne gravité mais pas le lentillage, un départ tard fait l'inverse (à z = 0,7 : 82 % de MOND et Δχ² = 2). La version à un seul champ est close. En mouvement lent, la théorie AeST suit la même équation. Hybride 3,0 → 2,5 %. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 
