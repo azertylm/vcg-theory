@@ -20,6 +20,10 @@ jobs:
           pip install -r requirements.txt
       - name: Run the V11.1 and V38.3 suites and their tests
         run: python run_all.py
+      - name: V40.2 suite on data/sparc
+        run: python vcg_suite_v40_2.py --sparc-dir data/sparc
+      - name: Real SPARC audit (Sigma_0, S_io, R_d)
+        run: python scripts/08_sparc_sigma0_sio_v40_2.py
       - name: Run the V40.2 pytest suite
         run: pytest -v --deselect tests/test_v41b_protocol.py::test_refuses_to_overwrite_control
       - name: Frozen V41B bit-for-bit check (informative, depends on the CPU)
