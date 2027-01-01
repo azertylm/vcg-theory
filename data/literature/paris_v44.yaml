@@ -1158,6 +1158,7 @@ round54:
   dates: [1.5, 1.0, 0.7, 0.5, 0.3]
   brake_gyr: 3.0
   early_brake: {date: 0.5, z_start: 2.4}
+  faster_brake: {dates: [0.7, 0.5], gyr: [1.5, 0.75]}                # added after the galaxies were seen
   limits: {pass: 4.0, fail: 9.0}
   gemini:
     gravity: {"1.5": [91, 94, 97], "1.0": [85, 90, 94], "0.7": [78, 84, 90], "0.5": [70, 77, 85], "0.3": [58, 67, 76]}

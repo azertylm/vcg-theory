@@ -3,11 +3,12 @@
 
     python scripts/157_tour54_dates_v104.py checks      # environ 20 min : la date du tour 53 retrouvée
     python scripts/157_tour54_dates_v104.py galaxies    # environ 1 h : 25 galaxies, cinq dates et le contrôle à frein précoce
+    python scripts/157_tour54_dates_v104.py rapide      # environ 1 h, après coup : frein plus rapide pour les dates tardives
     python scripts/157_tour54_dates_v104.py rapport     # environ 2 h : R(k, z), cinq dates, mêmes boîtes et mêmes tirages
     python scripts/157_tour54_dates_v104.py fond        # environ 30 min : Planck, lentillage du fond, DESI, puis forêt Lyman-alpha
     python scripts/157_tour54_dates_v104.py lentillage  # environ 30 min : DES et KiDS ajoutés
     python scripts/157_tour54_dates_v104.py masse       # quelques secondes, volet C : gravité à 200 kpc
-Sorties : results/tour54_{controles,galaxies,rapport,fond,lentillage,masse}_v104.json. Hors audit, gcc, CLASS et données des tours 11 et 52. Un calcul coupé reprend où il s'est arrêté.
+Sorties : results/tour54_{controles,galaxies,galaxies_apres_coup,rapport,fond,lentillage,masse}_v104.json. Hors audit, gcc, CLASS et données des tours 11 et 52. Un calcul coupé reprend où il s'est arrêté.
 """
 import ctypes
 import importlib.util
@@ -61,16 +62,16 @@ def resume(what, empty):
 # --- galaxies ------------------------------------------------------------------------------------------------------------------------------------------------
 
 def one(a):
-    gal, model, z_brake = a
-    C.lib().even_rate(_d(GYR), _d(1 / (1 + z_brake)))
+    gal, model, z_brake, gyr = a
+    C.lib().even_rate(_d(gyr), _d(1 / (1 + z_brake)))
     q = C.one_galaxy((gal, model, 1e-12, 0.0, C.J, {}))
     C.lib().even_rate(_d(0.0), _d(0.0))
     return q
 
 
-def sample(pool, model, z_brake):
-    r = pool.map(one, [(n, model, z_brake) for n in C.small_sample()], chunksize=1)
-    return {"model": model, "z_brake": z_brake, **T.digest(r), "rows": r}
+def sample(pool, model, z_brake, gyr=GYR):
+    r = pool.map(one, [(n, model, z_brake, gyr) for n in C.small_sample()], chunksize=1)
+    return {"model": model, "z_brake": z_brake, "brake_gyr": gyr, **T.digest(r), "rows": r}
 
 
 def galaxies():
@@ -83,6 +84,20 @@ def galaxies():
                 out[k] = sample(pool, m, z)
                 save(out, "galaxies")
             C.show(k, {"galaxies": out[k]})
+    return out
+
+
+def faster():
+    """After the fact: does a faster brake save the late dates?"""
+    out = resume("galaxies_apres_coup", {})
+    with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
+        for z in P["faster_brake"]["dates"]:
+            for gyr in P["faster_brake"]["gyr"]:
+                k = f"{name(z)}_brake_{gyr}"
+                if k not in out:
+                    out[k] = sample(pool, name(z), z, gyr)
+                    save(out, "galaxies_apres_coup")
+                C.show(k, {"galaxies": out[k]})
     return out
 
 
@@ -196,6 +211,6 @@ def checks():
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    r = {"checks": checks, "galaxies": galaxies, "rapport": boxes, "fond": background, "lentillage": lensing, "masse": mass}[what]()
-    save(r, {"checks": "controles"}.get(what, what))
-    print(json.dumps(json.loads(json.dumps({k: v for k, v in r.items() if what not in ("galaxies", "rapport")}, default=float)), indent=1)[:2500])
+    r = {"checks": checks, "galaxies": galaxies, "rapport": boxes, "fond": background, "lentillage": lensing, "masse": mass, "rapide": faster}[what]()
+    save(r, {"checks": "controles", "rapide": "galaxies_apres_coup"}.get(what, what))
+    print(json.dumps(json.loads(json.dumps({k: v for k, v in r.items() if what not in ("galaxies", "rapport", "rapide")}, default=float)), indent=1)[:2500])
