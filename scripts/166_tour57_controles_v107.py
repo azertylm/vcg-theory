@@ -20,7 +20,7 @@ sys.modules["t165"] = T
 s_.loader.exec_module(T)
 S6, G = T.S6, T.G
 OUT = os.path.join(BASE, "results", "tour57_apres_coup_v107.json")
-KEEP = ("n", "core_kpc", "covers", "median", "scatter", "no_phonon", "light", "condensed", "worst_error", "stalled", "S1", "S2", "S3", "pass")
+KEEP = ("n", "core_kpc", "covers", "median", "scatter", "all_points_in", "no_phonon", "light", "condensed", "worst_error", "stalled", "S1", "S2", "S3", "pass")
 
 
 def save(r):
@@ -44,7 +44,7 @@ def short(rows):
 
 
 def ratio(st, mod, kind, q):
-    """What light sees over what stars feel, at 10, 20 and 30 kpc and at the last measured radius ; gravity of the stars against the measured one."""
+    """What light sees over what stars feel, at 10, 20 and 30 kpc and at the last measured radius."""
     t = st.t
     x = np.r_[10.0, 20.0, 30.0, t["r"][-1]] / 1e3
     if kind == "loose":
@@ -56,23 +56,35 @@ def ratio(st, mod, kind, q):
         aph = np.where(q["f"][1:] > 0.5, np.sqrt(mod.a0 * ab * S6.phonons(mod.ky * 1.5 * T.stiff(mod) * (q["f"][1:] * q["rho"]) ** 2 / T.C**2 / ab, 2.0)), 0)
     f = lambda r: (G * (np.interp(np.log(r), st.lrb, st.mb) + np.interp(r, g, dark)) / r**2, np.interp(r, g, aph))  # noqa: E731
     n, p = f(x)
-    r = t["r"] / 1e3
-    gb = G * np.interp(t["r"], *t["gal"]) / r**2
-    gs = gb + G * np.interp(r, g, dark) / r**2 + np.interp(r, g, aph)
-    go = gb + G * st.h.mu(r) / r**2
-    gm = T.M.nu(gb / T.M.A0) * gb
-    return (n / (n + p)).tolist(), [float(np.mean(np.log10(v / t["gobs"]))) for v in (gs, go, gm)]
+    return [(n / (n + p)).tolist()]
+
+
+def life():
+    """After the review: the coupling with the atoms breaks the conservation of the condensate (Mistele 2021, arXiv:2009.03003, equation 13).
+    t = sqrt(M_Pl / (a0 m^2/alpha)) x condensate / atoms. And the law of the phonons alone, without any halo."""
+    hbar, out = 6.582e-16, {}
+    for q in json.load(open(T.RES("complet"), encoding="utf-8"))["settings"]:
+        m2a, a0 = q["setting"][:2]
+        unit = float(np.sqrt(S6.MPL / (a0 * 1e-10 * hbar / 2.99792458e8 * m2a)) * hbar / 3.15576e16)
+        out["_".join(f"{x:.3g}" for x in q["setting"])] = {"unit_gyr": unit, **{k: {"gyr": np.percentile([unit * x["condensed"] / x["atoms_share"] for x in q[k]["rows"]], (16, 50, 84)).tolist(), "below_10": float(np.mean([unit * x["condensed"] / x["atoms_share"] < 10 for x in q[k]["rows"]]))} for k in ("loose", "glued")}}
+    w = []
+    for _, _, t in S6.galaxies():
+        r = t["r"] / 1e3
+        gb = G * np.interp(t["r"], *t["gal"]) / r**2
+        w.append(np.mean(np.log10((gb + np.sqrt(0.7 * S6.A_SI * gb)) / (T.M.nu(gb / T.M.A0) * gb))))
+    d = np.percentile(w, (16, 50, 84))
+    return {"life": out, "phonon_law_alone": {"median": float(d[1]), "scatter": float((d[2] - d[0]) / 2)}}
 
 
 def main():
     sim = json.load(open(T.RES("simulation"), encoding="utf-8"))["rows"]
-    b, need = T.best(sim)
+    b = T.passing(sim)[0]
     W = T.window()
     key = (b[0], b[1], W[b[2]], b[3])
     items = S6.galaxies()
     st = [T.Start(q) for q in items[::7]]
     mod = S6.Model(key[0], key[1])
-    out = {"setting": {"m2_over_alpha": key[0], "a0": key[1], "S": key[2], "m_ev": key[3], "passes_in": need}}
+    out = {"setting": {"m2_over_alpha": key[0], "a0": key[1], "S": key[2], "m_ev": key[3]}}
     tests = {"base": {}, "gyr_5": {"gyr": 5.0}, "gyr_13": {"gyr": 13.0}}
     for kind in ("loose", "glued"):
         o = out[kind] = {}
@@ -82,8 +94,8 @@ def main():
             if n == "base":
                 x = [ratio(s, mod, kind, q[1]) for s, q in zip(st, rows)]
                 o["light_over_stars"] = dict(zip(("10", "20", "30", "last"), np.median([q[0] for q in x], 0).tolist()))
-                v = np.array([q[1] for q in x])
-                o["against_the_measured_speeds"] = {m: [float(np.median(v[:, i])), float(np.diff(np.percentile(v[:, i], (16, 84)))[0] / 2)] for i, m in enumerate(("superfluid", "ordinary_halo", "mond_law"))}
+                if kind == "loose":
+                    o["energy_taken_from_the_gas"] = np.percentile([-q[1]["heat"] for q in rows], (16, 50, 84)).tolist()
             save(out)
         o["rate_of_gemini"] = short(batch(st, kind, (key[0], key[1], key[2] / 6.6, key[3])))
         if kind == "loose":
@@ -100,6 +112,7 @@ def main():
         save(out)
         print(kind, json.dumps(o, default=float), flush=True)
     clusters(key, out)
+    out.update(life())
     save(out)
     print(out["clusters"])
 

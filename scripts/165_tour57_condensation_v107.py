@@ -120,7 +120,8 @@ def run_glued(st, su, gyr=None, eps=0.05, dens_stop=0.0, nh=400):
 # --- what stars and light see --------------------------------------------------------------------------------------------------------------------------------
 
 def view(st, mod, kind, q):
-    """Radius where more than half of the matter is condensed, gravity for the stars, mass for the light."""
+    """Zone where more than half of the matter is condensed, gravity for the stars, mass for the light.
+    The force of the phonons acts only inside that zone ; a normal centre, when there is one, has none (corrected after the review by a second agent)."""
     t, L = st.t, np.array(P["light"]["kpc"]) / 1e3
     if kind == "loose":
         g = q["r"]
@@ -140,18 +141,21 @@ def view(st, mod, kind, q):
     r = t["r"] / 1e3
     gb = G * np.interp(t["r"], *t["gal"]) / r**2
     gm = M.nu(gb / M.A0) * gb
-    gd, gp = G * np.interp(r, g, dark) / r**2, np.where(r <= rc, np.interp(r, g, aph), 0)
+    fm = np.interp(r, g, fr)
+    gd, gp = G * np.interp(r, g, dark) / r**2, np.where(fm > P["core"]["condensed"], np.interp(r, g, aph), 0)
     b = np.interp(np.log(L), st.lrb, st.mb)
     li = np.log10((np.interp(L, g, dark) + b) / (st.h.mu(L) + b))
-    return {"name": st.name, "core_kpc": rc * 1e3, "over_last": rc / r[-1], "star": float(np.mean(np.log10((gb + gd + gp) / gm))), "no_phonon": float(np.mean(np.log10((gb + gd) / gm))), "light": li.tolist(), "error": float(q["error"]),
+    return {"name": st.name, "core_kpc": rc * 1e3, "over_last": rc / r[-1], "last_in": bool(fm[-1] > P["core"]["condensed"]), "points_in": float(np.mean(fm > P["core"]["condensed"])), "normal_centre_kpc": float(g[ok[0]] * 1e3) if len(ok) else None, "star": float(np.mean(np.log10((gb + gd + gp) / gm))), "no_phonon": float(np.mean(np.log10((gb + gd) / gm))), "measured": [float(np.mean(np.log10(x / t["gobs"]))) for x in (gb + gd + gp, gb + G * st.h.mu(r) / r**2, gm)], "atoms_share": float(st.mb[-1] / st.h.m), "light": li.tolist(), "error": float(q["error"]),
             "condensed": float(q["core"] / st.h.m) if kind == "loose" else float(np.sum(q["m"] * q["f"]) / st.h.m), "stalled": bool(q.get("stalled", False))}
 
 
 def digest(rows):
     f = lambda k: np.array([q[k] for q in rows])  # noqa: E731
     d, c, li = np.percentile(f("star"), (16, 50, 84)), P["core"], np.median(f("light"), 0)
-    r = {"n": len(rows), "core_kpc": np.percentile(f("core_kpc"), (16, 50, 84)).tolist(), "covers": float(np.mean(f("over_last") >= 1)), "above_10kpc": float(np.mean(f("core_kpc") > 10)), "median": float(d[1]), "scatter": float((d[2] - d[0]) / 2), "no_phonon": float(np.median(f("no_phonon"))),
+    r = {"n": len(rows), "core_kpc": np.percentile(f("core_kpc"), (16, 50, 84)).tolist(), "covers": float(np.mean(f("last_in"))), "covers_outer_edge": float(np.mean(f("over_last") >= 1)), "all_points_in": float(np.mean(f("points_in") == 1)), "above_10kpc": float(np.mean(f("core_kpc") > 10)), "median": float(d[1]), "scatter": float((d[2] - d[0]) / 2), "no_phonon": float(np.median(f("no_phonon"))),
          "light": li.tolist(), "condensed": float(np.median(f("condensed"))), "worst_error": float(np.max(np.abs(f("error")))), "stalled": int(np.sum(f("stalled")))}
+    v = np.array(f("measured"))
+    r["against_the_measured_speeds"] = {m: [float(np.median(v[:, i])), float(np.diff(np.percentile(v[:, i], (16, 84)))[0] / 2)] for i, m in enumerate(("superfluid", "ordinary_halo", "mond_law"))}
     r["S1"], r["S2"], r["S3"] = bool(r["covers"] >= c["share"]), bool(abs(d[1]) <= P["stars"]["median"] and r["scatter"] <= P["stars"]["scatter"]), bool(np.all(np.abs(li) <= P["light"]["dex"]))
     r["pass"] = r["S1"] and r["S2"] and r["S3"]
     return r
@@ -193,34 +197,33 @@ def simulate():
     return out
 
 
-def best(rows):
-    """Setting that passes in both scenarios (or in one), with the smallest spread of the stars."""
+def passing(rows, need=2):
+    """Settings that pass in both scenarios (need = 2) or in one, smallest spread of the stars first."""
     by = {}
     for q in rows:
         by.setdefault((q["m2_over_alpha"], q["a0"], q["edge"], q["m_ev"]), {})[q["kind"]] = q
-    for need in (2, 1):
-        c = [k for k, v in by.items() if sum(x["pass"] for x in v.values()) >= need]
-        if c:
-            return min(c, key=lambda k: max(abs(v["median"]) + v["scatter"] for v in by[k].values())), need
-    return None, 0
+    c = [k for k, v in by.items() if sum(x["pass"] for x in v.values()) >= need]
+    return sorted(c, key=lambda k: max(abs(v["median"]) + v["scatter"] for v in by[k].values()))
 
 
 def complete():
+    """All the galaxies: the settings that pass in both scenarios on 25 galaxies, the setting first taken for the best, and the authors."""
     st, W = [Start(q) for q in S6.galaxies()], window()
-    b, need = best(json.load(open(RES("simulation"), encoding="utf-8"))["rows"])
-    sets = {"authors": (S6.PUB["m2_over_alpha"], S6.PUB["a0"] / 1e-10, W[1], 1.3)}
-    if b:
-        sets["best"] = (b[0], b[1], W[b[2]], b[3])
-    out = json.load(open(RES("complet"), encoding="utf-8")) if os.path.exists(RES("complet")) else {"passes_in": need}
-    for n, key in sets.items():
-        out.setdefault(n, {"setting": key})
+    both = passing(json.load(open(RES("simulation"), encoding="utf-8"))["rows"])
+    sets = [(0.31, 0.7, W[0], 1.3)] + [(k[0], k[1], W[k[2]], k[3]) for k in both] + [(S6.PUB["m2_over_alpha"], S6.PUB["a0"] / 1e-10, W[1], 1.3)]
+    out = json.load(open(RES("complet"), encoding="utf-8")) if os.path.exists(RES("complet")) else {"pass_on_25": both, "settings": []}
+    for key in dict.fromkeys(sets):
+        d = next((q for q in out["settings"] if np.allclose(q["setting"], key)), None)
+        if d is None:
+            d = {"setting": key}
+            out["settings"].append(d)
         for kind in ("loose", "glued"):
-            if kind in out[n]:
+            if kind in d:
                 continue
             rows = sweep(st, kind, key)
-            out[n][kind] = {**digest(rows), "rows": rows}
+            d[kind] = {**digest(rows), "rows": rows}
             save(out, "complet")
-            print(n, kind, key, {k: v for k, v in out[n][kind].items() if k != "rows"}, flush=True)
+            print(kind, key, {k: v for k, v in d[kind].items() if k != "rows"}, flush=True)
     return out
 
 
