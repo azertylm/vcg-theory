@@ -1145,6 +1145,12 @@ round52:
   lensing: {boxes_mpc: [256.0, 64.0], cells: 128, seeds: [0, 1], z: [2.0, 1.5, 1.0, 0.75, 0.5, 0.25, 0.0], k_join: 0.5, k_max: 4.0, log_t: [7.3, 8.3], pass: 4.0, fail: 9.0,
             kids: {chi2: 127.8, chi2_range: [122.0, 134.0], s8: 0.815, s8_tol: 0.018}, des: {s8: 0.803, s8_tol: 0.015, reduced: [1.0, 1.2]}, wide: {xip: 20.0, xim: 150.0}}
   odds: {both: [88.0, 6.0, 3.0, 2.5, 0.5], open: [89.5, 4.5, 3.0, 2.5, 0.5], one_fails: [90.0, 4.0, 3.0, 2.5, 0.5], two_fail: [90.5, 3.5, 3.0, 2.5, 0.5]}
+round53:
+  source: "note V103 ; dissipative dark matter: Essig et al. 2019 (arXiv:1809.01144) ; c2 instability: Blanchet and Skordis 2024 (arXiv:2404.06584, eqs 6.8-6.9), Ijjas et al. 2016 (arXiv:1604.08586), Firouzjahi et al. 2017 (arXiv:1703.02923) ; read through page summaries"
+  c2: {lyman: {k: 1.0, z: 3.0, tolerance: 0.04}, large: {k: 0.2, z: 0.0, tolerance: 0.05}, canonical: 2.0e-3}
+  collisions: {kappa_cm2_g: [0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0], nu_kpc2_gyr: [340.0, 3300.0], r500: [0.2, 1.0], cluster_dex: 0.10, galaxies: [0.05, 0.10]}
+  friction: {gyr: 3.0, z_start: 2.4, gemini: {ideal: [0.65, 0.72, 0.80], viscous: [0.55, 0.62, 0.70]}, growth_loss: [0.30, 0.40]}
+  odds: {both: [88.5, 5.5, 3.0, 2.5, 0.5], open: [90.5, 3.5, 3.0, 2.5, 0.5], two_fail: [91.0, 3.0, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
