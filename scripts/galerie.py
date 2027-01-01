@@ -100,16 +100,16 @@ CARDS = [
         "en": ("The depth rule, put to the test", "With a single field, a deep gravity well should hide mass, and a shallow one should not. Of {nd} clear measurements, {nr} follow the rule.",
                "Always answering \"hidden mass\" would do better: the rule failed. Its answers were published before we read the masses. This is the main obstacle today.")},
      ["NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md"]),
-    ("epreuves", {
-        "fr": ("Six épreuves, deux fonctions", "La fonction trouvée par Gemini réussit les cinq premières épreuves : c'est une première. La sixième montre ce qui manque encore.",
-               "Avant z = 2,4, la poussière tombe dans les petits halos comme une matière noire ordinaire. Ensuite, elle n'en sort qu'à moitié. La sixième épreuve a été ajoutée après coup."),
-        "en": ("Six tests, two functions", "The function found by Gemini passes the first five tests, which none had done before. The sixth shows what is still missing.",
-               "Before z = 2.4, the dust falls into small haloes like ordinary dark matter. Afterwards, only about half of it leaves. The sixth test was added after the fact.")},
-     ["NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md", "NOTE_V100_TOUR_50_FONCTION_LISSE.md"]),
+    ("poussiere", {
+        "fr": ("La gravité des galaxies, suivie depuis le Big Bang", "La VCG promet la bonne gravité quand sa poussière est au repos. En la suivant depuis le début, 175 galaxies n'en reçoivent que {vcg} %.",
+               "La poussière tombe, prend de la vitesse, puis s'échappe. Si elle se calmait en trois milliards d'années, la bonne gravité apparaîtrait. C'est un contrôle ajouté après coup, et personne ne sait encore ce qui la calmerait."),
+        "en": ("The gravity of galaxies, followed since the Big Bang", "VCG promises the right gravity when its dust is at rest. Followed from the start, 175 galaxies get only {vcg}% of it.",
+               "The dust falls in, picks up speed, then escapes. If it settled within three billion years, the right gravity would appear. This check was added after the fact, and nobody yet knows what would settle it.")},
+     ["NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md", "NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md"]),
     ("conditions", {
-        "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et quatre à moitié.",
+        "fr": ("Six conditions pour une théorie qui tienne", "L'ancienne version en remplit deux. La nouvelle en remplit une, et trois à moitié.",
                "Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour."),
-        "en": ("Six conditions for a theory that holds", "The old version meets two of them. The new one meets one, and four only partly.",
+        "en": ("Six conditions for a theory that holds", "The old version meets two of them. The new one meets one, and three only partly.",
                "These conditions are written down for everyone to see. The page on the current state of VCG is updated after each round.")},
      ["VCG_EN_COURS.md"]),
     ("un_et_un", {
@@ -417,34 +417,33 @@ def lookback(z):
     return float(np.trapezoid(1 / ((1 + x) * np.sqrt(om * (1 + x) ** 3 + r["omega_lambda"])), x) * 977.8 / h)
 
 
-def epreuves():
-    simple, f = res("tour49_dbi_v99.json")["best_tidy"], res("tour51_fond_v101.json")["gemini_51"]
-    g, w = res("tour51_recherche_v101.json")["gemini"], res("tour51_croissance_v101.json")
-    a = res("tour50_cosmologie_v100.json")["dbi"]["5.4 Mpc, lambda 3.2e10"]
-    left = [res(n)[k]["0.0"]["dust_over_cosmic"][1] for n, k in (("tour51_boite_dbi_v101.json", "dbi_5.4"), ("tour51_boite_v101.json", "gemini_51"))]
-    goal = LIT["round49"]["sim"]["t_min"]
-    val = [[w[k]["cube"]["0.15-0.25"]["t"] for k in ("dbi_5.4", "gemini_51")], (min(simple["galaxies"].values()), min(g["galaxies"].values())), (max(simple["far"].values()) - 1, max(g["far"].values()) - 1),
-           (a["delta_chi2_background"], f["delta_chi2_background"]), (a["delta_chi2_lyman"], max(0, f["delta_5"])), left]
-    good = [[v >= goal for v in val[0]], [v >= goal for v in val[1]], [v <= 0.10 for v in val[2]], [a["ok_background"], f["ok_4"]], [a["ok_lyman"], f["ok_5"] and f["ok_5b"]], [v < 0.10 for v in val[5]]]
+def poussiere():
+    c, v = res("tour52_coquilles_v102.json"), res("tour52_coquilles_variantes_v102.json")["summary"]["friction_3.0_gyr"]
+    nw = np.percentile([q["newton"] for q in c["rows"]["gemini_51"]], (16, 50, 84))
+    row = [(nw[1], nw[[0, 2]], INK2), (c["summary"]["gemini_51"]["median"], c["summary"]["gemini_51"]["p16_p84"], ORANGE), (v["median"], v["p16_p84"], AQUA), (c["summary"]["cold"]["median"], c["summary"]["cold"]["p16_p84"], BLUE)]
 
     def draw(f, lang):
-        ax = blank(f, 16, 7.4)
-        t = {"fr": (["Les structures grandissent", "Galaxies propres depuis 10 milliards d'années", "Rien ne s'entasse autour des galaxies", "Première lumière de l'Univers", "Nuages de gaz il y a plus de 11 milliards d'années", "La poussière déjà piégée s'en va"],
-                    ["but : 90 % de leur taille (simulation à trois dimensions)", "but : 90 % des galaxies, si la poussière est au repos", "vitesse à 400 kpc : + 10 % au plus", "écart avec les mesures : 4 au plus", "écart avec les mesures : 4 au plus", "ce qu'il en reste dans une petite simulation ; il faudrait presque 0"], "Fonction simple", "Fonction de Gemini"),
-             "en": (["Structures grow", "Galaxies clean for 10 billion years", "Nothing piles up around galaxies", "First light of the Universe", "Gas clouds over 11 billion years ago", "Dust trapped earlier leaves"],
-                    ["goal: 90% of their size (three-dimensional simulation)", "goal: 90% of galaxies, if the dust is at rest", "speed at 400 kpc: +10% at most", "gap with measurements: 4 at most", "gap with measurements: 4 at most", "what is left in a small simulation; it should be close to 0"], "Simple function", "Gemini's function")}[lang]
-        ax.text(10.6, 7.1, t[2], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
-        ax.text(13.95, 7.1, t[3], color=INK, fontsize=18, fontweight="bold", ha="center", va="center")
-        for i, (n, g) in enumerate(zip(t[0], t[1])):
-            y = 6.2 - 1.12 * i
-            ax.add_patch(FancyBboxPatch((0.05, y - 0.49), 15.9, 0.98, boxstyle="round,pad=0,rounding_size=0.14", fc=CARD, ec="none"))
-            ax.text(0.45, y + 0.18, n, color=INK, fontsize=18, va="center")
-            ax.text(0.45, y - 0.23, g, color=INK2, fontsize=14.5, va="center")
-            for x, v, ok in zip((9.8, 13.15), val[i], good[i]):
-                ax.scatter([x], [y], s=640, color=GOOD if ok else BAD, lw=0)
-                ax.text(x, y, "✓" if ok else "×", color="#ffffff", fontsize=20, fontweight="bold", ha="center", va="center")
-                ax.text(x + 0.5, y, pct(v, 0, lang) if i in (0, 1, 5) else ("+ " if lang == "fr" else "+") + pct(v, 0, lang) if i == 2 else num(v, 1, lang), color=INK, fontsize=18.5, va="center")
-    return {}, draw
+        ax = f.add_axes((0.345, 0.17, 0.60, 0.58), facecolor=BG)
+        t = {"fr": (["Étoiles et gaz visibles, seuls", "VCG, fonction de Gemini", "VCG, si la poussière se calme", "Matière noire ordinaire"], ["ce que la matière visible peut faire", "la poussière garde sa vitesse", "en trois milliards d'années ; 25 galaxies", "pour comparer"],
+                    "Gravité, en % de la loi qui décrit les galaxies", "la bonne gravité"),
+             "en": (["Visible stars and gas alone", "VCG, Gemini's function", "VCG, if the dust settles", "Ordinary dark matter"], ["what visible matter can do", "the dust keeps its speed", "within three billion years; 25 galaxies", "for comparison"],
+                    "Gravity, in % of the law that describes galaxies", "the right gravity")}[lang]
+        ax.axvline(100, color=INK, lw=2.2, ls=(0, (5, 4)), zorder=1)
+        ax.text(100, 3.72, t[3], color=INK, fontsize=16.5, ha="center", va="bottom")
+        for i, (m, r, col) in enumerate(row):
+            y, x = 3 - i, 100 * 10**m
+            ax.plot(100 * 10 ** np.array(r), [y, y], color=col, lw=13, alpha=0.38, solid_capstyle="round", zorder=2)
+            ax.scatter([x], [y], s=330, color=col, edgecolor=BG, lw=2, zorder=3)
+            ax.text(x, y + 0.27, pct(x / 100, 0, lang), color=INK, fontsize=18, fontweight="bold", ha="center", va="bottom") if abs(x - 100) > 12 else ax.text(100 * 10 ** r[1] + 4, y, pct(x / 100, 0, lang), color=INK, fontsize=18, fontweight="bold", va="center")
+            ax.text(-4, y + 0.14, t[0][i], color=INK, fontsize=17.5, ha="right", va="center")
+            ax.text(-4, y - 0.24, t[1][i], color=INK2, fontsize=14, ha="right", va="center")
+        ax.set(xlim=(0, 160), ylim=(-0.6, 3.7), yticks=[])
+        ax.set_xlabel(t[2], color=INK2, fontsize=15.5)
+        ax.tick_params(colors=INK2, labelsize=15)
+        for q in ("top", "left", "right"):
+            ax.spines[q].set_visible(False)
+        ax.spines["bottom"].set_color(INK2)
+    return {"vcg": num(100 * 10 ** c["summary"]["gemini_51"]["median"], 0, "fr")}, draw
 
 
 def conditions():

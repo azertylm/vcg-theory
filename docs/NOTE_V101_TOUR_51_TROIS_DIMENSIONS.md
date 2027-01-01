@@ -1,6 +1,6 @@
 # Note V101 — Tour 51 : une vraie simulation à trois dimensions
 
-[← V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V102 →](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)
 
 *Travail de Claude (IA), exploratoire et non relu. La nouvelle fonction et les cas de vérification viennent de Gemini. L'équation est celle de L. Blanchet et C. Skordis.*
 
@@ -101,6 +101,8 @@ Si le code échoue à ses cas connus, rien ne bouge.
 
 *Écrit le 31 décembre 2026, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
 
+> **Corrigé au [tour 52](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md).** La partie « poussière piégée » compare deux choses différentes : les 40 % sont la poussière totale, et le « moins de 1 % » ne compte que la poussière nue. Dans cette boîte, la poussière nue ne fait que 1 %. Le vrai problème est l'inverse : il manque de la poussière au repos pour faire la gravité modifiée. Le reste de la note tient.
+
 ### La réponse courte
 
 - **La nouvelle fonction de Gemini réussit les cinq épreuves, et la 5 bis.** C'est la première. En trois dimensions, les structures gardent 90,9 % de leur taille, pour un but de 90.
@@ -140,7 +142,9 @@ Erreur du tirage : moins de 0,4 point. La grille deux fois plus fine, prévue po
 
 ### Volets C et D. La fonction de Gemini
 
-![Six épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
+![Six épreuves, deux fonctions](img/tour51_epreuves_fr.png)
+
+*Image d'origine. Sa dernière ligne repose sur la comparaison corrigée ci-dessus.*
 
 | | 1. Croissance en 3D | 2. Galaxies propres, au repos | 3. Vitesse à 400 kpc | 4. Fond cosmologique | 5. Lyman-α, z = 3 | 5 bis. Lyman-α, z = 2,2 à 3,4 |
 | :--- | --: | --: | --: | --: | --: | --: |
@@ -155,7 +159,7 @@ Pour les épreuves 4 à 5 bis, le nombre est l'écart de χ² ; il doit rester s
 
 **Son inquiétude sur z = 2,2 est levée, en partie.** Dans la petite boîte de 64 Mpc, l'amplitude entre k = 0,5 et 1 baisse de 0,05 % à z = 3, 0,2 % à z = 2,6 et 1,6 % à z = 2,2. Les régions peu denses, qui franchissent le mur plus tôt, ne changent presque rien. Ce calcul porte sur la matière, pas sur la lumière absorbée par le gaz.
 
-### Le vrai problème : la poussière piégée \*
+### Le vrai problème : la poussière piégée \* (comparaison fausse, voir la correction en haut)
 
 L'épreuve 2 calcule la poussière **au repos** dans chaque galaxie. Elle ne demande pas comment la poussière est arrivée là.
 

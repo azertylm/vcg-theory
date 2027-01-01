@@ -55,8 +55,8 @@ def test_mond_does_not_form():
 def test_friction_brings_mond_back():
     """Post hoc: dust that loses its motion within a few billion years ends on the law of MOND."""
     s = _result("coquilles_variantes")["summary"]
-    assert abs(s["friction_1.0_gyr"]["median"]) < 0.05 and s["reference"]["median"] < -0.25
-    assert all(s[k]["median"] < -0.2 for k in ("galaxy_in_place_at_z2", "free_gas", "double"))
+    assert s["friction_3.0_gyr"]["verdict"] == "forms" and s["reference"]["median"] < -0.25
+    assert all(s[k]["verdict"] == "fails" for k in ("galaxy_in_place_at_z2", "double")) and s["free_gas"]["verdict"] == "open"
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="gcc missing")
@@ -73,3 +73,18 @@ def test_phantom_mass_is_the_dust_of_equilibrium():
     g = float(m.nu(gn / m.A0)) * gn
     u = g / m.A0
     assert np.isclose(g * (1 - float(m.mu2d(u))), g - gn, rtol=1e-3) and 40 < g / gn - 1 < 55
+
+
+def test_weak_lensing_rejects_the_function():
+    f, late = _result("lentillage"), _result("lentillage_apres_coup")
+    assert f["official"]["verdict"] == "fail" and f["official"]["delta"] > 100 and f["fits"]["des_wide"]["delta"]["gemini_51"] < 4
+    assert late["cut_0.3"]["delta"] > 9
+
+
+def test_the_note_gives_these_numbers():
+    with open(NOTE, encoding="utf-8") as fh:
+        t = fh.read()
+    fr = lambda x, d=0: f"{x:.{d}f}".replace(".", ",")  # noqa: E731
+    s, f = _result("coquilles")["summary"], _result("lentillage")
+    for q in (fr(100 * 10 ** s["gemini_51"]["median"]) + " %", fr(100 * 10 ** s["cold"]["median"]) + " %", fr(f["official"]["delta"])):
+        assert q in t

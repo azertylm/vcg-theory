@@ -87,7 +87,7 @@ Même un succès complet ne donnerait qu'un demi-point : la courbe serait taill�
 
 ### Volets A et B. Les cinq épreuves
 
-![Cinq épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
+![Cinq épreuves, deux fonctions](img/tour51_epreuves_fr.png)
 
 | | 1. Croissance (≥ 90 %) | 2. Galaxies propres, pire époque (≥ 90 %) | 3. Vitesse à 400 kpc (≤ + 10 %) | 4. Fond cosmologique (< 4) | 5. Forêt Lyman-α (< 4) |
 | :--- | --: | --: | --: | --: | --: |

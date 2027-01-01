@@ -55,8 +55,8 @@ def test_gemini_function_passes_every_planned_test():
     assert min(g["galaxies"].values()) >= 0.90 and max(g["far"].values()) <= 1.10 and d["ok_4"] and d["ok_5"] and d["ok_5b"]
 
 
-def test_trapped_dust_contradicts_the_equilibrium():
-    """Post hoc: what the box keeps around galaxies is far above the dust at rest."""
+def test_total_dust_left_in_the_box():
+    """Post hoc: total dust kept around galaxies. Round 52 showed that it must not be compared with the bare dust at rest."""
     b, x = _result("boite"), _result("calcul")
     for k in ("gemini_51", "best_51", "best_50"):
         assert 0.25 < b[k]["0.0"]["dust_over_cosmic"][1] < 0.65 and x[k]["dust_over_cosmic_at_rest"]["0.0"] < 0.01 and x[k]["share_median"] > 0.5

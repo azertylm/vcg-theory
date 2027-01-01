@@ -68,19 +68,19 @@ With a single field, a deep gravity well should hide mass, and a shallow one sho
 
 Read more (in French): [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Six tests, two functions
+## 9. The gravity of galaxies, followed since the Big Bang
 
-![Six tests, two functions](img/galerie/09_epreuves_en.png)
+![The gravity of galaxies, followed since the Big Bang](img/galerie/09_poussiere_en.png)
 
-The function found by Gemini passes the first five tests, which none had done before. The sixth shows what is still missing. Before z = 2.4, the dust falls into small haloes like ordinary dark matter. Afterwards, only about half of it leaves. The sixth test was added after the fact.
+VCG promises the right gravity when its dust is at rest. Followed from the start, 175 galaxies get only 41% of it. The dust falls in, picks up speed, then escapes. If it settled within three billion years, the right gravity would appear. This check was added after the fact, and nobody yet knows what would settle it.
 
-Read more (in French): [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) · [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md)
+Read more (in French): [V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) · [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md)
 
 ## 10. Six conditions for a theory that holds
 
 ![Six conditions for a theory that holds](img/galerie/10_conditions_en.png)
 
-The old version meets two of them. The new one meets one, and four only partly. These conditions are written down for everyone to see. The page on the current state of VCG is updated after each round.
+The old version meets two of them. The new one meets one, and three only partly. These conditions are written down for everyone to see. The page on the current state of VCG is updated after each round.
 
 Read more (in French): [VCG today](VCG_EN_COURS.md)
 

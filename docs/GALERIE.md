@@ -68,19 +68,19 @@ Avec un seul champ, un puits de gravité profond devrait cacher de la masse, et 
 
 En savoir plus : [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md) · [V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md)
 
-## 9. Six épreuves, deux fonctions
+## 9. La gravité des galaxies, suivie depuis le Big Bang
 
-![Six épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
+![La gravité des galaxies, suivie depuis le Big Bang](img/galerie/09_poussiere_fr.png)
 
-La fonction trouvée par Gemini réussit les cinq premières épreuves : c'est une première. La sixième montre ce qui manque encore. Avant z = 2,4, la poussière tombe dans les petits halos comme une matière noire ordinaire. Ensuite, elle n'en sort qu'à moitié. La sixième épreuve a été ajoutée après coup.
+La VCG promet la bonne gravité quand sa poussière est au repos. En la suivant depuis le début, 175 galaxies n'en reçoivent que 41 %. La poussière tombe, prend de la vitesse, puis s'échappe. Si elle se calmait en trois milliards d'années, la bonne gravité apparaîtrait. C'est un contrôle ajouté après coup, et personne ne sait encore ce qui la calmerait.
 
-En savoir plus : [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) · [V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md)
+En savoir plus : [V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) · [V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md)
 
 ## 10. Six conditions pour une théorie qui tienne
 
 ![Six conditions pour une théorie qui tienne](img/galerie/10_conditions_fr.png)
 
-L'ancienne version en remplit deux. La nouvelle en remplit une, et quatre à moitié. Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour.
+L'ancienne version en remplit deux. La nouvelle en remplit une, et trois à moitié. Ces conditions sont écrites noir sur blanc. La page « La VCG en cours » est mise à jour à chaque tour.
 
 En savoir plus : [La VCG en cours](VCG_EN_COURS.md)
 

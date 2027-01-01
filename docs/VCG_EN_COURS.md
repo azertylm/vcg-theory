@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 31 décembre 2026, après le [tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 52](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -92,31 +92,40 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 **Ce que le tour 51 a trouvé :**
 
 - **Une fonction de Gemini réussit les cinq épreuves.** C'est la première. La croissance est mesurée cette fois dans une simulation à trois dimensions : 90,9 % de la taille normale, pour un but de 90.
-- **Il manque encore une chose.** Il y a plus de 11 milliards d'années, la poussière tombe dans les petits halos, et elle n'en sort ensuite qu'à moitié. Autour des galaxies, il en reste 40 %, alors qu'il faudrait presque 0.
-- **La question est donc plus nette qu'avant :** comment vider les galaxies de cette vieille poussière ?
+- *J'ajoutais qu'il restait trop de vieille poussière autour des galaxies. C'était une erreur, corrigée au tour 52.*
 
-![Six épreuves, deux fonctions](img/galerie/09_epreuves_fr.png)
+*Détails dans la [note V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md).*
 
-*Le contrôle sur la vieille poussière a été ajouté après coup, dans une petite boîte simulée. Détails dans la [note V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md).*
+**Ce que le tour 52 a trouvé :**
+
+- **La gravité modifiée est faite de poussière.** Autour d'une galaxie, c'est la poussière du khronon, bien rangée, qui renforce la gravité. Elle doit donc être là, et au repos.
+- **Or elle ne se range pas toute seule.** Suivies depuis le Big Bang, 175 galaxies ne reçoivent que 41 % de la gravité de MOND. La poussière tombe, prend de la vitesse, puis s'échappe.
+- **Les cartes de matière du ciel (DES et KiDS) rejettent la fonction de Gemini,** pour la même raison : les halos se vident.
+- **Une piste nette :** si la poussière se calmait en trois milliards d'années, la bonne gravité apparaîtrait. Il manque un frottement. Ce contrôle a été ajouté après coup.
+
+![La gravité des galaxies, suivie depuis le Big Bang](img/galerie/09_poussiere_fr.png)
+
+*Simulation à symétrie sphérique. Détails et réserves dans la [note V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md).*
 
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
 | :-: | :--- | :-: | :-: | :--- |
-| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | 🟡 | Oui si la poussière est au repos, même il y a 10 milliards d'années. Mais une partie de la vieille poussière reste piégée |
+| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | ❌ | Oui si la poussière est au repos. Mais elle ne se met pas au repos toute seule : 41 % de la gravité voulue |
 | 2 | Donner assez de matière noire jusqu'au bord des amas | 🟡 | 🟡 | Dans les amas, elle coule comme il faut. Dans les groupes, plus petits, le tri échoue |
 | 3 | Ne pas s'emballer dans les vides de l'Univers | ❌ | ✅ | Plus de paroi, plus d'emballement |
 | 4 | Avoir un bilan d'énergie positif | ❌ | 🟡 | Plus rien à expulser ; deux instabilités à surveiller |
 | 5 | Dire où se trouve la poussière à chaque instant | ❌ | ❌ | La règle de la profondeur devait le dire ; elle a échoué |
 | 6 | Respecter le Système solaire | ✅ | 🟡 | Le filtre s'y branche, et les deux paramètres vérifiés passent. Reste à choisir sa longueur et à finir un calcul |
 
-**Bilan : mieux que la V38.3 là où elle bloquait, mais pas encore une nouvelle VCG.** Le conflit de fond tient en une phrase : pour que les galaxies se forment, la poussière doit s'agglomérer ; pour que la loi des galaxies marche, elle ne doit pas s'y trouver.
+**Bilan : mieux que la V38.3 là où elle bloquait, mais pas encore une nouvelle VCG.** Le conflit de fond tient en une phrase : pour que les galaxies se forment, la poussière doit tomber et s'agiter ; pour que la loi des galaxies marche, elle doit y être au repos.
 
 ## Ce qui réfuterait la VCG
 
 - Un excès de gravité confirmé dans les étoiles doubles très écartées, si la borne de Saturne tient.
 - Une matière noire détectée en laboratoire, qui rendrait le champ inutile.
-- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 51, une fonction lisse y arrive, à condition que la poussière soit au repos. Or la vieille poussière ne l'est pas. La question reste ouverte.
+- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 51, une fonction lisse y arrive, à condition que la poussière soit au repos. Au tour 52, elle ne s'y met pas toute seule. La question est devenue : qu'est-ce qui calme la poussière ?
+- La preuve que rien, dans l'équation, ne peut calmer la poussière en quelques milliards d'années.
 - Des groupes ou des elliptiques qui contredisent la règle de la profondeur. **C'est arrivé au tour 48.** La version à un seul champ, avec cette règle, ne tient donc pas en l'état. Il reste à voir si une autre règle sort de l'équation.
 
 Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avant 2035](NOTE_V75_TOUR_25_VCG_REFUTABLE.md).
@@ -138,3 +147,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 30 décembre | [Tour 49](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md) : l'escalier est écarté, les fonctions lisses reviennent, le filtre du Système solaire est récupéré, l'équation passe le test du fond cosmologique |
 | 31 décembre | [Tour 50](NOTE_V100_TOUR_50_FONCTION_LISSE.md) : une fonction lisse réussit quatre épreuves sur cinq, aucune les cinq. La simulation à une dimension est trop clémente |
 | 31 décembre | [Tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) : une fonction de Gemini réussit les cinq épreuves, en trois dimensions. Mais la poussière tombée avant z = 2,4 ne sort qu'à moitié des galaxies |
+| 1er janvier 2027 | [Tour 52](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) : la gravité modifiée ne se forme pas toute seule, et le lentillage faible rejette la fonction de Gemini. Un frottement de la poussière réglerait le premier point |
