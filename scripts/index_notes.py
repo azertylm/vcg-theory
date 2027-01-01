@@ -15,7 +15,7 @@ SRC = os.path.join(BASE, "docs", "NOTE_V44_PARIS_CHIFFRES.md")
 OUT = os.path.join(BASE, "docs", "README.md")
 
 THEMES = [
-    ("La VCG : son action, sa règle de phase", "Ce que la théorie dit vraiment, et là où elle bloque.", [55, 54, 53, 52, 51, 50, 49, 48, 47, 36, 30, 27, 26, 25, 16, 15]),
+    ("La VCG : son action, sa règle de phase", "Ce que la théorie dit vraiment, et là où elle bloque.", [56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 36, 30, 27, 26, 25, 16, 15]),
     ("La rotation des galaxies", "La loi de la VCG contre la matière noire, sur 145 galaxies.", list(range(1, 11))),
     ("L'énergie noire et l'expansion", "La limite sur le champ de temps cosmique, et les autres pistes.", [11, 12, 13, 20, 37]),
     ("Les petites galaxies", "Satellites de la Voie lactée et d'Andromède.", [14, 17]),

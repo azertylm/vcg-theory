@@ -24,7 +24,7 @@
 | ✅ | Does it respect the Solar System? | Yes, thanks to a filter. Without it, the Cassini probe rules it out. |
 | 🟡 | Is it compatible with the young Universe? | Yes so far, with dark energy put in by hand. |
 | ❌ | Does it know when to switch behaviour? | Not yet. The new version's rule failed on 32 galaxy groups and ellipticals. |
-| 🔧 | What now? | The one-field version is closed: of six conditions, it met one, and three only partly. A cause that calms the field is missing. Next lead: a field that condenses, like a superfluid. |
+| 🔧 | What now? | The one-field version is closed: of six conditions, it met one, and three only partly. A cause that calms the field is missing. A field that condenses, like a superfluid, has one, but lacks the energy ([note V106](docs/NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md), in French). |
 
 ![Measured gravity in 145 galaxies compared with the VCG law and with Newton](docs/img/sparc_loi_en.png)
 

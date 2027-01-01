@@ -1175,7 +1175,8 @@ round55:
   odds: {closed: [92.0, 2.0, 3.0, 2.5, 0.5], open: [91.5, 2.5, 3.0, 2.5, 0.5]}
 round56:
   source: "note V106 ; superfluid dark matter: Berezhiani and Khoury 2015 (arXiv:1507.01019), Berezhiani, Famaey and Khoury 2018 (arXiv:1711.05748, equations 14 to 16, 30 to 38), Berezhiani, Cintia and Khoury 2022 (arXiv:2212.10577, equations 34 to 38), review of 2025 (arXiv:2505.23900), Mistele, McGaugh and Hossenfelder 2022 (arXiv:2201.07282) and 2023 (arXiv:2303.08560) ; read through page summaries"
-  published: {m2_over_alpha: 0.18, a0: 8.7e-11, beta: 2.0, m_ev: 1.0, sigma_over_m: 0.01, cluster_msun: 1.0e+15, cluster_rt_kpc: 163.0, tolerance: 0.25}
+  published: {m2_over_alpha: 0.18, a0: 8.7e-11, beta: 2.0, m_ev: 1.0, sigma_over_m: 0.01, cluster_msun: 1.0e+15, cluster_rt_kpc: 163.0, tolerance: 0.25,
+    galaxies: {IC2574: {baryons: 2.0e+9, r200: 57.0, rs: 10.0, core: 40.0, share: 0.55}, UGC02953: {baryons: 1.6e+11, r200: 245.0, rs: 45.0, core: 76.0, share: 0.22}}}
   calm: {gyr: 10.0, share: 0.9, cluster_r200: 0.1, bullet: [1.0e-2, 3.0]}
   scan: {m2_over_alpha: [0.01, 3.0], a0: [5.0e-11, 1.2e-10]}
   stars: {median: 0.05, scatter: 0.10}

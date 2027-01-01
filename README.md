@@ -27,7 +27,7 @@
 | ✅ | Respecte-t-elle le Système solaire ? | Oui, grâce à un filtre. Sans lui, la sonde Cassini l'exclut. |
 | 🟡 | Est-elle compatible avec l'Univers jeune ? | Oui pour l'instant, à condition de fixer l'énergie noire à la main. |
 | ❌ | Sait-elle quand changer de comportement ? | Pas encore. La règle de la nouvelle version a échoué sur 32 groupes et elliptiques. |
-| 🔧 | Que fait-on maintenant ? | La version à un seul champ est close : sur six conditions, elle en remplissait une, et trois à moitié. Il manque une cause qui calme le champ. Prochaine piste : un champ qui se condense, comme un superfluide. |
+| 🔧 | Que fait-on maintenant ? | La version à un seul champ est close : sur six conditions, elle en remplissait une, et trois à moitié. Il manque une cause qui calme le champ. Un champ qui se condense, comme un superfluide, a cette cause, mais il lui manque de l'énergie ([note V106](docs/NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)). |
 
 **→ [Voir la VCG en cours](docs/VCG_EN_COURS.md) :** l'équation expliquée, les six conditions et le journal des changements. Cette page est mise à jour à chaque tour.
 

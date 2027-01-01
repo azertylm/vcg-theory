@@ -1,0 +1,70 @@
+{
+ "cluster_core_kpc": {
+  "dispersion": 171.671,
+  "circular": 226.289,
+  "virial": 192.725,
+  "published": 163.0,
+  "ok": true
+ },
+ "overlap_mass": {
+  "ours": 16.2672,
+  "gemini": 16.3
+ },
+ "phonon_limit": {
+  "force_over_sqrt": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ok": true
+ },
+ "pressure_gives_density": {
+  "ratio": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ok": true
+ },
+ "published_galaxies": {
+  "IC2574": {
+   "small_core_kpc": 37.7861,
+   "small_core_mass": 0.500394,
+   "small_k": 1.8896,
+   "large_core_kpc": null,
+   "large_core_mass": 5.84676e-13,
+   "published_kpc": 40.0,
+   "published_mass": 0.55
+  },
+  "UGC02953": {
+   "small_core_kpc": 70.8478,
+   "small_core_mass": 0.199176,
+   "small_k": 1.19174,
+   "large_core_kpc": null,
+   "large_core_mass": 1.67085e-11,
+   "published_kpc": 76.0,
+   "published_mass": 0.22
+  }
+ },
+ "mass_kept": {
+  "worst": 4.98947e-08,
+  "solved": [
+   15,
+   15
+  ],
+  "ok": true
+ },
+ "no_core_limit": {
+  "core_kpc": 0.0275202,
+  "light": [
+   -1.6799e-07,
+   -9.16961e-09,
+   1.89253e-10
+  ],
+  "solved": [
+   11,
+   15
+  ]
+ },
+ "ok": true
+}
