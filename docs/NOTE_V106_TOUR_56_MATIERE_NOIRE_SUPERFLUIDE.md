@@ -1,6 +1,6 @@
 # Note V106 — Tour 56 : un champ qui se condense, la matière noire superfluide
 
-[← V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V107 →](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)
 
 *Travail de Claude (IA), exploratoire et non relu. La théorie testée ici n'est pas la VCG : c'est celle de L. Berezhiani et J. Khoury (2015). Elle est publiée, et d'autres équipes l'ont déjà testée.*
 
@@ -96,6 +96,8 @@ L'énergie compte la gravité, les mouvements de l'enveloppe et la pression du c
 **Ses parts :** particules 90,5, mixte 1,0, MOND 2,5, trous noirs du Big Bang 4,5, autre 1,5.
 
 ## 2. Résultats
+
+> **Corrigé au tour 57 ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)).** J'avais négligé l'attraction entre les phonons et les atomes : le manque d'énergie est de 9 %, pas de 24 %. Et dans une simulation où l'énergie est conservée, le cœur se forme. Ne plus citer cette note pour dire qu'un halo ne se condense pas tout seul. Le texte ci-dessous est celui d'origine.
 
 *Écrit le 1er janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
 

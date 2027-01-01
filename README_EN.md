@@ -24,7 +24,7 @@
 | ✅ | Does it respect the Solar System? | Yes, thanks to a filter. Without it, the Cassini probe rules it out. |
 | 🟡 | Is it compatible with the young Universe? | Yes so far, with dark energy put in by hand. |
 | ❌ | Does it know when to switch behaviour? | Not yet. The new version's rule failed on 32 galaxy groups and ellipticals. |
-| 🔧 | What now? | The one-field version is closed: of six conditions, it met one, and three only partly. A cause that calms the field is missing. A field that condenses, like a superfluid, has one, but lacks the energy ([note V106](docs/NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md), in French). |
+| 🔧 | What now? | The one-field version is closed: of six conditions, it met one, and three only partly. A cause that calms the field is missing. A field that condenses, like a superfluid, has one, and its core forms in our simulation. But light does not feel its force ([note V107](docs/NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md), in French). |
 
 ![Measured gravity in 145 galaxies compared with the VCG law and with Newton](docs/img/sparc_loi_en.png)
 
@@ -32,7 +32,7 @@
 
 ## Has this advanced human knowledge?
 
-Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 92.0% for one or several particles and 2.0% for hybrid theories, VCG included.
+Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 91.5% for one or several particles and 2.5% for hybrid theories, VCG included.
 
 The full review is in French: [docs/BILAN.md](docs/BILAN.md).
 
