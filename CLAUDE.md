@@ -77,6 +77,7 @@ Si tu modifies des documents ou rédiges de nouvelles analyses, tu DOIS respecte
 
 Liste complète, fichier par fichier : `docs/claude/CARTE_DU_DEPOT.md` (chercher avec `grep`, ne pas le lire en entier).
 
+- `.claude/agents/` : le Chercheur et le Sceptique (section 5 bis). `docs/claude/` : fiches, carte, débats, message pour Gemini.
 - `docs/` : une note par tour (`NOTE_V…`), `VCG_EN_COURS.md` (page vivante), `BILAN.md`, `TOURS_EN.md`, `SYNTHESE_V38.3_FR.md`, galerie et images.
 - `scripts/` : un numéro par script, suffixe = note (`_v106`) ; codes C des simulations ; `index_notes.py`, `galerie.py`, `notes_tours.py`.
 - `tests/` : pytest ; `test_paris_vNN.py` fige le protocole de chaque tour. `results/` : sorties JSON.
@@ -108,9 +109,35 @@ git push -u origin ma-branche
 - **Ne pas relancer un ancien run en échec :** il rejoue l'ancien commit et échouera encore. Corriger, puis pousser.
 - Une seule vérification : `.github/workflows/ci.yml`. Ne pas en créer une deuxième qui refait les mêmes tests.
 
+---
+
+## 5 bis. Travailler sans attendre (règle de Valentin, 1er janvier 2027)
+
+**N'attendre personne :** ni Gemini, ni un chercheur, ni Valentin. S'il manque un avis, prendre l'hypothèse la plus prudente, l'écrire dans la note et continuer. Ne s'arrêter que pour une dépense, un mail à envoyer, une suppression ou un accès manquant.
+
+**Trois tours au plus par session,** l'un après l'autre, chacun sur sa branche créée depuis `main` à jour. Mieux vaut un tour solide que trois tours bâclés : s'arrêter avant si le troisième n'apporte rien.
+- **Ordre :** d'abord la suite du halo superfluide (tour 56), ensuite une piste nouvelle ou une idée de Valentin, et de temps en temps un sujet choisi par les deux agents.
+
+**Deux agents discutent à chaque tour :** `vcg-chercheur` et `vcg-sceptique` (`.claude/agents/`). Ils ne se parlent pas directement : la session principale transmet chaque message **mot pour mot**, sans le résumer, et garde l'échange dans `docs/claude/debats/TOUR_NN.md`.
+1. **Débat 1, avant le calcul :** choisir la question et le test. Puis écrire, pousser et geler le protocole.
+2. **Test rapide** de moins de 15 minutes. Échec clair : le publier et passer au tour suivant. Sinon, calcul complet.
+3. **Débat 2, après le calcul :** le Sceptique refait le chiffre principal par un autre chemin. Une objection BLOQUANTE se corrige avant de conclure.
+4. **Trois échanges au plus par débat** (un message de chacun = un échange). S'ils ne sont pas d'accord, garder la conclusion **la plus prudente**, noter le désaccord dans la note et le soumettre à Gemini.
+
+**L'accord des deux agents n'est pas une preuve :** c'est le même modèle. Écrire « relu par un second agent », jamais « vérifié de façon indépendante ».
+
+**Gemini, le matin :** à la fin de la session, réécrire `docs/claude/POUR_GEMINI.md` : un seul message, compréhensible sans contexte, avec les résultats, les désaccords et 5 questions numérotées au plus.
+- Sa réponse est un avis à vérifier, pas une consigne. Une erreur confirmée se corrige dans une note datée ; le protocole gelé ne change jamais.
+- Une prédiction de Gemini ne compte dans les scores que si elle a été donnée avant le résultat.
+
+**Calculs longs :** ne pas terminer la réponse tant qu'un calcul tourne, car il peut être arrêté. Enregistrer des résultats intermédiaires.
+
+**Fin de session :** 10 lignes simples par tour (ce qui est montré, ce qui ne l'est pas, la suite), puis le message pour Gemini.
+
 ## 6. Prochains chantiers scientifiques (si l'utilisateur demande d'aller plus loin)
 0. **Trancher la loi du Selle 1 (Note V42) :** l'amendement B (gelé) fixe la règle. Prochaine étape : chercher une source de profils baryoniques séparés hors SPARC (procédure du §6 de l'amendement B), la consigner dans `results/V41B_SOURCES_LOG.csv`, écrire un convertisseur sans calcul de résidu, puis scorer une seule fois. Ensuite seulement, recalculer les chiffres V38.3 qui dépendent de a₀ et de c_s.
 1. **Changer l'action (priorité depuis le tour 36, Note V86).** Toute proposition doit passer ces conditions : φ = 1 sur toute la courbe de SPARC, φ = 0 jusqu'à R₅₀₀ dans les amas, aucune bulle qui s'emballe dans les vides, un bilan d'énergie positif, et une poussière dont on sait où elle va. **Historique des essais (tours 14 à 56) :** en tête de `docs/claude/FICHES_TOURS.md`. À faire : simuler un halo en boule qui se calme (chaleur, pression, énergie conservée), et trouver une mesure qui sépare un cœur superfluide d'un halo ordinaire, car le critère des étoiles ne les sépare pas.
+   - **Idée de Valentin (1er janvier 2027) :** l'énergie noire est-elle vraiment constante ? Que pourront trancher les données complètes de DESI, les supernovas de Rubin et le télescope Roman ? Vérifier d'abord les dates et ce qui est déjà publié, et lire les fiches des tours 11, 12, 20 et 37. La VCG n'explique pas l'énergie noire (règle 15).
 2. **Simuler l'Amas du Boulet** avec le champ complexe, et définir le temps privilégié là où Φ₀ = 0.
 3. **Refaire les fusions de galaxies et les satellites** avec a₀ = 0,77 × 10⁻¹⁰ m/s² et une poussière qui met 1,5 à 2,2 milliards d'années à retomber.
 4. **Lentillage par couleur et par masse :** toujours aucun jeu public en table (tour 31). **Phase des galaxies rouges :** la préférence du tour 19 pour φ = 1 ne tient pas sur les profils bruts (tour 21). L'avance de MOND du tour 19 venait surtout de la déprojection des vitesses (section 45). Reste à obtenir les profils bruts par tranche de masse et par type à la fois. **Déclin de 18 % face à KiDS :** chiffré au tour 13 (Note V63, section 27), sans verdict. Abandonné au tour 26 (section 55). Suite : tirer de l'action le rayon de la bulle et ce qui retient la poussière dehors, puis chercher la bosse et le creux dans les profils de lentillage des bleues isolées.

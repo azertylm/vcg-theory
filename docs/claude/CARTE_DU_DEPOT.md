@@ -4,7 +4,8 @@
 
 ```text
 vcg-theory/
-├── docs/claude/                                # Fiches des tours et carte du dépôt, sorties de CLAUDE.md
+├── docs/claude/                                # Fiches des tours et carte du dépôt, sorties de CLAUDE.md ; débats des agents ; message pour Gemini
+├── .claude/agents/                             # vcg-chercheur et vcg-sceptique : les deux agents qui débattent à chaque tour
 ├── CLAUDE.md                                   # Ce briefing (lu automatiquement par Claude Code)
 ├── README.md, README_EN.md                     # Accueil : court, sans jargon, français puis anglais
 ├── docs/VCG_EN_COURS.md                        # Page vivante de la VCG : pièces, équation, cinq conditions, journal ; à mettre à jour à chaque tour
