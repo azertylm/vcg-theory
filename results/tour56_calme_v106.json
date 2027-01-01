@@ -1,0 +1,70 @@
+{
+ "S_needed_by_galaxies": 7.35069e-05,
+ "S_allowed_by_clusters": 0.000605449,
+ "bullet_band": [
+  0.01,
+  3.0
+ ],
+ "window": [
+  [
+   7.35069e-05,
+   0.000605449
+  ]
+ ],
+ "pass": true,
+ "shares": {
+  "bullet_limit": {
+   "S": 0.01,
+   "galaxies_calm": 1.0,
+   "clusters_normal": 0.0
+  },
+  "clusters_limit": {
+   "S": 0.000605449,
+   "galaxies_calm": 0.988571,
+   "clusters_normal": 0.916667
+  }
+ },
+ "S_galaxy_quantiles": [
+  5.63278e-08,
+  1.87055e-06,
+  6.73765e-05
+ ],
+ "S_cluster_quantiles": [
+  0.000607498,
+  0.000778916,
+  0.00109509
+ ],
+ "overlap": {
+  "m_max_galaxies": 8.04037,
+  "m_min_clusters": 1.27236,
+  "pass": true,
+  "m_galaxies_quantiles": [
+   8.1318,
+   21.5614,
+   42.3249
+  ],
+  "m_clusters_quantiles": [
+   1.07041,
+   1.14355,
+   1.26985
+  ]
+ },
+ "free_fall_definition": {
+  "S_needed_by_galaxies": 0.00104072,
+  "S_allowed_by_clusters": 0.0115935
+ },
+ "hardest_galaxies": {
+  "UGC00128": 0.00125497,
+  "NGC0289": 0.00112117,
+  "UGC09133": 0.000529235,
+  "UGC06614": 0.00028074,
+  "UGC01230": 0.00025919,
+  "NGC3198": 0.000249145,
+  "NGC3769": 0.000170374,
+  "NGC6674": 0.000169266,
+  "NGC2841": 0.000128577,
+  "NGC1003": 0.000110547,
+  "UGC05005": 0.000108685,
+  "NGC5055": 9.55335e-05
+ }
+}
