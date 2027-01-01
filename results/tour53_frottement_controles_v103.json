@@ -1,0 +1,28 @@
+{
+ "two_streams": {
+  "rows": [
+   {
+    "t_over_tau": 0.666667,
+    "here": 0.513417,
+    "exact": 0.513417
+   },
+   {
+    "t_over_tau": 1.33333,
+    "here": 0.263597,
+    "exact": 0.263597
+   },
+   {
+    "t_over_tau": 2.0,
+    "here": 0.135335,
+    "exact": 0.135335
+   }
+  ],
+  "ok": true
+ },
+ "wave": {
+  "gentle": -4.11241e-06,
+  "sixteen_cells": -0.00102147,
+  "ok": true
+ },
+ "ok": true
+}
