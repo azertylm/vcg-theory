@@ -150,7 +150,7 @@ def simulate(med, m0, rout, gal=None, j=0.0, hold=True, n=None, steps=None, cell
     mo, mk, mh, st = np.zeros(len(r)), np.zeros(len(r)), np.zeros(len(r)), np.zeros(8)
     at = np.zeros(len(x))
     lib().evolve(ctypes.byref(p), _p(x), _p(v), _p(L), _p(w), _p(lab), _p(rnd), kind.ctypes.data_as(_IP), tn.ctypes.data_as(_IP), _p(tmp.n), _p(tmp.s), _p(lr), _p(mg), _p(x2), _p(gr), _p(wg), _p(r), _p(mo), _p(mk), _p(mh), _p(st), _p(at))
-    return {"dust": mo, "bare": mk, "gas": mh, "stat": {"worst": st[0], "iterations": st[1] / steps, "bad": int(st[2]), "snapshots": int(st[3])}, "a_turn": at, "x": x, "v": v, "L": L}
+    return {"dust": mo, "bare": mk, "gas": mh, "stat": {"worst": st[0], "iterations": st[1] / steps, "bad": int(st[2]), "snapshots": int(st[3]), "stages": int(st[4]), "kept": int(st[5])}, "a_turn": at, "x": x, "v": v, "L": L}
 
 
 # --- known cases ---------------------------------------------------------------------------------------------------------------------------------------------

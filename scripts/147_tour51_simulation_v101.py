@@ -179,8 +179,8 @@ def lattice(n, centre=False):
     return np.stack(np.meshgrid(q, q, q, indexing="ij"), -1).reshape(-1, 3)
 
 
-def run(med, g, psi, z_end=0.0, steps=None, z_start=None, growth=None, co=None, stops=(), tol=1e-3, log=False, keep=False, hook=None):
-    """psi: displacement at a = 1 (linear), in cells, one array or a pair (dust, baryons). Without medium, all matter is one cold species."""
+def run(med, g, psi, z_end=0.0, steps=None, z_start=None, growth=None, co=None, stops=(), tol=1e-3, log=False, keep=False, hook=None, brake=None):
+    """brake(a, dt, x, v): called after each step (round 53). psi: displacement at a = 1 (linear), in cells, one array or a pair (dust, baryons). Without medium, all matter is one cold species."""
     co, lib = co or Cosmo(), library()
     zs = SIM["z_start"] if z_start is None else z_start
     d0, f0 = growth or S.linear_growth(zs)
@@ -234,6 +234,8 @@ def run(med, g, psi, z_end=0.0, steps=None, z_start=None, growth=None, co=None, 
         last = i == steps - 1
         nxt = 0 if last else la[i + 2] - la[i + 1]
         tot, phi = forces(a1, (h + nxt) / 2 / co.h(a1))
+        if brake is not None:
+            brake(a1, h / co.h(a1), x, v)
         if i + 1 in marks or last:
             z = marks.get(i + 1, z_end)
             out[z] = g.modes(tot - 1)[0]

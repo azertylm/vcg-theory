@@ -1,0 +1,83 @@
+{
+ "dispersion": {
+  "omega2": "-c2*k**2*(J_Y*k**2 + k**2 - mu**2)/((3*c2 + 2)*(J_Y*k**2 - mu**2))",
+  "kinetic": "2*(3*c2 + 2)/c2",
+  "over_gemini": "2/(3*c2 + 2)",
+  "ok": true
+ },
+ "functions": {
+  "gemini_51": {
+   "lyman": {
+    "amplitude_without": 1.00001,
+    "positive": 1.05657e-08,
+    "negative": -1.08447e-08
+   },
+   "large": {
+    "amplitude_without": 0.896084,
+    "positive": 1.03373e-07,
+    "negative": -1.06588e-07
+   }
+  },
+  "best_51": {
+   "lyman": {
+    "amplitude_without": 1.00001,
+    "positive": 1.05657e-08,
+    "negative": -1.08447e-08
+   },
+   "large": {
+    "amplitude_without": 0.91082,
+    "positive": 1.01315e-07,
+    "negative": -1.04509e-07
+   }
+  },
+  "best_50": {
+   "lyman": {
+    "amplitude_without": 0.95809,
+    "positive": 1.1161e-08,
+    "negative": -1.14427e-08
+   },
+   "large": {
+    "amplitude_without": 0.859312,
+    "positive": 1.05222e-07,
+    "negative": -1.08517e-07
+   }
+  },
+  "dbi_5.4": {
+   "lyman": {
+    "amplitude_without": 0.981532,
+    "positive": 1.08425e-08,
+    "negative": -1.11225e-08
+   },
+   "large": {
+    "amplitude_without": 0.839488,
+    "positive": 1.12929e-07,
+    "negative": -1.16225e-07
+   }
+  },
+  "cold": {
+   "lyman": {
+    "amplitude_without": 1.0,
+    "positive": 1.05657e-08,
+    "negative": -1.08448e-08
+   },
+   "large": {
+    "amplitude_without": 1.0,
+    "positive": 9.24146e-08,
+    "negative": -9.54984e-08
+   }
+  }
+ },
+ "bound": {
+  "positive": 1.05657e-08,
+  "negative": -1.08447e-08
+ },
+ "canonical": {
+  "c2": 0.002,
+  "extra_over_density_k0.2_today": 1990.88,
+  "growth_k0.2_today": Infinity,
+  "over_bound": 189291.0,
+  "gemini_extra_at_5.8e-3": 5773.54,
+  "rate_over_H0_mu4": 59.8825
+ },
+ "uniform_brake_loss": 0.35525
+}

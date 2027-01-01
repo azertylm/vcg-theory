@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Note V103, tour 53, volet B : une poussière dont les collisions perdent de l'énergie. MOND se forme-t-il, et les amas tiennent-ils ?
+
+    python scripts/153_tour53_collisions_v103.py checks      # environ 20 min : cas connus
+    python scripts/153_tour53_collisions_v103.py             # environ 3 h : 25 galaxies et 12 amas, tous les réglages du protocole
+    python scripts/153_tour53_collisions_v103.py controles   # après coup
+Sorties : results/tour53_collisions_{controles,}_v103.json, tour53_collisions_apres_coup_v103.json. Hors audit, gcc.
+"""
+import ctypes
+import importlib.util
+import json
+import math
+import os
+import subprocess
+import sys
+import tempfile
+from multiprocessing import Pool
+
+import numpy as np
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = lambda n: os.path.join(BASE, "results", f"tour53_{n}_v103.json")  # noqa: E731
+_s = importlib.util.spec_from_file_location("t150", os.path.join(BASE, "scripts", "150_tour52_coquilles_v102.py"))
+T = importlib.util.module_from_spec(_s)
+sys.modules["t150"] = T
+_s.loader.exec_module(T)
+M, N, Q = T.M, T.N, T.Q
+P = M.LIT["round53"]
+B = P["collisions"]
+_d = ctypes.c_double
+CAL = json.load(open(T.RES("coquilles_controles"), encoding="utf-8"))["calibrate"]
+J, SHARE = CAL["j"], float(np.mean([q["m200_over_m0"] for q in CAL["final"]]))
+SINGLE = 1e9                                                         # cm^2/g: streams that meet merge at once
+
+
+def lib():
+    """The library of round 52 with the collisions added ; script 150 then uses it everywhere."""
+    if T._LIB is None:
+        so = os.path.join(tempfile.gettempdir(), f"shells_v103_{os.getpid()}.so")
+        subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", "-o", so, os.path.join(BASE, "scripts", "shells_v103.c"), "-lm"], check=True)
+        T._LIB = ctypes.CDLL(so)
+        os.remove(so)
+    return T._LIB
+
+
+def collisions(kappa=0.0, nu=0.0):
+    lib().collisions(_d(kappa), _d(nu))
+
+
+# --- clusters ------------------------------------------------------------------------------------------------------------------------------------------------
+
+_C = {}
+
+
+def cluster_table():
+    """X-COP clusters of round 47: baryons up to r200, and the measured mass (NFW fit) at 0.2 and 1 R500."""
+    if not _C:
+        o = M.objects()["clusters"]
+        t = sys.modules["t76_v97"]
+        for i, q in enumerate(o["obj"]):
+            h, r = q["halo"], o["r"][i] * 1e3
+            mb = np.maximum.accumulate(o["gb"][i] * o["r"][i] ** 2 / M.G)
+            r2 = h["r200"]
+            mb = np.minimum(mb, np.interp(r2, r, mb))
+            rt = np.array(B["r500"]) * o["r500"][i] * 1e3
+            _C[q["name"]] = {"m0": h["m200"], "gal": (r, mb), "r": rt, "obs": np.array([h["m200"] * t.mnfw(x / h["rs"]) / t.mnfw(h["c"]) for x in rt]), "mbar": float(np.interp(rt[1], r, mb))}
+    return _C
+
+
+def one_cluster(a):
+    name, model, kappa, nu, j, kw = a
+    collisions(kappa, nu)
+    g = cluster_table()[name]
+    q = T.simulate(None if model == "cold" else T.medium(model), g["m0"] / SHARE, g["r"], gal=g["gal"], j=j, seed=sum(map(ord, name)), share200=SHARE, **kw)
+    b = np.interp(g["r"], *g["gal"])
+    return {"name": name, "log_dyn_over_obs": np.log10((b + q["dust"] + q["gas"]) / g["obs"]).tolist(), "baryons_over_obs": (b / g["obs"]).tolist(), "bare_over_dust": (q["bare"] / q["dust"]).tolist(), "stat": q["stat"]}
+
+
+def one_galaxy(a):
+    name, model, kappa, nu, j, kw = a
+    collisions(kappa, nu)
+    q = T.one((name, model, j, SHARE, kw))
+    q.pop("points")
+    return q
+
+
+def small_sample():
+    g = T.galaxy_table()
+    return sorted(g, key=lambda n: g[n]["mbar"])[3::7]
+
+
+def cluster_digest(rows):
+    d = np.array([q["log_dyn_over_obs"] for q in rows])
+    m = np.median(d, 0)
+    return {"n": len(rows), "median": m.tolist(), "p16_p84": np.percentile(d, (16, 84), 0).T.tolist(), "bare_over_dust": np.median([q["bare_over_dust"] for q in rows], 0).tolist(),
+            "bad_steps": int(sum(q["stat"]["bad"] for q in rows)), "ok": bool(np.max(np.abs(m)) <= B["cluster_dex"])}
+
+
+def point(pool, kappa=0.0, nu=0.0, j=None, model="gemini_51", names=None, clusters=True, galaxies=True, kw=None):
+    j, out, kw = J if j is None else j, {"kappa_cm2_g": kappa, "nu_kpc2_gyr": nu, "j": J if j is None else j, "model": model}, kw or {}
+    if galaxies:
+        r = pool.map(one_galaxy, [(n, model, kappa, nu, j, kw) for n in names or small_sample()], chunksize=1)
+        out["galaxies"] = {**T.digest(r), "rows": r}
+    if clusters:
+        r = pool.map(one_cluster, [(n, model, kappa, nu, j, kw) for n in cluster_table()], chunksize=1)
+        out["clusters"] = {**cluster_digest(r), "rows": r}
+    return out
+
+
+def show(k, r):
+    g, c = r.get("galaxies"), r.get("clusters")
+    print(k, *(["galaxies %.3f +- %.3f, last %.3f, %s, bad %d" % (g["median"], g["scatter"], g["last_point"], g["verdict"], g["bad_steps"])] if g else []),
+          *(["| amas %s %s bad %d" % (np.round(c["median"], 3).tolist(), c["ok"], c["bad_steps"])] if c else []), flush=True)
+
+
+def points():
+    q = {f"kappa_{k:g}": {"kappa": k} for k in B["kappa_cm2_g"]}
+    return {"none": {}, **q, "single_flow": {"kappa": SINGLE, "j": 0.0}, **{f"nu_{n:g}": {"nu": n} for n in B["nu_kpc2_gyr"]}}
+
+
+# --- known cases ---------------------------------------------------------------------------------------------------------------------------------------------
+
+def check_cooling():
+    """Uniform layer at rest: w = w0 / (1 + rho kappa w0 t)."""
+    n, k, w0, rng, rows = 60000, 10.0, 100.0, np.random.default_rng(53), []
+    x0, x1, rho = 0.005, 2.0, 1e13                                   # Mpc, Msun / Mpc^3
+    lo, hi = 0.05, 0.08
+    x = (rng.uniform(lo**3, hi**3, n)) ** (1 / 3)
+    w = np.full(n, rho * 4 * math.pi / 3 * (hi**3 - lo**3) / n)
+    u = rng.normal(0, w0 / math.sqrt(3), (3, n))
+    v, L = u[0].copy(), np.hypot(u[1], u[2]) * x
+    p = T.Par(np=n, nc=200, x0=x0, x1=x1)
+    in_ = (x > 0.056) & (x < 0.072)
+    tm = 1 / (rho * k * 2.08854e-16 * w0)
+    for m in range(1, 4):
+        collisions(k)
+        lib().collide_only(ctypes.byref(p), _d(1.0), _d(tm / 50), 50, T._p(x), T._p(v), T._p(L), T._p(w), np.zeros(n, np.int32).ctypes.data_as(T._IP))
+        s = math.sqrt(np.mean(v[in_] ** 2 + (L[in_] / x[in_]) ** 2))
+        rows.append({"t_over_tau": m, "here": s / w0, "exact": 1 / (1 + m)})
+    return {"rows": rows, "ok": bool(max(abs(q["here"] / q["exact"] - 1) for q in rows) < 0.02)}
+
+
+def check_smooth_flow():
+    """Added to the protocol: a smooth flow, v proportional to r, feels nothing, and the momentum of the dust does not change."""
+    rng = np.random.default_rng(1)
+    n = 20000
+    x = np.sort(rng.uniform(0.02, 1.0, n))
+    w = rng.uniform(0.5, 1.5, n) * 1e9
+    v = 300 * x + 0.0
+    p = T.Par(np=n, nc=200, x0=0.005, x1=2.0)
+    u = v.copy()
+    collisions(1e6, 1e9)
+    lib().collide_only(ctypes.byref(p), _d(1.0), _d(1e-3), 200, T._p(x), T._p(u), T._p(np.zeros(n)), T._p(w), np.zeros(n, np.int32).ctypes.data_as(T._IP))
+    a = float(np.max(np.abs(u - v)[200:-200]) / 300)
+    z = rng.normal(0, 100, n)
+    s = float(np.sum(w * z))
+    lib().collide_only(ctypes.byref(p), _d(1.0), _d(1e-3), 200, T._p(x), T._p(z), T._p(np.zeros(n)), T._p(w), np.zeros(n, np.int32).ctypes.data_as(T._IP))
+    b = float(abs(np.sum(w * z) - s) / (np.sum(w) * 100))
+    return {"flow_change": a, "momentum_change": b, "ok": bool(a < 1e-6 and b < 1e-9)}
+
+
+def checks():
+    r = {"cooling": check_cooling(), "smooth_flow": check_smooth_flow()}
+    print(json.dumps(r), flush=True)
+    old = json.load(open(T.RES("coquilles_variantes"), encoding="utf-8"))
+    with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
+        q = point(pool, kappa=1e-12)
+        c = point(pool, model="cold", galaxies=False)
+    a = {u["name"]: u["log_dyn_over_mond"] for u in old["rows"]["reference"]}
+    d = np.array([10 ** (u["log_dyn_over_mond"] - a[u["name"]]) - 1 for u in q["galaxies"]["rows"]])
+    r["same_as_round_52"] = {"largest": float(np.max(np.abs(d))), "median": [old["summary"]["reference"]["median"], q["galaxies"]["median"]], "ok": bool(np.max(np.abs(d)) < 0.01)}
+    r["cold_clusters"] = c["clusters"]
+    r["no_collision"] = q
+    r["ok"] = bool(r["cooling"]["ok"] and r["same_as_round_52"]["ok"] and r["cold_clusters"]["ok"])
+    show("none", q)
+    return r
+
+
+def main():
+    o = json.load(open(RES("collisions_controles"), encoding="utf-8"))
+    out = {"names": small_sample(), "j": J, "share200": SHARE, "points": {"none": o["no_collision"]}}
+    with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
+        for k, kw in points().items():
+            if k != "none":
+                out["points"][k] = point(pool, **kw)
+            show(k, out["points"][k])
+            json.dump(M.rnd(json.loads(json.dumps(out, default=float))), open(RES("collisions"), "w", encoding="utf-8"), ensure_ascii=False)
+    good = [k for k, q in out["points"].items() if k.startswith("kappa") and q["galaxies"]["verdict"] == "forms" and q["clusters"]["ok"]]
+    out["verdict"] = {"good": good, "galaxies_only": [k for k, q in out["points"].items() if q["galaxies"]["verdict"] == "forms"], "clusters_only": [k for k, q in out["points"].items() if q["clusters"]["ok"]], "success": bool(good)}
+    return out
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "main"
+    r = M.rnd(json.loads(json.dumps({"checks": checks, "main": main}[what](), default=float)))
+    json.dump(r, open(RES({"checks": "collisions_controles"}.get(what, "collisions")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(json.dumps(r.get("verdict", {k: q for k, q in r.items() if k != "no_collision"}), indent=1)[:2500])

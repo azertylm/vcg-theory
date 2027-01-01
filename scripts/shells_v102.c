@@ -120,12 +120,17 @@ typedef struct {
     double y0, h, a_avg, j, a_start, a_end, fric, a_fric;
 } Par;
 
+/* collisions between shells, empty here ; filled by scripts/shells_v103.c (round 53) */
+static void (*HOOK)(const Par *, const Grid *, double, double, double, double *, double *, double *, const double *, const int *) = 0;
+static double SOFT = 0, MINSUB = 1e-3;                               /* physical length (Mpc) below which the centrifugal force is softened ; shortest substep over dt */
+
 /* mgal(r) = galaxy baryons inside the physical radius r (table uniform in ln r), times grow(a) ; x200(a), grow(a), wgas(a): tables per step */
 int evolve(const Par *p, double *x, double *v, double *L, const double *mass, const double *label, const double *rnd, const int *kind, int *turned, const double *nn, const double *ss,
            const double *lr, const double *mgal, const double *x200, const double *grow, const double *wgas, const double *rout, double *mout, double *mbare, double *gdust, double *stat, double *aturn) {
     prep(); Med t = {p->m, p->y0, p->h, nn, ss}; Grid *q = grid(p->nc, p->x0, p->x1); int nc = p->nc, nsnap = 0; double sl;
     double *md = calloc(nc + 1, 8), *mg = calloc(nc + 1, 8), *nin = calloc(nc, 8), *F = calloc(nc + 1, 8), *Dd = calloc(nc + 1, 8); double lx0 = log(p->x0), dl = log(p->x1 / p->x0) / (nc - 1);
-    double la0 = log(p->a_start), dla = (log(p->a_end) - la0) / p->steps, worst = 0, iters = 0; int bad = 0;
+    double la0 = log(p->a_start), dla = (log(p->a_end) - la0) / p->steps, worst = 0, iters = 0; int bad = 0, stages = 0, stale = 0;
+    double *Ps = calloc(6 * (size_t)nc, 8), *Pn = Ps + nc, *Pi = Pn + nc, *Cs = Pi + nc, *Cn = Cs + nc, *mix = Cn + nc;
     for (int k = 0; k < p->nout; k++) mout[k] = mbare[k] = gdust[k] = 0;
     for (int st = 0; st < p->steps; st++) {
         double a = exp(la0 + dla * (st + 0.5)), H = p->h0 * sqrt(p->om / cube(a) + p->rad / (a * a * a * a) + p->ol), dt = dla / H;
@@ -142,7 +147,21 @@ int evolve(const Par *p, double *x, double *v, double *L, const double *mass, co
             for (int i = 0; i < nc; i++) { nin[i] = md[i] / q->V[i] / p->rhod * nbar; }
             if (!st) guess(q, &t, nin, c1, acc, sout, nbar);
             iters += solve(q, &t, nin, c1, acc, sout, 1e-5, st ? 30 : 400, &e);
-            if (e > 1e-4) { guess(q, &t, nin, c1, acc, sout, nbar); iters += solve(q, &t, nin, c1, acc, sout, 1e-5, 200, &e); } if (e > worst) worst = e; if (e > 1e-3) bad++;
+            if (e > 1e-4) { guess(q, &t, nin, c1, acc, sout, nbar); iters += solve(q, &t, nin, c1, acc, sout, 1e-5, 200, &e); } 
+            if (HOOK) {                                                                        /* round 53: dense centres. From the last good field, the new source is brought in by stages ; if nothing works, the last good field is kept */
+                if (e > 1e-4 && st) {
+                    double t0 = 0, h = 0.25; memcpy(q->S, Ps, 8 * nc); memcpy(q->N, Pn, 8 * nc);
+                    for (int k = 0; k < 60 && t0 < 1; k++) {
+                        double t1 = t0 + h < 1 ? t0 + h : 1; for (int i = 0; i < nc; i++) mix[i] = (1 - t1) * Pi[i] + t1 * nin[i];
+                        iters += solve(q, &t, mix, c1, acc, sout, 1e-5, 60, &e);
+                        if (e > 1e-4) { h *= 0.4; memcpy(q->S, Cs, 8 * nc); memcpy(q->N, Cn, 8 * nc); if (!k || t0 == 0) { memcpy(q->S, Ps, 8 * nc); memcpy(q->N, Pn, 8 * nc); } if (h < 1e-4) break; }
+                        else { t0 = t1; h *= 1.6; memcpy(Cs, q->S, 8 * nc); memcpy(Cn, q->N, 8 * nc); }
+                    }
+                    stages++; if (t0 < 1) { e = 1; stale++; memcpy(q->S, Ps, 8 * nc); memcpy(q->N, Pn, 8 * nc); }
+                }
+                if (e <= 1e-3) { memcpy(Ps, q->S, 8 * nc); memcpy(Pn, q->N, 8 * nc); memcpy(Pi, nin, 8 * nc); }
+            }
+            if (e > worst) worst = e; if (e > 1e-3) bad++;
         }
         double cd = 0, cg = 0, sg = grow[st];
         F[0] = 0;
@@ -172,8 +191,8 @@ int evolve(const Par *p, double *x, double *v, double *L, const double *mass, co
                     double f_ = F[c] + r_ * (F[c + 1] - F[c]); \
                     if (gas && p->khronon) { double s0 = c ? ((c < nc ? q->S[c] : 0) - q->S[c - 1]) / q->d[c - 1] : 0, s1 = ((c + 1 < nc ? q->S[c + 1] : q->S[c]) - q->S[c]) / q->d[c]; f_ += s0 + r_ * (s1 - s0); } \
                     if (p->ngal) { double z_ = (log(a * X_) - lr[0]) / (lr[1] - lr[0]), mb_; if (z_ < 0) mb_ = mgal[0] * exp(3 * (log(a * X_) - lr[0])); else { int k_ = (int)z_; if (k_ > p->ngal - 2) mb_ = mgal[p->ngal - 1]; else mb_ = mgal[k_] + (z_ - k_) * (mgal[k_ + 1] - mgal[k_]); } f_ -= p->G * mb_ * sg / (a * X_ * X_); } \
-                    f_ + L2 / (a * a * X_ * X_ * X_); })
-                g = FORCE(xi); double tv = 0.05 * xi * a * a / (fabs(vi) + 1e-30), tg = 0.1 * a * sqrt(xi / (fabs(g) + 1e-30)); hs = tv < tg ? tv : tg; if (hs > left) hs = left; if (hs < dt * 1e-3) hs = dt * 1e-3 < left ? dt * 1e-3 : left;
+                    f_ + (SOFT > 0 ? L2 * X_ / (a * a * (X_ * X_ + SOFT * SOFT / (a * a)) * (X_ * X_ + SOFT * SOFT / (a * a))) : L2 / (a * a * X_ * X_ * X_)); })
+                g = FORCE(xi); double tv = 0.05 * xi * a * a / (fabs(vi) + 1e-30), tg = 0.1 * a * sqrt(xi / (fabs(g) + 1e-30)); hs = tv < tg ? tv : tg; if (hs > left) hs = left; if (hs < dt * MINSUB) hs = dt * MINSUB < left ? dt * MINSUB : left;
                 vi += 0.5 * hs * g; xi += hs * vi / (a * a); if (xi < 0) { xi = -xi; vi = -vi; } if (xi < 1e-7) xi = 1e-7; g = FORCE(xi); vi += 0.5 * hs * g; left -= hs;
             }
             if (gas && p->hold && xi < x200[st]) { xi = x200[st]; vi = 0; }
@@ -184,8 +203,9 @@ int evolve(const Par *p, double *x, double *v, double *L, const double *mass, co
             if (p->fric > 0 && !gas && turned[i] && a > p->a_fric) { double fc = exp(-dt * p->fric), vp = (vi / a + a * H * xi) * fc; vi = a * (vp - a * H * xi); L[i] *= fc; }   /* only in the controls */
             x[i] = xi; v[i] = vi;
         }
+        if (HOOK) HOOK(p, q, a, H, dt, x, v, L, mass, kind);
     }
     for (int k = 0; k < p->nout; k++) { mout[k] /= nsnap ? nsnap : 1; mbare[k] /= nsnap ? nsnap : 1; gdust[k] /= nsnap ? nsnap : 1; }
-    stat[0] = worst; stat[1] = iters; stat[2] = bad; stat[3] = nsnap;
-    free(md); free(mg); free(nin); free(F); free(Dd); release(q); return 0;
+    stat[0] = worst; stat[1] = iters; stat[2] = bad; stat[3] = nsnap; stat[4] = stages; stat[5] = stale;
+    free(md); free(mg); free(nin); free(F); free(Dd); free(Ps); release(q); return 0;
 }
