@@ -1,4 +1,16 @@
 {
+ "deep_well": {
+  "highest_over_start": [
+   1.22555,
+   1.11308
+  ],
+  "median": [
+   1.03567,
+   1.06698
+  ],
+  "escaped": 0,
+  "ok": true
+ },
  "cooling": {
   "rows": [
    {
@@ -31,28 +43,28 @@
   ],
   "cold": [
    {
-    "c": 5.09346,
-    "m200_over_m0": 0.670408
+    "c": 5.06004,
+    "m200_over_m0": 0.645844
    },
    {
-    "c": 4.34986,
-    "m200_over_m0": 0.623742
+    "c": 4.48178,
+    "m200_over_m0": 0.645166
    }
   ],
   "published_c": [
    4.68226,
    4.14615
   ],
-  "share200": 0.647075
+  "share200": 0.645505
  },
  "same_as_round_52": {
   "kappa_zero": {
-   "largest": 0.00981731,
-   "median": 0.00487252
+   "largest": 0.00861533,
+   "median": 0.00603224
   },
   "tiny_kappa": {
-   "largest": 0.113293,
-   "median": 0.0177733
+   "largest": 0.134361,
+   "median": 0.0223031
   },
   "doubled_resolution_in_round_52": {
    "largest": 0.0946531,
@@ -60,24 +72,24 @@
   },
   "medians": [
    -0.391072,
-   -0.390585
+   -0.396615
   ],
-  "ok": true
+  "ok": false
  },
  "cold_clusters": {
   "n": 12,
   "median": [
-   -0.111765,
-   -0.0415837
+   -0.121558,
+   -0.0426231
   ],
   "p16_p84": [
    [
-    -0.142325,
-    -0.0862404
+    -0.151578,
+    -0.0901399
    ],
    [
-    -0.0563318,
-    -0.0276199
+    -0.0574907,
+    -0.0261066
    ]
   ],
   "bare_over_dust": [
@@ -90,8 +102,8 @@
    {
     "name": "A1644",
     "log_dyn_over_obs": [
-     -0.136614,
-     -0.0566539
+     -0.160719,
+     -0.0573173
     ],
     "baryons_over_obs": [
      0.086166,
@@ -107,14 +119,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A1795",
     "log_dyn_over_obs": [
-     -0.0867943,
-     -0.0326597
+     -0.0858049,
+     -0.0318274
     ],
     "baryons_over_obs": [
      0.0911118,
@@ -130,14 +143,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A2029",
     "log_dyn_over_obs": [
-     -0.103814,
-     -0.0360579
+     -0.0915089,
+     -0.0388457
     ],
     "baryons_over_obs": [
      0.103789,
@@ -153,14 +167,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A2142",
     "log_dyn_over_obs": [
-     -0.0844867,
-     -0.0265435
+     -0.0929199,
+     -0.0239642
     ],
     "baryons_over_obs": [
      0.104606,
@@ -176,14 +191,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A2255",
     "log_dyn_over_obs": [
-     -0.106694,
-     -0.0279598
+     -0.0942098,
+     -0.0267831
     ],
     "baryons_over_obs": [
      0.100378,
@@ -199,14 +215,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A2319",
     "log_dyn_over_obs": [
-     -0.108807,
-     -0.0175897
+     -0.120217,
+     -0.0177064
     ],
     "baryons_over_obs": [
      0.113468,
@@ -222,14 +239,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A3158",
     "log_dyn_over_obs": [
-     -0.0692264,
-     -0.0415468
+     -0.0797628,
+     -0.0424148
     ],
     "baryons_over_obs": [
      0.0921309,
@@ -245,14 +263,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A3266",
     "log_dyn_over_obs": [
-     -0.136789,
-     -0.0527214
+     -0.148692,
+     -0.0524955
     ],
     "baryons_over_obs": [
      0.0951415,
@@ -268,14 +287,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A644",
     "log_dyn_over_obs": [
-     -0.114724,
-     -0.05623
+     -0.122899,
+     -0.0540871
     ],
     "baryons_over_obs": [
      0.0762747,
@@ -291,14 +311,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "A85",
     "log_dyn_over_obs": [
-     -0.127976,
-     -0.0416205
+     -0.134239,
+     -0.0428314
     ],
     "baryons_over_obs": [
      0.100887,
@@ -314,14 +335,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "RXC1825",
     "log_dyn_over_obs": [
-     -0.159855,
-     -0.0528648
+     -0.129903,
+     -0.0580399
     ],
     "baryons_over_obs": [
      0.0875237,
@@ -337,14 +359,15 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    },
    {
     "name": "ZwCl1215",
     "log_dyn_over_obs": [
-     -0.16916,
-     -0.0715411
+     -0.178645,
+     -0.0697128
     ],
     "baryons_over_obs": [
      0.0767786,
@@ -360,7 +383,8 @@
      "bad": 0,
      "snapshots": 143,
      "stages": 0,
-     "kept": 0
+     "kept": 0,
+     "parked": 0.0
     }
    }
   ]
@@ -368,17 +392,17 @@
  "cold_clusters_first_run": {
   "n": 12,
   "median": [
-   -0.133002,
-   -0.0727206
+   -0.137239,
+   -0.0737554
   ],
   "p16_p84": [
    [
-    -0.171699,
-    -0.0984758
+    -0.169454,
+    -0.105408
    ],
    [
-    -0.088059,
-    -0.0555686
+    -0.0870518,
+    -0.0558825
    ]
   ],
   "bare_over_dust": [
@@ -395,23 +419,23 @@
   "model": "gemini_51",
   "galaxies": {
    "n": 25,
-   "median": -0.390585,
-   "scatter": 0.158005,
+   "median": -0.396615,
+   "scatter": 0.16598,
    "p16_p84": [
-    -0.490507,
-    -0.174496
+    -0.502101,
+    -0.170141
    ],
-   "last_point": -0.458086,
+   "last_point": -0.465199,
    "newton": -0.562512,
    "extra_kpc": {
-    "50.0": -0.719829,
-    "100.0": -0.585564,
-    "200.0": -0.480642
+    "50.0": -0.719178,
+    "100.0": -0.589111,
+    "200.0": -0.48246
    },
-   "bare_over_baryons": 6.71644e-06,
+   "bare_over_baryons": 6.74829e-06,
    "obs_over_dyn": [
-    0.333483,
-    0.225057
+    0.330191,
+    0.224863
    ],
    "obs_over_mond": [
     -0.0230372,
@@ -425,26 +449,27 @@
      "model": "gemini_51",
      "m_bar": 72610000.0,
      "m_halo": 27469900000.0,
-     "log_dyn_over_mond": -0.415333,
-     "last_point": -0.409501,
+     "log_dyn_over_mond": -0.418087,
+     "last_point": -0.413086,
      "extra": [
-      -0.577174,
-      -0.106704,
-      -0.113768
+      -0.573877,
+      -0.104212,
+      -0.113496
      ],
      "newton": -0.483081,
-     "bare_over_baryons": 9.05705e-08,
+     "bare_over_baryons": 9.08654e-08,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.415333,
-     "obs_over_dyn": 0.723896,
+     "log_dyn_over_mond_all": -0.418087,
+     "obs_over_dyn": 0.72665,
      "obs_over_mond": 0.308563,
      "stat": {
-      "worst": 9.98129e-06,
-      "iterations": 1.6045,
+      "worst": 9.99843e-06,
+      "iterations": 1.59238,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -452,26 +477,27 @@
      "model": "gemini_51",
      "m_bar": 218940000.0,
      "m_halo": 30085900000.0,
-     "log_dyn_over_mond": -0.568282,
-     "last_point": -0.600812,
+     "log_dyn_over_mond": -0.569169,
+     "last_point": -0.60475,
      "extra": [
-      -0.759396,
-      -0.320392,
-      -0.324571
+      -0.76193,
+      -0.319656,
+      -0.323877
      ],
      "newton": -0.697283,
-     "bare_over_baryons": 1.12882e-06,
+     "bare_over_baryons": 1.13074e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.568282,
-     "obs_over_dyn": 0.35594,
+     "log_dyn_over_mond_all": -0.569169,
+     "obs_over_dyn": 0.356827,
      "obs_over_mond": -0.212342,
      "stat": {
-      "worst": 3.30192e-05,
-      "iterations": 1.51913,
+      "worst": 9.9793e-06,
+      "iterations": 1.55038,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -479,26 +505,27 @@
      "model": "gemini_51",
      "m_bar": 359130000.0,
      "m_halo": 33246200000.0,
-     "log_dyn_over_mond": -0.482664,
-     "last_point": -0.523897,
+     "log_dyn_over_mond": -0.509208,
+     "last_point": -0.545708,
      "extra": [
-      -0.834598,
-      -0.483221,
-      -0.482175
+      -0.85266,
+      -0.487319,
+      -0.4842
      ],
      "newton": -0.634279,
-     "bare_over_baryons": 1.1327e-06,
+     "bare_over_baryons": 1.09929e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.482664,
-     "obs_over_dyn": 0.46211,
+     "log_dyn_over_mond_all": -0.509208,
+     "obs_over_dyn": 0.488654,
      "obs_over_mond": -0.0205538,
      "stat": {
-      "worst": 9.98643e-06,
-      "iterations": 1.658,
+      "worst": 9.99932e-06,
+      "iterations": 1.645,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -506,26 +533,27 @@
      "model": "gemini_51",
      "m_bar": 531140000.0,
      "m_halo": 48180100000.0,
-     "log_dyn_over_mond": -0.473685,
-     "last_point": -0.587258,
+     "log_dyn_over_mond": -0.48185,
+     "last_point": -0.590742,
      "extra": [
-      -0.82158,
-      -0.3945,
-      -0.384439
+      -0.819694,
+      -0.393896,
+      -0.384218
      ],
      "newton": -0.617871,
-     "bare_over_baryons": 3.22692e-06,
+     "bare_over_baryons": 3.23275e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.473685,
-     "obs_over_dyn": 0.601757,
+     "log_dyn_over_mond_all": -0.48185,
+     "obs_over_dyn": 0.609921,
      "obs_over_mond": 0.128072,
      "stat": {
-      "worst": 9.98466e-06,
-      "iterations": 1.82513,
+      "worst": 9.99278e-06,
+      "iterations": 1.79925,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -533,26 +561,27 @@
      "model": "gemini_51",
      "m_bar": 843550000.0,
      "m_halo": 41446700000.0,
-     "log_dyn_over_mond": -0.543869,
-     "last_point": -0.566554,
+     "log_dyn_over_mond": -0.557207,
+     "last_point": -0.580966,
      "extra": [
-      -0.879157,
-      -0.544975,
-      -0.537229
+      -0.877255,
+      -0.544003,
+      -0.536499
      ],
      "newton": -0.744844,
-     "bare_over_baryons": 3.0349e-06,
+     "bare_over_baryons": 3.018e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.543869,
-     "obs_over_dyn": 0.705906,
+     "log_dyn_over_mond_all": -0.557207,
+     "obs_over_dyn": 0.719245,
      "obs_over_mond": 0.162037,
      "stat": {
-      "worst": 9.99775e-06,
-      "iterations": 1.62425,
+      "worst": 9.99461e-06,
+      "iterations": 1.61688,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -560,26 +589,27 @@
      "model": "gemini_51",
      "m_bar": 1249050000.0,
      "m_halo": 56374800000.0,
-     "log_dyn_over_mond": -0.576473,
-     "last_point": -0.660296,
+     "log_dyn_over_mond": -0.57709,
+     "last_point": -0.66672,
      "extra": [
-      -0.887641,
-      -0.641532,
-      -0.652205
+      -0.894396,
+      -0.644076,
+      -0.653205
      ],
      "newton": -0.782079,
-     "bare_over_baryons": 2.33948e-05,
+     "bare_over_baryons": 2.31981e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.576473,
-     "obs_over_dyn": 0.404867,
+     "log_dyn_over_mond_all": -0.57709,
+     "obs_over_dyn": 0.405485,
      "obs_over_mond": -0.171605,
      "stat": {
-      "worst": 9.99957e-06,
-      "iterations": 1.69637,
+      "worst": 9.99875e-06,
+      "iterations": 1.73175,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -587,26 +617,27 @@
      "model": "gemini_51",
      "m_bar": 1568850000.0,
      "m_halo": 78106900000.0,
-     "log_dyn_over_mond": -0.452141,
-     "last_point": -0.534527,
+     "log_dyn_over_mond": -0.435077,
+     "last_point": -0.513157,
      "extra": [
-      -0.877028,
-      -0.495641,
-      -0.489644
+      -0.874071,
+      -0.495072,
+      -0.489577
      ],
      "newton": -0.581056,
-     "bare_over_baryons": 4.54859e-06,
+     "bare_over_baryons": 4.61587e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.452141,
-     "obs_over_dyn": 0.792828,
+     "log_dyn_over_mond_all": -0.435077,
+     "obs_over_dyn": 0.775764,
      "obs_over_mond": 0.340687,
      "stat": {
-      "worst": 9.99347e-06,
-      "iterations": 1.8995,
+      "worst": 9.99409e-06,
+      "iterations": 1.88538,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -614,26 +645,27 @@
      "model": "gemini_51",
      "m_bar": 1914260000.0,
      "m_halo": 125711000000.0,
-     "log_dyn_over_mond": -0.183013,
-     "last_point": -0.224068,
+     "log_dyn_over_mond": -0.181542,
+     "last_point": -0.211833,
      "extra": [
-      -0.826742,
-      -0.744546,
-      -0.352178
+      -0.820644,
+      -0.744137,
+      -0.351945
      ],
      "newton": -0.280573,
-     "bare_over_baryons": 2.81281e-07,
+     "bare_over_baryons": 2.8822e-07,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.183013,
-     "obs_over_dyn": 0.14665,
+     "log_dyn_over_mond_all": -0.181542,
+     "obs_over_dyn": 0.145179,
      "obs_over_mond": -0.0363633,
      "stat": {
-      "worst": 9.96644e-06,
-      "iterations": 2.0205,
+      "worst": 4.78095e-05,
+      "iterations": 2.02425,
       "bad": 0,
       "snapshots": 143,
-      "stages": 1,
-      "kept": 0
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -641,26 +673,27 @@
      "model": "gemini_51",
      "m_bar": 2239000000.0,
      "m_halo": 88845500000.0,
-     "log_dyn_over_mond": -0.437941,
-     "last_point": -0.508299,
+     "log_dyn_over_mond": -0.434483,
+     "last_point": -0.502264,
      "extra": [
-      -0.854908,
-      -0.580539,
-      -0.575091
+      -0.851455,
+      -0.577555,
+      -0.573164
      ],
      "newton": -0.605161,
-     "bare_over_baryons": 6.71644e-06,
+     "bare_over_baryons": 6.74829e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.437941,
-     "obs_over_dyn": 0.36614,
+     "log_dyn_over_mond_all": -0.434483,
+     "obs_over_dyn": 0.362682,
      "obs_over_mond": -0.0718008,
      "stat": {
-      "worst": 9.98288e-06,
-      "iterations": 1.87525,
+      "worst": 9.98045e-06,
+      "iterations": 1.885,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -668,26 +701,27 @@
      "model": "gemini_51",
      "m_bar": 2722540000.0,
      "m_halo": 93741800000.0,
-     "log_dyn_over_mond": -0.430184,
-     "last_point": -0.503803,
+     "log_dyn_over_mond": -0.416912,
+     "last_point": -0.495756,
      "extra": [
-      -0.847186,
-      -0.511555,
-      -0.497663
+      -0.841933,
+      -0.510032,
+      -0.497231
      ],
      "newton": -0.562512,
-     "bare_over_baryons": 4.72652e-06,
+     "bare_over_baryons": 4.74963e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.430184,
-     "obs_over_dyn": 0.430265,
+     "log_dyn_over_mond_all": -0.416912,
+     "obs_over_dyn": 0.416993,
      "obs_over_mond": 8.04627e-05,
      "stat": {
       "worst": 9.98564e-06,
-      "iterations": 1.94063,
+      "iterations": 1.922,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -695,26 +729,27 @@
      "model": "gemini_51",
      "m_bar": 3129670000.0,
      "m_halo": 125112000000.0,
-     "log_dyn_over_mond": -0.52894,
-     "last_point": -0.608167,
+     "log_dyn_over_mond": -0.500748,
+     "last_point": -0.594284,
      "extra": [
-      -0.759311,
-      -0.844294,
-      -0.684093
+      -0.751085,
+      -0.842265,
+      -0.683545
      ],
      "newton": -0.763238,
-     "bare_over_baryons": 5.94828e-05,
+     "bare_over_baryons": 6.01428e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.52894,
-     "obs_over_dyn": 0.319224,
+     "log_dyn_over_mond_all": -0.500748,
+     "obs_over_dyn": 0.291032,
      "obs_over_mond": -0.209715,
      "stat": {
-      "worst": 9.99923e-06,
-      "iterations": 1.92975,
+      "worst": 9.99696e-06,
+      "iterations": 1.93287,
       "bad": 0,
       "snapshots": 143,
-      "stages": 1,
-      "kept": 0
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -722,26 +757,27 @@
      "model": "gemini_51",
      "m_bar": 3864500000.0,
      "m_halo": 131839000000.0,
-     "log_dyn_over_mond": -0.410786,
-     "last_point": -0.458086,
+     "log_dyn_over_mond": -0.423704,
+     "last_point": -0.465199,
      "extra": [
-      -0.831032,
-      -0.823548,
-      -0.479799
+      -0.831272,
+      -0.824096,
+      -0.480109
      ],
      "newton": -0.587328,
-     "bare_over_baryons": 5.69747e-06,
+     "bare_over_baryons": 5.67795e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.410786,
-     "obs_over_dyn": -0.0457392,
+     "log_dyn_over_mond_all": -0.423704,
+     "obs_over_dyn": -0.0328211,
      "obs_over_mond": -0.456525,
      "stat": {
-      "worst": 9.96548e-06,
-      "iterations": 1.98762,
+      "worst": 9.97886e-06,
+      "iterations": 2.0185,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -749,26 +785,27 @@
      "model": "gemini_51",
      "m_bar": 4670130000.0,
      "m_halo": 178234000000.0,
-     "log_dyn_over_mond": -0.213577,
-     "last_point": -0.369235,
+     "log_dyn_over_mond": -0.224901,
+     "last_point": -0.384256,
      "extra": [
-      -0.777596,
-      -0.826402,
-      -0.467759
+      -0.782798,
+      -0.826535,
+      -0.467599
      ],
      "newton": -0.338178,
-     "bare_over_baryons": 4.83737e-06,
+     "bare_over_baryons": 4.76411e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.213577,
-     "obs_over_dyn": 0.205977,
+     "log_dyn_over_mond_all": -0.224901,
+     "obs_over_dyn": 0.217301,
      "obs_over_mond": -0.00759929,
      "stat": {
-      "worst": 9.98924e-06,
-      "iterations": 2.23937,
+      "worst": 9.9793e-06,
+      "iterations": 2.13413,
       "bad": 0,
       "snapshots": 143,
-      "stages": 2,
-      "kept": 0
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -776,26 +813,27 @@
      "model": "gemini_51",
      "m_bar": 6163690000.0,
      "m_halo": 137585000000.0,
-     "log_dyn_over_mond": -0.483186,
-     "last_point": -0.614653,
+     "log_dyn_over_mond": -0.479894,
+     "last_point": -0.612048,
      "extra": [
-      -0.719829,
-      -0.817627,
-      -0.712781
+      -0.719178,
+      -0.817206,
+      -0.712543
      ],
      "newton": -0.731684,
-     "bare_over_baryons": 9.27899e-05,
+     "bare_over_baryons": 9.29238e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.483186,
-     "obs_over_dyn": 0.333483,
+     "log_dyn_over_mond_all": -0.479894,
+     "obs_over_dyn": 0.330191,
      "obs_over_mond": -0.149703,
      "stat": {
-      "worst": 9.96513e-06,
-      "iterations": 1.98463,
+      "worst": 9.95856e-06,
+      "iterations": 1.96475,
       "bad": 0,
       "snapshots": 143,
-      "stages": 1,
-      "kept": 0
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -803,26 +841,27 @@
      "model": "gemini_51",
      "m_bar": 8742020000.0,
      "m_halo": 243303000000.0,
-     "log_dyn_over_mond": -0.390585,
-     "last_point": -0.570476,
+     "log_dyn_over_mond": -0.386228,
+     "last_point": -0.56807,
      "extra": [
-      -0.711611,
-      -0.790777,
-      -0.464694
+      -0.710519,
+      -0.788329,
+      -0.463983
      ],
      "newton": -0.576528,
-     "bare_over_baryons": 8.39956e-05,
+     "bare_over_baryons": 8.42158e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.390585,
-     "obs_over_dyn": 0.402403,
+     "log_dyn_over_mond_all": -0.386228,
+     "obs_over_dyn": 0.398047,
      "obs_over_mond": 0.0118183,
      "stat": {
-      "worst": 9.96676e-06,
-      "iterations": 2.43812,
+      "worst": 9.9633e-06,
+      "iterations": 2.4475,
       "bad": 0,
       "snapshots": 143,
       "stages": 3,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -830,26 +869,27 @@
      "model": "gemini_51",
      "m_bar": 10082000000.0,
      "m_halo": 221964000000.0,
-     "log_dyn_over_mond": -0.389994,
-     "last_point": -0.524516,
+     "log_dyn_over_mond": -0.396615,
+     "last_point": -0.528065,
      "extra": [
-      -0.695454,
-      -0.806757,
-      -0.533326
+      -0.697106,
+      -0.808561,
+      -0.534124
      ],
      "newton": -0.571262,
-     "bare_over_baryons": 4.92628e-05,
+     "bare_over_baryons": 4.90642e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.389994,
-     "obs_over_dyn": 0.366957,
+     "log_dyn_over_mond_all": -0.396615,
+     "obs_over_dyn": 0.373578,
      "obs_over_mond": -0.0230372,
      "stat": {
-      "worst": 9.96689e-06,
-      "iterations": 2.17362,
+      "worst": 9.95074e-06,
+      "iterations": 2.24175,
       "bad": 0,
       "snapshots": 143,
       "stages": 1,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -857,26 +897,27 @@
      "model": "gemini_51",
      "m_bar": 13494000000.0,
      "m_halo": 335038000000.0,
-     "log_dyn_over_mond": -0.273842,
-     "last_point": -0.373907,
+     "log_dyn_over_mond": -0.271087,
+     "last_point": -0.373257,
      "extra": [
-      -0.631751,
-      -0.7518,
-      -0.485473
+      -0.630819,
+      -0.750529,
+      -0.485096
      ],
      "newton": -0.453455,
-     "bare_over_baryons": 1.67764e-05,
+     "bare_over_baryons": 1.6801e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.273842,
-     "obs_over_dyn": 0.294445,
+     "log_dyn_over_mond_all": -0.271087,
+     "obs_over_dyn": 0.291691,
      "obs_over_mond": 0.0206032,
      "stat": {
-      "worst": 9.95846e-06,
-      "iterations": 2.28812,
+      "worst": 9.98344e-06,
+      "iterations": 2.30762,
       "bad": 0,
       "snapshots": 143,
       "stages": 1,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -884,26 +925,27 @@
      "model": "gemini_51",
      "m_bar": 29266500000.0,
      "m_halo": 722775000000.0,
-     "log_dyn_over_mond": -0.0925173,
-     "last_point": -0.175582,
+     "log_dyn_over_mond": -0.0862664,
+     "last_point": -0.166433,
      "extra": [
-      -0.574903,
-      -0.675636,
-      -0.390333
+      -0.580577,
+      -0.681818,
+      -0.390928
      ],
      "newton": -0.145236,
-     "bare_over_baryons": 2.19313e-06,
+     "bare_over_baryons": 2.22213e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.0925173,
-     "obs_over_dyn": -0.0362226,
+     "log_dyn_over_mond_all": -0.0862664,
+     "obs_over_dyn": -0.0424735,
      "obs_over_mond": -0.12874,
      "stat": {
-      "worst": 9.97675e-06,
-      "iterations": 2.96225,
+      "worst": 9.98209e-06,
+      "iterations": 3.01437,
       "bad": 0,
       "snapshots": 143,
       "stages": 5,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -911,26 +953,27 @@
      "model": "gemini_51",
      "m_bar": 38687600000.0,
      "m_halo": 1142450000000.0,
-     "log_dyn_over_mond": -0.17109,
-     "last_point": -0.317496,
+     "log_dyn_over_mond": -0.171214,
+     "last_point": -0.317686,
      "extra": [
-      -0.517843,
-      -0.619819,
-      -0.56014
+      -0.517991,
+      -0.617149,
+      -0.560708
      ],
      "newton": -0.264167,
-     "bare_over_baryons": 2.51569e-05,
+     "bare_over_baryons": 2.51409e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.17109,
-     "obs_over_dyn": 0.251375,
+     "log_dyn_over_mond_all": -0.171214,
+     "obs_over_dyn": 0.251498,
      "obs_over_mond": 0.0802847,
      "stat": {
-      "worst": 9.98606e-06,
-      "iterations": 3.13388,
+      "worst": 9.98129e-06,
+      "iterations": 3.12513,
       "bad": 0,
       "snapshots": 143,
-      "stages": 3,
-      "kept": 0
+      "stages": 4,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -938,26 +981,27 @@
      "model": "gemini_51",
      "m_bar": 46057000000.0,
      "m_halo": 1452600000000.0,
-     "log_dyn_over_mond": -0.128511,
-     "last_point": -0.259296,
+     "log_dyn_over_mond": -0.128939,
+     "last_point": -0.258576,
      "extra": [
-      -0.499782,
-      -0.588669,
-      -0.537056
+      -0.499368,
+      -0.591332,
+      -0.539633
      ],
      "newton": -0.207863,
-     "bare_over_baryons": 1.53426e-05,
+     "bare_over_baryons": 1.53226e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.128511,
-     "obs_over_dyn": -0.0567615,
+     "log_dyn_over_mond_all": -0.128939,
+     "obs_over_dyn": -0.0563327,
      "obs_over_mond": -0.185272,
      "stat": {
-      "worst": 9.95594e-06,
-      "iterations": 2.97112,
+      "worst": 9.96547e-06,
+      "iterations": 2.90488,
       "bad": 0,
       "snapshots": 143,
-      "stages": 5,
-      "kept": 0
+      "stages": 3,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -965,26 +1009,27 @@
      "model": "gemini_51",
      "m_bar": 63750600000.0,
      "m_halo": 2258710000000.0,
-     "log_dyn_over_mond": -0.212224,
-     "last_point": -0.369312,
+     "log_dyn_over_mond": -0.218711,
+     "last_point": -0.376685,
      "extra": [
-      -0.47824,
-      -0.559098,
-      -0.480642
+      -0.483645,
+      -0.562254,
+      -0.48246
      ],
      "newton": -0.334235,
-     "bare_over_baryons": 8.75971e-05,
+     "bare_over_baryons": 8.70437e-05,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.212224,
-     "obs_over_dyn": 0.122198,
+     "log_dyn_over_mond_all": -0.218711,
+     "obs_over_dyn": 0.128685,
      "obs_over_mond": -0.0900256,
      "stat": {
-      "worst": 9.99346e-06,
-      "iterations": 2.64138,
+      "worst": 9.96016e-06,
+      "iterations": 2.49975,
       "bad": 0,
       "snapshots": 143,
-      "stages": 5,
-      "kept": 0
+      "stages": 2,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -992,26 +1037,27 @@
      "model": "gemini_51",
      "m_bar": 76195000000.0,
      "m_halo": 5198170000000.0,
-     "log_dyn_over_mond": -0.0376866,
-     "last_point": -0.138724,
+     "log_dyn_over_mond": -0.0357297,
+     "last_point": -0.140261,
      "extra": [
-      -0.510647,
-      -0.585564,
-      -0.411196
+      -0.511767,
+      -0.589111,
+      -0.414648
      ],
      "newton": -0.0608222,
-     "bare_over_baryons": 4.48747e-06,
+     "bare_over_baryons": 4.45751e-06,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.0376866,
-     "obs_over_dyn": 0.162748,
+     "log_dyn_over_mond_all": -0.0357297,
+     "obs_over_dyn": 0.160791,
      "obs_over_mond": 0.125061,
      "stat": {
-      "worst": 2.04919e-05,
-      "iterations": 2.8055,
+      "worst": 9.9927e-06,
+      "iterations": 2.75625,
       "bad": 0,
       "snapshots": 143,
       "stages": 4,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -1019,26 +1065,27 @@
      "model": "gemini_51",
      "m_bar": 107061000000.0,
      "m_halo": 9165890000000.0,
-     "log_dyn_over_mond": -0.210567,
-     "last_point": -0.426721,
+     "log_dyn_over_mond": -0.202306,
+     "last_point": -0.42215,
      "extra": [
-      -0.398618,
-      -0.450194,
-      -0.356328
+      -0.391987,
+      -0.444749,
+      -0.356149
      ],
      "newton": -0.315748,
-     "bare_over_baryons": 0.00132762,
+     "bare_over_baryons": 0.00140029,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.210567,
-     "obs_over_dyn": 0.395713,
+     "log_dyn_over_mond_all": -0.202306,
+     "obs_over_dyn": 0.387452,
      "obs_over_mond": 0.185146,
      "stat": {
-      "worst": 9.99766e-06,
-      "iterations": 2.54462,
+      "worst": 9.98547e-06,
+      "iterations": 2.75888,
       "bad": 0,
       "snapshots": 143,
-      "stages": 3,
-      "kept": 0
+      "stages": 7,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -1046,26 +1093,27 @@
      "model": "gemini_51",
      "m_bar": 140035000000.0,
      "m_halo": 18985500000000.0,
-     "log_dyn_over_mond": -0.180639,
-     "last_point": -0.3489,
+     "log_dyn_over_mond": -0.190012,
+     "last_point": -0.357688,
      "extra": [
-      -0.410945,
-      -0.462341,
-      -0.283262
+      -0.420327,
+      -0.471473,
+      -0.28757
      ],
      "newton": -0.256324,
-     "bare_over_baryons": 0.0014381,
+     "bare_over_baryons": 0.00144168,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.180639,
-     "obs_over_dyn": 0.109944,
+     "log_dyn_over_mond_all": -0.190012,
+     "obs_over_dyn": 0.119317,
      "obs_over_mond": -0.0706951,
      "stat": {
-      "worst": 2.75311e-05,
-      "iterations": 2.74538,
+      "worst": 9.986e-06,
+      "iterations": 2.74112,
       "bad": 0,
       "snapshots": 143,
-      "stages": 8,
-      "kept": 0
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
@@ -1073,26 +1121,27 @@
      "model": "gemini_51",
      "m_bar": 204897000000.0,
      "m_halo": 52772500000000.0,
-     "log_dyn_over_mond": -0.175145,
-     "last_point": -0.358487,
+     "log_dyn_over_mond": -0.164508,
+     "last_point": -0.347003,
      "extra": [
-      -0.398012,
-      -0.475203,
-      -0.286005
+      -0.38573,
+      -0.465018,
+      -0.282933
      ],
      "newton": -0.231459,
-     "bare_over_baryons": 0.00151205,
+     "bare_over_baryons": 0.00151299,
      "gas_over_visible": 0.0,
-     "log_dyn_over_mond_all": -0.175145,
-     "obs_over_dyn": 0.134336,
+     "log_dyn_over_mond_all": -0.164508,
+     "obs_over_dyn": 0.123699,
      "obs_over_mond": -0.0408086,
      "stat": {
-      "worst": 9.97618e-06,
-      "iterations": 2.54438,
+      "worst": 9.97585e-06,
+      "iterations": 2.59025,
       "bad": 0,
       "snapshots": 143,
-      "stages": 2,
-      "kept": 0
+      "stages": 7,
+      "kept": 0,
+      "parked": 0.0
      }
     }
    ]
@@ -1100,22 +1149,22 @@
   "clusters": {
    "n": 12,
    "median": [
-    -0.108076,
-    0.0223999
+    -0.104555,
+    0.0234339
    ],
    "p16_p84": [
     [
-     -0.117885,
-     -0.0752173
+     -0.118602,
+     -0.0772087
     ],
     [
-     0.0122719,
-     0.0275026
+     0.0128912,
+     0.0282688
     ]
    ],
    "bare_over_dust": [
     1.0,
-    0.905084
+    0.905939
    ],
    "bad_steps": 0,
    "ok": false,
@@ -1123,8 +1172,8 @@
     {
      "name": "A1644",
      "log_dyn_over_obs": [
-      -0.116896,
-      0.0367604
+      -0.117298,
+      0.0369218
      ],
      "baryons_over_obs": [
       0.086166,
@@ -1132,22 +1181,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.75324
+      0.753198
      ],
      "stat": {
-      "worst": 9.98319e-06,
-      "iterations": 1.82862,
+      "worst": 9.96517e-06,
+      "iterations": 1.82262,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.138
      }
     },
     {
      "name": "A1795",
      "log_dyn_over_obs": [
-      -0.108021,
-      0.0245259
+      -0.111449,
+      0.0248379
      ],
      "baryons_over_obs": [
       0.0911118,
@@ -1155,22 +1205,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.831391
+      0.833237
      ],
      "stat": {
-      "worst": 9.9966e-06,
-      "iterations": 1.84712,
+      "worst": 9.9843e-06,
+      "iterations": 1.82288,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
      "name": "A2029",
      "log_dyn_over_obs": [
-      -0.0648344,
-      0.0208679
+      -0.0679683,
+      0.0223491
      ],
      "baryons_over_obs": [
       0.103789,
@@ -1181,19 +1232,20 @@
       1.0
      ],
      "stat": {
-      "worst": 9.87027e-06,
-      "iterations": 1.83937,
+      "worst": 9.99184e-06,
+      "iterations": 1.82675,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.361
      }
     },
     {
      "name": "A2142",
      "log_dyn_over_obs": [
-      -0.0645728,
-      0.0265187
+      -0.0625828,
+      0.0273981
      ],
      "baryons_over_obs": [
       0.104606,
@@ -1201,22 +1253,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.994645
+      0.995023
      ],
      "stat": {
-      "worst": 9.98424e-06,
-      "iterations": 1.837,
+      "worst": 9.96846e-06,
+      "iterations": 1.80513,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.00025
      }
     },
     {
      "name": "A2255",
      "log_dyn_over_obs": [
-      -0.0838266,
-      0.025026
+      -0.0801267,
+      0.0255829
      ],
      "baryons_over_obs": [
       0.100378,
@@ -1224,22 +1277,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.880221
+      0.881491
      ],
      "stat": {
-      "worst": 9.93723e-06,
-      "iterations": 1.83125,
+      "worst": 9.9857e-06,
+      "iterations": 1.82412,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
      "name": "A2319",
      "log_dyn_over_obs": [
-      -0.116952,
-      0.0306183
+      -0.112611,
+      0.0310262
      ],
      "baryons_over_obs": [
       0.113468,
@@ -1247,22 +1301,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.936714
+      0.938372
      ],
      "stat": {
-      "worst": 9.96931e-06,
-      "iterations": 1.82662,
+      "worst": 9.99914e-06,
+      "iterations": 1.82075,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
      "name": "A3158",
      "log_dyn_over_obs": [
-      -0.108131,
-      0.0229119
+      -0.109895,
+      0.0245188
      ],
      "baryons_over_obs": [
       0.0921309,
@@ -1270,22 +1325,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.801048
+      0.801079
      ],
      "stat": {
-      "worst": 9.98135e-06,
-      "iterations": 1.83537,
+      "worst": 9.95042e-06,
+      "iterations": 1.82238,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
      "name": "A3266",
      "log_dyn_over_obs": [
-      -0.0784961,
-      0.0130163
+      -0.0900246,
+      0.0140366
      ],
      "baryons_over_obs": [
       0.0951415,
@@ -1293,22 +1349,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.999069
+      0.99905
      ],
      "stat": {
-      "worst": 9.99635e-06,
-      "iterations": 1.83563,
+      "worst": 9.92953e-06,
+      "iterations": 1.81775,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.345625
      }
     },
     {
      "name": "A644",
      "log_dyn_over_obs": [
-      -0.145005,
-      0.00991459
+      -0.125496,
+      0.0104633
      ],
      "baryons_over_obs": [
       0.0762747,
@@ -1316,22 +1373,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.815104
+      0.815826
      ],
      "stat": {
-      "worst": 9.97981e-06,
-      "iterations": 1.82225,
+      "worst": 9.97533e-06,
+      "iterations": 1.80012,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
      "name": "A85",
      "log_dyn_over_obs": [
-      -0.11126,
-      0.0132917
+      -0.0992146,
+      0.0136579
      ],
      "baryons_over_obs": [
       0.100887,
@@ -1339,22 +1397,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.929948
+      0.930387
      ],
      "stat": {
-      "worst": 9.97045e-06,
-      "iterations": 1.83438,
+      "worst": 9.99399e-06,
+      "iterations": 1.81975,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
      "name": "RXC1825",
      "log_dyn_over_obs": [
-      -0.120837,
-      0.0218879
+      -0.122728,
+      0.0217949
      ],
      "baryons_over_obs": [
       0.0875237,
@@ -1362,22 +1421,23 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.795419
+      0.797223
      ],
      "stat": {
-      "worst": 9.9519e-06,
-      "iterations": 1.832,
+      "worst": 9.9835e-06,
+      "iterations": 1.82675,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.0
      }
     },
     {
      "name": "ZwCl1215",
      "log_dyn_over_obs": [
-      -0.101764,
-      0.00649575
+      -0.0958154,
+      0.00795194
      ],
      "baryons_over_obs": [
       0.0767786,
@@ -1385,15 +1445,16 @@
      ],
      "bare_over_dust": [
       1.0,
-      0.977806
+      0.977642
      ],
      "stat": {
-      "worst": 9.99555e-06,
-      "iterations": 1.83638,
+      "worst": 9.99682e-06,
+      "iterations": 1.83088,
       "bad": 0,
       "snapshots": 143,
       "stages": 0,
-      "kept": 0
+      "kept": 0,
+      "parked": 0.2665
      }
     }
    ]
