@@ -164,6 +164,7 @@ def one(st, kind, key):
 
 
 def sweep(starts, kind, key):
+    lib()                                                            # compiled once, before the threads
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         return list(ex.map(lambda st: one(st, kind, key), starts))
 
@@ -189,6 +190,35 @@ def simulate():
                         out["rows"].append({"kind": kind, "m2_over_alpha": q, "a0": a0, "edge": e, "S": s, "m_ev": m, **d})
                         save(out, "simulation")
                         print(kind, q, a0, e, m, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in d.items() if k not in ("core_kpc", "light")}, [round(x, 1) for x in d["core_kpc"]], [round(x, 2) for x in d["light"]], flush=True)
+    return out
+
+
+def best(rows):
+    """Setting that passes in both scenarios (or in one), with the smallest spread of the stars."""
+    by = {}
+    for q in rows:
+        by.setdefault((q["m2_over_alpha"], q["a0"], q["edge"], q["m_ev"]), {})[q["kind"]] = q
+    for need in (2, 1):
+        c = [k for k, v in by.items() if sum(x["pass"] for x in v.values()) >= need]
+        if c:
+            return min(c, key=lambda k: max(abs(v["median"]) + v["scatter"] for v in by[k].values())), need
+    return None, 0
+
+
+def complete():
+    st, W = [Start(q) for q in S6.galaxies()], window()
+    b, need = best(json.load(open(RES("simulation"), encoding="utf-8"))["rows"])
+    sets = {"authors": (S6.PUB["m2_over_alpha"], S6.PUB["a0"] / 1e-10, W[1], 1.3)}
+    if b:
+        sets["best"] = (b[0], b[1], W[b[2]], b[3])
+    out = {"passes_in": need}
+    for n, key in sets.items():
+        out[n] = {"setting": key}
+        for kind in ("loose", "glued"):
+            rows = sweep(st, kind, key)
+            out[n][kind] = {**digest(rows), "rows": rows}
+            save(out, "complet")
+            print(n, kind, key, {k: v for k, v in out[n][kind].items() if k != "rows"}, flush=True)
     return out
 
 
@@ -294,4 +324,4 @@ def checks():
 
 if __name__ == "__main__":
     w = sys.argv[1] if len(sys.argv) > 1 else "checks"
-    {"checks": checks, "bilan": budget, "simule": simulate}[w]()
+    {"checks": checks, "bilan": budget, "simule": simulate, "complet": complete}[w]()

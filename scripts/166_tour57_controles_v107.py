@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Note V107, tour 57, contrôles après coup : chaleur, rythme des collisions, durée, halos au hasard, amas, cœur sans phonons, ce que voit la lumière.
+
+    python scripts/166_tour57_controles_v107.py            # environ 30 min, après « simule »
+Sortie : results/tour57_apres_coup_v107.json. Hors audit, gcc.
+"""
+import importlib.util
+import json
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+s_ = importlib.util.spec_from_file_location("t165", os.path.join(BASE, "scripts", "165_tour57_condensation_v107.py"))
+T = importlib.util.module_from_spec(s_)
+sys.modules["t165"] = T
+s_.loader.exec_module(T)
+S6, G = T.S6, T.G
+OUT = os.path.join(BASE, "results", "tour57_apres_coup_v107.json")
+KEEP = ("n", "core_kpc", "covers", "median", "scatter", "no_phonon", "light", "condensed", "worst_error", "stalled", "S1", "S2", "S3", "pass")
+
+
+def save(r):
+    json.dump(T.M.rnd(json.loads(json.dumps(r, default=float))), open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+
+def batch(starts, kind, key, gyr=None, phon=True, **k):
+    T.lib()
+
+    def one(st):
+        su = T.Setup(*key, st.lrb, st.mb, phon=phon, **k)
+        q = T.run_loose(st, su, gyr=gyr) if kind == "loose" else T.run_glued(st, su, gyr=gyr)
+        return T.view(st, T.S6.Model(key[0], key[1]), kind, q), q
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        return list(ex.map(one, starts))
+
+
+def short(rows):
+    d = T.digest([q[0] for q in rows])
+    return {k: d[k] for k in KEEP}
+
+
+def ratio(st, mod, kind, q):
+    """What light sees over what stars feel, at 10, 20 and 30 kpc and at the last measured radius ; gravity of the stars against the measured one."""
+    t = st.t
+    x = np.r_[10.0, 20.0, 30.0, t["r"][-1]] / 1e3
+    if kind == "loose":
+        g, dark, aph = q["r"], q["mn"] + q["mc"], q["aph"]
+    else:
+        g = 0.5 * (q["r"][1:] + q["r"][:-1])
+        dark = np.interp(g, q["r"], np.cumsum(q["m"]))
+        ab = np.maximum(G * np.interp(np.log(g), st.lrb, st.mb) / g**2, 1e-6)
+        aph = np.where(q["f"][1:] > 0.5, np.sqrt(mod.a0 * ab * S6.phonons(mod.ky * 1.5 * T.stiff(mod) * (q["f"][1:] * q["rho"]) ** 2 / T.C**2 / ab, 2.0)), 0)
+    f = lambda r: (G * (np.interp(np.log(r), st.lrb, st.mb) + np.interp(r, g, dark)) / r**2, np.interp(r, g, aph))  # noqa: E731
+    n, p = f(x)
+    r = t["r"] / 1e3
+    gb = G * np.interp(t["r"], *t["gal"]) / r**2
+    gs = gb + G * np.interp(r, g, dark) / r**2 + np.interp(r, g, aph)
+    go = gb + G * st.h.mu(r) / r**2
+    gm = T.M.nu(gb / T.M.A0) * gb
+    return (n / (n + p)).tolist(), [float(np.mean(np.log10(v / t["gobs"]))) for v in (gs, go, gm)]
+
+
+def main():
+    sim = json.load(open(T.RES("simulation"), encoding="utf-8"))["rows"]
+    b, need = T.best(sim)
+    W = T.window()
+    key = (b[0], b[1], W[b[2]], b[3])
+    items = S6.galaxies()
+    st = [T.Start(q) for q in items[::7]]
+    mod = S6.Model(key[0], key[1])
+    out = {"setting": {"m2_over_alpha": key[0], "a0": key[1], "S": key[2], "m_ev": key[3], "passes_in": need}}
+    tests = {"base": {}, "gyr_5": {"gyr": 5.0}, "gyr_13": {"gyr": 13.0}}
+    for kind in ("loose", "glued"):
+        o = out[kind] = {}
+        for n, k in tests.items():
+            rows = batch(st, kind, key, **k)
+            o[n] = short(rows)
+            if n == "base":
+                x = [ratio(s, mod, kind, q[1]) for s, q in zip(st, rows)]
+                o["light_over_stars"] = dict(zip(("10", "20", "30", "last"), np.median([q[0] for q in x], 0).tolist()))
+                v = np.array([q[1] for q in x])
+                o["against_the_measured_speeds"] = {m: [float(np.median(v[:, i])), float(np.diff(np.percentile(v[:, i], (16, 84)))[0] / 2)] for i, m in enumerate(("superfluid", "ordinary_halo", "mond_law"))}
+            save(out)
+        o["rate_of_gemini"] = short(batch(st, kind, (key[0], key[1], key[2] / 6.6, key[3])))
+        if kind == "loose":
+            o["without_phonons_in_the_core"] = short([(q[0], q[1]) for q in batch(st, kind, key, phon=False)])
+        else:
+            for f in (0.1, 10.0, 100.0):
+                o[f"heat_x{f:g}"] = short(batch(st, kind, key, kappa=f))
+        rng = np.random.default_rng(57)
+        alt = []
+        for n, h, t in items[::7]:
+            k = S6.K76.halo(h["m200"] * 10 ** rng.normal(0, 0.15))
+            alt.append(T.Start((n, {**k, "rs": k["rs"] / 10 ** rng.normal(0, 0.11)}, t)))
+        o["random_haloes"] = short(batch(alt, kind, key))
+        save(out)
+        print(kind, json.dumps(o, default=float), flush=True)
+    # clusters: size of the core and change of the mass
+    out["clusters"] = {}
+    for n, e in (("setting", key[2]), ("upper_edge", W[1])):
+        for kind in ("loose", "glued"):
+            r = []
+            for q in S6.M.objects()["clusters"]["obj"]:
+                c = T.Start((q["name"], q["halo"], None))
+                su = T.Setup(key[0], key[1], e, key[3], c.lrb, c.mb)
+                z = T.run_loose(c, su) if kind == "loose" else T.run_glued(c, su)
+                x = np.array([0.1, 0.2, q["rsoft"] / 1e3 / c.r200]) * c.r200
+                if kind == "loose":
+                    m, rn = np.interp(x, z["r"], z["mn"] + z["mc"]), np.gradient(z["mn"], z["r"]) / (4 * np.pi * z["r"] ** 2)
+                    ok = z["rhoc"] > rn
+                    rc = float(z["r"][ok][-1]) if ok.any() else 0.0
+                else:
+                    m, ok = np.interp(x, z["r"], np.cumsum(z["m"])), z["f"][1:] > 0.5
+                    rc = float(z["r"][1:][ok][-1]) if ok.any() else 0.0
+                r.append([rc / c.r200, rc * 1e3, *np.log10(m / c.h.mu(x))])
+            r = np.array(r)
+            out["clusters"][f"{n}_{kind}"] = {"core_over_r200": np.percentile(r[:, 0], (0, 50, 100)).tolist(), "core_kpc": np.percentile(r[:, 1], (0, 50, 100)).tolist(), "mass_change_dex": dict(zip(("0.1 r200", "0.2 r200", "R500"), np.median(r[:, 2:], 0).tolist()))}
+    save(out)
+    print(out["clusters"])
+
+
+if __name__ == "__main__":
+    main()
