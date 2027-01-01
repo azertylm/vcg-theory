@@ -1165,6 +1165,14 @@ round54:
     ratio: {"1.5": [0.61, 0.65, 0.69], "1.0": [0.67, 0.72, 0.77], "0.7": [0.77, 0.82, 0.87], "0.5": [0.90, 0.95, 0.98], "0.3": [0.94, 0.98, 1.00]}
     delta: {"1.5": [35, 45, 55], "1.0": [22, 30, 40], "0.7": [10, 15, 22], "0.5": [3, 6, 11], "0.3": [0, 2, 5]}
   odds: {"one": [90.0, 4.0, 3.0, 2.5, 0.5], "window": [90.5, 3.5, 3.0, 2.5, 0.5], "no_date": [91.5, 2.5, 3.0, 2.5, 0.5]}
+round55:
+  source: "note V105 ; AeST: Skordis and Zlosnik 2021 (arXiv:2007.00082), figure 1 read on screen, equation 12 ; 2022 (arXiv:2109.13287), vector modes, read through page summaries ; Foster and Jacobson 2006 (gr-qc/0509083) for alpha_1 in Einstein-aether ; limits on alpha_1 as in round 50"
+  examples: {cosh: {KB: 0.5, Q0: 0.1}, higgs: {KB: 0.3, Q0: 1.0}, exp: {KB: 0.1, Q0: 1.0e-4}}
+  gemini: {Q0_z0: 1.42e-4, Q0_z1090: 5.1}
+  growth: {a_start: 1.0e-10, z_cmb: 1090.0, mild: 1.0e+5, grave: 1.0e+10}
+  alpha1: {pulsars: 4.0e-5, solar_system: 1.0e-4}
+  map: {Q0: [1.0e-5, 100.0], KB: [1.0e-6, 1.9], drift: 0.10, build_gyr: 5.0}
+  odds: {closed: [92.0, 2.0, 3.0, 2.5, 0.5], open: [91.5, 2.5, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
