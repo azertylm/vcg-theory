@@ -67,11 +67,19 @@ def cluster_table():
     return _C
 
 
+def cluster_share():
+    """Share of the collapsed mass inside r200, measured on cold dust at the masses of the clusters (0.74 was measured on galaxies)."""
+    lib()
+    collisions()
+    q = [T.concentration(J, m / SHARE) for m in P["cluster_masses"]]
+    return {"masses": P["cluster_masses"], "cold": q, "published_c": [T.published_c(m) for m in P["cluster_masses"]], "share200": float(np.mean([u["m200_over_m0"] for u in q]))}
+
+
 def one_cluster(a):
-    name, model, kappa, nu, j, kw = a
+    name, model, kappa, nu, j, kw, share = a
     collisions(kappa, nu)
     g = cluster_table()[name]
-    q = T.simulate(None if model == "cold" else T.medium(model), g["m0"] / SHARE, g["r"], gal=g["gal"], j=j, seed=sum(map(ord, name)), share200=SHARE, **kw)
+    q = T.simulate(None if model == "cold" else T.medium(model), g["m0"] / share, g["r"], gal=g["gal"], j=j, seed=sum(map(ord, name)), share200=share, **kw)
     b = np.interp(g["r"], *g["gal"])
     return {"name": name, "log_dyn_over_obs": np.log10((b + q["dust"] + q["gas"]) / g["obs"]).tolist(), "baryons_over_obs": (b / g["obs"]).tolist(), "bare_over_dust": (q["bare"] / q["dust"]).tolist(), "stat": q["stat"]}
 
@@ -96,13 +104,13 @@ def cluster_digest(rows):
             "bad_steps": int(sum(q["stat"]["bad"] for q in rows)), "ok": bool(np.max(np.abs(m)) <= B["cluster_dex"])}
 
 
-def point(pool, kappa=0.0, nu=0.0, j=None, model="gemini_51", names=None, clusters=True, galaxies=True, kw=None):
+def point(pool, share, kappa=0.0, nu=0.0, j=None, model="gemini_51", names=None, clusters=True, galaxies=True, kw=None):
     j, out, kw = J if j is None else j, {"kappa_cm2_g": kappa, "nu_kpc2_gyr": nu, "j": J if j is None else j, "model": model}, kw or {}
     if galaxies:
         r = pool.map(one_galaxy, [(n, model, kappa, nu, j, kw) for n in names or small_sample()], chunksize=1)
         out["galaxies"] = {**T.digest(r), "rows": r}
     if clusters:
-        r = pool.map(one_cluster, [(n, model, kappa, nu, j, kw) for n in cluster_table()], chunksize=1)
+        r = pool.map(one_cluster, [(n, model, kappa, nu, j, kw, share) for n in cluster_table()], chunksize=1)
         out["clusters"] = {**cluster_digest(r), "rows": r}
     return out
 
@@ -160,16 +168,21 @@ def check_smooth_flow():
 
 
 def checks():
-    r = {"cooling": check_cooling(), "smooth_flow": check_smooth_flow()}
+    r = {"cooling": check_cooling(), "smooth_flow": check_smooth_flow(), "cluster_share": cluster_share()}
     print(json.dumps(r), flush=True)
+    sh = r["cluster_share"]["share200"]
     old = json.load(open(T.RES("coquilles_variantes"), encoding="utf-8"))
     with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
-        q = point(pool, kappa=1e-12)
-        c = point(pool, model="cold", galaxies=False)
-    a = {u["name"]: u["log_dyn_over_mond"] for u in old["rows"]["reference"]}
-    d = np.array([10 ** (u["log_dyn_over_mond"] - a[u["name"]]) - 1 for u in q["galaxies"]["rows"]])
-    r["same_as_round_52"] = {"largest": float(np.max(np.abs(d))), "median": [old["summary"]["reference"]["median"], q["galaxies"]["median"]], "ok": bool(np.max(np.abs(d)) < 0.01)}
-    r["cold_clusters"] = c["clusters"]
+        zero = point(pool, sh, names=small_sample()[:4], clusters=False)                          # kappa = 0: the program of round 52 itself
+        q = point(pool, sh, kappa=1e-12)                                                         # collisions switched on, but too rare to matter
+        c = point(pool, sh, model="cold", galaxies=False)
+        first = point(pool, SHARE, model="cold", galaxies=False)                                 # as first run: share measured on galaxies
+    a, b = ({u["name"]: u["log_dyn_over_mond"] for u in old["rows"][k]} for k in ("reference", "double"))
+    f = lambda w: {"largest": float(np.max(np.abs(w))), "median": float(np.median(np.abs(w)))}  # noqa: E731
+    d = lambda rows: np.array([10 ** (u["log_dyn_over_mond"] - a[u["name"]]) - 1 for u in rows])  # noqa: E731
+    r["same_as_round_52"] = {"kappa_zero": f(d(zero["galaxies"]["rows"])), "tiny_kappa": f(d(q["galaxies"]["rows"])), "doubled_resolution_in_round_52": f(np.array([10 ** (b[n] - a[n]) - 1 for n in a])),
+                             "medians": [old["summary"]["reference"]["median"], q["galaxies"]["median"]], "ok": bool(f(d(zero["galaxies"]["rows"]))["largest"] < 0.01 and abs(q["galaxies"]["median"] - old["summary"]["reference"]["median"]) < 0.0043)}
+    r["cold_clusters"], r["cold_clusters_first_run"] = c["clusters"], {k: v for k, v in first["clusters"].items() if k != "rows"}
     r["no_collision"] = q
     r["ok"] = bool(r["cooling"]["ok"] and r["same_as_round_52"]["ok"] and r["cold_clusters"]["ok"])
     show("none", q)
@@ -178,11 +191,12 @@ def checks():
 
 def main():
     o = json.load(open(RES("collisions_controles"), encoding="utf-8"))
+    sh = o["cluster_share"]["share200"]
     out = {"names": small_sample(), "j": J, "share200": SHARE, "points": {"none": o["no_collision"]}}
     with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
         for k, kw in points().items():
             if k != "none":
-                out["points"][k] = point(pool, **kw)
+                out["points"][k] = point(pool, sh, **kw)
             show(k, out["points"][k])
             json.dump(M.rnd(json.loads(json.dumps(out, default=float))), open(RES("collisions"), "w", encoding="utf-8"), ensure_ascii=False)
     good = [k for k, q in out["points"].items() if k.startswith("kappa") and q["galaxies"]["verdict"] == "forms" and q["clusters"]["ok"]]

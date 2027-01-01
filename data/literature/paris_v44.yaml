@@ -1149,6 +1149,7 @@ round53:
   source: "note V103 ; dissipative dark matter: Essig et al. 2019 (arXiv:1809.01144) ; c2 instability: Blanchet and Skordis 2024 (arXiv:2404.06584, eqs 6.8-6.9), Ijjas et al. 2016 (arXiv:1604.08586), Firouzjahi et al. 2017 (arXiv:1703.02923) ; read through page summaries"
   c2: {lyman: {k: 1.0, z: 3.0, tolerance: 0.04}, large: {k: 0.2, z: 0.0, tolerance: 0.05}, canonical: 2.0e-3}
   collisions: {kappa_cm2_g: [0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0], nu_kpc2_gyr: [340.0, 3300.0], r500: [0.2, 1.0], cluster_dex: 0.10, galaxies: [0.05, 0.10]}
+  cluster_masses: [3.0e+14, 1.0e+15]
   friction: {gyr: 3.0, z_start: 2.4, gemini: {ideal: [0.65, 0.72, 0.80], viscous: [0.55, 0.62, 0.70]}, growth_loss: [0.30, 0.40]}
   odds: {both: [88.5, 5.5, 3.0, 2.5, 0.5], open: [90.5, 3.5, 3.0, 2.5, 0.5], two_fail: [91.0, 3.0, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
