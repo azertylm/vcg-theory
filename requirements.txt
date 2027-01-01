@@ -6,3 +6,4 @@ pytest>=7.0
 colossus>=1.3
 dynesty>=2.1
 mpmath>=1.3
+sympy>=1.12

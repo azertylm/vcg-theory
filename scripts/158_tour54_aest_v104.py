@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Note V104, tour 54, volet B : la théorie AeST (Skordis et Zlosnik 2021) quand la poussière bouge. Calcul formel, sans simulation.
 
-    python scripts/158_tour54_aest_v104.py        # environ 2 min, sympy
+    python scripts/158_tour54_aest_v104.py        # environ 6 min, sympy
 Sortie : results/tour54_aest_v104.json. Hors audit.
 
 Mouvement lent : d/dt compte e, les vitesses e, les potentiels e^2, et l'action est gardée jusqu'à e^4. Unités c = 1.

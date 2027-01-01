@@ -139,7 +139,7 @@ vcg-theory/
 ├── CITATION.cff                                # Métadonnées de citation GitHub/académique
 ├── LICENSE                                     # Licence MIT (Valentin Richaud, 2026)
 ├── constants.yaml                              # Source unique des constantes V38.3
-├── requirements.txt                            # numpy, scipy, matplotlib, pyyaml, colossus, dynesty, mpmath
+├── requirements.txt                            # numpy, scipy, matplotlib, pyyaml, colossus, dynesty, mpmath, sympy
 ├── run_all.py                                  # Suite V11.1, suite V38.3, tests, export JSON
 ├── .github/workflows/ci.yml                    # Intégration continue GitHub Actions
 ├── docs/
