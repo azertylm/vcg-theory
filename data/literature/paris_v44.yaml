@@ -1153,6 +1153,17 @@ round53:
   atoms_limit_cm2_g: 3.3e-3                                         # after the fact ; Dvorkin, Blum and Kamionkowski 2014 (arXiv:1311.2937), table I, n = 0, CMB + Lyman-alpha, 95 %, read through a page summary
   friction: {gyr: 3.0, z_start: 2.4, gemini: {ideal: [0.65, 0.72, 0.80], viscous: [0.55, 0.62, 0.70]}, growth_loss: [0.30, 0.40]}
   odds: {both: [88.5, 5.5, 3.0, 2.5, 0.5], open: [90.5, 3.5, 3.0, 2.5, 0.5], two_fail: [91.0, 3.0, 3.0, 2.5, 0.5]}
+round54:
+  source: "note V104 ; AeST: Skordis and Zlosnik 2021 (arXiv:2007.00082) and 2022 (arXiv:2109.13287), Mistele, McGaugh and Hossenfelder 2023 (arXiv:2301.03499) ; read through page summaries"
+  dates: [1.5, 1.0, 0.7, 0.5, 0.3]
+  brake_gyr: 3.0
+  early_brake: {date: 0.5, z_start: 2.4}
+  limits: {pass: 4.0, fail: 9.0}
+  gemini:
+    gravity: {"1.5": [91, 94, 97], "1.0": [85, 90, 94], "0.7": [78, 84, 90], "0.5": [70, 77, 85], "0.3": [58, 67, 76]}
+    ratio: {"1.5": [0.61, 0.65, 0.69], "1.0": [0.67, 0.72, 0.77], "0.7": [0.77, 0.82, 0.87], "0.5": [0.90, 0.95, 0.98], "0.3": [0.94, 0.98, 1.00]}
+    delta: {"1.5": [35, 45, 55], "1.0": [22, 30, 40], "0.7": [10, 15, 22], "0.5": [3, 6, 11], "0.3": [0, 2, 5]}
+  odds: {"one": [90.0, 4.0, 3.0, 2.5, 0.5], "window": [90.5, 3.5, 3.0, 2.5, 0.5], "no_date": [91.5, 2.5, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
