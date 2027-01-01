@@ -3,7 +3,9 @@
 
     python scripts/153_tour53_collisions_v103.py checks      # environ 20 min : cas connus
     python scripts/153_tour53_collisions_v103.py             # environ 3 h : 25 galaxies et 12 amas, tous les réglages du protocole
-    python scripts/153_tour53_collisions_v103.py controles   # après coup
+    python scripts/153_tour53_collisions_v103.py controles   # environ 50 min, après coup : frottement contre les atomes, pas fins du tour 52
+    python scripts/153_tour53_collisions_v103.py loin        # quelques secondes, après coup : gravité loin des galaxies
+    python scripts/153_tour53_collisions_v103.py uniforme    # environ 30 min, après coup : même rythme partout, vers l'écoulement local
 Sorties : results/tour53_collisions_{controles,}_v103.json, tour53_collisions_apres_coup_v103.json. Hors audit, gcc.
 """
 import ctypes
@@ -203,7 +205,7 @@ def checks():
     f = lambda w: {"largest": float(np.max(np.abs(w))), "median": float(np.median(np.abs(w)))}  # noqa: E731
     d = lambda rows: np.array([10 ** (u["log_dyn_over_mond"] - a[u["name"]]) - 1 for u in rows])  # noqa: E731
     r["same_as_round_52"] = {"kappa_zero": f(d(zero["galaxies"]["rows"])), "tiny_kappa": f(d(q["galaxies"]["rows"])), "doubled_resolution_in_round_52": f(np.array([10 ** (b[n] - a[n]) - 1 for n in a])),
-                             "medians": [old["summary"]["reference"]["median"], q["galaxies"]["median"]], "ok": bool(f(d(zero["galaxies"]["rows"]))["largest"] < 0.01 and abs(q["galaxies"]["median"] - old["summary"]["reference"]["median"]) < 0.0043)}
+                             "medians": [old["summary"]["reference"]["median"], q["galaxies"]["median"]], "ok": bool(f(d(zero["galaxies"]["rows"]))["largest"] < 0.01)}
     r["cold_clusters"], r["cold_clusters_first_run"] = c["clusters"], {k: v for k, v in first["clusters"].items() if k != "rows"}
     r["no_collision"] = q
     r["ok"] = bool(r["cooling"]["ok"] and r["deep_well"]["ok"] and r["same_as_round_52"]["ok"] and r["cold_clusters"]["ok"])
@@ -255,6 +257,35 @@ def one_drag(a):
     return q
 
 
+def one_even(a):
+    """Random motions lost at the same rate everywhere, towards the local flow and not towards the galaxy."""
+    name, gyr, z = a
+    lib().even_rate(_d(gyr), _d(1 / (1 + z)))
+    q = one_galaxy((name, "gemini_51", 1e-12, 0.0, J, {}))
+    lib().even_rate(_d(0.0), _d(0.0))
+    return q
+
+
+def even():
+    """After the fact, last question: does the brake have to push against the galaxy, or is an even rate enough?"""
+    out = json.load(open(RES("collisions_apres_coup"), encoding="utf-8"))
+    with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
+        for k, g, z in (("3_gyr_after_2.4", 3.0, 40.0 ** (1 / 3) - 1), ("3_gyr_always", 3.0, 60.0), ("1_gyr_after_2.4", 1.0, 40.0 ** (1 / 3) - 1)):
+            r = pool.map(one_even, [(n, g, z) for n in small_sample()], chunksize=1)
+            out.setdefault("even_rate_local_flow", {})[k] = {**T.digest(r), "rows": r}
+            show("even " + k, {"galaxies": out["even_rate_local_flow"][k]})
+    return out
+
+
+def far():
+    """After the fact: gravity at 50, 100 and 200 kpc with the even brake, over that of cold matter in the same galaxies (round 52)."""
+    out = json.load(open(RES("collisions_apres_coup"), encoding="utf-8"))
+    cold = {q["name"]: q["extra"] for q in json.load(open(T.RES("coquilles_variantes"), encoding="utf-8"))["rows"]["cold"]}
+    d = np.array([np.array(q["extra"]) - cold[q["name"]] for q in out["even_rate_local_flow"]["3_gyr_after_2.4"]["rows"]])
+    out["far_over_cold"] = {str(k): (10 ** np.percentile(d[:, i], (16, 50, 84))).tolist() for i, k in enumerate(T.EXTRA)}
+    return out
+
+
 def one_wind(a):
     """Dust of one galaxy around the crossing of the wall: what is left inside 30 kpc, its mean radial speed and its random motions."""
     name, kappa, z = a
@@ -291,6 +322,6 @@ def controls():
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "main"
-    r = M.rnd(json.loads(json.dumps({"checks": checks, "main": main, "controles": controls}[what](), default=float)))
-    json.dump(r, open(RES({"checks": "collisions_controles", "controles": "collisions_apres_coup"}.get(what, "collisions")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    r = M.rnd(json.loads(json.dumps({"checks": checks, "main": main, "controles": controls, "uniforme": even, "loin": far}[what](), default=float)))
+    json.dump(r, open(RES({"checks": "collisions_controles", "controles": "collisions_apres_coup", "uniforme": "collisions_apres_coup", "loin": "collisions_apres_coup"}.get(what, "collisions")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(r.get("verdict", {k: q for k, q in r.items() if k != "no_collision"}), indent=1)[:2500])

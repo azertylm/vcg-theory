@@ -19,10 +19,10 @@ plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 17})
 R = lambda n: json.load(open(os.path.join(BASE, "results", f"tour53_collisions{n}_v103.json"), encoding="utf-8"))  # noqa: E731
 
 pt, late = R("")["points"], R("_apres_coup")
-sets = [("Poussière sans collisions", pt["none"]["galaxies"]["rows"], ORANGE, "o"), ("Avec collisions, 30 cm²/g", pt["kappa_30"]["galaxies"]["rows"], BLUE, "D"), ("Freinée par la galaxie elle-même", late["friction_round_52_fine_steps"]["rows"], AQUA, "s")]
+sets = [("Poussière sans collisions", pt["none"]["galaxies"]["rows"], ORANGE, "o"), ("Avec collisions, 30 cm²/g", pt["kappa_30"]["galaxies"]["rows"], BLUE, "D"), ("Freinée doucement, au même rythme partout", late["even_rate_local_flow"]["3_gyr_after_2.4"]["rows"], AQUA, "s")]
 f = plt.figure(figsize=(16, 9), dpi=100, facecolor=BG)
-f.text(0.06, 0.93, "Avec des collisions, c'est tout ou rien", color=INK, fontsize=32, fontweight="bold", va="center")
-f.text(0.06, 0.865, "Les petites galaxies perdent leur poussière. Dans les grandes, elle tombe au centre en une boule trop lourde.\nIl faudrait qu'elle s'arrête entre les deux, sur la ligne.", color=INK2, fontsize=18, va="center", linespacing=1.4)
+f.text(0.06, 0.94, "Avec des collisions, c'est tout ou rien", color=INK, fontsize=32, fontweight="bold", va="center")
+f.text(0.06, 0.845, "Les petites galaxies perdent leur poussière. Dans les grandes, elle tombe au centre en une boule trop lourde.\nIl faudrait qu'elle s'arrête entre les deux, sur la ligne.", color=INK2, fontsize=18, va="center", linespacing=1.4)
 ax = f.add_axes((0.11, 0.15, 0.83, 0.60), facecolor=BG)
 for q in ax.spines.values():
     q.set_visible(False)

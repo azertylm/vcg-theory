@@ -100,7 +100,7 @@ REQUIRED = [
     "docs/NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md",
     "README_EN.md", "docs/GALERIE.md", "docs/GALLERY_EN.md", "scripts/galerie.py", "docs/README.md", "docs/BILAN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "scripts/index_notes.py", "scripts/figures_accueil.py", "docs/img/vcg_idee_fr.svg", "docs/img/vcg_idee_en.svg", "docs/img/sparc_loi_fr.png", "docs/img/sparc_loi_en.png",
     "docs/NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md",
-    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "docs/NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "docs/NOTE_V100_TOUR_50_FONCTION_LISSE.md", "docs/NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md", "docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md", "docs/img/groupes_v98_fr.png", "docs/img/puits_fr.png", "docs/img/puits_en.png",
+    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "docs/NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "docs/NOTE_V100_TOUR_50_FONCTION_LISSE.md", "docs/NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md", "docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md", "docs/NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md", "docs/img/groupes_v98_fr.png", "docs/img/puits_fr.png", "docs/img/puits_en.png",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -207,6 +207,7 @@ REQUIRED = [
     "scripts/145_tour50_recherche_elargie_v100.py", "tests/test_paris_v100.py",
     "scripts/146_tour51_fonctions_v101.py", "scripts/147_tour51_simulation_v101.py", "scripts/khronon3d_v101.c", "scripts/148_tour51_controles_v101.py", "tests/test_paris_v101.py",
     "scripts/149_tour52_boites_v102.py", "scripts/150_tour52_coquilles_v102.py", "scripts/shells_v102.c", "scripts/151_tour52_lentillage_v102.py", "scripts/152_tour52_marche_v102.py", "tests/test_paris_v102.py",
+    "scripts/153_tour53_collisions_v103.py", "scripts/shells_v103.c", "scripts/154_tour53_terme_c2_v103.py", "scripts/155_tour53_lentillage_v103.py", "scripts/brake_v103.c", "scripts/156_tour53_figure_v103.py", "tests/test_paris_v103.py",
 ]
 
 

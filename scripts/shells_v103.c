@@ -8,6 +8,7 @@ static double RN = 20e-3, CN = 0.005;
 void precision(double rn, double cn) { RN = rn; CN = cn; }
 static void fine(int on) { SOFT = on ? 2e-4 : 0; MINSUB = on ? 1e-6 : 1e-3; MAXSUB = on ? 200000 : 4000; RPARK = on ? 1e-3 : 0; MARGIN = on ? 8e5 : 0; RNEAR = on ? RN : 0; CNEAR = on ? CN : 0.05; }      /* the khronon can give a shell at most 7.4e5 (km/s)^2 */
 
+static double EVEN = 0, EVEN_A = 0;                                  /* after the fact: same rate everywhere, towards the local flow, once a > EVEN_A */
 static double KAPPA = 0, NU = 0;                                     /* Mpc^2 / Msun ; Mpc km/s */
 
 static void collide(const Par *p, const Grid *q, double a, double H, double dt, double *x, double *v, double *L, const double *mass, const int *kind) {
@@ -28,7 +29,7 @@ static void collide(const Par *p, const Grid *q, double a, double H, double dt, 
         for (int k = 0; k < 2; k++) { int o = k ? c2 : c1[i]; double w = mass[i] * (k ? f : 1 - f), *z = s + 9 * (size_t)o, e = v[i] / a - z[6] - z[7] * (x[i] - q->xc[o]) / q->xc[o]; z[8] += w * (e * e + t * t); }
     }
     for (int c = 0; c < nc; c++) { double *z = s + 9 * (size_t)c; if (z[0] <= 0) continue;              /* z[8] becomes the share of the random motion lost in this step */
-        double r = a * q->xc[c], ra = z[0] / (q->V[c] * a * a * a) * KAPPA * sqrt(z[8] / z[0]) * dt, ke = 1 / (1 + ra) * exp(-PI * PI * NU * dt / (r * r)); z[8] = 1 - ke; }
+        double r = a * q->xc[c], ra = z[0] / (q->V[c] * a * a * a) * KAPPA * sqrt(z[8] / z[0]) * dt, ke = 1 / (1 + ra) * exp(-PI * PI * NU * dt / (r * r) - (a > EVEN_A ? EVEN : 0) * dt); z[8] = 1 - ke; }
     for (int i = 0; i < p->np; i++) if (c1[i] >= 0) {
         double f = fabs(w2[i]), g = v[i] / a, dv = 0, sh = 0; int c2 = w2[i] > 0 ? c1[i] + 1 : w2[i] < 0 ? c1[i] - 1 : c1[i];
         for (int k = 0; k < 2; k++) { int o = k ? c2 : c1[i]; double w = k ? f : 1 - f, *z = s + 9 * (size_t)o; dv += w * z[8] * (g - z[6] - z[7] * (x[i] - q->xc[o]) / q->xc[o]); sh += w * z[8]; }
@@ -52,6 +53,7 @@ void drag_on_atoms(double kb, int n, const double *rb, double lr0, double dlr, i
 }
 
 /* kappa in cm^2/g, nu in kpc^2 per Gyr */
+void even_rate(double gyr, double a0) { EVEN = gyr > 0 ? 977.792 / gyr : 0; EVEN_A = a0; }
 void collisions(double kappa, double nu) { KAPPA = kappa * 2.08854e-16; NU = nu * 1e-6 * 977.792; HOOK = kappa > 0 || nu > 0 ? collide : 0; fine(HOOK != 0); }
 
 /* n steps of collisions alone, nothing moves (known case) */

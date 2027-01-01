@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 52](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 53](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -19,7 +19,7 @@
 | La loi de gravité des galaxies, μ₂D | ✅ tient | Dispersion de 0,057 dex sur 145 galaxies, contre 0,0568 pour la meilleure loi connue ([synthèse](SYNTHESE_V38.3_FR.md)). Elle est ajustée, pas démontrée. |
 | Le filtre qui protège le Système solaire | ✅ tient | Il lisse la gravité sur 40 parsecs. Sans filtre, Cassini exclut la loi ([V45](NOTE_V45_CASSINI_Q2.md)). Il se branche aussi sur la version à un seul champ ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). |
 | La stabilité de cette loi | 🟡 à corriger | Elle devient instable là où la gravité dépasse 2,9 × 10⁻¹⁰ m/s². Une loi voisine, stable, décrit aussi bien les galaxies ([V42](NOTE_V42_ACTION_SELLE1.md)). |
-| Le khronon dans l'Univers jeune | 🟡 permis | Son effet sur l'expansion doit rester petit : c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). |
+| Le khronon dans l'Univers jeune | 🟡 permis | Son effet sur l'expansion doit rester petit : c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). Dans la version à un seul champ, il doit même être presque nul, sous 1,1 × 10⁻⁸ ([V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)). |
 | L'énergie noire | ➖ pas expliquée | Elle est ajoutée à la main, comme dans le modèle standard ([V43](NOTE_V43_MATIERE_ENERGIE_NOIRES.md)). |
 | La règle qui dit où le champ s'écoule et où il est au repos | ❌ échoue | Avec un seul champ, ce serait la profondeur du puits de gravité. Testée sur 32 groupes et elliptiques, elle fait moins bien qu'une réponse uniforme ([V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). |
 | Les deux phases, φ = 0 et φ = 1 | ❌ abandonné | La poussière devait être chassée des galaxies. La poussée disponible atteint au mieux 48 % de sa pression ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). |
@@ -107,12 +107,23 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 *Simulation à symétrie sphérique. Détails et réserves dans la [note V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md).*
 
+**Ce que le tour 53 a trouvé :**
+
+- **Rien, dans l'équation, ne calme la poussière.** Le terme c₂ la rend même instable.
+- **Des collisions ne marchent pas non plus.** Les petites galaxies perdent leur poussière, et dans les grandes elle s'effondre au centre.
+- **Le bon frein est connu, pas sa cause :** lent, environ 3 milliards d'années, et au même rythme partout. Avec lui, la bonne gravité apparaît à 96 %. Ce contrôle a été ajouté après coup.
+- **Les cartes de matière du ciel restent le plus gros obstacle.** Ce frein ne répare que la moitié de l'écart.
+
+![Avec des collisions, c'est tout ou rien](img/tour53_tout_ou_rien_fr.png)
+
+*Détails et réserves dans la [note V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md).*
+
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
 | :-: | :--- | :-: | :-: | :--- |
-| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | ❌ | Oui si la poussière est au repos. Mais elle ne se met pas au repos toute seule : 41 % de la gravité voulue |
-| 2 | Donner assez de matière noire jusqu'au bord des amas | 🟡 | 🟡 | Dans les amas, elle coule comme il faut. Dans les groupes, plus petits, le tri échoue |
+| 1 | Donner la bonne gravité sur toute la courbe des galaxies | ✅ | ❌ | Oui si la poussière est au repos. Mais elle ne se met pas au repos toute seule : 41 % de la gravité voulue. Ni c₂ ni des collisions n'y changent rien |
+| 2 | Donner assez de matière noire jusqu'au bord des amas | 🟡 | 🟡 | Dans 12 amas suivis depuis le Big Bang, la gravité à R₅₀₀ est bonne à 6 % près. Dans les groupes, plus petits, le tri échoue |
 | 3 | Ne pas s'emballer dans les vides de l'Univers | ❌ | ✅ | Plus de paroi, plus d'emballement |
 | 4 | Avoir un bilan d'énergie positif | ❌ | 🟡 | Plus rien à expulser ; deux instabilités à surveiller |
 | 5 | Dire où se trouve la poussière à chaque instant | ❌ | ❌ | La règle de la profondeur devait le dire ; elle a échoué |
@@ -124,7 +135,7 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 - Un excès de gravité confirmé dans les étoiles doubles très écartées, si la borne de Saturne tient.
 - Une matière noire détectée en laboratoire, qui rendrait le champ inutile.
-- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 51, une fonction lisse y arrive, à condition que la poussière soit au repos. Au tour 52, elle ne s'y met pas toute seule. La question est devenue : qu'est-ce qui calme la poussière ?
+- La preuve qu'aucune fonction K ne peut à la fois faire grandir les structures et garder les galaxies sans poussière. Gemini a cru l'avoir au tour 48. Mon contre-exemple, l'escalier, est tombé au tour 49. Au tour 51, une fonction lisse y arrive, à condition que la poussière soit au repos. Au tour 52, elle ne s'y met pas toute seule. La question est devenue : qu'est-ce qui calme la poussière ? Au tour 53, ni le terme c₂ ni des collisions n'y arrivent.
 - La preuve que rien, dans l'équation, ne peut calmer la poussière en quelques milliards d'années.
 - Des groupes ou des elliptiques qui contredisent la règle de la profondeur. **C'est arrivé au tour 48.** La version à un seul champ, avec cette règle, ne tient donc pas en l'état. Il reste à voir si une autre règle sort de l'équation.
 
@@ -148,3 +159,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 31 décembre | [Tour 50](NOTE_V100_TOUR_50_FONCTION_LISSE.md) : une fonction lisse réussit quatre épreuves sur cinq, aucune les cinq. La simulation à une dimension est trop clémente |
 | 31 décembre | [Tour 51](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) : une fonction de Gemini réussit les cinq épreuves, en trois dimensions. Mais la poussière tombée avant z = 2,4 ne sort qu'à moitié des galaxies |
 | 1er janvier 2027 | [Tour 52](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) : la gravité modifiée ne se forme pas toute seule, et le lentillage faible rejette la fonction de Gemini. Un frottement de la poussière réglerait le premier point |
+| 1er janvier 2027 | [Tour 53](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) : le terme c₂ et les collisions ne calment pas la poussière. Un frein lent et égal partout le ferait, mais le lentillage faible ne passe pas, même avec lui |

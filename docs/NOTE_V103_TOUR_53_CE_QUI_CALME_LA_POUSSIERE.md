@@ -95,4 +95,136 @@ Un volet dont les cas connus échouent ne compte pas. Le volet A ne change pas l
 
 ## 2. Résultats
 
-*À venir.*
+*Écrit le 1er janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **Le terme c₂ ne calme pas la poussière, il la rend instable.** Gemini a raison. Ici, c₂ doit être sous 1,1 × 10⁻⁸, soit 190 000 fois moins que notre ancienne valeur.
+- **Des collisions qui perdent de l'énergie ne marchent pas non plus : c'est tout ou rien.** Les petites galaxies perdent leur poussière. Dans les grandes, elle tombe au centre en une boule trop lourde. Sur 275 calculs, aucun ne donne la bonne gravité à 10 % près.
+- **Ce qui marche \* : un frein doux, au même rythme partout.** Si la poussière perd son agitation en 3 milliards d'années, dans les régions denses comme dans les autres, la loi MOND apparaît (96 %).
+- **Mais le lentillage faible ne passe toujours pas, même avec ce frein :** Δχ² = 61, contre 120 sans frein. La limite est 4.
+- **Mes parts baissent encore un peu pour la VCG,** selon la règle écrite d'avance : 3,0 % au lieu de 3,5.
+
+![Avec des collisions, c'est tout ou rien](img/tour53_tout_ou_rien_fr.png)
+
+### Volet A. Le terme c₂
+
+**La formule de Gemini est confirmée.** Je l'ai retrouvée avec un logiciel de calcul formel, en gardant toute la relativité générale, dans un espace plat. Elle est exacte à un facteur 2 / (2 + 3c₂) près, qui vaut 1 quand c₂ est petit.
+
+| Épreuve | c₂ positif | c₂ négatif |
+| :--- | --: | --: |
+| Petites structures (k = 1, z = 3, à 4 % près) | sous 1,1 × 10⁻⁸ | sous 1,1 × 10⁻⁸ en valeur absolue |
+| Structures moyennes (k = 0,2, aujourd'hui, à 5 % près) | sous 1,0 × 10⁻⁷ | sous 1,1 × 10⁻⁷ en valeur absolue |
+
+**La borne est presque la même pour les quatre fonctions testées et pour une poussière froide ordinaire.** Elle ne dépend donc pas du choix de K.
+
+**Ce que cela change.** La borne du tour 11 (c₂ < 5,8 × 10⁻³) vaut quand la matière noire est un fluide séparé du khronon. Dans la version à un seul champ, il faut c₂ presque nul. Cette version perd donc aussi l'effet de c₂ sur l'expansion de l'Univers.
+
+**Une nuance pour Gemini.** L'article de Blanchet et Skordis ne donne pas cette instabilité comme raison de mettre c₂ à zéro.
+
+### Volet B. Des collisions qui freinent
+
+**Un premier calcul était faux.** À fort taux de collisions, la poussière s'échappait même des amas, ce qui est impossible. Mes pas de temps étaient trop longs au centre. Je les ai raccourcis, j'ai ajouté un contrôle et j'ai tout refait. Les premiers chiffres sont gardés dans `results/tour53_collisions_premier_calcul_v103.json`, pour mémoire.
+
+| Cas connu | Résultat | Tolérance |
+| :--- | :--- | --: |
+| Une couche agitée se refroidit | 0,3 % d'écart au pire | 2 % |
+| Sans collision, galaxies du tour 52 | 0,9 % d'écart au pire, sur 4 galaxies | 1 % |
+| La même chose, avec les pas fins \*, sur 25 galaxies | La médiane bouge de 1,3 % | — |
+| Puits très profond \* | Les coquilles remontent à la même hauteur, à 7 % près en médiane ; aucune ne s'échappe | 10 % |
+| Amas, matière noire froide, à R₅₀₀ | −0,04 dex | 0,10 |
+| **Amas, matière noire froide, à 0,2 R₅₀₀** | **−0,12 dex : raté de peu** | 0,10 |
+
+Le dernier cas échoue. Le centre des amas ne compte donc pas dans le verdict. Les galaxies suffisent à trancher.
+
+**Gravité dans 25 galaxies, et dans 12 amas.** La densité qui règle les collisions est celle de toute la poussière, nue et polarisée.
+
+| κ, en cm²/g | Médiane, en % de MOND | Trop faible | Bonne à 10 % près | Plus de 2 fois trop forte | Amas, à 0,2 et 1 R₅₀₀, en % de la mesure |
+| :--- | --: | --: | --: | --: | --: |
+| Aucune collision | 40 % | 24 | 1 | 0 | 79 % et 106 % |
+| 0,3 | 37 % | 22 | 0 | 2 | 243 % et 114 % |
+| 1 | 34 % | 18 | 0 | 6 | — |
+| 3 | 31 % | 17 | 0 | 8 | 588 % et 140 % |
+| 10 | 30 % | 16 | 0 | 9 | — |
+| 30 | 55 % | 13 | 0 | 12 | 845 % et 155 % |
+| 100 | 57 % | 13 | 0 | 12 | — |
+| 300 | 693 % | 12 | 0 | 13 | 986 % et 162 % |
+| 1 000 | 1 363 % | 9 | 0 | 16 | — |
+| **Champ à une seule vitesse** | 27 % | 16 | 0 | 9 | 1 147 % et 182 % |
+| Viscosité de Gemini, ν = 340 | 1 412 % | 9 | 0 | 16 | — |
+| Viscosité de Gemini, ν = 3 300 | 46 % | 14 | 0 | 11 | — |
+
+Pour gagner du temps, je n'ai calculé les amas que pour cinq réglages avec collisions, au lieu de tous.
+
+**Verdict : le volet B échoue.** Aucun réglage ne fait apparaître MOND.
+
+**Pourquoi c'est tout ou rien \*.** Les collisions sont plus fréquentes là où la poussière est dense. Le centre se refroidit donc en premier, se resserre, et se refroidit encore plus vite. Une boule se forme.
+
+- Dans un petit halo, la boule n'est pas assez lourde pour se retenir quand la poussière se remet à pousser, vers z = 2,4. Elle s'envole d'un bloc : 855 km/s dans NGC 2976, par exemple.
+- Dans un grand halo, elle reste, et la gravité devient de 2 à plus de 300 fois trop forte.
+
+**Et un frottement contre les atomes de la galaxie \* ?** Même résultat. De 1 à 1 000 cm²/g, aucun réglage ne donne MOND. La limite publiée est de toute façon 0,0033 cm²/g (Dvorkin, Blum et Kamionkowski 2014, arXiv:1311.2937, lu à travers un résumé).
+
+### Le frein qui marche \*
+
+Le tour 52 freinait la poussière par rapport à la galaxie, au même rythme partout. Je croyais que l'important était de s'appuyer sur la galaxie. **C'est faux.** Je l'ai testé en freinant chaque grain par rapport à ses voisins seulement :
+
+| Agitation perdue en… | Médiane, en % de MOND | 68 % des galaxies |
+| :--- | --: | --: |
+| 3 milliards d'années, par rapport à la galaxie (tour 52, pas plus fins) | 97 % | 74 à 99 % |
+| **3 milliards d'années, par rapport aux voisins** | **96 %** | 76 à 99 % |
+| La même chose, depuis le début | 96 % | 73 à 99 % |
+| 1 milliard d'années, par rapport aux voisins | 89 % | 55 à 99 % |
+
+**Ce qui compte, c'est donc un rythme égal partout, et lent.** Un milliard d'années est déjà un peu trop rapide. Une collision ordinaire ne fait pas cela, car son rythme suit la densité. Je ne connais pas de mécanisme qui le fasse.
+
+Les galaxies massives restent trop faibles de 20 à 35 %, même avec des pas plus fins. Ce n'était donc pas une erreur de calcul du tour 52.
+
+### Volet C. Le lentillage avec ce frein
+
+Le frein est celui qui marche dans les galaxies : 3 milliards d'années, par rapport aux voisins. Les cas connus passent : l'agitation décroît comme prévu, et une vague douce n'est pas freinée (moins de 0,01 % d'écart).
+
+| Données ajustées avec Planck et DESI | Sans frein (tour 52) | Avec frein |
+| :--- | --: | --: |
+| **DES et KiDS** | + 120 | **+ 61** |
+| DES seul | + 36 | + 27 |
+| KiDS seul | + 97 | + 46 |
+
+**Le frein ne répare que la moitié du problème.** À k = 1 par Mpc et z = 0,5, il reste 60 % de la puissance normale, contre 40 % sans frein. L'agitation n'explique donc pas tout. Même bien rangée, une galaxie de la VCG pèse moins loin de son centre : à 200 kpc, sa gravité ne vaut que 57 % de celle d'un halo ordinaire \*.
+
+**Réserves.** Ma grille fait 0,5 Mpc dans la petite boîte : le frein y rassemble la poussière au centre des cellules, et ajoute trop de puissance au-delà de k = 2. Le rapport est calculé pour une seule fonction K et une seule cosmologie.
+
+### Verdicts
+
+| | Prédiction | Confiance | Résultat |
+| :--- | :--- | --: | :-: |
+| W1 | Borne sur \|c₂\| sous 10⁻⁷ | 85 % | ✓ (1,1 × 10⁻⁸) |
+| W2 | Un des réglages κ fait apparaître MOND | 20 % | ✗ |
+| W3 | Sans collision, les amas gardent leur gravité à R₅₀₀ | 60 % | ✓ (+ 0,02 dex) |
+| W4 | Aucun κ ne passe galaxies et amas à la fois | 85 % | ✓ |
+| W5 | Le champ à une seule vitesse entasse la poussière au centre | 75 % | ✗ (vrai pour 9 galaxies sur 25) |
+| W6 | Rapport des puissances au-dessus de 0,50 | 65 % | ✓ (0,60) |
+| W7 | Le lentillage ne passe toujours pas | 80 % | ✓ |
+| W8 | La viscosité de Gemini (340) ne fait pas apparaître MOND | 65 % | ✓ |
+
+**6 sur 8.**
+
+**Gemini : 3 sur 4.** Il avait raison sur c₂, sur le lentillage qui ne passe pas, et sur la croissance réduite par un frottement uniforme (36 %, pour 30 à 40 annoncés). Son rapport des puissances (0,65 à 0,80) est un peu trop haut.
+
+### Les parts
+
+Les volets B et C échouent. La règle écrite d'avance s'applique :
+
+| Matière noire | Avant | Après | Gemini |
+| :--- | --: | --: | --: |
+| Une ou plusieurs particules | 90,5 % | **91,0 %** | 89,0 % |
+| Hybride, dont la VCG | 3,5 % | **3,0 %** | 2,5 % |
+| MOND | 3,0 % | 3,0 % | 2,5 % |
+| Trous noirs du Big Bang | 2,5 % | 2,5 % | 4,5 % |
+| Autre | 0,5 % | 0,5 % | 1,5 % |
+
+### Ce que ce tour change pour la VCG
+
+1. **Le frein demandé est maintenant décrit précisément :** lent (environ 3 milliards d'années), égal partout, et sans gêner les grands mouvements. L'équation ne le contient pas.
+2. **Le lentillage devient l'obstacle principal.** Même avec ce frein, les halos se vident trop tôt.
+3. **Un réglage n'a pas encore été essayé : la date.** Ici, la poussière quitte les halos vers z = 2,4, il y a 11 milliards d'années. Avec un frein de 3 milliards d'années, elle pourrait partir bien plus tard. Le ciel verrait alors des halos pleins plus longtemps. C'est le calcul du prochain tour.

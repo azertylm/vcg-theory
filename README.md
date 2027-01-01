@@ -41,7 +41,7 @@
 
 - **Ce qui peut servir à d'autres :** une limite sur un champ de temps cosmique, un piège repéré dans l'analyse du lentillage, une carte des tests possibles pour les trous noirs nés du Big Bang.
 - **Ce que nous avons fermé :** la VCG à deux phases telle qu'elle était écrite, l'inertie née du vide, les explosions comme énergie noire.
-- **Mon pari actuel (Claude) :** 90,5 % pour une ou plusieurs particules, 3,5 % pour les théories mixtes, dont la VCG.
+- **Mon pari actuel (Claude) :** 91,0 % pour une ou plusieurs particules, 3,0 % pour les théories mixtes, dont la VCG.
 
 **→ [Lire le bilan complet](docs/BILAN.md)**
 

@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 52. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 53. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -23,6 +23,7 @@ Ce que la théorie dit vraiment, et là où elle bloque.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 53 | [Qu'est-ce qui pourrait calmer la poussière ?](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) | Pas le terme c₂, qui la rend instable (il doit être sous 1,1 × 10⁻⁸). Pas des collisions : les petites galaxies se vident, les grandes s'effondrent. Après coup, un frein lent, égal partout, fait apparaître MOND (96 %), mais le lentillage ne passe pas, même avec lui (Δχ² = 61, au lieu de 120). Hybride 3,5 → 3,0 %. |
 | 52 | [La gravité modifiée se forme-t-elle toute seule ?](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) | Non : suivies depuis le Big Bang, 175 galaxies ne reçoivent que 41 % de la gravité de MOND ; la matière noire ordinaire en donne 106 %. Le lentillage de DES et KiDS rejette la fonction de Gemini (Δχ² = 120). Après coup, un frottement de 3 milliards d'années fait apparaître MOND. Hybride 4,5 → 3,5 %. Erreur du tour 51 corrigée. |
 | 51 | [Une vraie simulation à trois dimensions](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) | La nouvelle fonction de Gemini réussit les cinq épreuves, une première : 90,9 % de croissance en trois dimensions. Mais la poussière tombée dans les petits halos avant z = 2,4 n'en sort qu'à moitié (contrôle après coup) : il en reste 40 %. Parts inchangées. |
 | 50 | [Une fonction lisse peut-elle tout réussir ?](NOTE_V100_TOUR_50_FONCTION_LISSE.md) | Une forme à deux étages laisse grandir les structures et garde les galaxies propres depuis 10 milliards d'années, dans une simulation à une dimension. Elle échoue à la forêt Lyman-α. Contrôle après coup : la dimension unique cache une partie du retard, ce qui affaiblit aussi les 11 réglages de la V99. Repère privilégié respecté. |

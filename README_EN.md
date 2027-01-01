@@ -32,7 +32,7 @@
 
 ## Has this advanced human knowledge?
 
-Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 90.5% for one or several particles and 3.5% for hybrid theories, VCG included.
+Not in the sense of a discovery. Perhaps a little, as an open worksite: dead ends closed with their calculations, checks of published results, and a method where each prediction is written before the result. Experts would have to judge. Claude's current bet is 91.0% for one or several particles and 3.0% for hybrid theories, VCG included.
 
 The full review is in French: [docs/BILAN.md](docs/BILAN.md).
 

@@ -4288,5 +4288,2211 @@
    }
   ]
  },
- "published_limit_cm2_g": 0.0033
+ "published_limit_cm2_g": 0.0033,
+ "even_rate_local_flow": {
+  "3_gyr_after_2.4": {
+   "n": 25,
+   "median": -0.018555,
+   "scatter": 0.0564009,
+   "p16_p84": [
+    -0.119261,
+    -0.00645912
+   ],
+   "last_point": -0.0266682,
+   "newton": -0.562512,
+   "extra_kpc": {
+    "50.0": -0.129426,
+    "100.0": -0.240587,
+    "200.0": -0.38599
+   },
+   "bare_over_baryons": 5.93875e-05,
+   "obs_over_dyn": [
+    0.0110383,
+    0.185629
+   ],
+   "obs_over_mond": [
+    -0.0230372,
+    0.170043
+   ],
+   "bad_steps": 0,
+   "verdict": "forms",
+   "rows": [
+    {
+     "name": "NGC6789",
+     "model": "gemini_51",
+     "m_bar": 72610000.0,
+     "m_halo": 27469900000.0,
+     "log_dyn_over_mond": -0.118552,
+     "last_point": -0.0533605,
+     "extra": [
+      0.242634,
+      0.119283,
+      -0.0554208
+     ],
+     "newton": -0.483081,
+     "bare_over_baryons": 2.46696e-07,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.118552,
+     "obs_over_dyn": 0.427115,
+     "obs_over_mond": 0.308563,
+     "stat": {
+      "worst": 9.99949e-06,
+      "iterations": 1.73937,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07866",
+     "model": "gemini_51",
+     "m_bar": 218940000.0,
+     "m_halo": 30085900000.0,
+     "log_dyn_over_mond": -0.0321533,
+     "last_point": -0.0453559,
+     "extra": [
+      0.0412257,
+      -0.0858302,
+      -0.266452
+     ],
+     "newton": -0.697283,
+     "bare_over_baryons": 3.21179e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0321533,
+     "obs_over_dyn": -0.180189,
+     "obs_over_mond": -0.212342,
+     "stat": {
+      "worst": 9.9793e-06,
+      "iterations": 1.71875,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "DDO064",
+     "model": "gemini_51",
+     "m_bar": 359130000.0,
+     "m_halo": 33246200000.0,
+     "log_dyn_over_mond": -0.00837043,
+     "last_point": -0.0205255,
+     "extra": [
+      -0.109117,
+      -0.23931,
+      -0.421184
+     ],
+     "newton": -0.634279,
+     "bare_over_baryons": 3.38384e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00837043,
+     "obs_over_dyn": -0.0121834,
+     "obs_over_mond": -0.0205538,
+     "stat": {
+      "worst": 9.967e-06,
+      "iterations": 1.75887,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07603",
+     "model": "gemini_51",
+     "m_bar": 531140000.0,
+     "m_halo": 48180100000.0,
+     "log_dyn_over_mond": -0.0207479,
+     "last_point": -0.0199669,
+     "extra": [
+      0.0289207,
+      -0.106443,
+      -0.307668
+     ],
+     "newton": -0.617871,
+     "bare_over_baryons": 8.88667e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0207479,
+     "obs_over_dyn": 0.14882,
+     "obs_over_mond": 0.128072,
+     "stat": {
+      "worst": 9.96268e-06,
+      "iterations": 1.87237,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07608",
+     "model": "gemini_51",
+     "m_bar": 843550000.0,
+     "m_halo": 41446700000.0,
+     "log_dyn_over_mond": -0.0065522,
+     "last_point": -0.0266682,
+     "extra": [
+      -0.129426,
+      -0.270012,
+      -0.464537
+     ],
+     "newton": -0.744844,
+     "bare_over_baryons": 8.63135e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0065522,
+     "obs_over_dyn": 0.168589,
+     "obs_over_mond": 0.162037,
+     "stat": {
+      "worst": 9.96928e-06,
+      "iterations": 1.75475,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "DDO170",
+     "model": "gemini_51",
+     "m_bar": 1249050000.0,
+     "m_halo": 56374800000.0,
+     "log_dyn_over_mond": -0.00865187,
+     "last_point": -0.0138952,
+     "extra": [
+      -0.207402,
+      -0.364114,
+      -0.569844
+     ],
+     "newton": -0.782079,
+     "bare_over_baryons": 5.93875e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00865187,
+     "obs_over_dyn": -0.162953,
+     "obs_over_mond": -0.171605,
+     "stat": {
+      "worst": 9.99875e-06,
+      "iterations": 1.82688,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07399",
+     "model": "gemini_51",
+     "m_bar": 1568850000.0,
+     "m_halo": 78106900000.0,
+     "log_dyn_over_mond": -0.012209,
+     "last_point": -0.0146778,
+     "extra": [
+      -0.0536145,
+      -0.168283,
+      -0.38599
+     ],
+     "newton": -0.581056,
+     "bare_over_baryons": 1.25021e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.012209,
+     "obs_over_dyn": 0.352896,
+     "obs_over_mond": 0.340687,
+     "stat": {
+      "worst": 9.99381e-06,
+      "iterations": 1.97713,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC2976",
+     "model": "gemini_51",
+     "m_bar": 1914260000.0,
+     "m_halo": 125711000000.0,
+     "log_dyn_over_mond": -0.018555,
+     "last_point": -0.0175151,
+     "extra": [
+      0.053624,
+      -0.123718,
+      -0.240951
+     ],
+     "newton": -0.280573,
+     "bare_over_baryons": 7.96328e-07,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.018555,
+     "obs_over_dyn": -0.0178083,
+     "obs_over_mond": -0.0363633,
+     "stat": {
+      "worst": 4.78095e-05,
+      "iterations": 2.33387,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC04499",
+     "model": "gemini_51",
+     "m_bar": 2239000000.0,
+     "m_halo": 88845500000.0,
+     "log_dyn_over_mond": -0.00597043,
+     "last_point": -0.0106986,
+     "extra": [
+      -0.0925041,
+      -0.243921,
+      -0.468961
+     ],
+     "newton": -0.605161,
+     "bare_over_baryons": 1.79214e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00597043,
+     "obs_over_dyn": -0.0658304,
+     "obs_over_mond": -0.0718008,
+     "stat": {
+      "worst": 9.99765e-06,
+      "iterations": 1.94312,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07261",
+     "model": "gemini_51",
+     "m_bar": 2722540000.0,
+     "m_halo": 93741800000.0,
+     "log_dyn_over_mond": -0.0109578,
+     "last_point": -0.016267,
+     "extra": [
+      -0.0772279,
+      -0.16779,
+      -0.392403
+     ],
+     "newton": -0.562512,
+     "bare_over_baryons": 1.27559e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0109578,
+     "obs_over_dyn": 0.0110383,
+     "obs_over_mond": 8.04627e-05,
+     "stat": {
+      "worst": 9.98564e-06,
+      "iterations": 1.983,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC05750",
+     "model": "gemini_51",
+     "m_bar": 3129670000.0,
+     "m_halo": 125112000000.0,
+     "log_dyn_over_mond": 0.000136754,
+     "last_point": -0.0211567,
+     "extra": [
+      -0.158708,
+      -0.417261,
+      -0.577952
+     ],
+     "newton": -0.763238,
+     "bare_over_baryons": 0.000132067,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": 0.000136754,
+     "obs_over_dyn": -0.209852,
+     "obs_over_mond": -0.209715,
+     "stat": {
+      "worst": 9.97982e-06,
+      "iterations": 1.993,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC06628",
+     "model": "gemini_51",
+     "m_bar": 3864500000.0,
+     "m_halo": 131839000000.0,
+     "log_dyn_over_mond": -0.00733639,
+     "last_point": -0.0131875,
+     "extra": [
+      -0.0624565,
+      -0.233114,
+      -0.364049
+     ],
+     "newton": -0.587328,
+     "bare_over_baryons": 1.48688e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00733639,
+     "obs_over_dyn": -0.449188,
+     "obs_over_mond": -0.456525,
+     "stat": {
+      "worst": 9.96997e-06,
+      "iterations": 2.077,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7793",
+     "model": "gemini_51",
+     "m_bar": 4670130000.0,
+     "m_halo": 178234000000.0,
+     "log_dyn_over_mond": -0.0139376,
+     "last_point": -0.0130397,
+     "extra": [
+      -0.0871622,
+      -0.230911,
+      -0.359251
+     ],
+     "newton": -0.338178,
+     "bare_over_baryons": 1.21516e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0139376,
+     "obs_over_dyn": 0.00633835,
+     "obs_over_mond": -0.00759929,
+     "stat": {
+      "worst": 9.99124e-06,
+      "iterations": 2.54575,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC05005",
+     "model": "gemini_51",
+     "m_bar": 6163690000.0,
+     "m_halo": 137585000000.0,
+     "log_dyn_over_mond": -0.00752092,
+     "last_point": -0.0517849,
+     "extra": [
+      -0.185902,
+      -0.437905,
+      -0.608546
+     ],
+     "newton": -0.731684,
+     "bare_over_baryons": 0.000189317,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00752092,
+     "obs_over_dyn": -0.142182,
+     "obs_over_mond": -0.149703,
+     "stat": {
+      "worst": 9.97438e-06,
+      "iterations": 2.0135,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC6503",
+     "model": "gemini_51",
+     "m_bar": 8742020000.0,
+     "m_halo": 243303000000.0,
+     "log_dyn_over_mond": -0.0676429,
+     "last_point": -0.115702,
+     "extra": [
+      -0.182151,
+      -0.308925,
+      -0.395181
+     ],
+     "newton": -0.576528,
+     "bare_over_baryons": 0.00014977,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0676429,
+     "obs_over_dyn": 0.0794612,
+     "obs_over_mond": 0.0118183,
+     "stat": {
+      "worst": 9.9633e-06,
+      "iterations": 3.016,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 3,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4183",
+     "model": "gemini_51",
+     "m_bar": 10082000000.0,
+     "m_halo": 221964000000.0,
+     "log_dyn_over_mond": -0.00358604,
+     "last_point": -0.00159802,
+     "extra": [
+      -0.0128134,
+      -0.258469,
+      -0.416866
+     ],
+     "newton": -0.571262,
+     "bare_over_baryons": 0.00011527,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00358604,
+     "obs_over_dyn": -0.0194512,
+     "obs_over_mond": -0.0230372,
+     "stat": {
+      "worst": 9.96279e-06,
+      "iterations": 2.42738,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 1,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC3917",
+     "model": "gemini_51",
+     "m_bar": 13494000000.0,
+     "m_halo": 335038000000.0,
+     "log_dyn_over_mond": -0.00186973,
+     "last_point": 0.00211874,
+     "extra": [
+      0.0187111,
+      -0.163179,
+      -0.324327
+     ],
+     "newton": -0.453455,
+     "bare_over_baryons": 4.10262e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00186973,
+     "obs_over_dyn": 0.022473,
+     "obs_over_mond": 0.0206032,
+     "stat": {
+      "worst": 9.99641e-06,
+      "iterations": 2.492,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 1,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC06973",
+     "model": "gemini_51",
+     "m_bar": 29266500000.0,
+     "m_halo": 722775000000.0,
+     "log_dyn_over_mond": -0.0951788,
+     "last_point": -0.174108,
+     "extra": [
+      -0.427456,
+      -0.538052,
+      -0.404929
+     ],
+     "newton": -0.145236,
+     "bare_over_baryons": 0.000193725,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0951788,
+     "obs_over_dyn": -0.0335611,
+     "obs_over_mond": -0.12874,
+     "stat": {
+      "worst": 8.23783e-05,
+      "iterations": 4.149,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7814",
+     "model": "gemini_51",
+     "m_bar": 38687600000.0,
+     "m_halo": 1142450000000.0,
+     "log_dyn_over_mond": -0.173511,
+     "last_point": -0.297059,
+     "extra": [
+      -0.438137,
+      -0.503642,
+      -0.53335
+     ],
+     "newton": -0.264167,
+     "bare_over_baryons": 0.000255919,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.173511,
+     "obs_over_dyn": 0.253796,
+     "obs_over_mond": 0.0802847,
+     "stat": {
+      "worst": 2.10607e-05,
+      "iterations": 4.83713,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 6,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4217",
+     "model": "gemini_51",
+     "m_bar": 46057000000.0,
+     "m_halo": 1452600000000.0,
+     "log_dyn_over_mond": -0.129162,
+     "last_point": -0.240072,
+     "extra": [
+      -0.372345,
+      -0.403723,
+      -0.450751
+     ],
+     "newton": -0.207863,
+     "bare_over_baryons": 0.000335283,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.129162,
+     "obs_over_dyn": -0.05611,
+     "obs_over_mond": -0.185272,
+     "stat": {
+      "worst": 3.03903e-05,
+      "iterations": 4.64138,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 4,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4157",
+     "model": "gemini_51",
+     "m_bar": 63750600000.0,
+     "m_halo": 2258710000000.0,
+     "log_dyn_over_mond": -0.108533,
+     "last_point": -0.158222,
+     "extra": [
+      -0.192465,
+      -0.240587,
+      -0.215013
+     ],
+     "newton": -0.334235,
+     "bare_over_baryons": 0.00025677,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.108533,
+     "obs_over_dyn": 0.0185077,
+     "obs_over_mond": -0.0900256,
+     "stat": {
+      "worst": 2.96863e-05,
+      "iterations": 4.29913,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 4,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC11914",
+     "model": "gemini_51",
+     "m_bar": 76195000000.0,
+     "m_halo": 5198170000000.0,
+     "log_dyn_over_mond": -0.0237589,
+     "last_point": -0.106237,
+     "extra": [
+      -0.203074,
+      -0.071132,
+      0.0196476
+     ],
+     "newton": -0.0608222,
+     "bare_over_baryons": 0.00160613,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0237589,
+     "obs_over_dyn": 0.14882,
+     "obs_over_mond": 0.125061,
+     "stat": {
+      "worst": 5.39617e-05,
+      "iterations": 6.84962,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 58,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC2841",
+     "model": "gemini_51",
+     "m_bar": 107061000000.0,
+     "m_halo": 9165890000000.0,
+     "log_dyn_over_mond": -0.101497,
+     "last_point": -0.184525,
+     "extra": [
+      -0.18116,
+      -0.117243,
+      0.095503
+     ],
+     "newton": -0.315748,
+     "bare_over_baryons": 0.00923644,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.101497,
+     "obs_over_dyn": 0.286644,
+     "obs_over_mond": 0.185146,
+     "stat": {
+      "worst": 6.00692e-05,
+      "iterations": 8.17025,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 78,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7331",
+     "model": "gemini_51",
+     "m_bar": 140035000000.0,
+     "m_halo": 18985500000000.0,
+     "log_dyn_over_mond": -0.167509,
+     "last_point": -0.309612,
+     "extra": [
+      -0.340508,
+      -0.370517,
+      0.0887802
+     ],
+     "newton": -0.256324,
+     "bare_over_baryons": 0.00336824,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.167509,
+     "obs_over_dyn": 0.0968136,
+     "obs_over_mond": -0.0706951,
+     "stat": {
+      "worst": 9.96039e-05,
+      "iterations": 6.85963,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 62,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC11455",
+     "model": "gemini_51",
+     "m_bar": 204897000000.0,
+     "m_halo": 52772500000000.0,
+     "log_dyn_over_mond": -0.122982,
+     "last_point": -0.262414,
+     "extra": [
+      -0.283049,
+      -0.308154,
+      -0.171013
+     ],
+     "newton": -0.231459,
+     "bare_over_baryons": 0.00879817,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.122982,
+     "obs_over_dyn": 0.0821734,
+     "obs_over_mond": -0.0408086,
+     "stat": {
+      "worst": 9.83932e-05,
+      "iterations": 5.432,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 27,
+      "kept": 0,
+      "parked": 0.0
+     }
+    }
+   ]
+  },
+  "3_gyr_always": {
+   "n": 25,
+   "median": -0.0164132,
+   "scatter": 0.0657961,
+   "p16_p84": [
+    -0.13657,
+    -0.00497771
+   ],
+   "last_point": -0.0430913,
+   "newton": -0.562512,
+   "extra_kpc": {
+    "50.0": -0.142234,
+    "100.0": -0.255784,
+    "200.0": -0.406015
+   },
+   "bare_over_baryons": 5.90101e-05,
+   "obs_over_dyn": [
+    0.0104084,
+    0.188525
+   ],
+   "obs_over_mond": [
+    -0.0230372,
+    0.170043
+   ],
+   "bad_steps": 0,
+   "verdict": "forms",
+   "rows": [
+    {
+     "name": "NGC6789",
+     "model": "gemini_51",
+     "m_bar": 72610000.0,
+     "m_halo": 27469900000.0,
+     "log_dyn_over_mond": -0.13632,
+     "last_point": -0.0574009,
+     "extra": [
+      0.220057,
+      0.0987716,
+      -0.0877222
+     ],
+     "newton": -0.483081,
+     "bare_over_baryons": 2.37168e-07,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.13632,
+     "obs_over_dyn": 0.444883,
+     "obs_over_mond": 0.308563,
+     "stat": {
+      "worst": 2.51707e-05,
+      "iterations": 1.87037,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 2,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07866",
+     "model": "gemini_51",
+     "m_bar": 218940000.0,
+     "m_halo": 30085900000.0,
+     "log_dyn_over_mond": -0.0296565,
+     "last_point": -0.0430913,
+     "extra": [
+      0.0207841,
+      -0.10638,
+      -0.297808
+     ],
+     "newton": -0.697283,
+     "bare_over_baryons": 3.13278e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0296565,
+     "obs_over_dyn": -0.182686,
+     "obs_over_mond": -0.212342,
+     "stat": {
+      "worst": 9.96467e-06,
+      "iterations": 1.87662,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 2,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "DDO064",
+     "model": "gemini_51",
+     "m_bar": 359130000.0,
+     "m_halo": 33246200000.0,
+     "log_dyn_over_mond": -0.00797565,
+     "last_point": -0.0195598,
+     "extra": [
+      -0.121524,
+      -0.255784,
+      -0.448164
+     ],
+     "newton": -0.634279,
+     "bare_over_baryons": 3.28109e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00797565,
+     "obs_over_dyn": -0.0125781,
+     "obs_over_mond": -0.0205538,
+     "stat": {
+      "worst": 9.98528e-06,
+      "iterations": 1.85137,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07603",
+     "model": "gemini_51",
+     "m_bar": 531140000.0,
+     "m_halo": 48180100000.0,
+     "log_dyn_over_mond": -0.0162673,
+     "last_point": -0.0223396,
+     "extra": [
+      0.01613,
+      -0.119483,
+      -0.331737
+     ],
+     "newton": -0.617871,
+     "bare_over_baryons": 8.64389e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0162673,
+     "obs_over_dyn": 0.144339,
+     "obs_over_mond": 0.128072,
+     "stat": {
+      "worst": 9.99127e-06,
+      "iterations": 2.02513,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 3,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07608",
+     "model": "gemini_51",
+     "m_bar": 843550000.0,
+     "m_halo": 41446700000.0,
+     "log_dyn_over_mond": -0.0053462,
+     "last_point": -0.020301,
+     "extra": [
+      -0.142234,
+      -0.286711,
+      -0.491096
+     ],
+     "newton": -0.744844,
+     "bare_over_baryons": 8.4688e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0053462,
+     "obs_over_dyn": 0.167383,
+     "obs_over_mond": 0.162037,
+     "stat": {
+      "worst": 9.99696e-06,
+      "iterations": 1.8595,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 2,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "DDO170",
+     "model": "gemini_51",
+     "m_bar": 1249050000.0,
+     "m_halo": 56374800000.0,
+     "log_dyn_over_mond": -0.0039142,
+     "last_point": 0.00181482,
+     "extra": [
+      -0.221954,
+      -0.37733,
+      -0.593741
+     ],
+     "newton": -0.782079,
+     "bare_over_baryons": 5.90101e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0039142,
+     "obs_over_dyn": -0.167691,
+     "obs_over_mond": -0.171605,
+     "stat": {
+      "worst": 3.06551e-05,
+      "iterations": 1.94512,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 3,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07399",
+     "model": "gemini_51",
+     "m_bar": 1568850000.0,
+     "m_halo": 78106900000.0,
+     "log_dyn_over_mond": -0.0129618,
+     "last_point": -0.0158382,
+     "extra": [
+      -0.057745,
+      -0.177176,
+      -0.406015
+     ],
+     "newton": -0.581056,
+     "bare_over_baryons": 1.22501e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0129618,
+     "obs_over_dyn": 0.353649,
+     "obs_over_mond": 0.340687,
+     "stat": {
+      "worst": 9.99362e-06,
+      "iterations": 2.23362,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC2976",
+     "model": "gemini_51",
+     "m_bar": 1914260000.0,
+     "m_halo": 125711000000.0,
+     "log_dyn_over_mond": -0.0399125,
+     "last_point": -0.0527365,
+     "extra": [
+      0.0325851,
+      -0.141267,
+      -0.261689
+     ],
+     "newton": -0.280573,
+     "bare_over_baryons": 7.96827e-07,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0399125,
+     "obs_over_dyn": 0.0035492,
+     "obs_over_mond": -0.0363633,
+     "stat": {
+      "worst": 9.99778e-06,
+      "iterations": 2.52438,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC04499",
+     "model": "gemini_51",
+     "m_bar": 2239000000.0,
+     "m_halo": 88845500000.0,
+     "log_dyn_over_mond": -0.00518029,
+     "last_point": -0.0103199,
+     "extra": [
+      -0.104068,
+      -0.259292,
+      -0.48846
+     ],
+     "newton": -0.605161,
+     "bare_over_baryons": 1.79107e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00518029,
+     "obs_over_dyn": -0.0666206,
+     "obs_over_mond": -0.0718008,
+     "stat": {
+      "worst": 9.99466e-06,
+      "iterations": 2.11863,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 3,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07261",
+     "model": "gemini_51",
+     "m_bar": 2722540000.0,
+     "m_halo": 93741800000.0,
+     "log_dyn_over_mond": -0.0103279,
+     "last_point": -0.0189243,
+     "extra": [
+      -0.0828587,
+      -0.182469,
+      -0.413445
+     ],
+     "newton": -0.562512,
+     "bare_over_baryons": 1.25922e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0103279,
+     "obs_over_dyn": 0.0104084,
+     "obs_over_mond": 8.04627e-05,
+     "stat": {
+      "worst": 9.99017e-06,
+      "iterations": 2.18975,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 4,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC05750",
+     "model": "gemini_51",
+     "m_bar": 3129670000.0,
+     "m_halo": 125112000000.0,
+     "log_dyn_over_mond": -0.00266682,
+     "last_point": -0.0113507,
+     "extra": [
+      -0.179717,
+      -0.440324,
+      -0.60265
+     ],
+     "newton": -0.763238,
+     "bare_over_baryons": 0.000129479,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00266682,
+     "obs_over_dyn": -0.207049,
+     "obs_over_mond": -0.209715,
+     "stat": {
+      "worst": 9.97403e-06,
+      "iterations": 2.12175,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC06628",
+     "model": "gemini_51",
+     "m_bar": 3864500000.0,
+     "m_halo": 131839000000.0,
+     "log_dyn_over_mond": -0.00571159,
+     "last_point": -0.0150064,
+     "extra": [
+      -0.0714578,
+      -0.245532,
+      -0.381283
+     ],
+     "newton": -0.587328,
+     "bare_over_baryons": 1.47532e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00571159,
+     "obs_over_dyn": -0.450813,
+     "obs_over_mond": -0.456525,
+     "stat": {
+      "worst": 9.96354e-06,
+      "iterations": 2.19875,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7793",
+     "model": "gemini_51",
+     "m_bar": 4670130000.0,
+     "m_halo": 178234000000.0,
+     "log_dyn_over_mond": -0.0164132,
+     "last_point": -0.0157784,
+     "extra": [
+      -0.106994,
+      -0.254305,
+      -0.377676
+     ],
+     "newton": -0.338178,
+     "bare_over_baryons": 1.7792e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0164132,
+     "obs_over_dyn": 0.00881386,
+     "obs_over_mond": -0.00759929,
+     "stat": {
+      "worst": 6.93689e-05,
+      "iterations": 2.748,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC05005",
+     "model": "gemini_51",
+     "m_bar": 6163690000.0,
+     "m_halo": 137585000000.0,
+     "log_dyn_over_mond": -0.00622317,
+     "last_point": -0.0496432,
+     "extra": [
+      -0.20318,
+      -0.462319,
+      -0.635507
+     ],
+     "newton": -0.731684,
+     "bare_over_baryons": 0.000184138,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00622317,
+     "obs_over_dyn": -0.14348,
+     "obs_over_mond": -0.149703,
+     "stat": {
+      "worst": 9.98685e-06,
+      "iterations": 2.179,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC6503",
+     "model": "gemini_51",
+     "m_bar": 8742020000.0,
+     "m_halo": 243303000000.0,
+     "log_dyn_over_mond": -0.128064,
+     "last_point": -0.195325,
+     "extra": [
+      -0.281478,
+      -0.414582,
+      -0.450198
+     ],
+     "newton": -0.576528,
+     "bare_over_baryons": 0.000182193,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.128064,
+     "obs_over_dyn": 0.139882,
+     "obs_over_mond": 0.0118183,
+     "stat": {
+      "worst": 9.98755e-06,
+      "iterations": 3.17963,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 7,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4183",
+     "model": "gemini_51",
+     "m_bar": 10082000000.0,
+     "m_halo": 221964000000.0,
+     "log_dyn_over_mond": -0.00364294,
+     "last_point": -0.00280886,
+     "extra": [
+      -0.0470999,
+      -0.281176,
+      -0.438547
+     ],
+     "newton": -0.571262,
+     "bare_over_baryons": 0.00011232,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00364294,
+     "obs_over_dyn": -0.0193943,
+     "obs_over_mond": -0.0230372,
+     "stat": {
+      "worst": 7.40752e-05,
+      "iterations": 2.47112,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 6,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC3917",
+     "model": "gemini_51",
+     "m_bar": 13494000000.0,
+     "m_halo": 335038000000.0,
+     "log_dyn_over_mond": -0.00296607,
+     "last_point": -0.00190961,
+     "extra": [
+      0.021094,
+      -0.195636,
+      -0.352499
+     ],
+     "newton": -0.453455,
+     "bare_over_baryons": 4.01893e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00296607,
+     "obs_over_dyn": 0.0235693,
+     "obs_over_mond": 0.0206032,
+     "stat": {
+      "worst": 9.9968e-06,
+      "iterations": 2.566,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 5,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC06973",
+     "model": "gemini_51",
+     "m_bar": 29266500000.0,
+     "m_halo": 722775000000.0,
+     "log_dyn_over_mond": -0.105695,
+     "last_point": -0.191978,
+     "extra": [
+      -0.535932,
+      -0.641266,
+      -0.464815
+     ],
+     "newton": -0.145236,
+     "bare_over_baryons": 7.20916e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.105695,
+     "obs_over_dyn": -0.0230453,
+     "obs_over_mond": -0.12874,
+     "stat": {
+      "worst": 9.98375e-06,
+      "iterations": 4.40388,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 9,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7814",
+     "model": "gemini_51",
+     "m_bar": 38687600000.0,
+     "m_halo": 1142450000000.0,
+     "log_dyn_over_mond": -0.187846,
+     "last_point": -0.324298,
+     "extra": [
+      -0.482314,
+      -0.615107,
+      -0.630888
+     ],
+     "newton": -0.264167,
+     "bare_over_baryons": 0.000273098,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.187846,
+     "obs_over_dyn": 0.268131,
+     "obs_over_mond": 0.0802847,
+     "stat": {
+      "worst": 6.49122e-05,
+      "iterations": 5.10037,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 11,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4217",
+     "model": "gemini_51",
+     "m_bar": 46057000000.0,
+     "m_halo": 1452600000000.0,
+     "log_dyn_over_mond": -0.137881,
+     "last_point": -0.256834,
+     "extra": [
+      -0.424964,
+      -0.515387,
+      -0.520645
+     ],
+     "newton": -0.207863,
+     "bare_over_baryons": 0.000157121,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.137881,
+     "obs_over_dyn": -0.0473912,
+     "obs_over_mond": -0.185272,
+     "stat": {
+      "worst": 4.99465e-05,
+      "iterations": 4.9805,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 10,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4157",
+     "model": "gemini_51",
+     "m_bar": 63750600000.0,
+     "m_halo": 2258710000000.0,
+     "log_dyn_over_mond": -0.132088,
+     "last_point": -0.213689,
+     "extra": [
+      -0.261309,
+      -0.253285,
+      -0.256039
+     ],
+     "newton": -0.334235,
+     "bare_over_baryons": 0.000277158,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.132088,
+     "obs_over_dyn": 0.0420622,
+     "obs_over_mond": -0.0900256,
+     "stat": {
+      "worst": 9.49271e-05,
+      "iterations": 4.64588,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 15,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC11914",
+     "model": "gemini_51",
+     "m_bar": 76195000000.0,
+     "m_halo": 5198170000000.0,
+     "log_dyn_over_mond": -0.0217933,
+     "last_point": -0.0999071,
+     "extra": [
+      -0.207818,
+      -0.0739355,
+      -0.0347665
+     ],
+     "newton": -0.0608222,
+     "bare_over_baryons": 0.0010694,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0217933,
+     "obs_over_dyn": 0.146855,
+     "obs_over_mond": 0.125061,
+     "stat": {
+      "worst": 8.68918e-05,
+      "iterations": 6.61075,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 58,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC2841",
+     "model": "gemini_51",
+     "m_bar": 107061000000.0,
+     "m_halo": 9165890000000.0,
+     "log_dyn_over_mond": -0.0965594,
+     "last_point": -0.166414,
+     "extra": [
+      -0.164722,
+      -0.0889034,
+      0.0449972
+     ],
+     "newton": -0.315748,
+     "bare_over_baryons": 0.0088406,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0965594,
+     "obs_over_dyn": 0.281706,
+     "obs_over_mond": 0.185146,
+     "stat": {
+      "worst": 6.97901e-05,
+      "iterations": 7.647,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 69,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7331",
+     "model": "gemini_51",
+     "m_bar": 140035000000.0,
+     "m_halo": 18985500000000.0,
+     "log_dyn_over_mond": -0.156292,
+     "last_point": -0.280473,
+     "extra": [
+      -0.297993,
+      -0.279714,
+      0.158332
+     ],
+     "newton": -0.256324,
+     "bare_over_baryons": 0.00550638,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.156292,
+     "obs_over_dyn": 0.0855965,
+     "obs_over_mond": -0.0706951,
+     "stat": {
+      "worst": 7.73405e-05,
+      "iterations": 7.71638,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 77,
+      "kept": 0,
+      "parked": 0.19775
+     }
+    },
+    {
+     "name": "UGC11455",
+     "model": "gemini_51",
+     "m_bar": 204897000000.0,
+     "m_halo": 52772500000000.0,
+     "log_dyn_over_mond": -0.147815,
+     "last_point": -0.309821,
+     "extra": [
+      -0.334877,
+      -0.351957,
+      -0.228864
+     ],
+     "newton": -0.231459,
+     "bare_over_baryons": 0.00656664,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.147815,
+     "obs_over_dyn": 0.107007,
+     "obs_over_mond": -0.0408086,
+     "stat": {
+      "worst": 5.40741e-05,
+      "iterations": 9.40162,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 84,
+      "kept": 0,
+      "parked": 19.6606
+     }
+    }
+   ]
+  },
+  "1_gyr_after_2.4": {
+   "n": 25,
+   "median": -0.051362,
+   "scatter": 0.128353,
+   "p16_p84": [
+    -0.258925,
+    -0.00221867
+   ],
+   "last_point": -0.0337449,
+   "newton": -0.562512,
+   "extra_kpc": {
+    "50.0": -0.0868622,
+    "100.0": -0.355033,
+    "200.0": -0.427167
+   },
+   "bare_over_baryons": 4.07597e-05,
+   "obs_over_dyn": [
+    0.128673,
+    0.236556
+   ],
+   "obs_over_mond": [
+    -0.0230372,
+    0.170043
+   ],
+   "bad_steps": 0,
+   "verdict": "open",
+   "rows": [
+    {
+     "name": "NGC6789",
+     "model": "gemini_51",
+     "m_bar": 72610000.0,
+     "m_halo": 27469900000.0,
+     "log_dyn_over_mond": -0.0930218,
+     "last_point": -0.0337449,
+     "extra": [
+      0.364168,
+      0.209985,
+      -0.0141875
+     ],
+     "newton": -0.483081,
+     "bare_over_baryons": 2.28586e-07,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0930218,
+     "obs_over_dyn": 0.401585,
+     "obs_over_mond": 0.308563,
+     "stat": {
+      "worst": 9.95231e-06,
+      "iterations": 1.802,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07866",
+     "model": "gemini_51",
+     "m_bar": 218940000.0,
+     "m_halo": 30085900000.0,
+     "log_dyn_over_mond": -0.00267011,
+     "last_point": -0.00414733,
+     "extra": [
+      0.148426,
+      0.00852665,
+      -0.218202
+     ],
+     "newton": -0.697283,
+     "bare_over_baryons": 3.31164e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00267011,
+     "obs_over_dyn": -0.209672,
+     "obs_over_mond": -0.212342,
+     "stat": {
+      "worst": 9.9793e-06,
+      "iterations": 1.76662,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "DDO064",
+     "model": "gemini_51",
+     "m_bar": 359130000.0,
+     "m_halo": 33246200000.0,
+     "log_dyn_over_mond": -0.0215279,
+     "last_point": -0.023651,
+     "extra": [
+      0.0118107,
+      -0.146918,
+      -0.374857
+     ],
+     "newton": -0.634279,
+     "bare_over_baryons": 3.42489e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.0215279,
+     "obs_over_dyn": 0.000974094,
+     "obs_over_mond": -0.0205538,
+     "stat": {
+      "worst": 9.98326e-06,
+      "iterations": 1.83912,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07603",
+     "model": "gemini_51",
+     "m_bar": 531140000.0,
+     "m_halo": 48180100000.0,
+     "log_dyn_over_mond": -0.288527,
+     "last_point": -0.368471,
+     "extra": [
+      -0.637379,
+      -0.42941,
+      -0.427167
+     ],
+     "newton": -0.617871,
+     "bare_over_baryons": 3.83735e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.288527,
+     "obs_over_dyn": 0.416599,
+     "obs_over_mond": 0.128072,
+     "stat": {
+      "worst": 9.96268e-06,
+      "iterations": 2.2275,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07608",
+     "model": "gemini_51",
+     "m_bar": 843550000.0,
+     "m_halo": 41446700000.0,
+     "log_dyn_over_mond": -0.00128249,
+     "last_point": -0.000421168,
+     "extra": [
+      -0.00229755,
+      -0.184011,
+      -0.418874
+     ],
+     "newton": -0.744844,
+     "bare_over_baryons": 9.47737e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00128249,
+     "obs_over_dyn": 0.16332,
+     "obs_over_mond": 0.162037,
+     "stat": {
+      "worst": 9.93572e-06,
+      "iterations": 1.78575,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "DDO170",
+     "model": "gemini_51",
+     "m_bar": 1249050000.0,
+     "m_halo": 56374800000.0,
+     "log_dyn_over_mond": -0.00239699,
+     "last_point": 0.0136361,
+     "extra": [
+      -0.0844138,
+      -0.276128,
+      -0.518252
+     ],
+     "newton": -0.782079,
+     "bare_over_baryons": 6.67264e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00239699,
+     "obs_over_dyn": -0.169208,
+     "obs_over_mond": -0.171605,
+     "stat": {
+      "worst": 9.99875e-06,
+      "iterations": 1.861,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07399",
+     "model": "gemini_51",
+     "m_bar": 1568850000.0,
+     "m_halo": 78106900000.0,
+     "log_dyn_over_mond": -0.00506754,
+     "last_point": -0.0285654,
+     "extra": [
+      -0.0183935,
+      -0.136907,
+      -0.365605
+     ],
+     "newton": -0.581056,
+     "bare_over_baryons": 1.14396e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00506754,
+     "obs_over_dyn": 0.345754,
+     "obs_over_mond": 0.340687,
+     "stat": {
+      "worst": 9.99357e-06,
+      "iterations": 2.25963,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC2976",
+     "model": "gemini_51",
+     "m_bar": 1914260000.0,
+     "m_halo": 125711000000.0,
+     "log_dyn_over_mond": -0.197413,
+     "last_point": -0.238806,
+     "extra": [
+      -0.948752,
+      -0.871849,
+      -0.468005
+     ],
+     "newton": -0.280573,
+     "bare_over_baryons": 8.83848e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.197413,
+     "obs_over_dyn": 0.16105,
+     "obs_over_mond": -0.0363633,
+     "stat": {
+      "worst": 4.78095e-05,
+      "iterations": 2.86587,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC04499",
+     "model": "gemini_51",
+     "m_bar": 2239000000.0,
+     "m_halo": 88845500000.0,
+     "log_dyn_over_mond": -0.00113142,
+     "last_point": 0.0015636,
+     "extra": [
+      0.0236496,
+      -0.164679,
+      -0.416169
+     ],
+     "newton": -0.605161,
+     "bare_over_baryons": 1.98864e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00113142,
+     "obs_over_dyn": -0.0706694,
+     "obs_over_mond": -0.0718008,
+     "stat": {
+      "worst": 9.98504e-06,
+      "iterations": 2.02375,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC07261",
+     "model": "gemini_51",
+     "m_bar": 2722540000.0,
+     "m_halo": 93741800000.0,
+     "log_dyn_over_mond": -0.00440653,
+     "last_point": -0.00606968,
+     "extra": [
+      0.0751484,
+      -0.0980536,
+      -0.346035
+     ],
+     "newton": -0.562512,
+     "bare_over_baryons": 1.37278e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00440653,
+     "obs_over_dyn": 0.00448699,
+     "obs_over_mond": 8.04627e-05,
+     "stat": {
+      "worst": 9.98564e-06,
+      "iterations": 2.14213,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC05750",
+     "model": "gemini_51",
+     "m_bar": 3129670000.0,
+     "m_halo": 125112000000.0,
+     "log_dyn_over_mond": 0.00551885,
+     "last_point": -0.00308752,
+     "extra": [
+      -0.069753,
+      -0.337871,
+      -0.528938
+     ],
+     "newton": -0.763238,
+     "bare_over_baryons": 0.000145049,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": 0.00551885,
+     "obs_over_dyn": -0.215234,
+     "obs_over_mond": -0.209715,
+     "stat": {
+      "worst": 9.99395e-06,
+      "iterations": 2.05662,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC06628",
+     "model": "gemini_51",
+     "m_bar": 3864500000.0,
+     "m_halo": 131839000000.0,
+     "log_dyn_over_mond": -0.00324527,
+     "last_point": -0.00111903,
+     "extra": [
+      0.10712,
+      -0.130891,
+      -0.303627
+     ],
+     "newton": -0.587328,
+     "bare_over_baryons": 1.65383e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00324527,
+     "obs_over_dyn": -0.45328,
+     "obs_over_mond": -0.456525,
+     "stat": {
+      "worst": 9.98408e-06,
+      "iterations": 2.176,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7793",
+     "model": "gemini_51",
+     "m_bar": 4670130000.0,
+     "m_halo": 178234000000.0,
+     "log_dyn_over_mond": -0.276912,
+     "last_point": -0.428122,
+     "extra": [
+      -1.03612,
+      -1.14899,
+      -0.706411
+     ],
+     "newton": -0.338178,
+     "bare_over_baryons": 3.36872e-06,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.276912,
+     "obs_over_dyn": 0.269313,
+     "obs_over_mond": -0.00759929,
+     "stat": {
+      "worst": 6.21447e-05,
+      "iterations": 3.29462,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC05005",
+     "model": "gemini_51",
+     "m_bar": 6163690000.0,
+     "m_halo": 137585000000.0,
+     "log_dyn_over_mond": 0.00152579,
+     "last_point": -0.00329098,
+     "extra": [
+      -0.0868622,
+      -0.355033,
+      -0.55504
+     ],
+     "newton": -0.731684,
+     "bare_over_baryons": 0.000214939,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": 0.00152579,
+     "obs_over_dyn": -0.151229,
+     "obs_over_mond": -0.149703,
+     "stat": {
+      "worst": 9.97962e-06,
+      "iterations": 2.104,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 0,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC6503",
+     "model": "gemini_51",
+     "m_bar": 8742020000.0,
+     "m_halo": 243303000000.0,
+     "log_dyn_over_mond": -0.541351,
+     "last_point": -0.795789,
+     "extra": [
+      -1.01238,
+      -1.25048,
+      -0.702672
+     ],
+     "newton": -0.576528,
+     "bare_over_baryons": 0.000164278,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.541351,
+     "obs_over_dyn": 0.553169,
+     "obs_over_mond": 0.0118183,
+     "stat": {
+      "worst": 6.13434e-05,
+      "iterations": 3.74162,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 3,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4183",
+     "model": "gemini_51",
+     "m_bar": 10082000000.0,
+     "m_halo": 221964000000.0,
+     "log_dyn_over_mond": -0.00442631,
+     "last_point": -0.00843949,
+     "extra": [
+      -0.0637151,
+      -0.200929,
+      -0.370641
+     ],
+     "newton": -0.571262,
+     "bare_over_baryons": 0.000114647,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00442631,
+     "obs_over_dyn": -0.0186109,
+     "obs_over_mond": -0.0230372,
+     "stat": {
+      "worst": 9.96862e-06,
+      "iterations": 2.7275,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 1,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC3917",
+     "model": "gemini_51",
+     "m_bar": 13494000000.0,
+     "m_halo": 335038000000.0,
+     "log_dyn_over_mond": -0.00540937,
+     "last_point": -0.00249933,
+     "extra": [
+      -0.0793302,
+      -0.102379,
+      -0.277109
+     ],
+     "newton": -0.453455,
+     "bare_over_baryons": 4.07597e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.00540937,
+     "obs_over_dyn": 0.0260126,
+     "obs_over_mond": 0.0206032,
+     "stat": {
+      "worst": 9.99158e-06,
+      "iterations": 2.7915,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 1,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC06973",
+     "model": "gemini_51",
+     "m_bar": 29266500000.0,
+     "m_halo": 722775000000.0,
+     "log_dyn_over_mond": -0.133122,
+     "last_point": -0.237287,
+     "extra": [
+      -0.757708,
+      -0.850758,
+      -0.474476
+     ],
+     "newton": -0.145236,
+     "bare_over_baryons": 0.000163381,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.133122,
+     "obs_over_dyn": 0.00438214,
+     "obs_over_mond": -0.12874,
+     "stat": {
+      "worst": 8.80099e-05,
+      "iterations": 5.5855,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 10,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7814",
+     "model": "gemini_51",
+     "m_bar": 38687600000.0,
+     "m_halo": 1142450000000.0,
+     "log_dyn_over_mond": -0.255499,
+     "last_point": -0.458731,
+     "extra": [
+      -0.791968,
+      -0.943944,
+      -0.818589
+     ],
+     "newton": -0.264167,
+     "bare_over_baryons": 1.5214e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.255499,
+     "obs_over_dyn": 0.335784,
+     "obs_over_mond": 0.0802847,
+     "stat": {
+      "worst": 8.61456e-05,
+      "iterations": 6.52425,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 15,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4217",
+     "model": "gemini_51",
+     "m_bar": 46057000000.0,
+     "m_halo": 1452600000000.0,
+     "log_dyn_over_mond": -0.198503,
+     "last_point": -0.36994,
+     "extra": [
+      -0.743877,
+      -0.910318,
+      -0.928497
+     ],
+     "newton": -0.207863,
+     "bare_over_baryons": 1.06922e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.198503,
+     "obs_over_dyn": 0.0132305,
+     "obs_over_mond": -0.185272,
+     "stat": {
+      "worst": 8.23827e-05,
+      "iterations": 7.0525,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 38,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC4157",
+     "model": "gemini_51",
+     "m_bar": 63750600000.0,
+     "m_halo": 2258710000000.0,
+     "log_dyn_over_mond": -0.329027,
+     "last_point": -0.550557,
+     "extra": [
+      -0.739094,
+      -1.00551,
+      -0.682089
+     ],
+     "newton": -0.334235,
+     "bare_over_baryons": 5.82333e-05,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.329027,
+     "obs_over_dyn": 0.239001,
+     "obs_over_mond": -0.0900256,
+     "stat": {
+      "worst": 5.44033e-05,
+      "iterations": 8.521,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 73,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC11914",
+     "model": "gemini_51",
+     "m_bar": 76195000000.0,
+     "m_halo": 5198170000000.0,
+     "log_dyn_over_mond": -0.051362,
+     "last_point": -0.170889,
+     "extra": [
+      -0.551139,
+      -0.539833,
+      -0.306335
+     ],
+     "newton": -0.0608222,
+     "bare_over_baryons": 0.00126482,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.051362,
+     "obs_over_dyn": 0.176423,
+     "obs_over_mond": 0.125061,
+     "stat": {
+      "worst": 7.96833e-05,
+      "iterations": 14.0611,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 226,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC2841",
+     "model": "gemini_51",
+     "m_bar": 107061000000.0,
+     "m_halo": 9165890000000.0,
+     "log_dyn_over_mond": -0.232323,
+     "last_point": -0.448401,
+     "extra": [
+      -0.420044,
+      -0.432506,
+      -0.328262
+     ],
+     "newton": -0.315748,
+     "bare_over_baryons": 0.0142881,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.232323,
+     "obs_over_dyn": 0.417469,
+     "obs_over_mond": 0.185146,
+     "stat": {
+      "worst": 8.38762e-05,
+      "iterations": 18.6649,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 329,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "NGC7331",
+     "model": "gemini_51",
+     "m_bar": 140035000000.0,
+     "m_halo": 18985500000000.0,
+     "log_dyn_over_mond": -0.215635,
+     "last_point": -0.399471,
+     "extra": [
+      -0.465005,
+      -0.542598,
+      -0.575133
+     ],
+     "newton": -0.256324,
+     "bare_over_baryons": 0.0115888,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.215635,
+     "obs_over_dyn": 0.14494,
+     "obs_over_mond": -0.0706951,
+     "stat": {
+      "worst": 6.69398e-05,
+      "iterations": 13.1905,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 182,
+      "kept": 0,
+      "parked": 0.0
+     }
+    },
+    {
+     "name": "UGC11455",
+     "model": "gemini_51",
+     "m_bar": 204897000000.0,
+     "m_halo": 52772500000000.0,
+     "log_dyn_over_mond": -0.169482,
+     "last_point": -0.370965,
+     "extra": [
+      -0.417875,
+      -0.598051,
+      -0.610994
+     ],
+     "newton": -0.231459,
+     "bare_over_baryons": 0.0160376,
+     "gas_over_visible": 0.0,
+     "log_dyn_over_mond_all": -0.169482,
+     "obs_over_dyn": 0.128673,
+     "obs_over_mond": -0.0408086,
+     "stat": {
+      "worst": 9.6585e-05,
+      "iterations": 12.7349,
+      "bad": 0,
+      "snapshots": 143,
+      "stages": 126,
+      "kept": 0,
+      "parked": 0.0
+     }
+    }
+   ]
+  }
+ },
+ "far_over_cold": {
+  "50.0": [
+   0.432492,
+   1.05584,
+   1.21761
+  ],
+  "100.0": [
+   0.462281,
+   0.707629,
+   0.86803
+  ],
+  "200.0": [
+   0.467232,
+   0.571772,
+   0.647919
+  ]
+ }
 }

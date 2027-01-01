@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 1er janvier 2027 après le tour 52. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 1er janvier 2027 après le tour 53. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -15,8 +15,8 @@
 | | Résultat | Pourquoi il compte | Est-ce nouveau ? |
 | --: | :--- | :--- | :--- |
 | 1 | **La VCG à deux phases ne peut pas marcher telle quelle.** La poussée qui devait vider les galaxies atteint au mieux 48 % du nécessaire ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). | Il évite de chercher des années dans une impasse. La formule vaut pour toute loi du même type. | Non vérifié |
-| 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Une fonction de Gemini réussit mes cinq épreuves ([V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md)). Mais la gravité modifiée ne se forme pas toute seule dans les galaxies : la poussière reste trop agitée ([V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)). L'équation passe en revanche le test du fond cosmologique, avec un réglage différent de ceux de l'article ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). | Non vérifié ; équation publiée en 2024 |
-| 3 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
+| 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Une fonction de Gemini réussit mes cinq épreuves ([V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md)). Mais la gravité modifiée ne se forme pas toute seule dans les galaxies : la poussière reste trop agitée ([V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)), et ni le terme c₂ ni des collisions ne la calment ([V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)). L'équation passe en revanche le test du fond cosmologique, avec un réglage différent de ceux de l'article ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). | Non vérifié ; équation publiée en 2024 |
+| 3 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)), et sous 1,1 × 10⁻⁸ si la matière noire est le khronon lui-même ([V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
 | 4 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
 | 5 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
 | 6 | **Les trous noirs nés du Big Bang restent possibles** comme matière noire, de 3 × 10¹⁷ à 3 × 10²³ grammes ([V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md)). | Nous avons calculé quels télescopes pourraient trancher ([V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)). | Fenêtre connue ; liste de tests non vérifiée |
@@ -25,7 +25,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 355 justes sur 510 pour Claude, 195 sur 282 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 361 justes sur 518 pour Claude, 198 sur 286 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -53,8 +53,8 @@
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 90,5 % | 88,0 % |
-| Théories mixtes, dont la VCG | 3,5 % | 3,5 % |
+| Une ou plusieurs particules | 91,0 % | 89,0 % |
+| Théories mixtes, dont la VCG | 3,0 % | 2,5 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
 | Autre | 0,5 % | 1,5 % |
@@ -77,6 +77,7 @@
 - **Une simulation trop simple.** Au tour 49, mes structures grandissaient mieux que prévu, et je l'ai pris pour une bonne nouvelle. Au tour 50, un témoin montre que la dimension unique de ma simulation cache une partie du retard ([V100](NOTE_V100_TOUR_50_FONCTION_LISSE.md)). Leçon : quand un calcul devient plus favorable, chercher d'abord ce que la méthode cache.
 - **Une épreuve qui ne testait pas la bonne chose.** Mon épreuve des galaxies supposait la poussière au repos. Les simulations des tours 51 et 52 montrent qu'elle ne l'est pas ([V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)). Leçon : vérifier l'hypothèse d'une épreuve avant de compter ses succès.
 - **Deux nombres qui ne mesuraient pas la même chose.** Au tour 51, j'ai comparé toute la poussière d'une boîte à une partie seulement de la poussière attendue. Gemini l'a vu ([V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)). Leçon : écrire ce que chaque nombre compte avant de les comparer.
+- **Des pas de temps trop longs.** Au tour 53, ma première simulation de collisions faisait sortir la poussière des amas, ce qui est impossible. J'ai corrigé et tout refait ([V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)). Leçon : vérifier la conservation de l'énergie dans les cas extrêmes avant de lancer les calculs.
 - **Un télescope crédité du double de sa vraie sensibilité** (tour 44). Leçon : comparer à la valeur officielle.
 
 ## Ce qu'il faudrait pour aller plus loin

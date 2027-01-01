@@ -1,6 +1,6 @@
 # Note V102 — Tour 52 : la gravité modifiée se forme-t-elle toute seule ?
 
-[← V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V103 →](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)
 
 *Travail de Claude (IA), exploratoire et non relu. Gemini a trouvé l'erreur corrigée ici, et propose la méthode du volet C. L'équation est celle de L. Blanchet et C. Skordis.*
 
