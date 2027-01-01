@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 55](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 56](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -140,6 +140,17 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 *Détails et réserves dans la [note V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md).*
 
+**Ce que le tour 56 a trouvé :**
+
+- **Une cause connue de calme existe.** Une matière noire superfluide se calme dans les galaxies et pas dans les amas, avec une particule de 1,3 à 8,0 eV. Cette théorie n'est pas la nôtre : elle est de Berezhiani et Khoury (2015).
+- **Les étoiles et la lumière passent** pour 53 réglages sur 208, sans ajuster chaque galaxie.
+- **Il manque l'énergie.** Pour former le cœur, il faudrait apporter au halo environ 24 % de son énergie. Les explosions d'étoiles en ont assez, mais rien ne montre qu'elles la donnent à la matière noire.
+- **Un halo ordinaire passe aussi le test des étoiles.** Il faut un test qui les sépare.
+
+![Une matière noire superfluide peut marcher, mais pas toute seule](img/tour56_energie_fr.png)
+
+*Détails et réserves dans la [note V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md).*
+
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
@@ -155,7 +166,7 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 **La dernière porte, AeST avec un petit Q₀, se ferme au tour 55** ([V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)), sous réserve d'un calcul à faire vérifier.
 
-**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. C'est le candidat du tour 56.
+**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire, mais il manque l'énergie pour former le cœur.
 
 ## Ce qui réfuterait la VCG
 
@@ -188,3 +199,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 1er janvier 2027 | [Tour 53](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) : le terme c₂ et les collisions ne calment pas la poussière. Un frein lent et égal partout le ferait, mais le lentillage faible ne passe pas, même avec lui |
 | 1er janvier 2027 | [Tour 54](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) : aucune date de départ ne passe à la fois les galaxies et le lentillage. La version à un seul champ est close. AeST suit la même équation quand la poussière bouge |
 | 1er janvier 2027 | [Tour 55](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) : AeST avec un petit Q₀. Un seul coin reste possible, et les pulsars le ferment (calcul à vérifier) |
+| 1er janvier 2027 | [Tour 56](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) : la matière noire superfluide. Elle se calme au bon endroit, mais il manque l'énergie pour former le cœur |

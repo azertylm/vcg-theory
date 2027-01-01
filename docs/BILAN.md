@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 1er janvier 2027 après le tour 55. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 1er janvier 2027 après le tour 56. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -27,7 +27,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 372 justes sur 533 pour Claude, 202 sur 295 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 376 justes sur 540 pour Claude, 206 sur 299 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -55,8 +55,8 @@
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 92,0 % | 90,0 % |
-| Théories mixtes, dont la VCG | 2,0 % | 1,5 % |
+| Une ou plusieurs particules | 92,0 % | 90,5 % |
+| Théories mixtes, dont la VCG | 2,0 % | 1,0 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
 | Autre | 0,5 % | 1,5 % |
@@ -85,6 +85,6 @@
 
 ## Ce qu'il faudrait pour aller plus loin
 
-1. **Une VCG qui tienne debout.** Les trois chemins suivis sont fermés : deux phases, un seul champ, et la théorie publiée à deux champs (sous réserve du test des pulsars). Il manque partout une cause qui calme la poussière. La prochaine piste est la matière noire superfluide ([où on en est](VCG_EN_COURS.md)).
+1. **Une VCG qui tienne debout.** Les trois chemins suivis sont fermés : deux phases, un seul champ, et la théorie publiée à deux champs (sous réserve du test des pulsars). Il manque partout une cause qui calme la poussière. La matière noire superfluide, une théorie publiée, a cette cause, mais il lui manque l'énergie pour former son cœur ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) ([où on en est](VCG_EN_COURS.md)).
 2. **Un regard extérieur.** Un spécialiste repérerait en une heure ce que nous ne voyons pas.
 3. **Des données nouvelles :** des galaxies hors de l'échantillon SPARC, mesurées une seule fois avec le protocole déjà écrit.

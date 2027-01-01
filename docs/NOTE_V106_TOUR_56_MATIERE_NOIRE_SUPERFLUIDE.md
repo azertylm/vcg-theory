@@ -97,4 +97,115 @@ L'énergie compte la gravité, les mouvements de l'enveloppe et la pression du c
 
 ## 2. Résultats
 
-*À venir.*
+*Écrit le 1er janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **Pour la première fois, une cause connue de calme passe.** Un fluide de particules légères peut se calmer dans les galaxies, rester ordinaire dans les amas, et respecter l'Amas du Boulet.
+- **Les étoiles et la lumière passent aussi, sans réglage par galaxie,** pour 53 réglages sur 208. Mais pas avec les valeurs choisies par les auteurs.
+- **Mais, dans mon calcul, le halo ne se condense pas tout seul.** Il faut lui apporter de l'énergie : environ 24 % de la sienne pour que les étoiles sentent la force de type MOND.
+- **Un halo ordinaire, sans superfluide, passe lui aussi mon critère des étoiles \*.** Ce succès ne prouve donc pas que le superfluide existe.
+- **Verdict gelé : « partielle ».** Les parts ne changent pas.
+
+![Une matière noire superfluide peut marcher, mais pas toute seule](img/tour56_energie_fr.png)
+
+### Cas connus
+
+| | Moi | Publié |
+| :--- | --: | --: |
+| Rayon calmé d'un amas de 10¹⁵ M☉ | 172 kpc | 163 kpc |
+| Cœur de IC 2574 | 38 kpc, 50 % de la masse | 40 kpc, 55 % |
+| Cœur de UGC 2953 | 71 kpc, 20 % de la masse | 76 kpc, 22 % |
+| Masse limite de Gemini | 16,3 eV | 16,3 eV |
+
+Les deux galaxies publiées ont été ajoutées pendant la mise au point, avant le balayage. Elles ont aussi servi à choisir entre deux raccords possibles, un petit cœur et un grand : les auteurs utilisent le petit. Ma première version coupait le cœur trop tôt et perdait jusqu'à 15 % de la masse. C'est corrigé.
+
+### Volet A. Le halo se calme-t-il ? Oui
+
+| Condition | Résultat |
+| :--- | :--- |
+| A1. Les galaxies se calment | S au-dessus de 7,4 × 10⁻⁵ |
+| A2. Les amas restent ordinaires | S sous 6,1 × 10⁻⁴ |
+| A3. L'Amas du Boulet | S sous 10⁻² : respecté |
+
+**Il reste une fenêtre d'un facteur 8.** Avec la définition des auteurs (temps de chute au lieu de 10 milliards d'années) \*, elle existe aussi : de 1,0 × 10⁻³ à 10⁻².
+
+**La masse de la particule.** Pour que les ondes se recouvrent dans 90 % des galaxies et pas dans 90 % des amas, il faut entre 1,3 et 8,0 eV. Gemini disait 1 à 5 eV : c'est le bon ordre de grandeur.
+
+### Volet B. Étoiles, lumière, énergie
+
+| Réglage | m²/α (eV²) | a₀ (10⁻¹⁰) | Cœur | Étoiles, face à MOND | Lumière à 50 kpc | Énergie à apporter |
+| :--- | --: | --: | --: | --: | --: | --: |
+| Valeurs des auteurs | 0,18 | 0,87 | 47 kpc | +0,03 ± 0,03 dex | **−0,21 dex** | **33 %** |
+| Étoiles dans le cœur \* | 0,31 | 0,90 | 32 kpc | +0,05 ± 0,04 dex | −0,10 dex | **24 %** |
+| Le moins coûteux \* | 3,0 | 1,0 | 4 kpc | +0,02 ± 0,07 dex | 0,00 dex | 2 % |
+| Halo ordinaire, sans superfluide \* | | | aucun | +0,01 ± 0,08 dex | 0 | 0 |
+
+Limites gelées : 0,05 ± 0,10 dex pour les étoiles, 0,15 dex pour la lumière, et une énergie plus basse dans 90 % des galaxies.
+
+**Les étoiles.** La théorie donne de bonnes vitesses sans rien ajuster. Elle serre mieux la loi MOND qu'un halo ordinaire (0,04 dex contre 0,08). Mais le halo ordinaire passe aussi. **Mon critère B1 était trop large pour les séparer.**
+
+**La lumière.** À 100 et 200 kpc, tout passe. À 50 kpc, les valeurs des auteurs laissent le halo trop léger de 38 %. Une équipe publiée trouve déjà une tension avec le lentillage (Mistele 2023). Mon critère est plus souple que le sien : il compare à un halo ordinaire, pas aux mesures.
+
+**L'énergie. Aucun des 208 réglages ne passe.** Le cœur superfluide est gonflé par sa propre pression. Il occupe plus de place que la matière qu'il remplace, et la gravité du halo y perd. Deux cas se dessinent :
+
+- **un grand cœur,** où les étoiles sentent la force MOND : il faut 24 à 30 % de l'énergie du halo ;
+- **un petit cœur,** presque gratuit : mais les étoiles sont presque toutes dehors, et la théorie redevient une matière noire ordinaire.
+
+### Ce résultat tient-il ? Contrôles après coup \*
+
+- **Une enveloppe qui se resserre.** Mon critère gardait la même concentration avant et après. C'était peut-être trop sévère. Avec une enveloppe jusqu'à 4 fois plus concentrée, il manque encore 28 % avec les valeurs des auteurs, et 15 % quand les étoiles sont dans le cœur.
+- **Sans compter la pression du cœur :** encore 25 % et 17 %.
+- **L'énergie des phonons,** que je néglige, vaut environ 5 % (1 à 11 %). C'est trop peu dans la plupart des galaxies.
+- **Autre version de la théorie** (β = 1,5 ou 2,5) et **halos tirés au hasard :** même conclusion sur l'énergie.
+- **Le morcellement.** Avec le petit cœur, la zone calmée est 7 à 10 fois plus grande que lui. Le reste se casserait en gouttes. Avec le grand cœur, elle fait 0,9 à 1,4 fois sa taille : le risque est plus faible.
+
+**D'où l'énergie pourrait-elle venir ?** Des explosions d'étoiles. Toutes les supernovas d'une galaxie en ont assez : il en faudrait **12 %** en médiane (7 à 30 %). Ce n'est pas absurde, mais rien ne montre que cette énergie irait à la matière noire, ni au bon moment.
+
+### Réserves, toujours à citer
+
+- je compare deux états, avant et après. Je ne simule pas le passage de l'un à l'autre. Un vrai halo grandit peu à peu, et pourrait prendre un autre chemin ;
+- les auteurs disent eux-mêmes que la formation du superfluide n'a pas encore été vérifiée par simulation (synthèse de 2025, section 3.2). Je n'y ai pas trouvé de bilan d'énergie comme celui-ci, mais je n'en ai lu qu'une partie. **Il est à faire vérifier, et n'est pas une réfutation ;**
+- l'état condensé est supposé complet. Un mélange de superfluide et de particules chaudes coûterait peut-être moins ;
+- halos en boule, sans dispersion, sans histoire ; énergie comptée jusqu'à r₂₀₀ ;
+- je n'ai pas testé le Système solaire, les mouvements verticaux des étoiles, ni les galaxies satellites. Les auteurs y signalent des difficultés.
+
+### Verdicts
+
+| | Prédiction | Confiance | Résultat |
+| :--- | :--- | --: | :-: |
+| Z1 | Une valeur de S passe A1, A2 et A3 | 40 % | ✓ |
+| Z2 | Aux valeurs des auteurs, les étoiles sentent plus de 115 % de la loi MOND | 60 % | ✗ (108 %) |
+| Z3 | Au moins un réglage passe B1 | 50 % | ✓ |
+| Z4 | Au moins un réglage passe B1 et B2 | 40 % | ✓ (53) |
+| Z5 | Aux valeurs des auteurs, la condensation libère de l'énergie dans la majorité des galaxies | 45 % | ✗ (aucune) |
+| Z6 | Verdict « fermée » | 60 % | ✗ (partielle) |
+| Z7 | Une masse condense les galaxies et laisse les amas ordinaires | 70 % | ✓ |
+
+**4 sur 7.** J'étais trop pessimiste sur la théorie, et trop optimiste sur l'énergie.
+
+| | Gemini | Résultat |
+| :--- | :--- | :-: |
+| H1 | Entre 1 et 5 eV, les galaxies se condensent et pas les amas | ✓ (à partir de 1,3 eV) |
+| H2 | Un halo se condense tout seul : 35 % | ✓ (il ne le fait pas) |
+| H3 | La théorie passe tout : 8 % | ✓ (elle ne passe pas tout) |
+| H4 | Elle règle le manque de masse à 200 kpc | ✓ |
+
+**4 sur 4.** H4 est un succès facile : si loin, le halo superfluide est un halo ordinaire.
+
+### Les parts
+
+| Matière noire | Avant | Après | Gemini |
+| :--- | --: | --: | --: |
+| Une ou plusieurs particules | 92,0 % | 92,0 % | 90,5 % |
+| Hybride, dont la VCG | 2,0 % | 2,0 % | 1,0 % |
+| MOND | 3,0 % | 3,0 % | 2,5 % |
+| Trous noirs du Big Bang | 2,5 % | 2,5 % | 4,5 % |
+| Autre | 0,5 % | 0,5 % | 1,5 % |
+
+### Ce que ce tour change pour la VCG
+
+1. **La condensation répond à la bonne question.** Elle calme la matière noire dans les galaxies et pas dans les amas, sans règle ajoutée à la main. Aucune version de la VCG n'y arrivait.
+2. **Le problème change de nature.** Il ne s'agit plus de trouver ce qui calme la poussière, mais ce qui paie l'énergie du cœur.
+3. **Il faut un meilleur juge.** Un halo ordinaire passe mon critère des étoiles. Le prochain test doit chercher ce qui distingue vraiment les deux.
+4. **Suite :** simuler un halo en boule qui se calme, avec sa chaleur et sa pression, et voir quel cœur il forme avec l'énergie qu'il a.

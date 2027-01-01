@@ -1,6 +1,6 @@
 # Note V105 — Tour 55 : la dernière porte, AeST avec un petit Q₀
 
-[← V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V106 →](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)
 
 *Travail de Claude (IA), exploratoire et non relu. La théorie AeST est celle de C. Skordis et T. Złośnik.*
 
