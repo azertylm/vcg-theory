@@ -1,0 +1,85 @@
+{
+ "note": "First run of round 53, wrong: substeps too long near the centre, collapsed dust gained energy and flew away even from clusters. Kept for the record, not used.",
+ "points": {
+  "none": {
+   "galaxies_median": -0.390585,
+   "galaxies_scatter": 0.158005,
+   "clusters_median": [
+    -0.108076,
+    0.0223999
+   ]
+  },
+  "kappa_0.3": {
+   "galaxies_median": -0.435956,
+   "galaxies_scatter": 0.23692,
+   "clusters_median": [
+    -0.050803,
+    0.0103759
+   ]
+  },
+  "kappa_1": {
+   "galaxies_median": -0.464259,
+   "galaxies_scatter": 0.291964,
+   "clusters_median": [
+    0.00867761,
+    -0.00741062
+   ]
+  },
+  "kappa_3": {
+   "galaxies_median": -0.51362,
+   "galaxies_scatter": 0.575187,
+   "clusters_median": [
+    -0.0843825,
+    -0.078887
+   ]
+  },
+  "kappa_10": {
+   "galaxies_median": -0.503082,
+   "galaxies_scatter": 0.673931,
+   "clusters_median": [
+    -0.154689,
+    -0.137237
+   ]
+  },
+  "kappa_30": {
+   "galaxies_median": -0.476038,
+   "galaxies_scatter": 0.774501,
+   "clusters_median": [
+    -0.0879548,
+    -0.191788
+   ]
+  },
+  "kappa_100": {
+   "galaxies_median": -0.434247,
+   "galaxies_scatter": 0.77472,
+   "clusters_median": [
+    -0.3805,
+    -0.244666
+   ]
+  },
+  "kappa_300": {
+   "galaxies_median": -0.290096,
+   "galaxies_scatter": 0.779238,
+   "clusters_median": [
+    -0.641582,
+    -0.304551
+   ]
+  },
+  "kappa_1000": {
+   "galaxies_median": -0.0569621,
+   "galaxies_scatter": 0.68577,
+   "clusters_median": [
+    -0.918904,
+    -0.778512
+   ]
+  },
+  "single_flow": {
+   "galaxies_median": -0.55699,
+   "galaxies_scatter": 0.618135,
+   "clusters_median": [
+    -0.988432,
+    -0.798019
+   ]
+  }
+ }
+}

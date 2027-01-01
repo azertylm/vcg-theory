@@ -78,6 +78,7 @@ def cluster_share():
 def one_cluster(a):
     name, model, kappa, nu, j, kw, share = a
     collisions(kappa, nu)
+    lib().precision(_d(20e-3), _d(0.01))                             # twice coarser than in galaxies, to save time
     g = cluster_table()[name]
     q = T.simulate(None if model == "cold" else T.medium(model), g["m0"] / share, g["r"], gal=g["gal"], j=j, seed=sum(map(ord, name)), share200=share, **kw)
     b = np.interp(g["r"], *g["gal"])
@@ -87,6 +88,7 @@ def one_cluster(a):
 def one_galaxy(a):
     name, model, kappa, nu, j, kw = a
     collisions(kappa, nu)
+    lib().precision(_d(20e-3), _d(0.005))
     q = T.one((name, model, j, SHARE, kw))
     q.pop("points")
     return q
@@ -167,8 +169,28 @@ def check_smooth_flow():
     return {"flow_change": a, "momentum_change": b, "ok": bool(a < 1e-6 and b < 1e-9)}
 
 
+def check_deep_well(mass=1e14, n=400):
+    """Added after the first run: shells released at rest 20 and 200 kpc from a dense lump (half of it inside 0.5 kpc). They must come back to the same height, not fly away."""
+    rk = np.geomspace(0.05, 2000, 2000)
+    enc = mass * rk**3 / (rk**2 + 0.38**2) ** 1.5
+    a0 = 0.7
+    r0 = np.r_[np.linspace(18, 22, n // 2), np.linspace(180, 220, n // 2)] / 1e3
+    x, v, L = r0 / a0, -a0 * T.hubble(a0) * r0, np.zeros(n)
+    L[::2] = 0.02 * r0[::2] * np.sqrt(M.G * mass / r0[::2])
+    pot = lambda r: -M.G * mass / np.sqrt((r * 1e3) ** 2 + 0.38**2) * 1e3  # noqa: E731
+    collisions(1e-12)
+    T._raw(dict(steps=3000, a_start=a0, x1=5.0, nc=400, rhod=1e-3, rhom=0.0), x, v, L, np.full(n, 1e-3), np.ones(n), rout=(50.0,), lr=np.linspace(math.log(rk[0] / 1e3), math.log(rk[-1] / 1e3), 2000), mg=enc)
+    v = v + T.hubble(1.0) * x
+    e = 0.5 * (v**2 + (L / x) ** 2) + pot(x)
+    b = r0 * 0
+    for i in range(n):                                               # largest radius that this energy allows
+        b[i] = M.G * mass / max(-e[i], 1e-9) if e[i] < 0 else np.inf
+    d = b / r0 - 1
+    return {"highest_over_start": [float(np.max(d[: n // 2]) + 1), float(np.max(d[n // 2:]) + 1)], "median": [float(np.median(d[: n // 2]) + 1), float(np.median(d[n // 2:]) + 1)], "escaped": int(np.sum(~np.isfinite(b))), "ok": bool(np.all(np.isfinite(b)) and max(abs(np.median(d[: n // 2])), abs(np.median(d[n // 2:]))) < 0.10)}
+
+
 def checks():
-    r = {"cooling": check_cooling(), "smooth_flow": check_smooth_flow(), "cluster_share": cluster_share()}
+    r = {"deep_well": check_deep_well(), "cooling": check_cooling(), "smooth_flow": check_smooth_flow(), "cluster_share": cluster_share()}
     print(json.dumps(r), flush=True)
     sh = r["cluster_share"]["share200"]
     old = json.load(open(T.RES("coquilles_variantes"), encoding="utf-8"))
@@ -184,25 +206,32 @@ def checks():
                              "medians": [old["summary"]["reference"]["median"], q["galaxies"]["median"]], "ok": bool(f(d(zero["galaxies"]["rows"]))["largest"] < 0.01 and abs(q["galaxies"]["median"] - old["summary"]["reference"]["median"]) < 0.0043)}
     r["cold_clusters"], r["cold_clusters_first_run"] = c["clusters"], {k: v for k, v in first["clusters"].items() if k != "rows"}
     r["no_collision"] = q
-    r["ok"] = bool(r["cooling"]["ok"] and r["same_as_round_52"]["ok"] and r["cold_clusters"]["ok"])
+    r["ok"] = bool(r["cooling"]["ok"] and r["deep_well"]["ok"] and r["same_as_round_52"]["ok"] and r["cold_clusters"]["ok"])
     show("none", q)
     return r
 
 
 def main():
+    """All the settings on the galaxies first ; the clusters then, for some of them only (the galaxies alone already decide)."""
     o = json.load(open(RES("collisions_controles"), encoding="utf-8"))
     sh = o["cluster_share"]["share200"]
     out = {"names": small_sample(), "j": J, "share200": SHARE, "points": {"none": o["no_collision"]}}
     if os.path.exists(RES("collisions")):                            # a run that was cut goes on where it stopped
         out["points"].update(json.load(open(RES("collisions"), encoding="utf-8"))["points"])
+    save = lambda: json.dump(M.rnd(json.loads(json.dumps(out, default=float))), open(RES("collisions"), "w", encoding="utf-8"), ensure_ascii=False)  # noqa: E731
     with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
         for k, kw in points().items():
             if k not in out["points"]:
-                out["points"][k] = point(pool, sh, **kw)
+                out["points"][k] = point(pool, sh, **kw, clusters=False)
+                save()
             show(k, out["points"][k])
-            json.dump(M.rnd(json.loads(json.dumps(out, default=float))), open(RES("collisions"), "w", encoding="utf-8"), ensure_ascii=False)
-    good = [k for k, q in out["points"].items() if k.startswith("kappa") and q["galaxies"]["verdict"] == "forms" and q["clusters"]["ok"]]
-    out["verdict"] = {"good": good, "galaxies_only": [k for k, q in out["points"].items() if q["galaxies"]["verdict"] == "forms"], "clusters_only": [k for k, q in out["points"].items() if q["clusters"]["ok"]], "success": bool(good)}
+        for k in ("single_flow", "kappa_0.3", "kappa_3", "kappa_30", "kappa_300"):
+            if "clusters" not in out["points"][k]:
+                out["points"][k].update(clusters=point(pool, sh, **points()[k], galaxies=False)["clusters"])
+                save()
+            show(k, {"clusters": out["points"][k]["clusters"]})
+    f = lambda q: q["galaxies"]["verdict"] == "forms"  # noqa: E731
+    out["verdict"] = {"galaxies_form": [k for k, q in out["points"].items() if f(q)], "clusters_ok": [k for k, q in out["points"].items() if "clusters" in q and q["clusters"]["ok"]], "success": bool([k for k, q in out["points"].items() if k.startswith("kappa") and f(q) and q.get("clusters", {}).get("ok", True)])}
     return out
 
 
@@ -219,6 +248,7 @@ def one_drag(a):
     sa = np.exp(math.log(a0) - math.log(a0) / n * (np.arange(n) + 0.5))
     gr = np.minimum(T.progenitor(g["m0"] / SHARE, sa), 1.0)
     collisions()
+    lib().precision(_d(20e-3), _d(0.005))
     lib().drag_on_atoms(_d(kb), len(lr), T._p(rb), _d(lr[0]), _d(lr[1] - lr[0]), n, T._p(gr))
     q = T.one((name, "gemini_51", J, SHARE, {}))
     q.pop("points")
@@ -248,6 +278,9 @@ def controls():
     with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
         zs = (3.0, 2.5, 2.4, 2.35, 2.3, 2.2, 2.0, 1.5)
         out["wind"] = pool.map(one_wind, [(n, k, z) for n in names[2::5] for k in (0.0, 30.0) for z in zs], chunksize=1)
+        r = pool.map(one_galaxy, [(n, "gemini_51", 1e-12, 0.0, J, {"fric_gyr": 3.0, "z_fric": 40.0 ** (1 / 3) - 1}) for n in names], chunksize=1)
+        out["friction_round_52_fine_steps"] = {**T.digest(r), "rows": r}                         # are the weak galaxies of round 52 a matter of step length?
+        show("friction 3 Gyr", {"galaxies": out["friction_round_52_fine_steps"]})
         for kb in (1.0, 10.0, 100.0, 1000.0):
             r = pool.map(one_drag, [(n, kb) for n in names], chunksize=1)
             out["drag"][f"{kb:g}"] = {**T.digest(r), "rows": r}

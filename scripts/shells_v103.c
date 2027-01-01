@@ -1,8 +1,12 @@
 /* Note V103, tour 53 : les coquilles du tour 52 avec des collisions qui perdent de l'energie. Compile par scripts/153_tour53_collisions_v103.py.
    Dans chaque cellule, l'ecart de chaque coquille a l'ecoulement moyen (droite ajustee en x) et le mouvement tangentiel sont divises par 1 + rythme x dt.
-   Les coquilles freinees tombent au centre : la force centrifuge est adoucie sous 0,2 kpc (les mesures commencent a 1 kpc).
+   Les coquilles freinees tombent au centre : la force centrifuge est adoucie sous 0,2 kpc, et une coquille qui ne peut plus sortir du premier kpc y reste (les mesures commencent a 1 kpc).
    La quantite de mouvement de chaque cellule est conservee, son energie ne peut que baisser. */
 #include "shells_v102.c"
+
+static double RN = 20e-3, CN = 0.005;
+void precision(double rn, double cn) { RN = rn; CN = cn; }
+static void fine(int on) { SOFT = on ? 2e-4 : 0; MINSUB = on ? 1e-6 : 1e-3; MAXSUB = on ? 200000 : 4000; RPARK = on ? 1e-3 : 0; MARGIN = on ? 8e5 : 0; RNEAR = on ? RN : 0; CNEAR = on ? CN : 0.05; }      /* the khronon can give a shell at most 7.4e5 (km/s)^2 */
 
 static double KAPPA = 0, NU = 0;                                     /* Mpc^2 / Msun ; Mpc km/s */
 
@@ -44,11 +48,11 @@ static void drag(const Par *p, const Grid *q, double a, double H, double dt, dou
     }
 }
 void drag_on_atoms(double kb, int n, const double *rb, double lr0, double dlr, int steps, const double *gr) {
-    free(RB); free(GR); RB = malloc(8 * n); GR = malloc(8 * steps); memcpy(RB, rb, 8 * n); memcpy(GR, gr, 8 * steps); KB = kb * 2.08854e-16; NR = n; LR0 = lr0; DLR = dlr; STEP = 0; HOOK = drag; SOFT = 2e-4; MINSUB = 1.0 / 64;
+    free(RB); free(GR); RB = malloc(8 * n); GR = malloc(8 * steps); memcpy(RB, rb, 8 * n); memcpy(GR, gr, 8 * steps); KB = kb * 2.08854e-16; NR = n; LR0 = lr0; DLR = dlr; STEP = 0; HOOK = drag; fine(1);
 }
 
 /* kappa in cm^2/g, nu in kpc^2 per Gyr */
-void collisions(double kappa, double nu) { KAPPA = kappa * 2.08854e-16; NU = nu * 1e-6 * 977.792; HOOK = kappa > 0 || nu > 0 ? collide : 0; if (HOOK) { SOFT = 2e-4; MINSUB = 1.0 / 64; } else { SOFT = 0; MINSUB = 1e-3; } }
+void collisions(double kappa, double nu) { KAPPA = kappa * 2.08854e-16; NU = nu * 1e-6 * 977.792; HOOK = kappa > 0 || nu > 0 ? collide : 0; fine(HOOK != 0); }
 
 /* n steps of collisions alone, nothing moves (known case) */
 void collide_only(const Par *p, double a, double dt, int n, double *x, double *v, double *L, const double *mass, const int *kind) {
