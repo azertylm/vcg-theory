@@ -103,10 +103,10 @@ class Start:
 
 def run_loose(st, su, gyr=None, eps=0.1, ng=NG):
     m, a, _, r = st.copies()
-    out, hist, info = np.zeros((6, ng)), np.zeros((400, 4)), np.zeros(10)
+    out, hist, info = np.zeros((6, ng)), np.zeros((400, 4)), np.zeros(12)
     lo, hi = 3e-4 * st.r200, 6 * st.r200
     nh = lib().loose(ctypes.byref(su.c), st.n, ptr(m), ptr(a), ptr(r), (gyr or P["gyr"]) / GYR, ng, lo, hi, ptr(out), ptr(hist), len(hist), ptr(info), eps)
-    return {"r": out[0], "mn": out[1], "mc": out[2], "rhoc": out[3], "aph": out[4], "hist": hist[:nh], "t": info[0] * GYR, "core": info[1], "error": info[2], "heat": info[3], "e0": info[4], "steps": int(info[5]), "stalled": bool(info[6]), "shells": (m, a, r)}
+    return {"r": out[0], "mn": out[1], "mc": out[2], "rhoc": out[3], "aph": out[4], "hist": hist[:nh], "t": info[0] * GYR, "core": info[1], "error": abs(info[2]) + info[11], "heat": info[3], "e0": info[4], "steps": int(info[5]), "stalled": bool(info[6]), "shells": tuple(x[: int(info[10]) + 1] for x in (m, a, r))}
 
 
 def run_glued(st, su, gyr=None, eps=0.05, dens_stop=0.0, nh=400):

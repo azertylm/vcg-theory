@@ -209,7 +209,11 @@ static void core_solve(Core *c, double target) {
     c->mass = target;
     if (target <= 0) { memset(c->Mc, 0, sizeof c->Mc); memset(c->rho, 0, sizeof c->rho); memset(c->pr, 0, sizeof c->pr); memset(c->aph, 0, sizeof c->aph); for (int i = 0; i < c->n; i++) c->psi[i] = -1; memset(c->phic, 0, sizeof c->phic); return; }
     double a = c->psi0 > 0 ? c->psi0 * 0.9 : 1e-2, b = a * 1.25, fa = core_try(c, a), fb;
-    int k = 0; while (fa > target && k++ < 200) { a *= 0.6; fa = core_try(c, a); }
+    int k = 0; while (fa > target && a > 1e-6) { a *= 0.6; fa = core_try(c, a); }
+    if (fa > target) {                     /* smaller than the smallest core with phonons: the same core, thinner */
+        c->psi0 = a; double q = target / fa; for (int i = 0; i < c->n; i++) { c->Mc[i] *= q; c->rho[i] *= q; c->pr[i] *= q; c->aph[i] *= q; }
+        goto potential;
+    }
     b = a * 1.25; fb = core_try(c, b); k = 0; while (fb < target && k++ < 200) { a = b; fa = fb; b *= 1.5; fb = core_try(c, b); }
     double x = b;
     for (int i = 0; i < 60; i++) {
@@ -217,6 +221,7 @@ static void core_solve(Core *c, double target) {
         double fx = core_try(c, x); if (fabs(fx / target - 1) < 1e-9 || (b - a) < 1e-13 * b) break; if (fx < target) { a = x; fa = fx; } else { b = x; fb = fx; }
     }
     c->psi0 = x; double s = target / c->Mc[c->n - 1]; for (int i = 0; i < c->n; i++) { c->Mc[i] *= s; }
+potential:
     c->phic[c->n - 1] = -c->p->G * target / c->r[c->n - 1];
     for (int i = c->n - 2; i >= 0; i--) c->phic[i] = c->phic[i + 1] - 0.5 * c->h * c->p->G * (c->Mc[i] / c->r[i] + c->Mc[i + 1] / c->r[i + 1]);
 }
@@ -257,7 +262,7 @@ static double etot_loose(const Phys *p, const Bar *b, const Sh *s, const Core *c
 int loose(const Phys *p, int n, double *m, double *A, double *r, double tend, int ng, double rlo, double rhi, double *out, double *hist, int nh, double *info, double eps) {
     double f[NMAX + 2]; memset(f, 0, sizeof f); Sh s = {n, m, A, f, r}; Bar *b = malloc(sizeof(Bar)); bar_init(b, p); Core *c = calloc(1, sizeof(Core)), *c0 = malloc(sizeof(Core));
     c->p = p; c->n = ng; c->l0 = log(rlo); c->h = log(rhi / rlo) / (ng - 1); for (int i = 0; i < ng; i++) c->r[i] = exp(c->l0 + i * c->h);
-    both(p, &s, c, 0); double e0 = etot_loose(p, b, &s, c), t = 0, dt = 1e-7, ac = acrit(p), A0[NMAX + 2], m0[NMAX + 2], r0[NMAX + 2], Mc = 0, heat = 0, tnext = 0; int step = 0, ih = 0, stop = 0;
+    both(p, &s, c, 0); double e0 = etot_loose(p, b, &s, c), t = 0, dt = 1e-7, ac = acrit(p), A0[NMAX + 2], m0[NMAX + 2], r0[NMAX + 2], Mc = 0, heat = 0, tnext = 0, rin = r[1], drift = 0; int step = 0, ih = 0, stop = 0;
     while (t < tend && step < 200000) {
         if (t + dt > tend) dt = tend - t;
         memcpy(A0, A, sizeof(double) * (n + 1)); memcpy(m0, m, sizeof(double) * (n + 1)); memcpy(r0, r, sizeof(double) * (n + 1)); memcpy(c0, c, sizeof(Core)); double Mc0 = Mc, w[NMAX + 2], big = 0, dmt = 0;
@@ -286,11 +291,21 @@ int loose(const Phys *p, int n, double *m, double *A, double *r, double tend, in
             dt *= big > 2 ? fmax(0.2, 1 / big) : 0.4; if (dt < 1e-13) { stop = 1; break; } continue;
         }
         heat += give; t += dt; step++;
+        if (r[1] < 0.5 * rin && n > 30) {                        /* empty shells at the centre are merged, mass and energy kept */
+            double eb = etot_loose(p, b, &s, c);
+            while (r[1] < 0.5 * rin && n > 30) {
+                double k1 = A[1] * pow(m[1], 5. / 3) * pow(vol(r, 1), -2. / 3), k2 = A[2] * pow(m[2], 5. / 3) * pow(vol(r, 2), -2. / 3), M = m[1] + m[2];
+                A[2] = (k1 + k2) * pow(M, -5. / 3) * pow(4 * PI / 3 * r[2] * r[2] * r[2], 2. / 3); m[2] = M;
+                for (int j = 1; j < n; j++) { m[j] = m[j + 1]; A[j] = A[j + 1]; r[j] = r[j + 1]; }
+                n--; s.n = n;
+            }
+            both(p, &s, c, Mc); double ea = etot_loose(p, b, &s, c); e0 += ea - eb; drift += fabs(ea - eb);
+        }
         if (ih < nh && (t >= tnext || t >= tend)) { hist[4 * ih] = t; hist[4 * ih + 1] = Mc; hist[4 * ih + 2] = (etot_loose(p, b, &s, c) - e0) / fabs(e0); hist[4 * ih + 3] = heat / fabs(e0); ih++; tnext = t * 1.05; }
         dt *= fmin(1.4, 1 / fmax(big, 1e-3)); if (dt > tend / 60) dt = tend / 60;
     }
     mn_grid(c, &s); for (int i = 0; i < ng; i++) { out[i] = c->r[i]; out[ng + i] = c->Mn[i]; out[2 * ng + i] = c->Mc[i]; out[3 * ng + i] = c->rho[i]; out[4 * ng + i] = c->aph[i]; out[5 * ng + i] = c->psi[i]; }
-    info[0] = t; info[1] = Mc; info[2] = (etot_loose(p, b, &s, c) - e0) / fabs(e0); info[3] = heat / fabs(e0); info[4] = e0; info[5] = step; info[6] = stop; info[7] = c->psi0; info[8] = ecore(c, b); info[9] = ekin(&s);
+    info[0] = t; info[1] = Mc; info[2] = (etot_loose(p, b, &s, c) - e0) / fabs(e0); info[3] = heat / fabs(e0); info[4] = e0; info[5] = step; info[6] = stop; info[7] = c->psi0; info[8] = ecore(c, b); info[9] = ekin(&s); info[10] = n; info[11] = drift / fabs(e0);
     free(b); free(c); free(c0);
     return ih;
 }
