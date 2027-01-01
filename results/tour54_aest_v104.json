@@ -1,0 +1,67 @@
+{
+ "definitions": {
+  "Q = Q0 (1 + s), s = f_t / Q0 - Psi - |grad f|^2 / (2 Q0^2)": {
+   "remainders": [
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  },
+  "Y = |X|^2, X = grad f + Q0 A": {
+   "remainders": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  },
+  "F^2 = -2 |grad s|^2 + 2 |curl X|^2 / Q0^2": {
+   "remainders": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  },
+  "J.grad phi = -grad s . X": {
+   "remainders": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  }
+ },
+ "einstein": {
+  "d / d Phi": "0",
+  "d / d Psi": "0",
+  "ok": true
+ },
+ "dynamics": {
+  "identities": {
+   "vector: -grad s = (1 + J') X": "0",
+   "gravity: lap Phi = 4 pi G (rho_b + bare + polarised)": "0",
+   "conservation: d_t (bare + polarised) + div[(bare + polarised) v] = 0": "0"
+  },
+  "bare_dust_alone_conserved": false,
+  "ok": true
+ },
+ "limits": {
+  "at_rest": "g = g_N/mu",
+  "free_fall": "g = g_N",
+  "ok": true
+ },
+ "ok": true,
+ "answers": {
+  "mond_mass_in_the_conservation_law": true,
+  "mond_in_free_fall": false,
+  "published_law_at_rest": true
+ }
+}
