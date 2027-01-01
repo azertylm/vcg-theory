@@ -1150,6 +1150,7 @@ round53:
   c2: {lyman: {k: 1.0, z: 3.0, tolerance: 0.04}, large: {k: 0.2, z: 0.0, tolerance: 0.05}, canonical: 2.0e-3}
   collisions: {kappa_cm2_g: [0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0], nu_kpc2_gyr: [340.0, 3300.0], r500: [0.2, 1.0], cluster_dex: 0.10, galaxies: [0.05, 0.10]}
   cluster_masses: [3.0e+14, 1.0e+15]
+  atoms_limit_cm2_g: 3.3e-3                                         # after the fact ; Dvorkin, Blum and Kamionkowski 2014 (arXiv:1311.2937), table I, n = 0, CMB + Lyman-alpha, 95 %, read through a page summary
   friction: {gyr: 3.0, z_start: 2.4, gemini: {ideal: [0.65, 0.72, 0.80], viscous: [0.55, 0.62, 0.70]}, growth_loss: [0.30, 0.40]}
   odds: {both: [88.5, 5.5, 3.0, 2.5, 0.5], open: [90.5, 3.5, 3.0, 2.5, 0.5], two_fail: [91.0, 3.0, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted

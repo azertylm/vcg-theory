@@ -193,9 +193,11 @@ def main():
     o = json.load(open(RES("collisions_controles"), encoding="utf-8"))
     sh = o["cluster_share"]["share200"]
     out = {"names": small_sample(), "j": J, "share200": SHARE, "points": {"none": o["no_collision"]}}
+    if os.path.exists(RES("collisions")):                            # a run that was cut goes on where it stopped
+        out["points"].update(json.load(open(RES("collisions"), encoding="utf-8"))["points"])
     with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
         for k, kw in points().items():
-            if k != "none":
+            if k not in out["points"]:
                 out["points"][k] = point(pool, sh, **kw)
             show(k, out["points"][k])
             json.dump(M.rnd(json.loads(json.dumps(out, default=float))), open(RES("collisions"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -204,8 +206,58 @@ def main():
     return out
 
 
+# --- after the fact ------------------------------------------------------------------------------------------------------------------------------------------
+
+def one_drag(a):
+    """Dust that rubs on the atoms of the galaxy: rate = kappa_b x density of the atoms x speed. Same galaxy, same history."""
+    name, kb = a
+    g = T.galaxy_table()[name]
+    lr = np.linspace(math.log(0.2e-3), math.log(g["gal"][0][-1] / 1e3), 800)
+    m = np.interp(lr, np.log(g["gal"][0] / 1e3), g["gal"][1])
+    rb = np.maximum(np.gradient(m, lr), 0) / (4 * math.pi * np.exp(3 * lr))
+    a0, n = 1 / (1 + Q["z_start"]), Q["steps"]
+    sa = np.exp(math.log(a0) - math.log(a0) / n * (np.arange(n) + 0.5))
+    gr = np.minimum(T.progenitor(g["m0"] / SHARE, sa), 1.0)
+    collisions()
+    lib().drag_on_atoms(_d(kb), len(lr), T._p(rb), _d(lr[0]), _d(lr[1] - lr[0]), n, T._p(gr))
+    q = T.one((name, "gemini_51", J, SHARE, {}))
+    q.pop("points")
+    return q
+
+
+def one_wind(a):
+    """Dust of one galaxy around the crossing of the wall: what is left inside 30 kpc, its mean radial speed and its random motions."""
+    name, kappa, z = a
+    g = T.galaxy_table()[name]
+    collisions(kappa)
+    a1 = 1 / (1 + z)
+    q = T.simulate(T.medium("gemini_51"), g["m0"] / SHARE, [30.0], gal=g["gal"], j=J, seed=sum(map(ord, name)), share200=SHARE, a1=a1, avg=0.0)
+    n = Q["n_dust"]
+    r, vr = q["x"][:n] * a1 * 1e3, q["v"][:n] / a1 + a1 * T.hubble(a1) * q["x"][:n]
+    vt = q["L"][:n] / (r / 1e3)
+    m = T.shells(g["m0"] / SHARE, n * 3 // 4, n // 4, 1 / (1 + Q["z_start"]), 0)[2]
+    s = r < 30
+    if not s.any():
+        return {"name": name, "kappa": kappa, "z": z, "mass_30kpc": 0.0}
+    u = np.average(vr[s], weights=m[s])
+    return {"name": name, "kappa": kappa, "z": z, "mass_30kpc": float(m[s].sum()), "mean_speed": float(u), "random": float(np.sqrt(np.average((vr[s] - u) ** 2 + vt[s] ** 2, weights=m[s])))}
+
+
+def controls():
+    out, names = {"drag": {}, "wind": []}, small_sample()
+    with Pool(int(os.environ.get("SHELL_PROCS", os.cpu_count() or 1))) as pool:
+        zs = (3.0, 2.5, 2.4, 2.35, 2.3, 2.2, 2.0, 1.5)
+        out["wind"] = pool.map(one_wind, [(n, k, z) for n in names[2::5] for k in (0.0, 30.0) for z in zs], chunksize=1)
+        for kb in (1.0, 10.0, 100.0, 1000.0):
+            r = pool.map(one_drag, [(n, kb) for n in names], chunksize=1)
+            out["drag"][f"{kb:g}"] = {**T.digest(r), "rows": r}
+            show(f"drag {kb:g}", {"galaxies": out["drag"][f"{kb:g}"]})
+    out["published_limit_cm2_g"] = P["atoms_limit_cm2_g"]
+    return out
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "main"
-    r = M.rnd(json.loads(json.dumps({"checks": checks, "main": main}[what](), default=float)))
-    json.dump(r, open(RES({"checks": "collisions_controles"}.get(what, "collisions")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    r = M.rnd(json.loads(json.dumps({"checks": checks, "main": main, "controles": controls}[what](), default=float)))
+    json.dump(r, open(RES({"checks": "collisions_controles", "controles": "collisions_apres_coup"}.get(what, "collisions")), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(r.get("verdict", {k: q for k, q in r.items() if k != "no_collision"}), indent=1)[:2500])

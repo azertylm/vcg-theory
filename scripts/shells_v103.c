@@ -33,6 +33,20 @@ static void collide(const Par *p, const Grid *q, double a, double H, double dt, 
     free(s); free(c1); free(w2);
 }
 
+/* After the fact: drag of the dust on the atoms of the galaxy, at rest. rb: density of the galaxy today (Msun / Mpc^3, uniform in ln r), gr: share already there at each step. */
+static double KB = 0, *RB = 0, *GR = 0, LR0, DLR; static int NR = 0, STEP = 0;
+static void drag(const Par *p, const Grid *q, double a, double H, double dt, double *x, double *v, double *L, const double *mass, const int *kind) {
+    double g = GR[STEP++]; if (KAPPA > 0) collide(p, q, a, H, dt, x, v, L, mass, kind);
+    for (int i = 0; i < p->np; i++) if (!kind[i]) {
+        double r = a * x[i], z = (log(r) - LR0) / DLR, vr = v[i] / a + a * H * x[i], vt = L[i] / r; if (z >= NR - 1) continue; if (z < 0) z = 0;
+        int k = (int)z; double d = g * (RB[k] + (z - k) * (RB[k + 1 < NR ? k + 1 : k] - RB[k])), f = 1 / (1 + KB * d * sqrt(vr * vr + vt * vt) * dt);
+        v[i] = a * (f * vr - a * H * x[i]); L[i] *= f;
+    }
+}
+void drag_on_atoms(double kb, int n, const double *rb, double lr0, double dlr, int steps, const double *gr) {
+    free(RB); free(GR); RB = malloc(8 * n); GR = malloc(8 * steps); memcpy(RB, rb, 8 * n); memcpy(GR, gr, 8 * steps); KB = kb * 2.08854e-16; NR = n; LR0 = lr0; DLR = dlr; STEP = 0; HOOK = drag; SOFT = 2e-4; MINSUB = 1.0 / 64;
+}
+
 /* kappa in cm^2/g, nu in kpc^2 per Gyr */
 void collisions(double kappa, double nu) { KAPPA = kappa * 2.08854e-16; NU = nu * 1e-6 * 977.792; HOOK = kappa > 0 || nu > 0 ? collide : 0; if (HOOK) { SOFT = 2e-4; MINSUB = 1.0 / 64; } else { SOFT = 0; MINSUB = 1e-3; } }
 
