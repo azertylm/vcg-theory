@@ -100,6 +100,29 @@ Ce ne sont donc pas des prédictions :
 | G3 | Planck impose Q₀ > 5,1 par Mpc | les trois exemples publiés dépassent 10⁵ à z = 1 090 |
 | G4 | La fenêtre est fermée | verdict « fermée » ou « fermée par les pulsars » |
 
+## 1 bis. Complément au protocole
+
+*Ajouté le 1er janvier 2027, après la deuxième réponse de Gemini, toujours avant tout code du tour 55. La section 1 n'a pas changé.*
+
+Gemini a maintenant lu les résultats du tour 54. Il les confirme et précise trois points :
+
+1. **Une loi de conservation plus complète.** La masse sombre totale serait conservée pour toute valeur de Q₀ et de K_B, mais portée par deux vitesses : la poussière nue suit v = −∇f/Q₀, la masse de MOND suit le vecteur A. Pour un écoulement qui tourne, il ajoute un terme, ∇·[X × (∇ × A)]/(4πG_N). C'est la même loi que dans sa première réponse, écrite autrement, plus ce terme. **Le volet A la vérifiera aussi en trois dimensions.**
+2. **L'échelle où le vecteur se détache :** il faudrait Q₀ sous 0,05 par Mpc pour que cela se voie à 10 kpc. Le volet D le chiffre.
+3. **Aucun travail publié** ne suit AeST dans des galaxies en formation, à sa connaissance. L'article de 2023 sur le lentillage dit la même chose (Mistele, McGaugh et Hossenfelder, arXiv:2301.03499).
+
+Il n'a pas pu vérifier les valeurs de Q₀ et K_B des articles. Je les ai lues moi-même sur la figure 1.
+
+**Ses nouveaux paris :**
+
+| | Pari | Compté juste si |
+| :--- | :--- | :--- |
+| G5 | AeST avec un petit Q₀ passe galaxies et fond cosmologique : 2 % | verdict « fermée » ou « fermée par les pulsars » |
+| G6 | Gravité médiane à 10 kpc sans frein : 45 % de MOND (35 à 55) | la médiane des galaxies du tour 52 à 10 kpc est dans sa fourchette. Je ne l'ai pas encore lue |
+
+G4 et G5 disent la même chose : je ne les compterai qu'une fois.
+
+**Ses parts :** particules 90,0, mixte 1,5, MOND 2,5, trous noirs du Big Bang 4,5, autre 1,5.
+
 ## 2. Résultats
 
 *À venir.*
