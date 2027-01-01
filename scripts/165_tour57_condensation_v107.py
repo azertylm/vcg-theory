@@ -211,10 +211,12 @@ def complete():
     sets = {"authors": (S6.PUB["m2_over_alpha"], S6.PUB["a0"] / 1e-10, W[1], 1.3)}
     if b:
         sets["best"] = (b[0], b[1], W[b[2]], b[3])
-    out = {"passes_in": need}
+    out = json.load(open(RES("complet"), encoding="utf-8")) if os.path.exists(RES("complet")) else {"passes_in": need}
     for n, key in sets.items():
-        out[n] = {"setting": key}
+        out.setdefault(n, {"setting": key})
         for kind in ("loose", "glued"):
+            if kind in out[n]:
+                continue
             rows = sweep(st, kind, key)
             out[n][kind] = {**digest(rows), "rows": rows}
             save(out, "complet")

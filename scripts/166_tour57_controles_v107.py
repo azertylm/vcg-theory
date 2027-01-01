@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Note V107, tour 57, contrôles après coup : chaleur, rythme des collisions, durée, halos au hasard, amas, cœur sans phonons, ce que voit la lumière.
 
-    python scripts/166_tour57_controles_v107.py            # environ 30 min, après « simule »
+    python scripts/166_tour57_controles_v107.py            # environ 10 min, après « simule »
+    python scripts/166_tour57_controles_v107.py amas       # environ 1 min : les amas seuls
 Sortie : results/tour57_apres_coup_v107.json. Hors audit, gcc.
 """
 import importlib.util
@@ -98,19 +99,26 @@ def main():
         o["random_haloes"] = short(batch(alt, kind, key))
         save(out)
         print(kind, json.dumps(o, default=float), flush=True)
-    # clusters: size of the core and change of the mass
+    clusters(key, out)
+    save(out)
+    print(out["clusters"])
+
+
+def clusters(key, out):
+    """Size of the core and change of the mass, inside 2.5 r200 ; no atoms, so no phonon force."""
+    W = T.window()
     out["clusters"] = {}
     for n, e in (("setting", key[2]), ("upper_edge", W[1])):
         for kind in ("loose", "glued"):
             r = []
             for q in S6.M.objects()["clusters"]["obj"]:
                 c = T.Start((q["name"], q["halo"], None))
-                su = T.Setup(key[0], key[1], e, key[3], c.lrb, c.mb)
+                su = T.Setup(key[0], key[1], e, key[3], c.lrb, c.mb, phon=False)
                 z = T.run_loose(c, su) if kind == "loose" else T.run_glued(c, su)
                 x = np.array([0.1, 0.2, q["rsoft"] / 1e3 / c.r200]) * c.r200
                 if kind == "loose":
                     m, rn = np.interp(x, z["r"], z["mn"] + z["mc"]), np.gradient(z["mn"], z["r"]) / (4 * np.pi * z["r"] ** 2)
-                    ok = z["rhoc"] > rn
+                    ok = (z["rhoc"] > rn) & (z["r"] < 2.5 * c.r200)
                     rc = float(z["r"][ok][-1]) if ok.any() else 0.0
                 else:
                     m, ok = np.interp(x, z["r"], np.cumsum(z["m"])), z["f"][1:] > 0.5
@@ -118,9 +126,14 @@ def main():
                 r.append([rc / c.r200, rc * 1e3, *np.log10(m / c.h.mu(x))])
             r = np.array(r)
             out["clusters"][f"{n}_{kind}"] = {"core_over_r200": np.percentile(r[:, 0], (0, 50, 100)).tolist(), "core_kpc": np.percentile(r[:, 1], (0, 50, 100)).tolist(), "mass_change_dex": dict(zip(("0.1 r200", "0.2 r200", "R500"), np.median(r[:, 2:], 0).tolist()))}
-    save(out)
-    print(out["clusters"])
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["amas"]:                                     # clusters alone
+        d = json.load(open(OUT, encoding="utf-8"))
+        k = d["setting"]
+        clusters((k["m2_over_alpha"], k["a0"], k["S"], k["m_ev"]), d)
+        save(d)
+        print(d["clusters"])
+    else:
+        main()
