@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 54](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 55](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -130,6 +130,16 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 *Détails et réserves dans la [note V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md).*
 
+**Ce que le tour 55 a trouvé :**
+
+- **Il ne reste qu'un coin possible pour AeST,** avec un second champ très fort.
+- **Les pulsars ferment ce coin,** si mon calcul est juste. Aucun article trouvé ne fait ce calcul : il faut l'avis d'un spécialiste.
+- **Planck n'exclut pas un petit Q₀,** contrairement à ce que disait Gemini.
+
+![La dernière porte : il en reste un coin, et les pulsars le ferment](img/tour55_porte_fr.png)
+
+*Détails et réserves dans la [note V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md).*
+
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
@@ -143,7 +153,9 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 **Bilan : mieux que la V38.3 là où elle bloquait, mais pas une nouvelle VCG.** Le conflit de fond tient en une phrase : pour que les galaxies se forment, la poussière doit tomber et s'agiter ; pour que la loi des galaxies marche, elle doit y être au repos.
 
-**La porte encore ouverte :** la théorie AeST, dans le cas où son second champ ne suit plus la poussière. C'est le prochain calcul.
+**La dernière porte, AeST avec un petit Q₀, se ferme au tour 55** ([V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)), sous réserve d'un calcul à faire vérifier.
+
+**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. C'est le candidat du tour 56.
 
 ## Ce qui réfuterait la VCG
 
@@ -175,3 +187,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 1er janvier 2027 | [Tour 52](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) : la gravité modifiée ne se forme pas toute seule, et le lentillage faible rejette la fonction de Gemini. Un frottement de la poussière réglerait le premier point |
 | 1er janvier 2027 | [Tour 53](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) : le terme c₂ et les collisions ne calment pas la poussière. Un frein lent et égal partout le ferait, mais le lentillage faible ne passe pas, même avec lui |
 | 1er janvier 2027 | [Tour 54](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) : aucune date de départ ne passe à la fois les galaxies et le lentillage. La version à un seul champ est close. AeST suit la même équation quand la poussière bouge |
+| 1er janvier 2027 | [Tour 55](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) : AeST avec un petit Q₀. Un seul coin reste possible, et les pulsars le ferment (calcul à vérifier) |

@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 1er janvier 2027 après le tour 54. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 1er janvier 2027 après le tour 55. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -17,16 +17,17 @@
 | 1 | **La VCG à deux phases ne peut pas marcher telle quelle.** La poussée qui devait vider les galaxies atteint au mieux 48 % du nécessaire ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). | Il évite de chercher des années dans une impasse. La formule vaut pour toute loi du même type. | Non vérifié |
 | 2 | **Avec un seul champ, la profondeur du puits de gravité décide, et cette règle échoue** sur 32 groupes et elliptiques ([V97](NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md), [V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). | Les réponses de la règle étaient publiées avant la lecture des masses. Il dit ce qui bloque. Une fonction de Gemini réussit mes cinq épreuves ([V101](NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md)). Mais la gravité modifiée ne se forme pas toute seule dans les galaxies : la poussière reste trop agitée ([V102](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md)), et ni le terme c₂ ni des collisions ne la calment ([V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)). Même avec un frein ajouté à la main, aucune date ne convient : cette version est close ([V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md)). L'équation passe en revanche le test du fond cosmologique, avec un réglage différent de ceux de l'article ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). | Non vérifié ; équation publiée en 2024 |
 | 3 | **Un champ de temps cosmique doit rester discret :** c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)), et sous 1,1 × 10⁻⁸ si la matière noire est le khronon lui-même ([V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)). | La limite vaut pour toute une famille de théories. Le [code modifié](../patches/README.md) est public. | Méthode connue, données de 2026 |
-| 4 | **En mouvement lent, et si son second champ suit la poussière, la théorie AeST obéit à la même équation que le khronon** ([V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md)). La gravité de MOND y puise aussi dans une poussière conservée, et elle disparaît quand cette poussière tombe librement. | Les articles que nous avons lus ne traitent que des galaxies immobiles. Le résultat dit quoi vérifier dans une simulation. | Non trouvé dans les articles lus ; non vérifié |
-| 5 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
-| 6 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
-| 7 | **Les trous noirs nés du Big Bang restent possibles** comme matière noire, de 3 × 10¹⁷ à 3 × 10²³ grammes ([V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md)). | Nous avons calculé quels télescopes pourraient trancher ([V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)). | Fenêtre connue ; liste de tests non vérifiée |
-| 8 | **Deux résultats publiés sont plus fragiles qu'annoncé.** L'exclusion par la distance Terre–Mars ne tient pas dans mon calcul, et le test du télescope Hubble est affaibli ([V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md)). | Refaire un calcul publié est la base de la science. | Le premier avait déjà été réfuté |
-| 9 | **Un indice de matière noire en rayons gamma dépend de la table utilisée.** Il tombe de 53 contre 1 à 3,4 contre 1 ([V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md)). | Nous l'avons démonté nous-mêmes, un tour après l'avoir vu. | Non vérifié |
+| 4 | **En mouvement lent, et si son second champ suit la poussière, la théorie AeST obéit à la même équation que le khronon** ([V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md)). La gravité de MOND y puise aussi dans une poussière conservée, et elle disparaît quand cette poussière tombe librement. | Les articles que nous avons lus ne traitent que des galaxies immobiles. Le résultat dit quoi vérifier dans une simulation. | Non trouvé dans les articles lus ; confirmé par Gemini, non relu |
+| 5 | **Les pulsars limiteraient fortement la théorie AeST** ([V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)). Son second champ devrait être au moins 10 000 fois plus faible que dans les exemples publiés. | C'est un test précis, avec des données qui existent déjà. Un spécialiste peut le vérifier vite. | Aucun calcul publié trouvé ; fragile, à vérifier |
+| 6 | **Un piège dans l'analyse du lentillage.** Avec les mêmes galaxies, l'avance de MOND passe de 3,4 sur les profils bruts à 8,5 une fois ces profils transformés en vitesses ([V71](NOTE_V71_TOUR_21_PROFILS_BRUTS.md)). | Il conseille de toujours comparer les modèles sur les données brutes. | Non vérifié |
+| 7 | **L'inertie née du vide, sous sa forme simple, est fermée** par l'orbite des étoiles, la valeur attendue et la lumière ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md)). | Trois arguments indépendants ferment une idée séduisante. | Non vérifié |
+| 8 | **Les trous noirs nés du Big Bang restent possibles** comme matière noire, de 3 × 10¹⁷ à 3 × 10²³ grammes ([V90](NOTE_V90_TOUR_40_TROUS_NOIRS_DEJA_TESTABLES.md)). | Nous avons calculé quels télescopes pourraient trancher ([V92](NOTE_V92_TOUR_42_QUELLE_GALAXIE_TRANCHERAIT.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)). | Fenêtre connue ; liste de tests non vérifiée |
+| 9 | **Deux résultats publiés sont plus fragiles qu'annoncé.** L'exclusion par la distance Terre–Mars ne tient pas dans mon calcul, et le test du télescope Hubble est affaibli ([V91](NOTE_V91_TOUR_41_LE_TEST_DE_HUBBLE.md)). | Refaire un calcul publié est la base de la science. | Le premier avait déjà été réfuté |
+| 10 | **Un indice de matière noire en rayons gamma dépend de la table utilisée.** Il tombe de 53 contre 1 à 3,4 contre 1 ([V95](NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md)). | Nous l'avons démonté nous-mêmes, un tour après l'avoir vu. | Non vérifié |
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 366 justes sur 526 pour Claude, 200 sur 290 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 372 justes sur 533 pour Claude, 202 sur 295 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -54,8 +55,8 @@
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 91,5 % | 89,5 % |
-| Théories mixtes, dont la VCG | 2,5 % | 2,0 % |
+| Une ou plusieurs particules | 92,0 % | 90,0 % |
+| Théories mixtes, dont la VCG | 2,0 % | 1,5 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
 | Autre | 0,5 % | 1,5 % |
@@ -84,6 +85,6 @@
 
 ## Ce qu'il faudrait pour aller plus loin
 
-1. **Une VCG qui tienne debout.** La version à deux phases et la version à un seul champ sont closes. Il reste à tester une théorie publiée à deux champs, dans le cas où elle diffère vraiment de la nôtre ([où on en est](VCG_EN_COURS.md)).
+1. **Une VCG qui tienne debout.** Les trois chemins suivis sont fermés : deux phases, un seul champ, et la théorie publiée à deux champs (sous réserve du test des pulsars). Il manque partout une cause qui calme la poussière. La prochaine piste est la matière noire superfluide ([où on en est](VCG_EN_COURS.md)).
 2. **Un regard extérieur.** Un spécialiste repérerait en une heure ce que nous ne voyons pas.
 3. **Des données nouvelles :** des galaxies hors de l'échantillon SPARC, mesurées une seule fois avec le protocole déjà écrit.

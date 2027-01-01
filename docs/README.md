@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 54. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 55. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -23,6 +23,7 @@ Ce que la théorie dit vraiment, et là où elle bloque.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 55 | [AeST avec un petit Q₀, la dernière porte](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) | Il reste un seul coin, avec un second champ très fort (K_B > 0,19), et les pulsars le ferment (K_B < 10⁻⁵). Planck n'impose pas Q₀ > 5, contrairement à ce que disait Gemini. Son autre résultat, la loi de conservation complète, est exact. Hybride 2,5 → 2,0 %. |
 | 54 | [Et si la poussière partait plus tard ?](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) | Aucune des cinq dates ne convient : un départ tôt donne la bonne gravité mais pas le lentillage, un départ tard fait l'inverse (à z = 0,7 : 82 % de MOND et Δχ² = 2). La version à un seul champ est close. En mouvement lent, la théorie AeST suit la même équation. Hybride 3,0 → 2,5 %. |
 | 53 | [Qu'est-ce qui pourrait calmer la poussière ?](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) | Pas le terme c₂, qui la rend instable (il doit être sous 1,1 × 10⁻⁸). Pas des collisions : les petites galaxies se vident, les grandes s'effondrent. Après coup, un frein lent, égal partout, fait apparaître MOND (96 %), mais le lentillage ne passe pas, même avec lui (Δχ² = 61, au lieu de 120). Hybride 3,5 → 3,0 %. |
 | 52 | [La gravité modifiée se forme-t-elle toute seule ?](NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md) | Non : suivies depuis le Big Bang, 175 galaxies ne reçoivent que 41 % de la gravité de MOND ; la matière noire ordinaire en donne 106 %. Le lentillage de DES et KiDS rejette la fonction de Gemini (Δχ² = 120). Après coup, un frottement de 3 milliards d'années fait apparaître MOND. Hybride 4,5 → 3,5 %. Erreur du tour 51 corrigée. |

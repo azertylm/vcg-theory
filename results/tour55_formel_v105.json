@@ -1,0 +1,86 @@
+{
+ "definitions": {
+  "Q = Q0 (1 + s)": {
+   "remainders": [
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  },
+  "Y = |X|^2": {
+   "remainders": [
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  },
+  "J.grad phi = J.X": {
+   "remainders": [
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  },
+  "F_0i = d_t A + grad(P + A^2/2)": {
+   "remainders": [
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true
+  }
+ },
+ "conservation": {
+  "planar": {
+   "law": "0",
+   "gravity": "0",
+   "phi": "0"
+  },
+  "spherical": {
+   "law": "0",
+   "gravity": "0",
+   "phi": "0"
+  },
+  "ok": true
+ },
+ "conservation_3d": {
+  "tests": [
+   {
+    "law": "0",
+    "without_the_turning_term": 37.82773214122196
+   },
+   {
+    "law": "0",
+    "without_the_turning_term": 38.08129721644976
+   },
+   {
+    "law": "0",
+    "without_the_turning_term": 31.449473916070772
+   }
+  ],
+  "ok": true,
+  "turning_term_needed": true
+ },
+ "vector_mass": {
+  "across": "0",
+  "along": "0",
+  "ok": true,
+  "reading": "K_B (d_t^2 + H d_t) chi = Q0 [K' - (2 - K_B)(Q0 + H)] chi, as in equation 12 of the 2021 article ; Gemini's formula has no H"
+ },
+ "decoupling": {
+  "Y - Q0^2 b^2": "0",
+  "F^2 + 2 b_t^2 - 2 b_z^2": "0",
+  "J.grad phi - Q0 d_t(b^2)/2": "0",
+  "ok": true
+ },
+ "alpha1": {
+  "from_the_vector_action_minus_gemini": "0",
+  "einstein_aether_minus_gemini": "0",
+  "ok": true,
+  "large_lambda": "alpha_1 = -4 K_B"
+ },
+ "ok": true
+}

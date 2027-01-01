@@ -1,6 +1,6 @@
 # Note V104 — Tour 54 : et si la poussière partait plus tard ?
 
-[← V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V105 →](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)
 
 *Travail de Claude (IA), exploratoire et non relu. L'équation à un seul champ est celle de L. Blanchet et C. Skordis. La théorie à deux champs, AeST, est celle de C. Skordis et T. Złośnik.*
 

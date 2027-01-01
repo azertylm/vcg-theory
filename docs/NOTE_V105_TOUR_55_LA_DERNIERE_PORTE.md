@@ -125,4 +125,121 @@ G4 et G5 disent la même chose : je ne les compterai qu'une fois.
 
 ## 2. Résultats
 
-*À venir.*
+*Écrit le 1er janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **La porte est presque fermée.** AeST avec un petit Q₀ garde un seul coin possible, avec un second champ très fort (K_B au-dessus de 0,19).
+- **Les pulsars ferment ce coin.** Ils demandent K_B sous 10⁻⁵, près de 20 000 fois moins. Verdict gelé : « fermée par les pulsars ».
+- **Gemini avait raison sur la conclusion, pas sur la raison.** Planck n'impose pas Q₀ au-dessus de 5. Les trois exemples publiés sont bien sous cette valeur, et leur second champ reste calme à l'époque du fond cosmologique.
+- **Gemini et moi trouvons la même loi de conservation.** Le calcul formel la confirme, pour toute valeur de Q₀ et de K_B.
+- **Ma part pour les théories mixtes, dont la VCG, passe de 2,5 à 2,0 %.**
+
+![La dernière porte : il en reste un coin, et les pulsars le ferment](img/tour55_porte_fr.png)
+
+### Volet A. La loi de conservation
+
+**La loi de Gemini est exacte,** à une dimension, en symétrie sphérique et à trois dimensions :
+
+```math
+\partial_t(\rho_K+\rho_\Pi)+\nabla\!\cdot\left[\rho_K\,\mathbf v+\rho_\Pi\,\mathbf A\right]=\frac{1}{4\pi G_N}\nabla\!\cdot\left[\mathbf X\times(\nabla\times\mathbf A)\right],\qquad \mathbf v=-\frac{\nabla f}{Q_0},\quad \mathbf X=\nabla f+Q_0\mathbf A
+```
+
+La poussière nue ρ_K avance à la vitesse v, la masse apparente de MOND ρ_Π à la vitesse A. Quand Q₀ est grand, les deux vitesses se confondent, et on retrouve la loi du tour 54. Le terme de droite ne joue que si l'écoulement tourne. Sans lui, l'égalité est fausse : le test le voit.
+
+**Ce que cela veut dire.** Même avec un petit Q₀, la gravité de MOND reste comptée dans une réserve. Elle peut seulement se déplacer autrement que la poussière.
+
+### Volet B. Le second champ s'emballe-t-il ?
+
+**La formule de Gemini oublie l'expansion.** Dans l'équation publiée et dans mon calcul, un terme en H aide à stabiliser le champ. La limite à z = 1 090 est Q₀ > 3,1 par Mpc, pas 5,1.
+
+**Surtout, sous cette limite, le champ ne s'emballe pas d'un coup.** Il grandit à une vitesse qui dépend de K_B :
+
+| Exemple publié | Q₀ (par Mpc) | K_B | Amplification à z = 1 090 | Aujourd'hui |
+| :--- | --: | --: | --: | --: |
+| 1. « Cosh » | 0,1 | 0,5 | 13 | 310 |
+| 2. « Higgs » | 1 | 0,3 | 48 | 180 |
+| 3. « Exp » | 10⁻⁴ | 0,1 | 7 000 | **4 × 10¹⁵** |
+
+Seuil du protocole : moins de 100 000 est supportable, plus de 10¹⁰ est grave.
+
+- **À l'époque du fond cosmologique, les trois passent.** Planck n'exclut donc pas ces valeurs par ce chemin. L'accord publié avec Planck reste possible.
+- **Aujourd'hui, le troisième exemple pose question.** La moindre irrégularité du champ y serait multipliée par 4 × 10¹⁵. Je ne dis pas que les auteurs se trompent : leur calcul est linéaire et part d'un champ parfaitement aligné. Je ne sais pas quelle irrégularité l'Univers a laissée au départ.
+
+### Volet C. Les pulsars
+
+**La formule de Gemini est juste.** Deux chemins donnent le même résultat : l'action des modes vectoriels de l'article de 2022, et la formule connue de la théorie voisine, Einstein-éther. Quand λ_s est grand :
+
+```math
+\alpha_1=-4\left[K_B+\frac{2-K_B}{1+\lambda_s}\right]\simeq-4K_B
+```
+
+Avec |α₁| < 4 × 10⁻⁵ pour les pulsars, il faut K_B < 10⁻⁵. Le Système solaire donne 2,5 × 10⁻⁵.
+
+**Les trois exemples publiés, avec K_B de 0,1 à 0,5, seraient donc 10 000 à 50 000 fois au-dessus de cette limite.** C'est le point le plus important du tour, et le plus fragile. Je n'ai trouvé aucun article qui calcule α₁ pour AeST. Soit la question est ouverte, soit j'ai manqué un article ou un argument. **Il faut l'avis d'un spécialiste avant d'en tirer quoi que ce soit.**
+
+### Volet D. La carte
+
+| Condition | Ce qu'elle impose |
+| :--- | :--- |
+| D1. AeST diffère du khronon d'au moins 10 % | Q₀ sous 0,22 par Mpc |
+| D2. MOND a moins de 5 milliards d'années pour s'installer | Q₀ au-dessus de 5,1 × 10⁻⁴ par Mpc |
+| D3. Le second champ reste calme | K_B au-dessus de 0,19 au mieux |
+| Pulsars | K_B sous 10⁻⁵ |
+
+**Les deux dernières lignes se contredisent.** À la valeur permise par les pulsars, l'amplification la plus faible de toute la fenêtre est de 10⁸⁷⁶ dans ce calcul linéaire. Aucune irrégularité n'est assez petite pour y échapper.
+
+**Le troisième exemple publié n'aurait pas le temps.** Avec Q₀ = 10⁻⁴, MOND mettrait 26 milliards d'années à s'installer dans une galaxie. L'Univers en a 13,8. À la main, j'avais dit 33 : j'avais oublié la part des atomes dans la gravité.
+
+**Le seuil choisi ne change pas le verdict \*.** Avec une amplification permise de 1 000, il faut K_B > 0,34 ; avec 10 millions, 0,11 ; avec 10¹⁰, 0,06. On reste des milliers de fois au-dessus de la limite des pulsars.
+
+### Et la gravité à 10 kpc ?
+
+Avec un grand Q₀, AeST est la version à un seul champ. Dans les galaxies du tour 52, sans frein, la gravité médiane à 10 kpc est de **59 %** de celle de MOND (101 galaxies, 68 % entre 31 et 72 %). Gemini disait 45 (35 à 55).
+
+### Réserves, toujours à citer
+
+- α₁ est calculé dans un espace plat et sans poussière autour. Il suppose que les pulsars bougent de quelques centaines de km/s par rapport au second champ ;
+- la croissance est linéaire, pour de grandes longueurs d'onde, à la densité moyenne de l'Univers. Dans un halo, plus dense, l'emballement serait plus rapide ;
+- le seuil de 10 % entre AeST et le khronon est mon choix ;
+- passer les conditions D1 à D3 ne voudrait pas dire que MOND se forme. Je ne l'ai pas simulé.
+
+### Verdicts
+
+| | Prédiction | Confiance | Résultat |
+| :--- | :--- | --: | :-: |
+| Y1 | Le terme de Gemini dans la loi de conservation est exact | 80 % | ✓ |
+| Y2 | Exemple « Exp » : plus de 10⁵ à z = 1 090 | 60 % | ✗ (7 000) |
+| Y3 | Exemple « Cosh » : moins de 10⁵ à z = 1 090 | 75 % | ✓ (13) |
+| Y4 | Au moins un exemple dépasse 10¹⁰ aujourd'hui | 80 % | ✓ |
+| Y5 | Sans les pulsars, un couple passe les trois conditions | 60 % | ✓ |
+| Y6 | Avec les pulsars, aucun ne passe | 90 % | ✓ |
+| Y7 | D1 demande Q₀ sous une valeur entre 0,1 et 1 | 65 % | ✓ (0,22) |
+
+**6 sur 7.**
+
+| | Gemini | Résultat |
+| :--- | :--- | :-: |
+| G1 | Son terme de source est exact | ✓ |
+| G2 | Sa formule de la masse du vecteur est exacte | ✗ (3,1 au lieu de 5,1) |
+| G3 | Planck impose Q₀ > 5,1 par Mpc | ✗ |
+| G4 et G5 | La fenêtre est fermée | ✓ (par les pulsars) |
+| G6 | Gravité médiane à 10 kpc entre 35 et 55 % | ✗ (59 %) |
+
+**2 sur 5.**
+
+### Les parts
+
+| Matière noire | Avant | Après | Gemini |
+| :--- | --: | --: | --: |
+| Une ou plusieurs particules | 91,5 % | **92,0 %** | 90,0 % |
+| Hybride, dont la VCG | 2,5 % | **2,0 %** | 1,5 % |
+| MOND | 3,0 % | 3,0 % | 2,5 % |
+| Trous noirs du Big Bang | 2,5 % | 2,5 % | 4,5 % |
+| Autre | 0,5 % | 0,5 % | 1,5 % |
+
+### Ce que ce tour change pour la VCG
+
+1. **Les trois chemins suivis depuis le tour 36 sont fermés :** deux phases, un seul champ, et AeST avec un petit Q₀ (sous réserve du calcul des pulsars).
+2. **Ils ont le même défaut.** La gravité de MOND y est puisée dans une poussière conservée, et cette poussière doit se calmer. Aucune de ces équations ne dit comment.
+3. **Il faut donc une cause connue au calme.** Il en existe une en physique : la condensation. Un fluide assez froid et assez dense devient superfluide, et s'ordonne tout seul. Cette idée est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine : deux phases, et une cohérence. Elle a aussi des difficultés connues avec le lentillage (tours 26 et 36). C'est le candidat du tour 56.
