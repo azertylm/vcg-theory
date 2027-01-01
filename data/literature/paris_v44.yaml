@@ -1173,6 +1173,15 @@ round55:
   alpha1: {pulsars: 4.0e-5, solar_system: 1.0e-4}
   map: {Q0: [1.0e-5, 100.0], KB: [1.0e-6, 1.9], drift: 0.10, build_gyr: 5.0}
   odds: {closed: [92.0, 2.0, 3.0, 2.5, 0.5], open: [91.5, 2.5, 3.0, 2.5, 0.5]}
+round56:
+  source: "note V106 ; superfluid dark matter: Berezhiani and Khoury 2015 (arXiv:1507.01019), Berezhiani, Famaey and Khoury 2018 (arXiv:1711.05748, equations 14 to 16, 30 to 38), Berezhiani, Cintia and Khoury 2022 (arXiv:2212.10577, equations 34 to 38), review of 2025 (arXiv:2505.23900), Mistele, McGaugh and Hossenfelder 2022 (arXiv:2201.07282) and 2023 (arXiv:2303.08560) ; read through page summaries"
+  published: {m2_over_alpha: 0.18, a0: 8.7e-11, beta: 2.0, m_ev: 1.0, sigma_over_m: 0.01, cluster_msun: 1.0e+15, cluster_rt_kpc: 163.0, tolerance: 0.25}
+  calm: {gyr: 10.0, share: 0.9, cluster_r200: 0.1, bullet: [1.0e-2, 3.0]}
+  scan: {m2_over_alpha: [0.01, 3.0], a0: [5.0e-11, 1.2e-10]}
+  stars: {median: 0.05, scatter: 0.10}
+  light: {kpc: [50.0, 100.0, 200.0], dex: 0.15}
+  energy_share: 0.9
+  odds: {open: [91.5, 2.5, 3.0, 2.5, 0.5], partial: [92.0, 2.0, 3.0, 2.5, 0.5], closed: [92.5, 1.5, 3.0, 2.5, 0.5]}
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
