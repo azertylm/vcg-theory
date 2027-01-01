@@ -73,6 +73,24 @@ def phonon_energy(S, mod, s):
     return (ph * S.r * np.diff(S.mb, axis=1, prepend=0)).sum(1) / np.abs(S.energy(S.mn))
 
 
+def no_compression(S, mod, s):
+    """Energy to bring without the energy of compression of the core: gravity and motion alone."""
+    dark, ph, rc, pe, core = S.observe(mod, s)
+    e0 = S.energy(S.mn)
+    return (S.energy(dark, core, 0 * s["core"][0], pe) - e0) / np.abs(e0)
+
+
+def supernovae(items, ref, mod, s):
+    """Energy to bring, over the energy of all the supernovae of the galaxy (1e51 erg for 100 Msun of stars)."""
+    dark, ph, rc, pe, core = ref.observe(mod, s)
+    need = ref.energy(dark, core, s["core"][0], pe) - ref.energy(ref.mn)          # Msun (km/s)^2
+    ms = {o["name"]: o["mstar"] for o in S62.K76.sparc()}
+    ms = np.array([ms[n] for n, _, _ in items])
+    have = ms / 100 * 1e51 / (S62.MSUN_G * 1e10)
+    x, l = need / have, np.log10(ms)
+    return {"median": np.percentile(x, (16, 50, 84)).tolist(), "more_than_all": float(np.mean(x > 1)), "less_than_tenth": float(np.mean(x < 0.1)), "by_stars": {n: {"n": int(c.sum()), "median": float(np.median(x[c]))} for n, c in (("below_1e9", l < 9), ("1e9_to_1e10", (l >= 9) & (l < 10)), ("above_1e10", l >= 10))}}
+
+
 def drops(items, S, mod, s, S_values):
     """Calm radius against the size of one core: beyond it, the calm gas would break into pieces (Berezhiani, Cintia and Khoury 2022)."""
     rc = np.array([np.interp(j, np.arange(S.NR), r) for j, r in zip(s["j"], S.r)])
@@ -93,13 +111,15 @@ def main():
     good = [d for d in sc if d["B1"] and d["B2"]]
     best = min(good, key=lambda d: d["energy_median"])
     out = {"passing": {"count": len(good), "of": len(sc), "m2_over_alpha": [min(d["m2_over_alpha"] for d in good), max(d["m2_over_alpha"] for d in good)], "a0": [min(d["a0"] for d in good), max(d["a0"] for d in good)], "least_energy": {k: best[k] for k in ("m2_over_alpha", "a0", "median", "scatter", "light", "energy_median", "energy_share", "core_kpc")}}}
-    sets = {"authors": (S62.PUB["m2_over_alpha"], S62.PUB["a0"] / 1e-10), "best": (best["m2_over_alpha"], best["a0"])}
+    wide = min((d for d in good if d["core_covers"] >= 0.9), key=lambda d: d["energy_median"])
+    out["passing"]["least_energy_stars_inside"] = {k: wide[k] for k in ("m2_over_alpha", "a0", "median", "scatter", "light", "energy_median", "energy_share", "core_kpc", "core_covers", "no_phonon")}
+    sets = {"authors": (S62.PUB["m2_over_alpha"], S62.PUB["a0"] / 1e-10), "inside": (wide["m2_over_alpha"], wide["a0"]), "best": (best["m2_over_alpha"], best["a0"])}
     win = a["window"][0]
     for name, (q, a0) in sets.items():
         mod = S62.Model(q, a0)
         s = ref.both(mod)[0]
         x = phonon_energy(ref, mod, s)
-        out[name] = {"m2_over_alpha": q, "a0": a0, "phonon_work": np.percentile(x, (16, 50, 84)).tolist(), "drops": drops(items, ref, mod, s, (win[0], win[1])), "energy_conserved": conserved(items, mod, ref)}
+        out[name] = {"m2_over_alpha": q, "a0": a0, "supernovae": supernovae(items, ref, mod, s), "energy_without_compression": np.percentile(no_compression(ref, mod, s), (16, 50, 84)).tolist(), "phonon_work": np.percentile(x, (16, 50, 84)).tolist(), "drops": drops(items, ref, mod, s, (win[0], win[1])), "energy_conserved": conserved(items, mod, ref)}
         save(out)
         print(name, json.dumps(out[name], default=float), flush=True)
     out["beta"] = {}

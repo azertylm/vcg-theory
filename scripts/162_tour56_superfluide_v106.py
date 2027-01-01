@@ -148,7 +148,7 @@ def phonon_table(beta):
     f = lambda x, q: (x + b * q) ** 2 * x - (x + e * q)  # noqa: E731
     xn = np.array([brentq(f, max(-3 * e * q / (3 - beta) * 0.999, 1e-6), 3, args=(q,), xtol=1e-13) for q in yn])
     y = np.geomspace(1e-8, 1e14, 4401)
-    x = np.array([brentq(lambda u: 2 * math.log(math.exp(u) + b * q) + u - math.log(math.exp(u) + e * q), -45, 5, xtol=1e-13) for q in y])
+    x = np.array([brentq(lambda u: 2 * math.log(math.exp(u) + b * q) + u - math.log(math.exp(u) + e * q), -45, 60, xtol=1e-13) for q in y])
     return yn, xn, np.log(y), x
 
 
