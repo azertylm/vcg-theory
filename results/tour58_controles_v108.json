@@ -1,0 +1,25 @@
+{
+ "bulge_inside_its_half_light_radius": 0.5,
+ "disc_face_on": 1.0,
+ "nfw_speed": [
+  0.99978,
+  0.99946
+ ],
+ "nfw_projected": 0.99977,
+ "slit_without_blur": 0.99994,
+ "mass_from_radius_over_published": {
+  "J2141": 1.0164,
+  "J0915": 1.0108,
+  "J0955": 1.0065,
+  "J1251": 1.0319,
+  "J1331": 1.003,
+  "J0841": 1.0095
+ },
+ "stars_minus_published_dex": {
+  "J0915": 0.024,
+  "J0955": -0.087,
+  "J1251": 0.009,
+  "J1331": 0.013,
+  "J2141": 0.162
+ }
+}

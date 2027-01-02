@@ -1,0 +1,1289 @@
+{
+ "main": {
+  "D": 11.983,
+  "chi2": {
+   "lambda_0": 4.639,
+   "lambda_1": 16.622,
+   "free": 4.6162
+  },
+  "lambda": 0.036704,
+  "imf_bulge_disc": {
+   "lambda_0": [
+    0.30915,
+    0.16375
+   ],
+   "lambda_1": [
+    0.34031,
+    -0.3
+   ]
+  },
+  "interval_95": [
+   -1.0312,
+   0.74598
+  ],
+  "interval_68": [
+   -0.42296,
+   0.3077
+  ],
+  "galaxies": {
+   "lambda_0": {
+    "J2141": {
+     "einstein": 1.0,
+     "measured": [
+      1.0,
+      1.0
+     ],
+     "log_bulge": 10.546,
+     "log_disc": 11.028,
+     "log_stars": 11.152,
+     "halo": [
+      12.803,
+      0.84468,
+      0.40715
+     ],
+     "dark_share_einstein": 0.028948
+    },
+    "J0915": {
+     "einstein": 1.0,
+     "measured": [
+      1.0,
+      1.0
+     ],
+     "log_bulge": 10.849,
+     "log_disc": 10.328,
+     "log_stars": 10.964,
+     "halo": [
+      12.872,
+      0.83591,
+      0.38177
+     ],
+     "dark_share_einstein": 0.012462
+    },
+    "J0955": {
+     "einstein": 1.0,
+     "measured": [
+      1.0,
+      1.0
+     ],
+     "log_bulge": 10.961,
+     "log_disc": 10.337,
+     "log_stars": 11.053,
+     "halo": [
+      14.5,
+      0.6763,
+      0.53833
+     ],
+     "dark_share_einstein": 0.027228
+    },
+    "J1251": {
+     "einstein": 1.0,
+     "measured": [
+      1.0,
+      1.0
+     ],
+     "log_bulge": 10.949,
+     "log_disc": 11.144,
+     "log_stars": 11.359,
+     "halo": [
+      12.441,
+      0.88299,
+      1.0535
+     ],
+     "dark_share_einstein": 0.086614
+    },
+    "J1331": {
+     "einstein": 1.0,
+     "measured": [
+      1.0,
+      1.0
+     ],
+     "log_bulge": 11.301,
+     "log_disc": 10.62,
+     "log_stars": 11.383,
+     "halo": [
+      12.805,
+      0.82655,
+      0.0010147
+     ],
+     "dark_share_einstein": 0.0062761
+    }
+   },
+   "lambda_1": {
+    "J2141": {
+     "einstein": 0.81225,
+     "measured": [
+      0.63371,
+      0.71328
+     ],
+     "log_bulge": 10.611,
+     "log_disc": 10.573,
+     "log_stars": 10.893,
+     "halo": [
+      12.136,
+      0.90563,
+      1.4308
+     ],
+     "dark_share_einstein": 0.11599
+    },
+    "J0915": {
+     "einstein": 0.8348,
+     "measured": [
+      0.62484,
+      0.69253
+     ],
+     "log_bulge": 10.82,
+     "log_disc": 9.8249,
+     "log_stars": 10.862,
+     "halo": [
+      14.5,
+      0.68161,
+      9.3896e-18
+     ],
+     "dark_share_einstein": 0.0030302
+    },
+    "J0955": {
+     "einstein": 0.82629,
+     "measured": [
+      0.69045,
+      0.7447
+     ],
+     "log_bulge": 10.984,
+     "log_disc": 9.8679,
+     "log_stars": 11.016,
+     "halo": [
+      14.5,
+      0.70116,
+      0.12721
+     ],
+     "dark_share_einstein": 0.0081783
+    },
+    "J1251": {
+     "einstein": 0.80972,
+     "measured": [
+      0.44917,
+      0.63358
+     ],
+     "log_bulge": 11.05,
+     "log_disc": 10.644,
+     "log_stars": 11.194,
+     "halo": [
+      11.528,
+      0.96808,
+      1.9
+     ],
+     "dark_share_einstein": 0.08076
+    },
+    "J1331": {
+     "einstein": 0.84889,
+     "measured": [
+      0.43117,
+      0.55268
+     ],
+     "log_bulge": 11.296,
+     "log_disc": 10.129,
+     "log_stars": 11.325,
+     "halo": [
+      9.0005,
+      1.2243,
+      0.00011837
+     ],
+     "dark_share_einstein": 0.0025289
+    }
+   },
+   "free": {
+    "J2141": {
+     "einstein": 0.99113,
+     "measured": [
+      0.98173,
+      0.98632
+     ],
+     "log_bulge": 10.555,
+     "log_disc": 11.006,
+     "log_stars": 11.137,
+     "halo": [
+      12.764,
+      0.84767,
+      0.50835
+     ],
+     "dark_share_einstein": 0.034208
+    },
+    "J0915": {
+     "einstein": 0.99326,
+     "measured": [
+      0.98233,
+      0.98634
+     ],
+     "log_bulge": 10.855,
+     "log_disc": 10.301,
+     "log_stars": 10.962,
+     "halo": [
+      12.805,
+      0.84366,
+      0.30695
+     ],
+     "dark_share_einstein": 0.010722
+    },
+    "J0955": {
+     "einstein": 0.99258,
+     "measured": [
+      0.98607,
+      0.98872
+     ],
+     "log_bulge": 10.966,
+     "log_disc": 10.31,
+     "log_stars": 11.053,
+     "halo": [
+      14.5,
+      0.67681,
+      0.52686
+     ],
+     "dark_share_einstein": 0.026141
+    },
+    "J1251": {
+     "einstein": 0.99091,
+     "measured": [
+      0.97603,
+      0.98359
+     ],
+     "log_bulge": 10.952,
+     "log_disc": 11.115,
+     "log_stars": 11.342,
+     "halo": [
+      12.437,
+      0.88168,
+      1.1121
+     ],
+     "dark_share_einstein": 0.092903
+    },
+    "J1331": {
+     "einstein": 0.9936,
+     "measured": [
+      0.97823,
+      0.98015
+     ],
+     "log_bulge": 11.302,
+     "log_disc": 10.591,
+     "log_stars": 11.379,
+     "halo": [
+      12.787,
+      0.82065,
+      9.7255e-08
+     ],
+     "dark_share_einstein": 0.006056
+    }
+   }
+  },
+  "residuals": {
+   "lambda_0": {
+    "J2141": {
+     "speed_sigma": [
+      0.015374,
+      -0.47585,
+      0.16443,
+      0.50818,
+      -0.097735,
+      -0.30137
+     ],
+     "lens_sigma": 0.51995
+    },
+    "J0915": {
+     "speed_sigma": [
+      0.56317,
+      -0.61423,
+      0.17943
+     ],
+     "lens_sigma": 0.05625
+    },
+    "J0955": {
+     "speed_sigma": [
+      0.018584,
+      0.26175
+     ],
+     "lens_sigma": -0.34118
+    },
+    "J1251": {
+     "speed_sigma": [
+      -0.55681,
+      0.060467,
+      0.26971,
+      -0.28076
+     ],
+     "lens_sigma": 0.23208
+    },
+    "J1331": {
+     "speed_sigma": [
+      0.62547,
+      -0.38066,
+      -0.59347,
+      0.27083
+     ],
+     "lens_sigma": -0.36289
+    }
+   },
+   "lambda_1": {
+    "J2141": {
+     "speed_sigma": [
+      0.31794,
+      -0.3892,
+      0.16704,
+      0.49439,
+      -0.095906,
+      -0.27792
+     ],
+     "lens_sigma": -0.54662
+    },
+    "J0915": {
+     "speed_sigma": [
+      1.3635,
+      0.2807,
+      0.77365
+     ],
+     "lens_sigma": -0.74654
+    },
+    "J0955": {
+     "speed_sigma": [
+      0.48969,
+      1.0746
+     ],
+     "lens_sigma": -1.254
+    },
+    "J1251": {
+     "speed_sigma": [
+      0.44095,
+      0.20917,
+      0.053523,
+      -0.42343
+     ],
+     "lens_sigma": -0.25204
+    },
+    "J1331": {
+     "speed_sigma": [
+      2.0445,
+      0.61818,
+      -0.60912,
+      -0.09015
+     ],
+     "lens_sigma": -1.5838
+    }
+   }
+  }
+ },
+ "controls": {
+  "a0_0.87": {
+   "D": 18.114,
+   "chi2": {
+    "lambda_0": 4.639,
+    "lambda_1": 22.753,
+    "free": 4.6155
+   },
+   "lambda": 0.033016,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.30915,
+     0.16375
+    ],
+    "lambda_1": [
+     0.33815,
+     -0.3
+    ]
+   }
+  },
+  "errors_8_percent": {
+   "D": 7.6579,
+   "chi2": {
+    "lambda_0": 3.001,
+    "lambda_1": 10.659,
+    "free": 2.8786
+   },
+   "lambda": -0.048543,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.32095,
+     0.13704
+    ],
+    "lambda_1": [
+     0.3398,
+     -0.3
+    ]
+   }
+  },
+  "without_the_lens": {
+   "D": 0.15626,
+   "chi2": {
+    "lambda_0": 2.0114,
+    "lambda_1": 2.1677,
+    "free": 2.0006
+   },
+   "lambda": -0.18058,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.16832,
+     -0.29947
+    ],
+    "lambda_1": [
+     0.14442,
+     -0.29997
+    ]
+   }
+  },
+  "stars_0.25_dex": {
+   "D": 11.477,
+   "chi2": {
+    "lambda_0": 3.4059,
+    "lambda_1": 14.883,
+    "free": 3.4002
+   },
+   "lambda": -0.02198,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.29518,
+     0.13874
+    ],
+    "lambda_1": [
+     0.36371,
+     -0.3
+    ]
+   }
+  },
+  "halo_mass_tied": {
+   "D": 35.196,
+   "chi2": {
+    "lambda_0": 7.2526,
+    "lambda_1": 42.449,
+    "free": 7.1338
+   },
+   "lambda": -0.14434,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.32963,
+     0.13518
+    ],
+    "lambda_1": [
+     0.35718,
+     -0.3
+    ]
+   }
+  },
+  "with_J0841": {
+   "D": 41.458,
+   "chi2": {
+    "lambda_0": 10.029,
+    "lambda_1": 51.486,
+    "free": 10.005
+   },
+   "lambda": 0.031606,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.31098,
+     0.14641
+    ],
+    "lambda_1": [
+     0.30131,
+     -0.3
+    ]
+   }
+  },
+  "my_slit": {
+   "D": 15.459,
+   "chi2": {
+    "lambda_0": 5.694,
+    "lambda_1": 21.153,
+    "free": 5.1473
+   },
+   "lambda": -0.2435,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.29295,
+     0.10238
+    ],
+    "lambda_1": [
+     0.33213,
+     -0.3
+    ]
+   }
+  },
+  "uniform_gas_J2141": {
+   "D": 11.231,
+   "chi2": {
+    "lambda_0": 5.0939,
+    "lambda_1": 16.325,
+    "free": 5.0713
+   },
+   "lambda": 0.036707,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.30905,
+     0.19324
+    ],
+    "lambda_1": [
+     0.33956,
+     -0.3
+    ]
+   }
+  },
+  "J2141_inc_plus_3": {
+   "D": 11.44,
+   "chi2": {
+    "lambda_0": 4.8847,
+    "lambda_1": 16.325,
+    "free": 4.8579
+   },
+   "lambda": 0.041591,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.3084,
+     0.1749
+    ],
+    "lambda_1": [
+     0.33762,
+     -0.3
+    ]
+   }
+  },
+  "without_J2141": {
+   "D": 12.079,
+   "chi2": {
+    "lambda_0": 3.6187,
+    "lambda_1": 15.698,
+    "free": 3.5223
+   },
+   "lambda": -0.10146,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.32002,
+     0.22072
+    ],
+    "lambda_1": [
+     0.33647,
+     -0.3
+    ]
+   }
+  },
+  "without_J0915": {
+   "D": 8.3471,
+   "chi2": {
+    "lambda_0": 3.5333,
+    "lambda_1": 11.88,
+    "free": 3.4608
+   },
+   "lambda": 0.068104,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.33914,
+     0.16223
+    ],
+    "lambda_1": [
+     0.40086,
+     -0.3
+    ]
+   }
+  },
+  "without_J0955": {
+   "D": 9.1452,
+   "chi2": {
+    "lambda_0": 4.3974,
+    "lambda_1": 13.543,
+    "free": 4.3146
+   },
+   "lambda": 0.076913,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.29987,
+     0.15086
+    ],
+    "lambda_1": [
+     0.33327,
+     -0.3
+    ]
+   }
+  },
+  "without_J1251": {
+   "D": 12.315,
+   "chi2": {
+    "lambda_0": 3.711,
+    "lambda_1": 16.026,
+    "free": 3.7043
+   },
+   "lambda": 0.022007,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.33753,
+     -0.0039511
+    ],
+    "lambda_1": [
+     0.32589,
+     -0.3
+    ]
+   }
+  },
+  "without_J1331": {
+   "D": 6.3953,
+   "chi2": {
+    "lambda_0": 2.2418,
+    "lambda_1": 8.6371,
+    "free": 2.2382
+   },
+   "lambda": 0.025534,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.22055,
+     0.18917
+    ],
+    "lambda_1": [
+     0.3038,
+     -0.3
+    ]
+   }
+  }
+ },
+ "one_by_one": {
+  "J2141": {
+   "D": 0.095311,
+   "chi2": {
+    "lambda_0": 0.58165,
+    "lambda_1": 0.67696,
+    "free": 0.53549
+   },
+   "lambda": 0.74807,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     -0.1511,
+     -0.28866
+    ],
+    "lambda_1": [
+     0.45126,
+     -0.3
+    ]
+   },
+   "interval_95": [
+    -2.5985,
+    2.2489
+   ],
+   "interval_68": [
+    -1.1419,
+    1.3478
+   ],
+   "galaxies": {
+    "lambda_0": {
+     "J2141": {
+      "einstein": 1.0,
+      "measured": [
+       1.0,
+       1.0
+      ],
+      "log_bulge": 10.109,
+      "log_disc": 10.591,
+      "log_stars": 10.715,
+      "halo": [
+       12.782,
+       0.84166,
+       1.8999
+      ],
+      "dark_share_einstein": 0.64414
+     }
+    },
+    "lambda_1": {
+     "J2141": {
+      "einstein": 0.81147,
+      "measured": [
+       0.61747,
+       0.69099
+      ],
+      "log_bulge": 10.711,
+      "log_disc": 10.568,
+      "log_stars": 10.946,
+      "halo": [
+       12.416,
+       0.86784,
+       2.5029e-11
+      ],
+      "dark_share_einstein": 0.013818
+     }
+    },
+    "free": {
+     "J2141": {
+      "einstein": 0.85426,
+      "measured": [
+       0.69569,
+       0.75639
+      ],
+      "log_bulge": 10.72,
+      "log_disc": 10.665,
+      "log_stars": 10.994,
+      "halo": [
+       12.669,
+       0.85225,
+       2.1887e-15
+      ],
+      "dark_share_einstein": 0.012788
+     }
+    }
+   },
+   "residuals": {
+    "lambda_0": {
+     "J2141": {
+      "speed_sigma": [
+       0.043116,
+       -0.51249,
+       0.12179,
+       0.50289,
+       -0.045407,
+       -0.18851
+      ],
+      "lens_sigma": 0.1087
+     }
+    },
+    "lambda_1": {
+     "J2141": {
+      "speed_sigma": [
+       0.28479,
+       -0.47652,
+       0.08836,
+       0.46938,
+       -0.038227,
+       -0.12018
+      ],
+      "lens_sigma": -0.32343
+     }
+    }
+   }
+  },
+  "J0915": {
+   "D": 2.6616,
+   "chi2": {
+    "lambda_0": 0.50723,
+    "lambda_1": 3.1688,
+    "free": 0.36086
+   },
+   "lambda": -1.5,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.15429,
+     0.30866
+    ],
+    "lambda_1": [
+     0.21005,
+     -0.3
+    ]
+   },
+   "interval_95": [
+    -2.828,
+    1.1347
+   ],
+   "interval_68": [
+    -1.9339,
+    0.81416
+   ],
+   "galaxies": {
+    "lambda_0": {
+     "J0915": {
+      "einstein": 1.0,
+      "measured": [
+       1.0,
+       1.0
+      ],
+      "log_bulge": 10.754,
+      "log_disc": 10.479,
+      "log_stars": 10.939,
+      "halo": [
+       14.5,
+       0.66845,
+       0.48365
+      ],
+      "dark_share_einstein": 0.017353
+     }
+    },
+    "lambda_1": {
+     "J0915": {
+      "einstein": 0.83329,
+      "measured": [
+       0.62804,
+       0.69195
+      ],
+      "log_bulge": 10.81,
+      "log_disc": 9.8317,
+      "log_stars": 10.853,
+      "halo": [
+       14.5,
+       0.70404,
+       6.5368e-17
+      ],
+      "dark_share_einstein": 0.0034837
+     }
+    },
+    "free": {
+     "J0915": {
+      "einstein": 1.2967,
+      "measured": [
+       1.5209,
+       1.6703
+      ],
+      "log_bulge": 10.308,
+      "log_disc": 10.721,
+      "log_stars": 10.863,
+      "halo": [
+       13.068,
+       0.81295,
+       1.6606
+      ],
+      "dark_share_einstein": 0.46219
+     }
+    }
+   },
+   "residuals": {
+    "lambda_0": {
+     "J0915": {
+      "speed_sigma": [
+       0.28139,
+       -0.49233,
+       0.43041
+      ],
+      "lens_sigma": -0.019936
+     }
+    },
+    "lambda_1": {
+     "J0915": {
+      "speed_sigma": [
+       1.2375,
+       0.21335,
+       0.76906
+      ],
+      "lens_sigma": -0.89002
+     }
+    }
+   }
+  },
+  "J0955": {
+   "D": 2.9958,
+   "chi2": {
+    "lambda_0": 0.051144,
+    "lambda_1": 3.0469,
+    "free": 7.0287e-17
+   },
+   "lambda": -0.1927,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.44805,
+     -0.3
+    ],
+    "lambda_1": [
+     0.36409,
+     -0.3
+    ]
+   },
+   "interval_95": [
+    -2.5326,
+    1.3334
+   ],
+   "interval_68": [
+    -1.9321,
+    0.49666
+   ],
+   "galaxies": {
+    "lambda_0": {
+     "J0955": {
+      "einstein": 1.0,
+      "measured": [
+       1.0,
+       1.0
+      ],
+      "log_bulge": 11.078,
+      "log_disc": 9.8698,
+      "log_stars": 11.104,
+      "halo": [
+       14.5,
+       0.6714,
+       0.22438
+      ],
+      "dark_share_einstein": 0.0078799
+     }
+    },
+    "lambda_1": {
+     "J0955": {
+      "einstein": 0.82756,
+      "measured": [
+       0.68915,
+       0.74527
+      ],
+      "log_bulge": 10.994,
+      "log_disc": 9.8667,
+      "log_stars": 11.025,
+      "halo": [
+       14.5,
+       0.69852,
+       0.062627
+      ],
+      "dark_share_einstein": 0.0064512
+     }
+    },
+    "free": {
+     "J0955": {
+      "einstein": 1.0383,
+      "measured": [
+       1.0616,
+       1.078
+      ],
+      "log_bulge": 11.052,
+      "log_disc": 9.8711,
+      "log_stars": 11.08,
+      "halo": [
+       14.5,
+       0.66817,
+       0.58082
+      ],
+      "dark_share_einstein": 0.026872
+     }
+    }
+   },
+   "residuals": {
+    "lambda_0": {
+     "J0955": {
+      "speed_sigma": [
+       0.17091,
+       0.064275
+      ],
+      "lens_sigma": -0.13009
+     }
+    },
+    "lambda_1": {
+     "J0955": {
+      "speed_sigma": [
+       0.53144,
+       1.1075
+      ],
+      "lens_sigma": -1.2087
+     }
+    }
+   }
+  },
+  "J1251": {
+   "D": 0.19181,
+   "chi2": {
+    "lambda_0": 0.27859,
+    "lambda_1": 0.47039,
+    "free": 0.12155
+   },
+   "lambda": 0.68448,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.019074,
+     0.098211
+    ],
+    "lambda_1": [
+     0.38523,
+     -0.3
+    ]
+   },
+   "interval_95": [
+    -1.3754,
+    1.4272
+   ],
+   "interval_68": [
+    -1.0549,
+    1.1799
+   ],
+   "galaxies": {
+    "lambda_0": {
+     "J1251": {
+      "einstein": 1.0,
+      "measured": [
+       1.0,
+       1.0
+      ],
+      "log_bulge": 10.699,
+      "log_disc": 11.058,
+      "log_stars": 11.216,
+      "halo": [
+       12.59,
+       0.86121,
+       1.8999
+      ],
+      "dark_share_einstein": 0.43295
+     }
+    },
+    "lambda_1": {
+     "J1251": {
+      "einstein": 0.80923,
+      "measured": [
+       0.43191,
+       0.62737
+      ],
+      "log_bulge": 11.065,
+      "log_disc": 10.651,
+      "log_stars": 11.207,
+      "halo": [
+       11.349,
+       0.986,
+       1.9
+      ],
+      "dark_share_einstein": 0.061972
+     }
+    },
+    "free": {
+     "J1251": {
+      "einstein": 0.85902,
+      "measured": [
+       0.63778,
+       0.73937
+      ],
+      "log_bulge": 11.036,
+      "log_disc": 10.659,
+      "log_stars": 11.188,
+      "halo": [
+       12.079,
+       0.91212,
+       1.241
+      ],
+      "dark_share_einstein": 0.076499
+     }
+    }
+   },
+   "residuals": {
+    "lambda_0": {
+     "J1251": {
+      "speed_sigma": [
+       -0.28224,
+       0.19412,
+       0.21528,
+       -0.33709
+      ],
+      "lens_sigma": 0.035577
+     }
+    },
+    "lambda_1": {
+     "J1251": {
+      "speed_sigma": [
+       0.42758,
+       0.14028,
+       -0.040373,
+       -0.48865
+      ],
+      "lens_sigma": -0.14602
+     }
+    }
+   }
+  },
+  "J1331": {
+   "D": 6.5564,
+   "chi2": {
+    "lambda_0": 0.94719,
+    "lambda_1": 7.5036,
+    "free": 0.89843
+   },
+   "lambda": -0.3884,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.42692,
+     -0.3
+    ],
+    "lambda_1": [
+     0.40872,
+     -0.3
+    ]
+   },
+   "interval_95": [
+    -3.0881,
+    0.9074
+   ],
+   "interval_68": [
+    -3.0881,
+    0.30154
+   ],
+   "galaxies": {
+    "lambda_0": {
+     "J1331": {
+      "einstein": 1.0,
+      "measured": [
+       1.0,
+       1.0
+      ],
+      "log_bulge": 11.317,
+      "log_disc": 10.16,
+      "log_stars": 11.346,
+      "halo": [
+       12.868,
+       0.83361,
+       0.21456
+      ],
+      "dark_share_einstein": 0.0092468
+     }
+    },
+    "lambda_1": {
+     "J1331": {
+      "einstein": 0.84929,
+      "measured": [
+       0.43182,
+       0.55337
+      ],
+      "log_bulge": 11.299,
+      "log_disc": 10.127,
+      "log_stars": 11.327,
+      "halo": [
+       9.0,
+       1.2243,
+       1.376e-16
+      ],
+      "dark_share_einstein": 0.0025114
+     }
+    },
+    "free": {
+     "J1331": {
+      "einstein": 1.0712,
+      "measured": [
+       1.1973,
+       1.2076
+      ],
+      "log_bulge": 11.269,
+      "log_disc": 10.205,
+      "log_stars": 11.305,
+      "halo": [
+       13.027,
+       0.81987,
+       1.1463
+      ],
+      "dark_share_einstein": 0.070422
+     }
+    }
+   },
+   "residuals": {
+    "lambda_0": {
+     "J1331": {
+      "speed_sigma": [
+       0.48913,
+       -0.49991,
+       -0.59448,
+       0.32237
+      ],
+      "lens_sigma": -0.026012
+     }
+    },
+    "lambda_1": {
+     "J1331": {
+      "speed_sigma": [
+       2.0923,
+       0.66138,
+       -0.58923,
+       -0.052126
+      ],
+      "lens_sigma": -1.5037
+     }
+    }
+   }
+  },
+  "J0841": {
+   "D": 28.431,
+   "chi2": {
+    "lambda_0": 5.3132,
+    "lambda_1": 33.745,
+    "free": 5.3096
+   },
+   "lambda": -0.028015,
+   "imf_bulge_disc": {
+    "lambda_0": [
+     0.28348,
+     -0.29941
+    ],
+    "lambda_1": [
+     0.18936,
+     -0.3
+    ]
+   },
+   "interval_95": [
+    -2.8349,
+    0.55763
+   ],
+   "interval_68": [
+    -0.78124,
+    0.39298
+   ],
+   "galaxies": {
+    "lambda_0": {
+     "J0841": {
+      "einstein": 1.0,
+      "measured": [
+       1.0,
+       1.0
+      ],
+      "log_bulge": 11.333,
+      "log_disc": 10.93,
+      "log_stars": 11.478,
+      "halo": [
+       12.0,
+       0.92009,
+       1.5765
+      ],
+      "dark_share_einstein": 0.070939
+     }
+    },
+    "lambda_1": {
+     "J0841": {
+      "einstein": 0.8095,
+      "measured": [
+       0.41124,
+       0.65285
+      ],
+      "log_bulge": 11.239,
+      "log_disc": 10.711,
+      "log_stars": 11.352,
+      "halo": [
+       9.0,
+       1.2251,
+       1.4649e-13
+      ],
+      "dark_share_einstein": 0.0029041
+     }
+    },
+    "free": {
+     "J0841": {
+      "einstein": 1.0055,
+      "measured": [
+       1.0112,
+       1.0226
+      ],
+      "log_bulge": 11.332,
+      "log_disc": 10.932,
+      "log_stars": 11.478,
+      "halo": [
+       12.052,
+       0.9147,
+       1.5537
+      ],
+      "dark_share_einstein": 0.072892
+     }
+    }
+   },
+   "residuals": {
+    "lambda_0": {
+     "J0841": {
+      "speed_sigma": [
+       0.65096,
+       -0.39316,
+       -0.68852,
+       1.248,
+       -0.36299,
+       0.097316,
+       -1.2938,
+       0.94169
+      ],
+      "lens_sigma": -0.03577
+     }
+    },
+    "lambda_1": {
+     "J0841": {
+      "speed_sigma": [
+       0.79985,
+       -0.11047,
+       -0.022176,
+       2.4491,
+       1.0003,
+       1.6472,
+       -0.16686,
+       1.7428
+      ],
+      "lens_sigma": -4.1199
+     }
+    }
+   }
+  }
+ }
+}
