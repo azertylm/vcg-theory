@@ -90,4 +90,107 @@ Même « ouverte » ne fait pas monter les parts : il manque toujours une cause 
 
 ## 2. Résultats
 
-*À venir. Le protocole ci-dessus est gelé par empreinte avant le calcul.*
+*Écrit le 2 janvier 2027, après le calcul et la relecture du second agent. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **Verdict écrit d'avance : « à la limite ».** Si toute la matière noire se repousse, comme le disent les auteurs de la théorie, un même réglage passe les galaxies (97 %) et reste toléré par les amas proches.
+- **La date d'allumage serait très encadrée \*.** La répulsion devrait agir depuis 2 à 3 milliards d'années au moins, mais depuis moins de 5 milliards environ : à cette époque, de petits halos denses existaient encore.
+- **Le point faible est tout près de nous \*.** Allumée partout, la répulsion viderait aussi les galaxies naines. Or nos tours 14, 17 et 30 ont déjà testé des naines sans matière noire propre : elles ne collent pas aux mesures.
+- **Le temps seul ne suffit donc sans doute pas.** L'interrupteur doit aussi dépendre du lieu. Les parts ne bougent pas.
+
+![Et si toute la matière noire se repousse ? À la limite](img/tour62_tout_se_repousse_fr.png)
+
+### Épreuve 1. Les amas
+
+*Masse manquante au centre (dans 0,05 puis 0,1 R500), médiane des 12 amas, 9 milliards d'années après l'allumage, collisions au bord haut. Un signe + veut dire trop de masse.*
+
+| Force de la répulsion (1 = tour 57) | Départ : profil mesuré | Départ : amas ordinaire | Toléré ? |
+| --: | --: | --: | :-: |
+| 4,2 | 64 et 49 % | 61 et 44 % | ✗ |
+| **1 (tour 57)** | 44 et 25 % | 36 et 11 % | ✗ |
+| 0,58 | 30 et 14 % | 18 et +5 % | ✓ |
+| **0,36 (réglage retenu)** | 13 et 6 % | +4 et +18 % | ✓ |
+| 0,20 | +16 et +2 % | +42 et +31 % | ✓ selon ma règle, mais le centre est trop lourd \* |
+
+**39 réglages sur 54 sont tolérés.** Le réglage du tour 57 ne l'est pas. Je disais alors que « les amas restent ordinaires » : c'était vrai pour un condensat seul, pas pour la loi publiée.
+
+**Ma règle ne comptait que les pertes \*.** Une répulsion trop faible laisse la matière noire s'entasser au centre, ce qui contredit aussi les mesures. Le réglage retenu n'a pas ce défaut.
+
+**Le contre-calcul sans simulation** ne ferme que les deux répulsions les plus fortes (rapport de 1,6 et 1,1 avec g = 1). Au réglage du tour 57, le rapport vaut 0,27 avec g = 1 et 1,6 avec g = 6.
+
+### Épreuve 2. Les galaxies
+
+| 175 galaxies, réglage retenu : 0,7 eV², a₀ = 0,7, collisions au bord haut | S1 : dernier point dans le cœur | S2 : étoiles | S3 : lumière à 50 kpc | Cœur |
+| :--- | --: | --: | --: | --: |
+| **« Tôt »,** seuil du gaz parfait | **97 %** | +0,03 ± 0,06 dex ✓ | −0,13 dex ✓ | 36 kpc |
+| « Tôt », écart de Hartree-Fock | 98 % | +0,03 ± 0,05 dex ✓ | −0,10 dex ✓ | 39 kpc |
+| « Tard » (0,64 milliard d'années), meilleur réglage | 77 % | +0,04 ± 0,06 dex ✓ | −0,04 dex ✓ | 18 kpc |
+| Même réglage, condensat seul (loi du tour 57) \* | 89 % | +0,04 ± 0,06 dex ✗ | −0,07 dex ✓ | 27 kpc |
+
+**Pourquoi pas « ouverte » ?** Il fallait que les amas perdent 10 % au plus dans les deux départs. Ils perdent 13 %, et jusqu'à 30 % avec l'autre traitement du gaz.
+
+### Depuis quand ? \*
+
+| Temps écoulé depuis l'allumage | Cœur assez grand (25 galaxies) | Masse perdue au centre des amas, selon le départ |
+| :--- | --: | --: |
+| 0,64 milliard d'années | 16 % | 42 et 34 % |
+| 1,2 | 88 % | 41 et 32 % |
+| 2,3 | 100 % | 38 et 27 % |
+| 5 | 100 % | 28 et 14 % |
+| 10 | 100 % | 13 %, et aucune |
+
+**La limite du côté récent** vient des galaxies et des amas : 2 à 3 milliards d'années. Si les amas partent du profil mesuré, il en faut même 5 à 6, et la fenêtre se ferme.
+
+**La limite du côté ancien vient des petits halos.** Cette répulsion les vide : un halo de 10⁸ soleils garde 0,1 % de la masse de son centre, un halo de 10¹¹ soleils, 7 %. Or une trentaine de quasars, vus par effet de loupe avec le télescope James Webb, montrent que les halos de 10⁸ à 10⁹ soleils environ ne manquaient pas devant eux (Keeley et al. 2025, arXiv:2511.07765, lu en résumé). La plupart de ces loupes sont vues vers z = 0,5 ou plus loin, il y a au moins 5 milliards d'années ; la plus proche, il y a 2,8 milliards d'années.
+
+### Et les naines d'à côté ? \*
+
+Si la répulsion agit partout aujourd'hui, aucune naine ne garde son halo. Il ne reste que ses étoiles et la force des phonons, qui ressemble à celle de MOND. **Ce cas a déjà été jugé :** sur 57 naines, il perd de 92 (en ln Z) face à des halos ordinaires (tour 30). Les auteurs de la théorie invoquent des marées pour Draco. Mais sans halo depuis plus d'un milliard d'années, des étoiles aussi rapides se seraient dispersées en quelques centaines de millions d'années au plus. *Cet argument n'a pas été relu par le second agent.*
+
+### Ce résultat tient-il ? \*
+
+- **Le second agent a refait les deux chiffres principaux** par un calcul statique, sans pas de temps : 98,3 % des galaxies et 26 % de masse perdue dans les amas. Mon programme donne exactement cela quand je coupe la chaleur, qu'il n'a pas refaite.
+- **Qui paie l'énergie ?** L'allumage apporte 19 % de l'énergie du halo, en médiane. Sans cet apport, le résultat reste le même (100 % des 25 galaxies).
+- Chaleur 10 fois plus ou moins bien conduite, particule de 0,6 à 3,2 eV, collisions 3 fois plus ou moins rapides : 100 % des 25 galaxies. Mais avec des collisions 3 fois plus rapides, les amas deviennent trop lourds de 21 à 48 % au centre. Avec une particule de 8 eV, ils perdent 59 à 65 %.
+
+### Verdicts
+
+| | Prédiction | Confiance | Résultat |
+| :--- | :--- | --: | :-: |
+| F1 | Les amas ne tolèrent pas le réglage du tour 57 | 70 % | ✓ |
+| F2 | Le meilleur réglage toléré couvre entre 72 et 94 % des galaxies | 65 % | ✗ (98 %) |
+| F3 | Verdict « défavorisée » | 50 % | ✗ (« à la limite ») |
+
+**1 sur 3.** Je m'attendais à ce que la loi complète ferme la piste. Elle fait mieux que prévu dans les grandes galaxies.
+
+### Les parts
+
+La règle écrite d'avance s'applique : **rien ne bouge.** Particules 92,5 %, hybride (dont la VCG) 1,5 %, MOND 3,0 %, trous noirs 2,5 %, autre 0,5 %. *Ce sont des avis de Claude, pas des probabilités mesurées.*
+
+### Ce que le débat a corrigé
+
+- **Avant le calcul,** le second agent a fait changer la date du cas « tard » et ajouter un second état de départ pour les amas, sinon la répulsion comptait deux fois.
+- **Après le calcul,** il a confirmé le verdict et fait corriger trois phrases.
+- Il ne reste pas de désaccord. Pour économiser les tokens, je n'ai pas rappelé le premier agent, puisque toutes les corrections étaient acceptées.
+
+### Ce que Gemini a apporté
+
+- **Juste et décisif :** la matière noire non condensée se repousse aussi. J'ai trouvé la source chez les auteurs eux-mêmes.
+- **À corriger sur l'objet H :** il est 1 500 à 4 000 fois plus dense qu'un cœur de galaxie, pas 100 à 200 fois. Et la limite publiée de sa lumière donne une trentaine de soleils de masse par soleil de lumière au moins, pas « plusieurs centaines ».
+- **Il a manqué l'explication la plus sérieuse :** une petite galaxie lumineuse (He et al. 2025).
+
+### Réserves, toujours à citer
+
+- **Le gain dépend de la « colle ».** Dans ce scénario, la matière non condensée reste mêlée au condensat. En réalité, elle devrait en sortir. Le second agent estime alors 86 à 91 % de galaxies couvertes, avec S2 qui échoue de peu. C'est à simuler.
+- **S1 est en partie imposé :** la fenêtre des collisions avait été choisie au tour 56 pour calmer 90 % des galaxies.
+- **La masse des amas vient de leur gaz,** qui sentirait aussi la force des phonons. En la comptant, l'écart tombe à 6 % au plus (16 % avec l'autre traitement), selon le second agent.
+- halos en boule, sans fusions ; la lumière verrait bien moins de gravité que les étoiles (36 % à 10 kpc \*), comme au tour 57 ;
+- la limite z = 8 à 25 du tour 60 n'a pas été recalculée pour ce réglage ;
+- relu par un second agent, qui est le même modèle d'IA : ce n'est pas une vérification indépendante.
+
+### Ce que ce tour change
+
+1. **La loi publiée complète remplace celle du tour 57.** Au même réglage, elle agrandit les cœurs de 27 à 36 kpc. Mais les amas imposent une répulsion presque 3 fois plus faible qu'au tour 57.
+2. **Le portrait-robot de l'interrupteur se précise :** éteint dans l'Univers jeune, dans les petits halos et dans les naines ; allumé dans les grandes galaxies.
+3. **Ce qui distingue ces endroits, c'est la vitesse de la matière noire :** lente dans les trois premiers, rapide dans le dernier. Mais une loi de température pose un problème d'entropie (tour 61), et un condensat est presque sans vitesse. C'est la question du prochain tour.

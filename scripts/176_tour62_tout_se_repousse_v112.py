@@ -5,7 +5,9 @@
     python scripts/176_tour62_tout_se_repousse_v112.py amas       # environ 2 min : les 12 amas proches, répulsion allumée lentement
     python scripts/176_tour62_tout_se_repousse_v112.py galaxies   # environ 10 min : 60 réglages sur 25 galaxies, puis 175 galaxies pour les meilleurs
     python scripts/176_tour62_tout_se_repousse_v112.py verdict    # applique les règles écrites d'avance
-Sorties : results/tour62_{controles,amas,galaxies,verdict}_v112.json. Hors audit, gcc.
+    python scripts/176_tour62_tout_se_repousse_v112.py apres      # environ 3 min : contrôles ajoutés après le résultat, au réglage retenu
+    python scripts/176_tour62_tout_se_repousse_v112.py petits     # quelques secondes, après « apres » : les petits halos et les dates des quasars
+Sorties : results/tour62_{controles,amas,galaxies,verdict,apres_coup}_v112.json. Hors audit, gcc.
 
 La loi complète est celle de Sharma, Khoury et Lubensky (arXiv:1809.08286) : pour des forces de contact à trois particules, le gaz non condensé se repousse 6 fois plus que le condensat.
 """
@@ -44,6 +46,7 @@ def lib():
         _LIB.settle.argtypes = [ctypes.POINTER(T.Phys), I, I, I, DP, DP, DP, DP, I, DP]
         _LIB.balance.argtypes = [ctypes.POINTER(T.Phys), I, I, I, DP, DP, DP, DP]
         _LIB.shared.argtypes = [ctypes.POINTER(T.Phys), I, I, I, DP, DP, DP, DP, D, DP, I, DP, D, I]
+        _LIB.energy.argtypes, _LIB.energy.restype = [ctypes.POINTER(T.Phys), I, I, I, DP, DP, DP, DP], D
         _LIB.tables()
     return _LIB
 
@@ -217,6 +220,94 @@ def verdict():
     return out
 
 
+# --- added after the first results, at the setting kept ---------------------------------------------------------------------------------------------------------
+
+def equal_energy(st, su, gyr, steps=40, eps=0.1, nh=400):
+    """The work of the switch is taken back: after the slow rise, the heat of every shell is lowered by the same factor until the halo has the total energy of the ordinary one."""
+    m, a, f, r = st.copies()
+    res, n, c, q = np.zeros(3), st.n, ctypes.byref(su.c), lib()
+    q.settle(c, 3, ALL, n, ptr(m), ptr(a), ptr(f), ptr(r), steps, ptr(res))
+
+    def cooled(s, r0):
+        x, y = a * s, r0.copy()
+        ok = q.balance(c, 3, ALL, n, ptr(m), ptr(x), ptr(f), ptr(y))
+        return ok >= 0, x, y, q.energy(c, 3, ALL, n, ptr(m), ptr(x), ptr(f), ptr(y))
+    hi, lo, r0 = 1.0, 1.0, r
+    while lo > 1e-4:
+        lo = 0.95 * hi
+        ok, x, y, e = cooled(lo, r0)
+        if not ok:
+            return None
+        if e <= res[0]:
+            break
+        hi, r0 = lo, y
+    for _ in range(20):
+        s = 0.5 * (lo + hi)
+        ok, x, y, e = cooled(s, r0)
+        lo, hi = (s, hi) if e <= res[0] else (lo, s)
+    hist, err = np.zeros((nh, 5)), np.zeros(1)
+    k = q.shared(c, 3, ALL, n, ptr(m), ptr(x), ptr(f), ptr(y), gyr / T.GYR, ptr(hist), nh, ptr(err), eps, 0)
+    return {"r": y, "m": m, "f": f, "A": x, "rho": m[1:] / (4 * math.pi / 3 * np.diff(y**3)), "error": float(err[0]), "stalled": k < 0, "heat_kept": s, "work": float((res[1] - res[0]) / abs(res[0]))}
+
+
+def after():
+    W = T.window()
+    key = (*P["kept"], W[1], P["scan"]["m_ev"])
+    items, short = S6.galaxies(), ("covers", "median", "scatter", "light", "core_kpc", "condensed")
+    few, cl = [T.Start(q) for q in items[::7]], [clusters(s) for s in P["clusters"]["shift_dex"]]
+    out = {"setting": key, "strength": strength(key)}
+    allg = [T.Start(q) for q in items]
+    out["same_setting_175"] = {n: {k: v for k, v in galaxy_row(key, allg, T.P["gyr"], what).items() if k in short} for n, what in (("only_condensate", ONLY), ("everything", ALL))}
+    save(out, "apres_coup")
+
+    def row(k2, gyr=None, **kw):
+        def one(s):
+            su = setup(s, k2, **kw)
+            return T.view(s, su.mod, "glued", run(s, su, gyr=gyr or T.P["gyr"]))
+        d = T.digest(many(one, few))
+        x = [np.median([loss(s, q["r"], q["m"]) for s, q in zip(c, many(lambda s: run(s, setup(s, k2, **kw), gyr=min(gyr or 9.0, 9.0)), c))], 0).tolist() for c in cl]
+        return {**{k: d[k] for k in short}, "clusters": x}
+    tests = {"base": (key, {}), **{f"gyr_{g:g}": (key, {"gyr": g}) for g in (0.64, 1.2, 1.7, 2.3, 2.76, 5.0)}, "heat_x0.1": (key, {"kappa": 0.1}), "heat_x10": (key, {"kappa": 10.0}),
+             **{f"particle_{m:g}_eV": ((*key[:3], m), {}) for m in (0.6, 3.2, 8.0)}, "collisions_x0.3": ((*key[:2], 0.3 * key[2], key[3]), {}), "collisions_x3": ((*key[:2], 3 * key[2], key[3]), {})}
+    out["controls_25"] = {n: row(k2, **kw) for n, (k2, kw) in tests.items()}
+    save(out, "apres_coup")
+    z = many(lambda s: equal_energy(s, setup(s, key), T.P["gyr"]), few)
+    d = T.digest([T.view(s, S6.Model(*key[:2]), "glued", q) for s, q in zip(few, z) if q and not q["stalled"]])
+    out["equal_energy"] = {"possible": sum(bool(q) and not q["stalled"] for q in z), **{k: d[k] for k in short}, "work_over_energy": np.percentile([q["work"] for q in z if q], (0, 50, 100)).tolist(), "heat_kept": float(np.median([q["heat_kept"] for q in z if q])),
+                           "clusters": [np.median([loss(s, q["r"], q["m"]) for s, q in zip(c, many(lambda s: equal_energy(s, setup(s, key), 9.0), c)) if q], 0).tolist() for c in cl]}
+    s_ = importlib.util.spec_from_file_location("t166", os.path.join(BASE, "scripts", "166_tour57_controles_v107.py"))
+    C = importlib.util.module_from_spec(s_)
+    sys.modules["t166"] = C
+    s_.loader.exec_module(C)
+    q = many(lambda s: run(s, setup(s, key), gyr=T.P["gyr"]), few)
+    out["light_over_stars"] = dict(zip(("10", "20", "30", "last"), np.median([C.ratio(s, S6.Model(*key[:2]), "glued", v)[0] for s, v in zip(few, q)], 0).tolist()))
+    # a cold ball is the densest state allowed: radius and mean density over 200 times the critical density, condensed (g = 1)
+    k3, x1, d1 = T.stiff(S6.Model(*key[:2])), 2.752698, 0.499997
+    ball = lambda m: (m * k3 * 1.5 * x1**3 / (16 * math.pi**2 * G * d1)) ** 0.2 * 1e3  # noqa: E731
+    out["cold_ball"] = {f"{m:.0e}": {"kpc": ball(m), "mean_over_200_critical": m / (4 / 3 * math.pi * ball(m) ** 3) / (200 * 136.0)} for m in (1e8, 1e9, 1e10, 1e11, 1e12)}
+    save(out, "apres_coup")
+    print(json.dumps(T.M.rnd(json.loads(json.dumps(out, default=float))), indent=1)[:9000])
+    return out
+
+
+def small():
+    """What the repulsion does to small haloes without stars, and the time that separates us from the lensed quasars of the JWST survey."""
+    from scipy.integrate import quad
+    d, key = load("apres_coup"), (*P["kept"], T.window()[1], P["scan"]["m_ev"])
+    d["small_haloes"] = {}
+    for m in P["small"]["haloes"]:
+        h = S6.K76.halo(m)
+        st = T.Start(("halo", h, None))
+        q, rs = run(st, setup(st, key, phon=False)), h["rs"] / 1e3
+        f = lambda r, w, x: float(np.interp(x**3, r**3, np.cumsum(w)))  # noqa: E731
+        d["small_haloes"][f"{m:.0e}"] = {"rs_kpc": h["rs"], "left_inside_rs": f(q["r"], q["m"], rs) / f(st.r, st.m, rs), "left_inside_r200": f(q["r"], q["m"], st.r200) / f(st.r, st.m, st.r200), "solved": not q["stalled"]}
+    e = lambda z: (0.315 * (1 + z) ** 3 + 0.685) ** 0.5  # noqa: E731
+    back = lambda z: 977.8 / 67.4 * quad(lambda x: 1 / ((1 + x) * e(x)), 0, z)[0]  # noqa: E731
+    d["lookback_gyr"] = {str(z): back(z) for z in P["small"]["redshifts"]}
+    save(d, "apres_coup")
+    print(json.dumps({k: d[k] for k in ("small_haloes", "lookback_gyr")}, indent=1))
+
+
 # --- known cases ---------------------------------------------------------------------------------------------------------------------------------------------
 
 def checks():
@@ -274,4 +365,4 @@ def checks():
 
 if __name__ == "__main__":
     for what in sys.argv[1:] or ["checks"]:
-        {"checks": checks, "amas": amas, "galaxies": galaxies, "verdict": verdict}[what]()
+        {"checks": checks, "amas": amas, "galaxies": galaxies, "verdict": verdict, "apres": after, "petits": small}[what]()

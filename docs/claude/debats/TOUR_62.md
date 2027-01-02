@@ -95,3 +95,40 @@ Mes tests (/tmp/sceptique62) : halo simple, 1,4 × 10¹² soleils, 0,5 eV², con
 **D'ACCORD :** g(f), énergie, condensation.
 
 **Suite donnée :** les six points sont dans le protocole et dans le script 176 avant le gel. Pour le troisième, « ouverte » exige maintenant les deux traitements du gaz, amas compris. Je n'ai pas rappelé les agents : le blocage était levé par ces phrases.
+
+## Débat 2, échange 1 : ce que j'ai soumis
+
+Le verdict selon la règle écrite d'avance (« à la limite »), les chiffres du réglage retenu, les contrôles après coup, et cinq phrases à juger : 1. « Un interrupteur lié au temps n'est pas fermé par ce test : à la limite. » 2. « La loi publiée complète agrandit les cœurs (36 kpc au lieu de 27) et couvre 97 % des galaxies au lieu de 89 %, au même réglage. » 3. « La répulsion devrait être allumée depuis 2 à 3 milliards d'années au moins, et après z = 8 à 25. » 4. « Le point faible est le petit : aucun petit halo sombre et dense ne survivrait ; il faut le tester avec les quasars vus par effet de loupe. » 5. « Parts inchangées. »
+
+## Débat 2, échange 1 : le Sceptique
+
+**À CORRIGER** (phrases 2, 3, 4). Le verdict « à la limite » tient.
+
+**Chiffre refait** : calcul statique, sans pas de temps ni conduction.
+
+| 175 galaxies, 12 amas | Moi | Toi, conduction coupée | Toi, publié |
+|:--|--:|--:|--:|
+| Rayon où f = 0,5 (kpc) | 42,7 | 42,5 | 37,0 |
+| S1 | 98,3 % | 98,3 % | 96,6 % |
+| Perte à 0,05 / 0,1 R500 | 26 / 14 % | 26 / 14 % | 13 / 6 % |
+
+Conduction non refaite ; sans elle, les amas tolèrent encore le réglage.
+
+**Objections**
+1. **Le gain vient de la colle.** Le gaz normal devrait sortir : à mi-rayon, libre parcours de 19 cœurs, répulsion de 2,8 fois la gravité. Gaz dehors (limite statique) : 24 à 28 kpc, S1 86 à 91 %, S2 échoue de peu (±0,062). À 0,6 eV² : 89 %, S2 et S3 passent, amas non testés. À lever : `run_loose` avec la loi complète.
+2. **S1 relit le choix de S.** Au dernier point, 98 et 88 % des halos ordinaires sont déjà calmes (bords haut et bas, 122 galaxies) ; S1 vaut 97 et 89 %. À écrire.
+3. **Le critère des amas oublie la force des phonons**, comptée dans les galaxies. Avec elle (départ mesuré) : 6 % d'écart au plus de 0,02 à 0,1 R500, 16 % avec Hartree-Fock. Sans elle : 30 % à 0,02. À ajouter.
+
+**Sans gravité** : gains (départ +0,05 dex : 6 et −4,5 %), choix parmi 54 (96,0 % hors balayage), énergie d'allumage, `view` garde le ψ du tour 57 (effet : 0,002 dex). La pression du gaz est comptée : 98 % du total au bord. Avec f > 0,7, S1 = 90 %.
+
+**Phrases**
+1. Garder, avec « scénario collé ».
+2. « Si le gaz normal reste collé, la loi complète agrandit les cœurs (36 kpc au lieu de 27) et couvre 97 % des galaxies au lieu de 89 % (bord bas : 89 au lieu de 83). »
+3. « À ce réglage, la répulsion devrait agir depuis 2 à 3 milliards d'années au moins, 5 à 6 si les amas partent du profil mesuré. » Dire « non recalculé » pour z = 8 à 25.
+4. « Après l'allumage, aucun petit halo dense ne survivrait. Une lentille à z = 0,5 ne teste qu'un allumage de plus de 5,2 milliards d'années. »
+5. Garder.
+
+Scripts : /tmp/sceptique62b/
+
+**Suite donnée :** les trois phrases sont corrigées, et les trois objections sont dans la note (réserves et tableaux). La première, la « colle », reste à lever par une simulation où la matière non condensée peut sortir du condensat. Je n'ai pas rappelé le Chercheur, puisqu'il ne restait pas de désaccord. L'argument sur les galaxies naines a été ajouté ensuite : il n'a pas été relu par le second agent.
+

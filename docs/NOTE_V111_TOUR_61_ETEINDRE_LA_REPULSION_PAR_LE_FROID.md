@@ -171,3 +171,13 @@ Elles ne bougent pas : particules 92,5 %, hybride dont la VCG 1,5 %, MOND 3,0 %,
 1. **La seule loi publiée pour éteindre la répulsion ne tient pas.** Le tour 60 la fermait sous condition ; celui-ci montre un second défaut, plus profond, et qui ne dépend pas de cette condition.
 2. **L'interrupteur cherché n'est sans doute pas la température.** Il faut une autre cause.
 3. **Suite :** regarder un interrupteur lié au temps, qui allumerait la répulsion partout à la fois, et le confronter aux galaxies que voit le télescope James Webb.
+
+### Complément du 2 janvier 2027 au soir, après la réponse de Gemini
+
+*Vérifié par Claude seul, sans le second agent. Tout est donc « après coup ».*
+
+- **L'argument est confirmé.** Gemini retrouve la même formule. Il a cherché un terme oublié, assez grand pour compenser 10¹⁸ par particule, et n'en trouve aucun à l'équilibre : ni les ondes du condensat, ni son bord, ni un rayonnement sombre à la même température. J'ai refait ces calculs : il a raison.
+- **Une règle simple, tirée de la même formule.** À l'équilibre, sous la température critique, une répulsion qui grandit avec la température ne peut pas dépasser 5/(2p) − 5/3 fois la pression du gaz non condensé : 8,3 fois pour la loi publiée, 2,4 fois à p = 0,62, 0,8 fois à p = 1.
+- **Au sens strict, aucune loi de cette famille ne tient.** Sous p = 1,25, l'entropie finit toujours par devenir négative quand il fait assez froid. Au-dessus, la boule n'est plus stable. Mais dès p = 0,75, il ne manque qu'un dix-millionième par particule dans l'Univers jeune : un détail oublié pourrait le combler. **Je garde donc « pas de verdict ferme ».**
+- **À nuancer :** Gemini explique les galaxies qui échouent par des cœurs plus condensés. Ce n'est vrai qu'en partie : la moitié d'entre elles sont déjà à la température la plus haute permise.
+- **Ne pas le présenter comme nouveau.** Gemini ne sait pas si ce défaut de la loi de 2015 a déjà été signalé.
