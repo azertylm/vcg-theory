@@ -1,27 +1,10 @@
-# Débat du tour 62 : préparé, pas encore lancé
+# Débat du tour 62 : et si toute la matière noire se repousse ?
 
-*2 janvier 2027. Les agents `vcg-chercheur` et `vcg-sceptique` ont été appelés sous leur nom. C'est le même modèle d'IA que moi : **relu par un second agent, pas vérifié de façon indépendante.***
+*2 janvier 2027. Les agents `vcg-chercheur` et `vcg-sceptique` ont été appelés sous leur nom. C'est le même modèle d'IA que moi : **relu par un second agent, pas vérifié de façon indépendante.** Les messages sont recopiés mot pour mot.*
 
-**Où en est ce tour.** La question est choisie. Le Sceptique a bloqué mon test, avec raison : il mélangeait deux physiques. Le corriger demande une simulation de plus. Je me suis arrêté là pour économiser les tokens. **Aucun protocole n'est gelé et aucun résultat n'existe.**
+*Ce tour a été préparé l'après-midi (échange 1), puis lancé le soir, après la réponse de Gemini (échange 2).*
 
-## Pour reprendre
-
-**La question.** Un interrupteur lié au temps allumerait la répulsion partout à la fois. Laisse-t-il vivre les petits grumeaux de matière noire vus par effet de loupe, et assez de temps pour former les cœurs des galaxies ?
-
-**Les données lues** (Tajalli et al. 2025, SHARP IX, arXiv:2505.07944, en résumé) :
-
-| | Objet H (SDSS J0946+1006) | Objet A (devant B1938+666) |
-| :--- | --: | --: |
-| Nature | sous-halo de la loupe | halo isolé, devant la loupe |
-| z | 0,222 | 0,13 ± 0,07 |
-| Masse projetée (soleils) | 3,44 ± 0,33 × 10⁹ dans 0,701 kpc | 3,07 (+1,68/−1,48) × 10⁷ dans 0,091 kpc |
-| Lumière | moins de 1,2 × 10⁸ soleils | moins de 6,3 × 10⁵ soleils |
-
-**Le plan à écrire et à geler,** avec un verdict par physique, comme le demande le Sceptique :
-1. *Toute la matière noire se repousse :* l'objet H seul, masse totale 2,3 × 10¹⁰. Conclusion maximale : « la répulsion était encore éteinte à z = 0,222 ».
-2. *Seul le condensat se repousse :* simuler l'objet H avec le code du tour 57 (`scripts/166_tour57_controles_v107.py`, fonction `batch`, et `T.Start((nom, halo, None))` comme pour les amas), puis relancer les 175 galaxies pendant 2,76 milliards d'années (`gyr=2.76`). « Fermé » sous 50 % partout, « défavorisé » de 50 à 90 %.
-
-## Débat 1, échange 1 : le Chercheur (mot pour mot)
+## Débat 1, échange 1 : le Chercheur
 
 **1. Garder la question, remplacer le test.** Les comptages laissent une fenêtre aux deux réglages principaux. Avec ton critère, les halos permis valent 5 % (densité²) et 0,5 % (densité³) des galaxies (magnitude < −17) à z = 3,8, mais 59 % et 100 % à z = 2,1. Un petit grumeau sombre vu par effet de loupe date la répulsion directement. Surprise possible : la limite passerait de z = 24 à z ≈ 0,2.
 
@@ -38,7 +21,7 @@ F = K/K_max, avec K_max = 2Gr²/π (densité²) ou 1,085 × 10⁻⁵ r⁵/M (den
 
 **Avant le gel :** y lire z, r, M et la lumière. Mes z (0,222 et 0,881, d'où `gyr`) sont de mémoire, non vérifiés. Relire V108 et V64, qui citent peut-être ces objets. Dans `/tmp/t62_chercheur/calc.py`, l'effondrement en densité³ est faux.
 
-## Débat 1, échange 1 : le Sceptique (mot pour mot)
+## Débat 1, échange 1 : le Sceptique
 
 **1. « Fermé » n'existe qu'en mélangeant deux physiques.** L'épreuve 1 repousse toute la matière noire. L'épreuve 2 repousse le condensat seul, à énergie constante (`/home/claude/vcg-theory/scripts/condense_v107.c`, lignes 62 et 139).
 - *Condensat seul :* la masse projetée de H baisse de 2 à 22 fois selon son enveloppe (viriel à énergie constante), pas de 150 : H peut survivre.
@@ -55,3 +38,60 @@ F = K/K_max, avec K_max = 2Gr²/π (densité²) ou 1,085 × 10⁻⁵ r⁵/M (den
 **BLOQUANT.** À écrire :
 - *Tout repoussé :* H seul, M₂₀₀ = 2,3 × 10¹⁰ (2,64 × 10⁹ est inférieur à sa masse projetée). Conclusion maximale : « éteinte jusqu'à z = 0,222 ».
 - *Condensat seul :* H dans le code (NFW, r_s = 0,347 kpc, entier puis coupé à 1,5 kpc), interdit si la baisse dépasse 10 dans les quatre cas ; puis épreuve 2 : 2,76 milliards d'années plus ce délai. « Fermé » sous 50 % partout, « défavorisé » de 50 à 90 %, réglage retenu seulement.
+
+## Ce que j'ai vérifié entre les deux échanges
+
+- **La matière noire non condensée se repousse aussi, 6 fois plus** (Sharma, Khoury et Lubensky, arXiv:1809.08286 : pression 4 g₃ n³ au-dessus de T_c, et 2/3 g₃ n³ à T = 0). Gemini le disait sans source.
+- **L'objet H est fragile :** He et al. 2025 (arXiv:2506.07978) préfèrent une petite galaxie lumineuse et moins dense, sans l'affirmer.
+- **Douze amas proches** ont une masse mesurée jusqu'au centre (Ettori et al. 2019, arXiv:1805.00035 ; Eckert et al. 2022, arXiv:2205.01110).
+
+J'ai donc proposé aux deux agents de garder la question, mais de prendre les amas proches comme horloge.
+
+## Débat 1, échange 2 : le Chercheur
+
+**Je cède** sur les points 1 à 3 du Sceptique.
+
+**1. Question.** Une répulsion de toute la matière noire, allumée partout à la même date, peut-elle laisser intacts les amas proches et donner un cœur superfluide à 90 % des galaxies ?
+
+**2. Épreuves** (« collé », m = 1,3 eV, allumage lent ; avant lui, ni répulsion ni collisions)
+- Réglages : m²/α = 0,5 ; 0,6 ; 0,7 ; 0,85 ; 1 ; 1,3 ; 2 eV² ; a₀ = 0,5 et 0,7 ; S aux deux bords du tour 56.
+- Cas connus : g = f³ redonne 88 % ; boule froide à g = 6, rayon × 1,43.
+- A1 : « toléré » si, après 9 milliards d'années, la perte médiane de masse totale des 12 amas est ≤ 30 % dans 0,05 et 0,1 R500. Contre-calcul sans simulation : 6Kρ³ ≤ ∫ρ dΦ.
+- A2 : 10 milliards d'années si toléré (« tôt »), sinon 1,2 avec S × 8,3, même nombre de collisions (« tard »). 25 galaxies, puis 175 pour le meilleur de chaque.
+- Verdict A, au meilleur réglage : fermée sous 50 %, ouverte dès 90 % avec S2 et S3, défavorisée sinon ; « sursis » si seul « tard » passe.
+- B : aucun verdict.
+
+**3. Peut tout changer**
+- Le facteur 6. À la main, concentration supposée : répulsion/agitation ≈ 3 à 0,05 R500, ≈ 0,5 sans lui. Contrôle : g = 1.
+- Condenser libère jusqu'à 2,5 Kρ² ; la borne `fm` (`/home/claude/vcg-theory/scripts/condense_v107.c`) suppose l'inverse.
+- `/home/claude/vcg-theory/data/literature/paris_v44.yaml` n'a ni profil ni concentration des amas : à sourcer avant le gel, R500 compris (A644 incohérent).
+- Si H est sans étoiles, « tôt » tombe.
+
+**4. Prédictions** (aucune aveugle : estimations à la main, tour 57)
+- 0,5 eV², juste après l'allumage : −50 % [35–65] dans 0,05 R500 ; confiance 75 %.
+- Toléré dès 0,8 eV² [0,6–1,1] ; 65 %.
+- « Tôt » : 85 % des galaxies [72–94] ; 65 %.
+- Défavorisée 50 %, ouverte 22, sursis 18, fermée 10.
+
+**5. À retirer :** H, « libre » (conclusion limitée à « collé »), m²/α < 0,5 (pire des deux côtés), et B : déjà 88 % en 10 milliards d'années (`/home/claude/vcg-theory/results/tour57_complet_v107.json`).
+
+## Débat 1, échange 2 : le Sceptique
+
+**BLOQUANT (1 et 2), levé dès que les phrases en italique sont dans la note et le script 176.**
+
+Mes tests (/tmp/sceptique62) : halo simple, 1,4 × 10¹² soleils, 0,5 eV², conduction de mémoire.
+
+1. **« Tard ».** Les douze amas sont vus il y a 0,64 à 1,19 milliard d'années, donc après un allumage à 1,2, quand la perte est maximale (mon halo : −59 % dans 50 kpc, puis −38 % à 10 milliards). Zone condensée : 22 kpc ; 60 avec le S × 8,3, oublié ; 22 à 0,64. *Tard : 0,64 milliard d'années, S × 15,6.*
+
+2. **Départ des amas.** Le profil mesuré aurait déjà subi la répulsion : elle compte deux fois. La concentration ordinaire (tour 27) donne 30 % de masse en plus dans 0,05 R500, toute la tolérance ; sur mon halo, il en reste 7 % au plus. Sans galaxie centrale, il manque 8 à 13 % de la masse publiée. *Galaxie centrale ajoutée. Deux départs : concentration mesurée, puis + 0,113 dex ; perte comptée sur la masse publiée. Toléré : ≤ 30 % dans un cas ; « ouverte » : ≤ 10 % dans les deux.*
+
+**À CORRIGER**
+
+3. `verdict()` garde la meilleure des variantes gap 0 et 1. *« Ouverte » : les deux passent, amas compris.*
+4. À 0,8 eV², mon cœur égale celui du tour 57 (88 %) : quatre galaxies (1σ) peuvent décider. *De 85 à 95 % : « à la limite ».*
+5. Contre-calcul sans rayon ; à 0,02 R500, le rapport est 13 fois plus grand. *À 0,05 et 0,1 R500 ; au-dessus de 1, non toléré.*
+6. Effacer « le plus favorable » : condenser pendant la montée garde 12 à 17 % de masse en plus.
+
+**D'ACCORD :** g(f), énergie, condensation.
+
+**Suite donnée :** les six points sont dans le protocole et dans le script 176 avant le gel. Pour le troisième, « ouverte » exige maintenant les deux traitements du gaz, amas compris. Je n'ai pas rappelé les agents : le blocage était levé par ces phrases.
