@@ -86,3 +86,29 @@ J'abandonne les amas : l'objection 1 est juste, et je l'avais aperçue sans l'é
 - **L'entropie devient la question.** L'idée vient du Sceptique. Le Chercheur l'a corrigée : s'arrêter à p = 1,25, et juger d'abord sur l'Univers jeune.
 - **Je garde les deux épreuves,** avec les réglages les plus favorables à la loi que les deux agents ont proposés.
 - Le nouveau protocole n'a pas été renvoyé au Sceptique, pour économiser les tokens : il reprend ses conditions et celles du Chercheur.
+
+## Débat 2, échange 1 : le Sceptique (mot pour mot)
+
+*Un nouvel appel du même agent, sans le contexte du débat 1. Il répondait à une première conclusion qui disait : « Toute loi de température est donc fermée à l'équilibre, si la répulsion existe aussi hors du condensat. Il reste deux sorties : une répulsion propre au condensat, avec p entre 0,62 et 1,25, ou un interrupteur qui n'est pas la température. »*
+
+**Chiffres refaits (moi / toi)**
+- s à z = 3 400 : −7,6 / −7,7 × 10¹⁸ (p = 0,25) ; −11,2 / −11 (p = 0,6). Limite : 0,620 / 0,62.
+- SPARC (173 / 171 galaxies) : 62,4 / 62,0 % (p = 0,343) ; 39,9 / 38,6 % (p = 0,75).
+
+**Objections**
+1. **Deux seuils différents.** Avec la tolérance −1 de l'épreuve 1, 100 % des galaxies passent l'épreuve 2, pour tout p testé. Avec s ≥ 0 strict, l'épreuve 1 exige p ≥ 1,32 : ta sortie « condensat, 0,62 à 1,25 » se ferme aussi. À écrire : sous 0,62, fermé avec les deux seuils ; au-dessus, seulement si s ≥ 0 strict, et sans cette sortie.
+2. **Pas le temps d'atteindre l'équilibre.** Avec ton T/T_c (source non rouverte), kT = 1,7 × 10⁻²⁸ eV, donc ħ/kT = 120 000 ans, plus que l'âge de l'Univers (51 000). Ajouter la sortie « hors équilibre ».
+3. **« Toute loi » :** seules des puissances, avec P en ρ³, sont calculées. À ajouter dans l'épreuve 2 : S ≥ 0 impose F(T) ≤ F(0), donc P/(ρσ²) ≤ 1,03 (T/T_c)^(3/2) pour toute loi nulle à froid ; 22 à 26 % des galaxies passent.
+4. **« Au mieux 45 % »** oublie la pression du gaz non condensé : 53 % au plus.
+
+**Ce qui tient :** la loi publiée reste exclue à l'équilibre. Rien ne compense 10¹⁸ : phonons 10⁻⁷², photons et neutrinos fossiles 1 à 18 par particule.
+
+**Verdict : À CORRIGER** (le texte, pas les chiffres).
+
+Scripts : /tmp/t61_relecture/
+
+## Débat 2 : la décision
+
+- **Les quatre objections sont acceptées.** Je les ai refaites avec mon programme (`relecture` dans le script 174).
+- **La conclusion baisse d'un cran :** la loi publiée reste impossible à l'équilibre ; au-dessus de p = 0,62, pas de verdict ferme. Les parts ne bougent pas, alors que ma règle le permettait.
+- Le Chercheur n'a pas été rappelé, pour économiser les tokens : il ne restait aucun désaccord.

@@ -1,0 +1,51 @@
+{
+ "share_by_p": {
+  "0.25": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.71345
+  },
+  "0.343": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.63743
+  },
+  "0.45": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.59064
+  },
+  "0.6": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.51462
+  },
+  "0.75": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.47953
+  },
+  "0.9": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.42105
+  },
+  "1.0": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.40351
+  },
+  "1.1": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.38012
+  },
+  "1.2": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.35673
+  },
+  "1.249": {
+   "tolerance_-1": 1.0,
+   "strict_with_gas_pressure": 0.35673
+  }
+ },
+ "any_law_zero_when_cold": 0.21637,
+ "any_law_zero_when_cold_with_gas_pressure": 0.35673,
+ "young_universe_clock": {
+  "kT_eV": 1.7448e-28,
+  "hbar_over_kT_years": 119530.0,
+  "age_years": 51031.0
+ }
+}

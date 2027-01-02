@@ -5,7 +5,8 @@
     python scripts/174_tour61_entropie_v111.py sparc     # quelques secondes : balayage en p et en masse sur les galaxies SPARC
     python scripts/174_tour61_entropie_v111.py jeune     # quelques secondes : l'entropie dans l'Univers jeune
     python scripts/174_tour61_entropie_v111.py verdict   # applique les règles écrites d'avance
-Sorties : results/tour61_{controles,sparc,jeune,verdict}_v111.json. Hors audit.
+    python scripts/174_tour61_entropie_v111.py relecture # quelques secondes : points demandés par le second agent après le résultat
+Sorties : results/tour61_{controles,sparc,jeune,verdict,relecture}_v111.json. Hors audit.
 
 P = K rho^3 avec K proportionnel à (T/Tc)^(2p), et Tc proportionnel à rho^(2/3). Energie libre par particule f = P / (n (2 - 4p/3)), donc
 s = 1,284 (T/Tc)^(3/2) - p / (1 - 2p/3) P / (rho sigma^2). Distances en kpc, vitesses en km/s, masses en Msun, masse des particules en eV.
@@ -153,5 +154,39 @@ def verdict():
     return out
 
 
+def review():
+    """Asked by the second agent after the result: the same tolerance in galaxies, the pressure of the gas that is not condensed, a bound for any law that vanishes when cold, and the time needed to reach equilibrium."""
+    q, r = P["scan"], galaxies()
+    ms = np.geomspace(*q["m_ev"], q["steps"])
+    rad, v, md = r
+    mean, e0 = md / (4 / 3 * math.pi * rad**3), zeta(2.5) / zeta(1.5)      # e0 x^(3/2): pressure of the ideal gas below Tc, in units of n T
+    out = {"share_by_p": {}}
+    for p in q["p"]:
+        row = {"tolerance_-1": 0.0, "strict_with_gas_pressure": 0.0}
+        for local in (True, False):
+            n = 1 / (2 - 4 * p / 3) if local else 0.5
+            for m in ms:
+                x, s = table(p, m, local)
+                s2 = np.minimum(v**2 / 2, P["warmest"] / warmth(m, 1.0, mean))
+                w = np.maximum(G * md / (rad * (5 - n)) / s2 - e0 * x**1.5, 0)
+                row["tolerance_-1"] = max(row["tolerance_-1"], float(np.mean(s >= -1)))
+                row["strict_with_gas_pressure"] = max(row["strict_with_gas_pressure"], float(np.mean(S0 * x**1.5 >= factor(p, local) * w)))
+        out["share_by_p"][str(p)] = row
+    best = {"any_law_zero_when_cold": 0.0, "any_law_zero_when_cold_with_gas_pressure": 0.0}
+    for m in ms:                                                          # F(T) <= F(0): P / (2 n) <= e0 x^(3/2) T for P ~ rho^3
+        s2 = np.minimum(v**2 / 2, P["warmest"] / warmth(m, 1.0, mean))
+        x = warmth(m, s2, mean)
+        w = G * md / (rad * 4.5) / s2
+        best["any_law_zero_when_cold"] = max(best["any_law_zero_when_cold"], float(np.mean(w <= 2 * e0 * x**1.5)))
+        best["any_law_zero_when_cold_with_gas_pressure"] = max(best["any_law_zero_when_cold_with_gas_pressure"], float(np.mean(w - e0 * x**1.5 <= 2 * e0 * x**1.5)))
+    out.update(best)
+    rho = 0.12 * 277.5366 * (1 + P["young"]["z"]) ** 3                     # time hbar / k T at z = 3400 for a particle of 1 eV, against the age of the Universe then
+    kt = 1e-28 * 2 * math.pi * (rho * EV4 / zeta(1.5)) ** (2 / 3)
+    age = quad(lambda a: 1 / (a * 67.36 / 977.8 * math.sqrt(0.315 * a**-3 + 9.2e-5 * a**-4 + 0.685)), 1e-9, 1 / (1 + P["young"]["z"]))[0] * 1e9
+    out["young_universe_clock"] = {"kT_eV": kt, "hbar_over_kT_years": 6.582e-16 / kt / 3.156e7, "age_years": age}
+    save(out, "relecture")
+    return out
+
+
 if __name__ == "__main__":
-    {"checks": checks, "sparc": sparc, "jeune": young, "verdict": verdict}[sys.argv[1]]()
+    {"relecture": review, "checks": checks, "sparc": sparc, "jeune": young, "verdict": verdict}[sys.argv[1]]()
