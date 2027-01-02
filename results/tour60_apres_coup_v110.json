@@ -1,0 +1,72 @@
+{
+ "sound_horizon_at_the_limit_Mpc": {
+  "square": 0.93484,
+  "cube": 1.0963
+ },
+ "pivot_times_sound_horizon": {
+  "square": 0.64604,
+  "cube": 0.75766
+ },
+ "law_at_its_best_passes_if_no_pressure_before_z": {
+  "cube_round57_0.6": 13771.0,
+  "cube_round57_1.3": 15004.0,
+  "cube_authors_0.6": 7343.0,
+  "cube_authors_1.3": 7987.4
+ },
+ "exponent_needed": {
+  "cube_round57_0.6": 0.34777,
+  "cube_round57_1.3": 0.34347,
+  "cube_authors_0.6": 0.37087,
+  "cube_authors_1.3": 0.36627
+ },
+ "slope_from_whole_curves": {
+  "0.4": {
+   "galaxies": 123,
+   "raw": 0.4825,
+   "invented": {
+    "0.0": [
+     0.083566,
+     0.12241
+    ],
+    "0.5": [
+     0.53473,
+     0.12179
+    ]
+   },
+   "corrected": 0.44211,
+   "error": 0.12241
+  },
+  "0.5": {
+   "galaxies": 123,
+   "raw": 0.30518,
+   "invented": {
+    "0.0": [
+     0.08282,
+     0.12791
+    ],
+    "0.5": [
+     0.52713,
+     0.12339
+    ]
+   },
+   "corrected": 0.25023,
+   "error": 0.12791
+  },
+  "0.6": {
+   "galaxies": 123,
+   "raw": 0.12282,
+   "invented": {
+    "0.0": [
+     0.084261,
+     0.12897
+    ],
+    "0.5": [
+     0.52602,
+     0.12458
+    ]
+   },
+   "corrected": 0.043642,
+   "error": 0.13195
+  }
+ }
+}

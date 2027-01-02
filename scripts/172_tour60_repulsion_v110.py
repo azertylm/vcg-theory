@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Note V110, tour 60 : la répulsion qui tient un grand cœur superfluide laisse-t-elle naître les petites galaxies ?
 
-    python scripts/172_tour60_repulsion_v110.py checks     # environ 20 s : cas connus
-    python scripts/172_tour60_repulsion_v110.py jeune      # environ 3 min, épreuve A : petites structures à z = 3, répulsion constante, allumée tard, ou réglée par la température
+    python scripts/172_tour60_repulsion_v110.py checks     # quelques secondes : cas connus
+    python scripts/172_tour60_repulsion_v110.py jeune      # environ 30 s, épreuve A : petites structures à z = 3, répulsion constante, allumée tard, ou réglée par la température
     python scripts/172_tour60_repulsion_v110.py draco      # quelques secondes, épreuve B (pour information) : les galaxies naines
-    python scripts/172_tour60_repulsion_v110.py pente      # environ 20 s, épreuve C : a0 dépend-il de la vitesse dans SPARC ?
-Sorties : results/tour60_{controles,jeune,draco,pente}_v110.json.
+    python scripts/172_tour60_repulsion_v110.py pente      # quelques secondes, épreuve C : a0 dépend-il de la vitesse dans SPARC ?
+    python scripts/172_tour60_repulsion_v110.py apres_coup # environ 3 min : contrôles ajoutés après le résultat
+Sorties : results/tour60_{controles,jeune,draco,pente,apres_coup}_v110.json.
 
 Distances en kpc, vitesses en km/s, masses en Msun. Un champ complexe qui tourne, V = m^2 A^2 / 2 + g A^n / n, charge conservée : n = 4 donne P = K rho^2, n = 6 donne P = K rho^3.
 """
@@ -328,5 +329,113 @@ def slopes():
     return out
 
 
+# --- added after the result ---------------------------------------------------------------------------------------------------------------------------------------------
+
+def sound_horizon(dark, a_end):
+    """Comoving distance travelled by the pressure waves of the dark matter before a_end, Mpc."""
+    x = np.linspace(math.log(1e-9), math.log(a_end), 6000)
+    f = []
+    for q in x:
+        a = math.exp(q)
+        _, e, _, c2 = dark.state(a)
+        f.append(math.sqrt(c2) / (a * H100 * math.sqrt(OR / a**4 + OB / a**3 + e + OL)))
+    return float(np.trapezoid(f, x))
+
+
+def curves():
+    """Rotation curves of the sample: radius, speeds of atoms (stars for one solar unit), observed speed and error."""
+    t, out = sample(), {}
+    names = []
+    for line in open(os.path.join(BASE, "data", "SPARC_Lelli2016c.mrt"), encoding="utf-8"):
+        p = line.split()
+        if len(p) >= 18 and p[1].isdigit():
+            try:
+                q = [float(p[i]) for i in (5, 15, 17, 13, 6)]
+            except ValueError:
+                continue
+            if q[1] > 0 and q[0] >= P["slope"]["inclination"] and q[2] <= P["slope"]["quality"] and q[3] > 0:
+                names.append((p[0], q[0], q[4]))
+    for (n, inc, ei), v, ed in zip(names, t["v"], t["ed"]):
+        d = np.loadtxt(os.path.join(BASE, "data", "sparc", n + "_rotmod.dat"))
+        k = (d[:, 0] > 0) & (d[:, 1] > 0)
+        out[n] = {"r": d[k, 0], "v": d[k, 1], "e": np.hypot(d[k, 2], 0.03 * d[k, 1]), "gas": d[k, 3] * np.abs(d[k, 3]), "disk": d[k, 4] ** 2, "bulge": d[k, 5] ** 2, "vf": v, "ed": ed, "ei": ei, "inc": inc}
+    return out
+
+
+RARLAW = lambda g, a: g / -np.expm1(-np.sqrt(g / a))  # noqa: E731
+
+
+def own_a0(c, v, ups):
+    """a0 of one galaxy (log10, km^2/s^2/kpc) for the law of McGaugh et al., distance and inclination held at their catalogue values."""
+    g = np.maximum(c["gas"] + ups * c["disk"] + (ups + 0.2) * c["bulge"], 1e-3) / c["r"]
+    x = np.linspace(2.0, 5.0, 121)
+    chi = [np.sum(((v - np.sqrt(RARLAW(g, 10**q) * c["r"])) / c["e"]) ** 2) for q in x]
+    return float(x[int(np.argmin(chi))])
+
+
+def slope_curves(ups=0.5, n=30):
+    """s from whole rotation curves: a0 fitted galaxy by galaxy, against the flat speed ; bias and error from invented speeds."""
+    C_, g = curves(), np.random.default_rng(602)
+    lv = np.log10([c["vf"] for c in C_.values()])
+    real = np.array([own_a0(c, c["v"], ups) for c in C_.values()])
+    ok = (real > 2.05) & (real < 4.95)
+    raw = float(np.polyfit(lv[ok], real[ok], 1)[0])
+    fake = {}
+    for s in (0.0, 0.5):
+        o = []
+        for _ in range(n):
+            a, vf = [], []
+            for c in C_.values():
+                u = ups * 10 ** g.normal(0, 0.11)
+                gb = np.maximum(c["gas"] * 10 ** g.normal(0, 0.04) + u * c["disk"] + (u + 0.2) * c["bulge"], 1e-3) / c["r"]
+                d = 10 ** g.normal(0, c["ed"] / math.log(10))                # true distance over catalogue distance: radii and speeds of atoms follow
+                i = math.radians(min(89.0, max(15.0, c["inc"] + g.normal(0, c["ei"]))))
+                tilt = math.sin(i) / math.sin(math.radians(c["inc"]))
+                v = np.sqrt(RARLAW(gb, 3703.0 * (c["vf"] / 150) ** s) * c["r"] * d) * tilt + g.normal(0, c["e"])
+                a.append(own_a0(c, v, ups))
+                vf.append(c["vf"] * tilt)
+            a, vf = np.array(a), np.log10(vf)
+            k = (a > 2.05) & (a < 4.95)
+            o.append(np.polyfit(vf[k], a[k], 1)[0])
+        fake[s] = [float(np.mean(o)), float(np.std(o))]
+    boot = []
+    for _ in range(1000):
+        i = g.integers(0, len(lv), len(lv))
+        i = i[ok[i]]
+        boot.append(np.polyfit(lv[i], real[i], 1)[0])
+    c = (raw - fake[0.0][0]) / (fake[0.5][0] - fake[0.0][0]) * 0.5
+    e = max(float(np.std(boot)), fake[0.0][1], fake[0.5][1])
+    return {"galaxies": int(ok.sum()), "raw": raw, "invented": {str(k): v for k, v in fake.items()}, "corrected": float(c), "error": e}
+
+
+def after():
+    """Controls added after the result."""
+    J, out = json.load(open(RES("jeune"), encoding="utf-8")), {}
+    # the limit is a distance: the pressure waves must not cover the small structures
+    kq, kc = 10 ** J["largest"]["square"]["full_condensed"]["log10_K"], 10 ** J["largest"]["cube"]["full_condensed"]["log10_K"]
+    out["sound_horizon_at_the_limit_Mpc"] = {n: sound_horizon(Dark(g, K), 1 / (1 + ZEQ)) for n, g, K in (("square", 2, kq), ("cube", 3, kc))}
+    out["pivot_times_sound_horizon"] = {n: KP * v for n, v in out["sound_horizon_at_the_limit_Mpc"].items()}
+    # from which date on may the pressure act, with the best the published law can do?
+    out["law_at_its_best_passes_if_no_pressure_before_z"], out["exponent_needed"] = {}, {}
+    q = P["law"]
+    for name in ("cube_round57", "cube_authors"):
+        K = SETTINGS[name][1]
+        for m in q["m_ev"]:
+            lo, hi = 3.0, 7.0
+            for _ in range(25):
+                mid = 0.5 * (lo + hi)
+                lo, hi = (mid, hi) if lyman(Dark(3, K / law(1e30, m) ** 2, 10**mid))["delta_chi2"] <= P["limit"] else (lo, mid)
+            out["law_at_its_best_passes_if_no_pressure_before_z"][f"{name}_{m}"] = 10**lo
+            need = math.sqrt(K / kc)
+            out["exponent_needed"][f"{name}_{m}"] = math.log10(need) / math.log10(q["x_galaxy"] * m ** (8 / 3) / (q["x_cosmos"] * m ** (5 / 3)))
+    save(out, "apres_coup")
+    print(json.dumps(rnd(out), indent=1), flush=True)
+    out["slope_from_whole_curves"] = {str(u): slope_curves(u) for u in P["slope"]["upsilon"]}
+    # the same mass - speed slope, with the distance error of every galaxy set to 15 %
+    save(out, "apres_coup")
+    print(json.dumps(rnd(out["slope_from_whole_curves"]), indent=1), flush=True)
+    return out
+
+
 if __name__ == "__main__":
-    {"checks": checks, "jeune": young, "draco": draco, "pente": slopes}[sys.argv[1]]()
+    {"checks": checks, "jeune": young, "draco": draco, "pente": slopes, "apres_coup": after}[sys.argv[1]]()
