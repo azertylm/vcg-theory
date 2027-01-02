@@ -1,6 +1,10 @@
 {
  "pivot_1_mpc": 0.69107,
- "cold_over_bbks": 1.0582,
+ "cold_over_bbks": 1.0663,
+ "cold_slope": [
+  -2.2789,
+  -2.2992
+ ],
  "small_pressure": {
   "square": [
    0.98506,
@@ -11,7 +15,7 @@
    0.994
   ],
   "square_full_code": [
-   0.98744,
+   0.98745,
    0.98736
   ],
   "cube_full_code": [

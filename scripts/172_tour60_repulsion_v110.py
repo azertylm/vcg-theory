@@ -31,6 +31,7 @@ OB, OC, OR, HH = 0.02237, 0.1200, 4.183e-5, 0.6736                       # Planc
 OL = HH**2 - OB - OC - OR
 ZDEC, ZEQ = 1090.0, 3400.0
 KSILK = 0.14                                                             # 1/Mpc, photons leak out of smaller waves before decoupling (Planck 2018: 0.1409)
+OPAC = 4.52e-7                                                           # Thomson opacity today if all atoms were ionised, 1/Mpc ; it grows as a^-2
 
 
 def rnd(x, n=5):
@@ -75,9 +76,14 @@ class Dark:
         if s.K == 0 or a < s.a_on:
             return n, n, 0.0, 0.0
         q = (4 if s.g == 2 else 3) * s.K                                  # the conserved charge is rho sqrt(1 + q rho^(gamma-1))
-        r = n
-        if q * n ** (s.g - 1) > 1e-10:
-            r = brentq(lambda r: r * math.sqrt(1 + q * r ** (s.g - 1)) - n, 0, n, xtol=1e-300, rtol=1e-13)
+        if q * n ** (s.g - 1) < 1e-10:
+            r = n
+        elif s.g == 3:
+            x = 4 * q * n * n
+            r = math.sqrt(x / (1 + math.sqrt(1 + x)) / (2 * q))
+        else:
+            u = min(n, (n * n / q) ** (1 / 3))
+            r = u * brentq(lambda v: 2 * math.log(v * u / n) + math.log1p(q * u * v), 0.5, 1.0000001, xtol=1e-14)
         w = s.K * r ** (s.g - 1)
         return r, r * (1 + (3 if s.g == 2 else 2) * w), r * w, s.g * w / (1 + 6 * w)
 
@@ -97,7 +103,7 @@ def growth(k, dark, z=3.0, kx=0.01):
             dr = tr = 0.0
         w = p / e
         dphi = -phi + 1.5 * H100**2 * a**2 * (4 / 3 * rr * tr + (e + p) * tc + rb * tb) / (k**2 * hh)      # d / d ln a
-        d2 = k**2 * (dr / 4 + phi) / hh if early else 0.0
+        d2 = k**2 * (dr / 4 + phi) / hh - 2 * k**2 * a**2 * (16 / 15) / (6 * OPAC) / hh * tr if early else 0.0      # the last term damps small waves (Silk)
         return [dphi, -4 / 3 * (tr / hh - 3 * dphi) if early else 0.0, d2,
                 -(1 + w) * (tc / hh - 3 * dphi) - 3 * (c2 - w) * dc, -(1 - 3 * c2) * tc + (c2 / (1 + w) * dc + phi) * k**2 / hh,
                 -((tr if early else tb) / hh - 3 * dphi), d2 if early else -tb + k**2 * phi / hh]
@@ -160,6 +166,8 @@ def checks():
     def t(x, q):
         s = solve_ivp(lambda y, u: [u[1], -0.5 * u[1] + 1.5 * (1 - x * math.exp(-q * y)) * u[0]], (0, 8), [1, 1], rtol=1e-9, atol=1e-12)
         return s.y[0][-1] / math.exp(8)
+    lo, hi = (abs(growth(q, Dark(2, 0.0))) for q in (KP / 1.05, KP * 1.05))
+    out["cold_slope"] = [0.9649 - 4 + 2 * math.log(hi / lo) / (2 * math.log(1.05)), P["cold"][1]]
     out["small_pressure"] = {"square": [t(0.05, 2), 1 - 0.3 * 0.05], "cube": [t(0.05, 5), 1 - 0.12 * 0.05]}
     # the same small pressure inside the full code, switched on at z = 60 (baryons and dark energy play little): Delta T per unit of x
     for name, gamma, c in (("square", 2, 0.3), ("cube", 3, 0.12)):

@@ -1,0 +1,41 @@
+{
+ "constant": {
+  "square_needed": {
+   "full": {
+    "transfer": -0.0039081,
+    "delta_chi2": 1000.0
+   },
+   "favourable": {
+    "transfer": -0.060057,
+    "delta_chi2": 1000.0
+   }
+  },
+  "square_mistele": {
+   "full": {
+    "transfer": -0.0035077,
+    "delta_chi2": 1000.0
+   },
+   "favourable": {
+    "transfer": -0.02104,
+    "delta_chi2": 1000.0
+   }
+  },
+  "cube_round57": {
+   "full": {
+    "transfer": 0.034564,
+    "delta_chi2": 1000.0
+   },
+   "favourable": {
+    "transfer": -0.8487,
+    "delta_chi2": 1000.0
+   }
+  }
+ },
+ "largest": {},
+ "switch_on": {
+  "square_needed": 24.503,
+  "square_mistele": 8.1746,
+  "cube_round57": 24.81
+ },
+ "law": {}
+}
