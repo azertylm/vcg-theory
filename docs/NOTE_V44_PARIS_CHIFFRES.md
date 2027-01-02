@@ -2,11 +2,11 @@
 
 *Avis de Claude (IA), relus et contestés par Gemini : des paris chiffrés, pas des résultats de la VCG. Rien ici n'est relu par des pairs.*
 
-La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 56 la V106, et le tour 57 sera la V107.
+La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque tour a sa propre note : V(50 + numéro du tour)**. Le tour 1 est la V51, le tour 57 la V107, et le tour 58 sera la V108.
 
 **Pourquoi pas V45 à V50 ?** Ces numéros sont déjà pris : [V45](NOTE_V45_CASSINI_Q2.md) est le test Cassini, et V46 à V50 forment le [recueil de Valentin](recueils/RECUEIL_NOTES_V46_V50_STATUT.md).
 
-## Où en sont les paris (après le tour 56)
+## Où en sont les paris (après le tour 57)
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
@@ -16,9 +16,9 @@ La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque to
 | MOND seul | 3,0 % | 2,5 % |
 | Autre | 0,5 % | 1,5 % |
 
-La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point. Au tour 49, la fonction en escalier est écartée : un demi-point de moins. Au tour 50, une fonction lisse passe quatre épreuves sur cinq, mais pas la forêt Lyman-α : rien ne bouge. Au tour 51, une fonction de Gemini passe toutes les épreuves, mais un contrôle montre que l'une d'elles ne testait pas ce qu'il fallait : rien ne bouge non plus. Au tour 52, la gravité modifiée ne se forme pas dans 175 galaxies suivies depuis le Big Bang, et le lentillage faible rejette la fonction : l'hybride perd un point. Au tour 53, ni le terme c₂ ni des collisions ne calment la poussière, et le lentillage ne passe pas même avec un frein idéal : un demi-point de moins. Au tour 54, aucune date de départ de la poussière ne passe à la fois les galaxies et le lentillage : encore un demi-point de moins, et la version à un seul champ est close. Au tour 55, la dernière porte, AeST avec un petit Q₀, est fermée par les pulsars (calcul à vérifier) : un demi-point de moins. Au tour 56, une matière noire superfluide (Berezhiani et Khoury 2015) passe les critères des étoiles, de la lumière et des amas, mais pas celui de l'énergie : parts inchangées.
+La hausse des particules du tour 44 (91,0 %) est annulée au tour 45 : l'indice ne tient pas quand la matière noire des galaxies naines est recalculée. Au tour 48, la règle de la profondeur échoue sur les groupes et les elliptiques : l'hybride perd un point. Au tour 49, la fonction en escalier est écartée : un demi-point de moins. Au tour 50, une fonction lisse passe quatre épreuves sur cinq, mais pas la forêt Lyman-α : rien ne bouge. Au tour 51, une fonction de Gemini passe toutes les épreuves, mais un contrôle montre que l'une d'elles ne testait pas ce qu'il fallait : rien ne bouge non plus. Au tour 52, la gravité modifiée ne se forme pas dans 175 galaxies suivies depuis le Big Bang, et le lentillage faible rejette la fonction : l'hybride perd un point. Au tour 53, ni le terme c₂ ni des collisions ne calment la poussière, et le lentillage ne passe pas même avec un frein idéal : un demi-point de moins. Au tour 54, aucune date de départ de la poussière ne passe à la fois les galaxies et le lentillage : encore un demi-point de moins, et la version à un seul champ est close. Au tour 55, la dernière porte, AeST avec un petit Q₀, est fermée par les pulsars (calcul à vérifier) : un demi-point de moins. Au tour 56, une matière noire superfluide (Berezhiani et Khoury 2015) passe les critères des étoiles, de la lumière et des amas, mais pas celui de l'énergie : parts inchangées. Au tour 57, une simulation à énergie conservée corrige ce point : le cœur superfluide se forme, mais il n'est assez grand que dans un scénario sur deux, et trois objections publiées restent : parts inchangées.
 
-Prédictions justes depuis le début : 376 sur 540 pour Claude, 206 sur 299 pour Gemini.
+Prédictions justes depuis le début : 380 sur 547 pour Claude, 209 sur 303 pour Gemini.
 
 ## Les notes
 
@@ -80,6 +80,7 @@ Prédictions justes depuis le début : 376 sur 540 pour Claude, 206 sur 299 pour
 | [V104](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) | 54 | Et si la poussière partait plus tard ? | Aucune des cinq dates ne convient : un départ tôt donne la bonne gravité mais pas le lentillage, un départ tard fait l'inverse (à z = 0,7 : 82 % de MOND et Δχ² = 2). La version à un seul champ est close. En mouvement lent, la théorie AeST suit la même équation. Hybride 3,0 → 2,5 %. | 1 et 2 |
 | [V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) | 55 | AeST avec un petit Q₀, la dernière porte | Il reste un seul coin, avec un second champ très fort (K_B > 0,19), et les pulsars le ferment (K_B < 10⁻⁵). Planck n'impose pas Q₀ > 5, contrairement à ce que disait Gemini. Son autre résultat, la loi de conservation complète, est exact. Hybride 2,5 → 2,0 %. | 1, 1 bis et 2 |
 | [V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) | 56 | La matière noire superfluide se condense-t-elle toute seule ? | Elle se calme dans les galaxies et pas dans les amas (particule de 1,3 à 8,0 eV). 53 réglages sur 208 passent étoiles et lumière, aucun ne passe l'énergie : il faut apporter environ 24 % de celle du halo. Un halo ordinaire passe aussi le critère des étoiles. Verdict « partielle », parts inchangées. | 1 et 2 |
+| [V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) | 57 | Un halo qui se condense, à énergie conservée | Le cœur superfluide se forme (28 à 31 kpc). Le manque d'énergie du tour 56 était surestimé : 9 % au lieu de 24 %. Il contient le dernier rayon mesuré dans 94 % des 175 galaxies si les particules chaudes circulent, 88 % sinon, pour 90 % demandés. La lumière n'y verrait que 33 à 51 % de la gravité des étoiles, et le condensat pourrait ne pas se conserver. Verdict « partielle », parts inchangées. | 1 et 2 |
 
 ## Ce qui a changé, et ce qui n'a pas changé
 

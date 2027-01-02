@@ -1,0 +1,111 @@
+{
+ "isolated_core": {
+  "K_kpc": 3.67877e-08,
+  "K_gemini": 3.678e-08,
+  "radius_kpc": 79.8801,
+  "energy": -1.46222,
+  "gemini": [
+   80.5,
+   -1.463
+  ],
+  "exact_energy": -1.47443,
+  "ok": true
+ },
+ "box": {
+  "gemini_classical": 0.75,
+  "bose": 0.627085,
+  "gemini": 0.75,
+  "ok": true
+ },
+ "no_collision": {
+  "loose": [
+   1.00267,
+   1.00176,
+   1.0011
+  ],
+  "glued": [
+   1.00326,
+   1.00234,
+   1.00134
+  ],
+  "ok": true
+ },
+ "ordinary_collapse": {
+  "collapse_over_tr": 277.449,
+  "published": 290.0,
+  "slope_rho": -2.19282,
+  "published_slope": -2.19,
+  "decades_of_density": 8.09021,
+  "time_gyr": 21.9695,
+  "error": -6.71503e-15,
+  "ok": true
+ },
+ "resolution": {
+  "base": {
+   "loose": {
+    "name": "NGC3917",
+    "core_kpc": 47.907,
+    "over_last": 3.22389,
+    "star": 0.0599191,
+    "no_phonon": -0.401885,
+    "light": [
+     -0.0682803,
+     -0.0502283,
+     -0.0171042
+    ],
+    "error": 1.16424e-08,
+    "condensed": 0.332219,
+    "stalled": false
+   },
+   "glued": {
+    "name": "NGC3917",
+    "core_kpc": 45.0164,
+    "over_last": 3.02937,
+    "star": 0.0642254,
+    "no_phonon": -0.389639,
+    "light": [
+     -0.00649934,
+     -0.032203,
+     -0.0143329
+    ],
+    "error": 4.62215e-13,
+    "condensed": 0.421169,
+    "stalled": false
+   }
+  },
+  "finer": {
+   "loose": {
+    "name": "NGC3917",
+    "core_kpc": 48.8756,
+    "over_last": 3.28907,
+    "star": 0.059918,
+    "no_phonon": -0.401913,
+    "light": [
+     -0.06897,
+     -0.050416,
+     -0.0173332
+    ],
+    "error": 6.45215e-08,
+    "condensed": 0.331536,
+    "stalled": false
+   },
+   "glued": {
+    "name": "NGC3917",
+    "core_kpc": 44.8988,
+    "over_last": 3.02146,
+    "star": 0.0640093,
+    "no_phonon": -0.390235,
+    "light": [
+     -0.0067472,
+     -0.0323538,
+     -0.0141439
+    ],
+    "error": -4.08791e-13,
+    "condensed": 0.420947,
+    "stalled": false
+   }
+  },
+  "ok": true
+ },
+ "ok": true
+}

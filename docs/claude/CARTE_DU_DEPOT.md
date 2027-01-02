@@ -68,6 +68,7 @@ vcg-theory/
 ├── docs/NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md  # Note V104, tour 54 : cinq dates de départ, version à un seul champ close, AeST en mouvement lent
 ├── docs/NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md  # Note V105, tour 55 : AeST avec un petit Q₀, loi de conservation complète, test des pulsars
 ├── docs/NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md  # Note V106, tour 56 : matière noire superfluide, calme, étoiles, lumière, bilan d'énergie
+├── docs/NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md  # Note V107, tour 57 : simulation d'un halo qui se condense, à énergie conservée
 ├── docs/TOURS_EN.md                            # Résumé anglais, une entrée par tour (sorti du README)
 ├── docs/recueils/                              # Recueil des Notes V46-V50 (PDF archivé tel quel, non recalculé) et sa liste de corrections
 ├── docs/NOTE_V45_CASSINI_Q2.md                 # Note V45 : test pré-enregistré de μ₂D contre Cassini (sections 1-8 gelées par empreinte), verdict EXCLU en QUMOND non filtré
@@ -238,6 +239,10 @@ vcg-theory/
 │   ├── 162_tour56_superfluide_v106.py          # Tour 56 (≈ 16 min, hors audit) : matière noire superfluide (options checks, calme, coeurs) ; tests/test_paris_v106.py
 │   ├── 163_tour56_controles_v106.py            # Tour 56 (≈ 3 min, hors audit) : après coup, enveloppe resserrée, supernovas, morcellement, halo ordinaire
 │   ├── 164_tour56_figure_v106.py               # Tour 56 (quelques secondes) : image « il faut un apport d'énergie »
+│   ├── 165_tour57_condensation_v107.py         # Tour 57 (≈ 45 min en tout, hors audit, gcc) : bilan refait et simulation, deux scénarios (options checks, bilan, simule, complet) ; tests/test_paris_v107.py
+│   ├── condense_v107.c                         # Tour 57 : couches en équilibre, condensation, conduction, énergie conservée
+│   ├── 166_tour57_controles_v107.py            # Tour 57 (≈ 10 min, hors audit) : après coup, chaleur, durée, halos au hasard, amas, lumière contre étoiles
+│   ├── 167_tour57_figure_v107.py               # Tour 57 (quelques secondes) : image « le cœur se forme »
 │   ├── notes_tours.py                          # Recolle les notes V51 à V77 et vérifie l'empreinte de l'ancienne V44
 │   ├── tour12_likelihoods.py                   # Tour 12 : croissance (DESI, SDSS) et supernovas DES-Dovekie
 │   ├── tour11_likelihoods.py                   # Tour 11 : vraisemblances CMB, lentillage, BAO en numpy, et leurs contrôles
