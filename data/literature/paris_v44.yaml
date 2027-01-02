@@ -1196,6 +1196,24 @@ round57:
   milky_way: {ln_bayes: 32.0, robust: 12.0}
   gemini: {phonon_energy: [-0.175, -0.08], polytrope_kpc: 80.5, energy_isolated: -1.463, free_fraction: 0.625, free_kpc: 73.3}
   odds: {open: [91.5, 2.5, 3.0, 2.5, 0.5], partial: [92.0, 2.0, 3.0, 2.5, 0.5], closed: [92.5, 1.5, 3.0, 2.5, 0.5]}
+
+round58:
+  source: "note V108 ; spiral lenses of the SWELLS survey: Treu et al. 2011 (arXiv:1104.5663, tables 1 and 2: redshifts, axis ratios), Dutton et al. 2011 (arXiv:1101.1622, J2141-0001), Brewer et al. 2012 (arXiv:1201.1677, lens models), Dutton et al. 2013 (arXiv:1206.4310, table 1 for the sizes, figure 2 for the rotation) ; read through page summaries. Sizes in kpc, half-light radii, discs along the long axis"
+  lenses: [J2141, J0915, J0955, J1251, J1331]
+  excluded: {J0841: "bar, two lens models, disc scale of 14 kpc ; excluded before any reading"}
+  geometry:
+    J2141: {z: 0.138, zs: 0.713, bulge_r50: 0.63, disc_r50: 6.17, disc_q: 0.26, inc: 78.5, seeing: 0.6, bulge_share: [0.05, 0.25]}
+    J0915: {z: 0.078, zs: 0.790, bulge_r50: 1.56, disc_r50: 4.15, disc_q: 0.74}
+    J0955: {z: 0.111, zs: 0.316, bulge_r50: 1.62, disc_r50: 3.72, disc_q: 0.19}
+    J1251: {z: 0.224, zs: 0.784, bulge_r50: 1.68, disc_r50: 12.01, disc_q: 0.50}
+    J1331: {z: 0.113, zs: 0.254, bulge_r50: 2.86, disc_r50: 12.46, disc_q: 0.40}
+  fit: {a0: 0.7, speed_floor: 0.05, lens_floor: 0.05, conc: 0.11, stars: 0.12, imf: [-0.3, 0.55], halo_mass: 0, same_imf: 0, slope_max: 1.9, use_lens: true}
+  threshold: 9.0
+  min_power: 0.5
+  chi2_centile: 99
+  mock: {draws: 100, log_stars: [10.7, 11.2], bulge_share: [0.25, 0.6], einstein_arcsec: [0.6, 1.4], imf_bulge: [0.0, 0.3], imf_disc: [-0.05, 0.25], inner_arcsec: 2.0, outer_arcsec: 5.0, step_arcsec: 1.0, size_disc: 0.1, size_bulge: 0.15, disc_q: 0.45, disc_q_error: 0.03, gas_scale_dex: 0.15, halo_slope: [1.0, 0.25], common_speed: 0.04, speed: 0.05, lens: 0.05}
+  odds: {phonons_out: [92.5, 1.5, 3.0, 2.5, 0.5], undecided: [92.0, 2.0, 3.0, 2.5, 0.5], same_out: [91.0, 3.0, 3.0, 2.5, 0.5]}
+
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
