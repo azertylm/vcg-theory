@@ -194,3 +194,30 @@ La règle écrite d'avance s'applique : **rien ne bouge.** Particules 92,5 %, hy
 1. **La loi publiée complète remplace celle du tour 57.** Au même réglage, elle agrandit les cœurs de 27 à 36 kpc. Mais les amas imposent une répulsion presque 3 fois plus faible qu'au tour 57.
 2. **Le portrait-robot de l'interrupteur se précise :** éteint dans l'Univers jeune, dans les petits halos et dans les naines ; allumé dans les grandes galaxies.
 3. **Ce qui distingue ces endroits, c'est la vitesse de la matière noire :** lente dans les trois premiers, rapide dans le dernier. Mais une loi de température pose un problème d'entropie (tour 61), et un condensat est presque sans vitesse. C'est la question du prochain tour.
+
+### Complément du 2 janvier 2027 au soir, après la réponse de Gemini
+
+*Vérifié par Claude seul, sauf le calcul statique, qui est celui du second agent. Tout est donc « après coup ».*
+
+**La matière non condensée sort bien du cœur.** Gemini retrouve la loi du champ moyen : au centre d'un condensat pur, une particule non condensée est repoussée trois fois plus qu'une particule condensée. J'ai refait ce calcul : il est juste. Trois détails sont à corriger :
+- au bord du cœur, la densité saute d'un facteur 2,0 à 2,5, et non 1,8, car les deux phases doivent aussi avoir le même potentiel chimique ;
+- dans ma simulation « mêlée », le cœur est déjà condensé à 84 % en moyenne, et non à un tiers ou à moitié ;
+- le cœur d'une galaxie comme la Voie lactée mesure 47 à 54 kpc, et non 30 à 40.
+
+**La réserve sur la « colle » est levée, par un calcul statique seulement.** J'ai repris le programme du second agent, où la matière non condensée est mise dehors, et je l'ai appliqué aussi aux amas.
+
+| La matière non condensée est dehors | Galaxies couvertes | Étoiles et lumière | Masse au centre des amas, selon le départ |
+| :--- | --: | :-: | --: |
+| Réglage retenu (force 0,36) | 86 à 91 % | étoiles ✗, de peu | +48 à +81 % : trop lourd |
+| Force 0,58 | 89 % | ✓ | +33 à +49 % : trop lourd |
+| **Force 1 (celle du tour 57)** | **90 à 92 %** | **✓** | **+7 à +18 %** |
+
+*Cas où le gaz du dehors reste tiède ou reçoit toute la chaleur. Si toute la matière calmée se condense, la lumière échoue de peu.*
+
+**La conclusion ne change pas : « à la limite » dans les deux scénarios.** Seule la force nécessaire change : 0,4 à 0,6 si les deux matières restent mêlées, environ 1 si elles se séparent.
+
+**Le pari de Gemini** (62 % pour « 85 à 95 % de galaxies ») tombe juste. Je le note sans le compter, car il connaissait l'estimation du second agent.
+
+**Les naines : Gemini confirme l'argument, et l'aggrave.** Sans halo, Draco se disperserait en moins de 100 millions d'années. Et à 80 kpc, elle est hors du cœur superfluide de la Voie lactée : elle n'aurait même pas la force des phonons. **Un interrupteur lié au temps seul est donc très défavorisé.**
+
+**Un interrupteur lié à la vitesse se heurte à un principe :** dans un condensat, les particules sont presque immobiles les unes par rapport aux autres. Une force qui s'éteint à basse vitesse s'y éteint en premier.
