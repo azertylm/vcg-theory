@@ -26,7 +26,7 @@ fr = lambda v, k=1: f"{v:.{k}f}".replace(".", ",")  # noqa: E731
 
 f = plt.figure(figsize=(16, 9), dpi=100, facecolor=BG)
 f.text(0.06, 0.94, "Les mêmes supernovas, deux étalonnages", color=INK, fontsize=31, fontweight="bold", va="center")
-f.text(0.06, 0.855, f"Entre l'ancien et le nouveau catalogue du relevé DES, les distances ont glissé de {max(y) - min(y):.0f} millièmes de magnitude.\nAvec DESI et le fond cosmologique, l'indice publié d'une énergie noire variable est passé de {fr(s['DESY5'])} à {fr(s['DES-Dovekie'])} sigmas.", color=INK2, fontsize=18, va="center", linespacing=1.4)
+f.text(0.06, 0.855, f"Entre l'ancien et le nouveau catalogue du relevé DES, l'écart entre les plus proches et les plus lointaines a changé de {y[-1] - y[0]:.0f} millièmes.\nAvec DESI et le fond cosmologique, l'indice publié d'une énergie noire variable est passé de {fr(s['DESY5'])} à {fr(s['DES-Dovekie'])} sigmas.", color=INK2, fontsize=17, va="center", linespacing=1.4)
 ax = f.add_axes((0.11, 0.19, 0.85, 0.57), facecolor=BG)
 for q in ax.spines.values():
     q.set_visible(False)

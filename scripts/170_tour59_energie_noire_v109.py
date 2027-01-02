@@ -7,7 +7,8 @@
     python scripts/170_tour59_energie_noire_v109.py tableau   # environ 5 min, volet C : nombre de supernovas contre étalonnage
     python scripts/170_tour59_energie_noire_v109.py apres_coup  # environ 2 min : contrôles ajoutés après le résultat
     python scripts/170_tour59_energie_noire_v109.py relecture   # environ 2 min : points demandés par le second agent au débat 2 (après apres_coup et marche)
-Sorties : results/tour59_{controles,pari,marche,tableau,apres_coup,relecture}_v109.json. Hors audit.
+    python scripts/170_tour59_energie_noire_v109.py sachant     # environ 5 min : 5 sigmas en 2027 avec les supernovas déjà publiées, point du premier agent au débat 2
+Sorties : results/tour59_{controles,pari,marche,tableau,apres_coup,relecture,sachant}_v109.json. Hors audit.
 Données hors dépôt, à cloner dans TOUR59_DATA (par défaut /tmp/t59/dl) : github.com/CobayaSampler/bao_data (bb0c1c9) et sn_data (61d9643).
 
 Distances en Mpc ; horizon sonore : ajustement du tour 20. CMB compressé : annexe A de DESI DR2 (theta_*, omega_b, omega_bc).
@@ -406,5 +407,102 @@ def review():
     print(json.dumps(rnd(out), indent=1))
 
 
+class Small:
+    """A catalogue of supernovae, summed up without loss on the 200 distances that the theory interpolates: same chi2 up to a constant."""
+    def __init__(s, zhd, zhel, mu, prec):
+        s.grid = np.geomspace(0.01, zhd.max() * 1.01, 200)
+        x = np.log(s.grid)
+        i = np.clip(np.searchsorted(x, np.log(zhd)) - 1, 0, 198)
+        f = (np.log(zhd) - x[i]) / (x[i + 1] - x[i])
+        A = np.zeros((len(mu), 200))
+        A[np.arange(len(mu)), i], A[np.arange(len(mu)), i + 1] = 1 - f, f
+        o = np.ones(len(mu))
+        q = prec - np.outer(prec @ o, prec @ o) / (o @ prec @ o)               # absolute magnitude marginalised
+        w, v = np.linalg.eigh(A.T @ q @ A)
+        ok = w > 1e-10 * w.max()
+        s.W = (v[:, ok] * np.sqrt(w[ok])).T
+        s.y = np.linalg.lstsq(s.W, (v[:, ok] / np.sqrt(w[ok])).T @ (A.T @ q @ (mu - 5 * np.log10(1 + zhel) - 25)), rcond=None)[0]
+
+    def theory(s, u):
+        return 5 * np.log10(np.interp(s.grid, Z, u.dm))
+
+
+def published(name):
+    """The four catalogues that exist today, as Small objects."""
+    d = os.path.join(DATA, "sn_data", name)
+    if name in ("DES-Dovekie", "DESY5"):
+        s = supernovae(name)
+        return Small(s.zhd, s.zhel, s.mu, s.P0)
+    if name == "Union3":                                                       # 22 binned distances, the inverse covariance is given by cobaya as a covariance
+        q = [x.split() for x in open(os.path.join(d, "lcparam_full.txt"), encoding="utf-8")][1:]
+        a = np.loadtxt(os.path.join(d, "mag_covmat.txt"))
+        g = np.array([[float(x[1]), float(x[2]), float(x[4])] for x in q])
+        return Small(g[:, 0], g[:, 1], g[:, 2], np.linalg.inv(a[1:].reshape(int(a[0]), int(a[0]))))
+    q = [x.split() for x in open(os.path.join(d, "Pantheon+SH0ES.dat"), encoding="utf-8")]
+    g = np.array([[float(x[q[0].index(k)]) for k in ("zHD", "zHEL", "m_b_corr")] for x in q[1:]])
+    a = np.loadtxt(os.path.join(d, "Pantheon+SH0ES_STAT+SYS.cov"))
+    k = np.where(g[:, 0] > 0.01)[0]
+    return Small(g[k, 0], g[k, 1], g[k, 2], np.linalg.inv(a[1:].reshape(int(a[0]), int(a[0]))[np.ix_(k, k)]))
+
+
+CATALOGUE = {}
+
+
+def _given(a):
+    """Published supernovae and DR2 as observed ; only the new DESI data are drawn, in the universe th."""
+    name, th, seed = a
+    b, c, g = bao(), CATALOGUE[name], np.random.default_rng(seed)
+    d = np.sqrt(np.where(b.z < 0.3, *P["bet"]["information"]) - 1)
+    new = b.P * np.outer(d, d)
+    y = g.multivariate_normal(b.theory(Universe(th)), np.linalg.inv(new))
+    tot = b.P + new
+    return gain([(b, np.linalg.solve(tot, b.P @ b.y + new @ y), chol(tot)), (c, c.y, c.W)])[0]
+
+
+def given():
+    """Asked by the first agent after the result: five sigmas in 2027 with the supernovae already published (their distances are known, they cannot be drawn again)."""
+    b, out, n = bao(), {}, P["bet"]["draws"]
+    here = [(b, b.y, chol(b.P))]
+    pub = P["published"]["with_supernovae_sigmas"]
+    to_gain = lambda s: float(chi2_law.isf(2 * norm.sf(s), 2))  # noqa: E731
+    for name in pub:
+        CATALOGUE[name] = published(name)
+    with Pool(os.cpu_count()) as p:
+        for name, s in pub.items():
+            c = CATALOGUE[name]
+            parts = here + [(c, c.y, c.W)]
+            g0 = gain(parts)
+            shift = to_gain(s) - g0[0]                                          # the full cosmic background gives a little more than the three numbers used here
+            r = {k: np.array(p.map(_given, [(name, th, 9590 + i) for i, th in enumerate(draws(v, parts, n, 61 + v))], chunksize=20)) for k, v in (("varying", True), ("constant", False))}
+            out[name] = {"today": {"gain": g0[0], "sigmas": sigmas(g0[0]), "w0wa": g0[2][0][3:].tolist(), "published_sigmas": s, "shift_to_the_full_background": shift}}
+            for k, x in r.items():
+                out[name][k] = {"gain": np.percentile(x, (5, 50, 95)).tolist(), "median_sigmas": sigmas(np.median(x)), "median_sigmas_full": sigmas(np.median(x) + shift), "five_sigma": float(np.mean(x >= FIVE)), "five_sigma_full": float(np.mean(x + shift >= FIVE))}
+            print(name, json.dumps(rnd(out[name], 3)), flush=True)
+            save(out, "sachant")
+    # where the slope sits: between telescopes, or inside the DES survey itself (survey number 10)
+    rows = []
+    for f in ("DESY5/DES-SN5YR_HD.csv", "DES-Dovekie/DES-Dovekie_HD.csv"):
+        t, seen = {}, {}
+        for q in csv.DictReader(open(os.path.join(DATA, "sn_data", f), encoding="utf-8")):
+            k = (int(float(q["IDSURVEY"])), round(float(q["zHEL"]), P["step"]["decimals"]))
+            seen[k] = seen.get(k, 0) + 1
+            t[k] = q
+        rows.append({k: q for k, q in t.items() if seen[k] == 1})
+    keys = sorted(set(rows[0]) & set(rows[1]))
+    des = np.array([k[0] == 10 for k in keys])
+    z = np.array([float(rows[1][k]["zHD"]) for k in keys])
+    w = np.array([1 / float(rows[1][k]["MUERR"]) ** 2 for k in keys])
+    d = np.array([float(rows[1][k]["MU"]) - float(rows[0][k]["MU"]) for k in keys])
+    g = np.random.default_rng(591)
+
+    def diff(a_, c_):
+        i, j = np.where(a_)[0], np.where(c_)[0]
+        q = lambda i, j: np.average(d[i], weights=w[i]) - np.average(d[j], weights=w[j])  # noqa: E731
+        return [1e3 * float(q(i, j)), 1e3 * float(np.std([q(g.choice(i, len(i)), g.choice(j, len(j))) for _ in range(1000)])), len(i), len(j)]
+    out["where_the_slope_sits_mmag"] = {"other_telescopes_below_0.1_minus_DES_0.1_0.3": diff(~des & (z < 0.1), des & (z >= 0.1) & (z < 0.3)), "inside_DES_below_0.3_minus_above": diff(des & (z < 0.3), des & (z >= 0.3))}
+    save(out, "sachant")
+    print(json.dumps(rnd(out["where_the_slope_sits_mmag"]), indent=1))
+
+
 if __name__ == "__main__":
-    {"checks": checks, "pari": bet, "marche": step, "tableau": table, "apres_coup": after, "relecture": review}[sys.argv[1]]()
+    {"checks": checks, "pari": bet, "marche": step, "tableau": table, "apres_coup": after, "relecture": review, "sachant": given}[sys.argv[1]]()

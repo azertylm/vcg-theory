@@ -1,0 +1,152 @@
+{
+ "PantheonPlus": {
+  "today": {
+   "gain": 7.624,
+   "sigmas": 2.2886,
+   "w0wa": [
+    -0.85261,
+    -0.52463
+   ],
+   "published_sigmas": 2.8,
+   "shift_to_the_full_background": 2.929
+  },
+  "varying": {
+   "gain": [
+    5.8041,
+    8.3765,
+    11.678
+   ],
+   "median_sigmas": 2.4282,
+   "median_sigmas_full": 2.9193,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.0
+  },
+  "constant": {
+   "gain": [
+    5.0583,
+    7.1025,
+    9.8442
+   ],
+   "median_sigmas": 2.1877,
+   "median_sigmas_full": 2.7148,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.0
+  }
+ },
+ "Union3": {
+  "today": {
+   "gain": 13.842,
+   "sigmas": 3.2943,
+   "w0wa": [
+    -0.68531,
+    -0.99554
+   ],
+   "published_sigmas": 3.8,
+   "shift_to_the_full_background": 3.8397
+  },
+  "varying": {
+   "gain": [
+    11.4,
+    15.288,
+    19.922
+   ],
+   "median_sigmas": 3.4922,
+   "median_sigmas_full": 3.9755,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.0
+  },
+  "constant": {
+   "gain": [
+    9.4699,
+    12.678,
+    16.579
+   ],
+   "median_sigmas": 3.127,
+   "median_sigmas_full": 3.6532,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.0
+  }
+ },
+ "DESY5": {
+  "today": {
+   "gain": 18.045,
+   "sigmas": 3.8447,
+   "w0wa": [
+    -0.76561,
+    -0.78024
+   ],
+   "published_sigmas": 4.2,
+   "shift_to_the_full_background": 3.0178
+  },
+  "varying": {
+   "gain": [
+    15.638,
+    19.439,
+    23.975
+   ],
+   "median_sigmas": 4.0124,
+   "median_sigmas_full": 4.3552,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.011
+  },
+  "constant": {
+   "gain": [
+    13.769,
+    16.912,
+    20.644
+   ],
+   "median_sigmas": 3.7035,
+   "median_sigmas_full": 4.0699,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.0
+  }
+ },
+ "DES-Dovekie": {
+  "today": {
+   "gain": 10.847,
+   "sigmas": 2.847,
+   "w0wa": [
+    -0.82009,
+    -0.64455
+   ],
+   "published_sigmas": 3.2,
+   "shift_to_the_full_background": 2.3331
+  },
+  "varying": {
+   "gain": [
+    8.6951,
+    11.927,
+    16.02
+   ],
+   "median_sigmas": 3.0149,
+   "median_sigmas_full": 3.3526,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.0
+  },
+  "constant": {
+   "gain": [
+    7.4049,
+    9.9822,
+    13.318
+   ],
+   "median_sigmas": 2.7066,
+   "median_sigmas_full": 3.0733,
+   "five_sigma": 0.0,
+   "five_sigma_full": 0.0
+  }
+ },
+ "where_the_slope_sits_mmag": {
+  "other_telescopes_below_0.1_minus_DES_0.1_0.3": [
+   0.85114,
+   2.9051,
+   184,
+   181
+  ],
+  "inside_DES_below_0.3_minus_above": [
+   -11.639,
+   2.4758,
+   183,
+   1292
+  ]
+ }
+}
