@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Note V109, tour 59 (idée de Valentin) : l'énergie noire est-elle vraiment constante ? Qui tranchera, et à quelle condition ?
+
+    python scripts/170_tour59_energie_noire_v109.py checks    # environ 10 s : chiffres publiés à retrouver
+    python scripts/170_tour59_energie_noire_v109.py pari      # environ 3 min, volet A : cinq ans de DESI, univers simulés
+    python scripts/170_tour59_energie_noire_v109.py marche    # environ 1 min, volet B : la marche entre supernovas proches et lointaines, deux versions du même catalogue
+    python scripts/170_tour59_energie_noire_v109.py tableau   # environ 5 min, volet C : nombre de supernovas contre étalonnage
+Sorties : results/tour59_{controles,pari,marche,tableau}_v109.json. Hors audit.
+Données hors dépôt, à cloner dans TOUR59_DATA (par défaut /tmp/t59/dl) : github.com/CobayaSampler/bao_data (bb0c1c9) et sn_data (61d9643).
+
+Distances en Mpc ; horizon sonore : ajustement du tour 20. CMB compressé : annexe A de DESI DR2 (theta_*, omega_b, omega_bc).
+"""
+import csv
+import json
+import math
+import os
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+import yaml
+from scipy.optimize import least_squares
+from scipy.stats import chi2 as chi2_law, ncx2, norm
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.environ.get("TOUR59_DATA", "/tmp/t59/dl")
+RES = lambda n: os.path.join(BASE, "results", f"tour59_{n}_v109.json")  # noqa: E731
+with open(os.path.join(BASE, "data", "literature", "paris_v44.yaml"), encoding="utf-8") as fh:
+    _L = yaml.safe_load(fh)
+P, R20 = _L["round59"], _L["round20"]["compressed_cmb"]
+CO = np.array(json.load(open(os.path.join(BASE, "results", "tour20_trous_noirs_v44.json"), encoding="utf-8"))["sound_horizon_fit"]["coefficients"])
+C, KB, T_NU = 299792.458, 8.617333e-5, 1.95176                          # km/s ; eV/K ; K
+OG = 2.4728e-5                                                          # photons, h^2 (2.7255 K)
+OUR = OG * 7 / 8 * (4 / 11) ** (4 / 3) * 2.0308                         # two massless neutrinos ; the third weighs 0.06 eV
+Z = np.r_[np.linspace(0, 3, 601), np.geomspace(3.01, 3000, 900)]
+_q = np.linspace(1e-3, 20, 2000)
+_f = 1 / (np.exp(_q) + 1)
+_r = np.array([np.trapezoid(_q**2 * np.sqrt(_q**2 + a * a) * _f, _q) for a in 0.06 / (KB * T_NU * (1 + Z))]) / np.trapezoid(_q**3 * _f, _q)
+RAD = (OG + OUR) * (1 + Z) ** 4 + 7 / 8 * (T_NU / 2.7255) ** 4 * OG * (1 + Z) ** 4 * _r
+CMB, CMB_W = np.array(R20["mean"]), np.linalg.cholesky(np.linalg.inv(np.array(R20["cov_1e-9"]) * 1e-9)).T
+SC, X0 = np.array([2e-4, 1e-3, 1e-2, 0.15, 0.5]), np.array([0.02223, 0.14208, 0.31, -0.7, -0.9])
+
+
+def rnd(x, n=5):
+    if isinstance(x, dict):
+        return {k: rnd(v, n) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [rnd(v, n) for v in x]
+    return float(f"{x:.{n}g}") if isinstance(x, float) else x
+
+
+def save(r, what):
+    json.dump(rnd(json.loads(json.dumps(r, default=float))), open(RES(what), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+
+def sigmas(d):
+    """Improvement of chi2 for two more parameters -> sigmas, as DESI does."""
+    return float(norm.isf(0.5 * chi2_law.sf(max(d, 0), 2)))
+
+
+FIVE = float(chi2_law.isf(2 * norm.sf(5), 2))                           # 28.74
+
+
+class Universe:
+    """p = (omega_b, omega_bc, omega_de, w0, wa), h^2 units."""
+    def __init__(s, p):
+        ob, bc, od, w0, wa = p
+        h = 100 * np.sqrt(RAD + bc * (1 + Z) ** 3 + od * (1 + Z) ** (3 * (1 + w0 + wa)) * np.exp(-3 * wa * Z / (1 + Z)))
+        s.dh = C / h
+        s.dm = np.r_[0, np.cumsum(0.5 * (s.dh[1:] + s.dh[:-1]) * np.diff(Z))]
+        x, y = math.log(ob / 0.0223), math.log(bc / 0.142)
+        rs, zs, s.rd = np.exp(np.array([1, x, y, x * x, y * y, x * y]) @ CO)
+        s.cmb = np.array([rs / np.interp(zs, Z, s.dm), ob, bc])
+
+
+class Bao:
+    def __init__(s, base):
+        r = [x.split() for x in open(base + "_mean.txt") if x.strip() and x[0] != "#"]
+        s.z, s.y, s.q = np.array([float(x[0]) for x in r]), np.array([float(x[1]) for x in r]), [x[2][:2] for x in r]
+        s.P = np.linalg.inv(np.loadtxt(base + "_cov.txt"))
+
+    def theory(s, u):
+        dm, dh = np.interp(s.z, Z, u.dm), np.interp(s.z, Z, u.dh)
+        return np.array([(z * a * a * b) ** (1 / 3) if q == "DV" else a if q == "DM" else b for z, a, b, q in zip(s.z, dm, dh, s.q)]) / u.rd
+
+
+class Sne:
+    """Supernovae ; the absolute magnitude is marginalised, and, if asked, a step below z = 0.1 with a Gaussian prior (mag, None = no step, inf = free)."""
+    def __init__(s, zhd, zhel, mu, prec, err):
+        s.zhd, s.zhel, s.mu, s.P0, s.err = zhd, zhel, mu, prec, err
+        s.near = (zhd < P["step"]["z"]).astype(float)
+        s.grid = np.geomspace(0.01, zhd.max() * 1.01, 200)
+        s.weight()
+
+    def weight(s, step=None, number=1.0):
+        m = np.ones((len(s.mu), 1)) if step is None else np.c_[np.ones(len(s.mu)), s.near]
+        pr = np.zeros((m.shape[1],) * 2)
+        if step and np.isfinite(step):
+            pr[1, 1] = 1 / step**2
+        q = number * s.P0
+        pm = q @ m
+        q = q - pm @ np.linalg.inv(m.T @ pm + pr) @ pm.T
+        w, v = np.linalg.eigh(q)
+        ok = w > 1e-9 * w.max()
+        s.W = (v[:, ok] * np.sqrt(w[ok])).T
+        return s
+
+    def theory(s, u):
+        d = np.exp(np.interp(np.log(s.zhd), np.log(s.grid), np.log(np.interp(s.grid, Z, u.dm))))
+        return 5 * np.log10((1 + s.zhel) * d) + 25
+
+
+def bao(name="desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb"):
+    return Bao(os.path.join(DATA, "bao_data", name))
+
+
+def supernovae(name):
+    d = os.path.join(DATA, "sn_data", name)
+    if name == "DES-Dovekie":
+        t = np.genfromtxt(os.path.join(d, "DES-Dovekie_HD.csv"), delimiter=",", names=True)
+        n = len(t)
+        prec = np.zeros((n, n))
+        prec[np.triu_indices(n)] = np.load(os.path.join(d, "covtot_inv_000.npz"), allow_pickle=False)["cov"]
+        return Sne(t["zHD"], t["zHEL"], t["MU"], prec + prec.T - np.diag(np.diag(prec)), t["MUERR"])
+    if name == "DESY5":
+        t = np.genfromtxt(os.path.join(d, "DES-SN5YR_HD.csv"), delimiter=",", names=True, dtype=None, encoding="utf-8")
+        a = np.loadtxt(os.path.join(d, "covsys_000.txt"))
+        n = int(a[0])
+        return Sne(t["zHD"], t["zHEL"], t["MU"], np.linalg.inv(a[1:].reshape(n, n) + np.diag(t["MUERR_FINAL"] ** 2)), t["MUERR_FINAL"])
+    raise ValueError(name)
+
+
+def fit(varying, parts, cmb=CMB, start=None, w=None):
+    """parts: list of (object, data vector, whitening matrix). Returns the parameters and chi2. w: dark energy held fixed at (w0, wa)."""
+    k = 5 if varying else 3
+    full = lambda x: np.r_[x, (-1.0, 0.0) if w is None else w] if not varying else x  # noqa: E731
+
+    def f(x):
+        p = full(x * SC[:k])
+        if p[3] + p[4] > 0.5 or p[2] <= 0:
+            return np.full(size, 1e3)
+        u = Universe(p)
+        return np.concatenate([CMB_W @ (u.cmb - cmb)] + [W @ (y - o.theory(u)) for o, y, W in parts])
+    size = 3 + sum(W.shape[0] for _, _, W in parts)
+    s = least_squares(f, (X0 if start is None else np.asarray(start))[:k] / SC[:k], method="trf", xtol=1e-10, ftol=1e-10)
+    return full(s.x * SC[:k]), 2 * s.cost, np.linalg.inv(s.jac.T @ s.jac) * np.outer(SC[:k], SC[:k])
+
+
+def gain(parts, cmb=CMB):
+    a, b = fit(False, parts, cmb), fit(True, parts, cmb)
+    return a[1] - b[1], a, b
+
+
+chol = lambda p: np.linalg.cholesky(p).T  # noqa: E731
+
+
+def checks():
+    b2 = bao()
+    b1 = bao("desi_2024_gaussian_bao_ALL_GCcomb")
+    d2, l2, v2 = gain([(b2, b2.y, chol(b2.P))])
+    d1, _, _ = gain([(b1, b1.y, chol(b1.P))])
+    dov = supernovae("DES-Dovekie")
+    dd, _, vd = gain([(b2, b2.y, chol(b2.P)), (dov, dov.mu, dov.W)])
+    out = {"desi_dr2_cmb": {"gain": d2, "sigmas": sigmas(d2), "w0wa": v2[0][3:].tolist(), "errors": np.sqrt(np.diag(v2[2]))[3:].tolist()}, "desi_dr1_cmb": {"gain": d1, "sigmas": sigmas(d1)},
+           "with_dovekie": {"gain": dd, "sigmas": sigmas(dd), "w0wa": vd[0][3:].tolist(), "errors": np.sqrt(np.diag(vd[2]))[3:].tolist()}, "published": P["published"], "five_sigma_gain": FIVE}
+    save(out, "controles")
+    print(json.dumps(rnd(out), indent=1))
+
+
+# --- part A: what five years of DESI will say ---------------------------------------------------------------------------------------------------------------------
+
+def _five_years(a):
+    """DR2 as observed, plus the new data drawn in the universe th."""
+    th, seed, factor = a
+    b, g = bao(), np.random.default_rng(seed)
+    d = np.sqrt(np.where(b.z < 0.3, factor[0], factor[1]) - 1)
+    new = b.P * np.outer(d, d)
+    y = g.multivariate_normal(b.theory(Universe(th)), np.linalg.inv(new))
+    tot = b.P + new
+    return gain([(b, np.linalg.solve(tot, b.P @ b.y + new @ y), chol(tot))])[0]
+
+
+def draws(varying, parts, n, seed):
+    """Universes allowed today: Gaussian around the best fit, kept if w0 + wa < 0."""
+    x, _, cov = fit(varying, parts)
+    g, out = np.random.default_rng(seed), []
+    while len(out) < n:
+        p = g.multivariate_normal(x[: len(cov)], cov)
+        p = p if varying else np.r_[p, -1.0, 0.0]
+        if p[3] + p[4] < 0 and p[3] > -3:
+            out.append(p)
+    return out
+
+
+def bet():
+    b, Q = bao(), P["bet"]
+    here = [(b, b.y, chol(b.P))]
+    w = P["universes"]["DES-Dovekie"]
+    fixed = np.r_[fit(False, here, w=w)[0][:3], w]
+    worlds = {"constant": draws(False, here, Q["draws"], 59), "varying_desi_cmb": draws(True, here, Q["draws"], 60), "varying_dovekie": [fixed] * Q["draws"]}
+    out = {"today": gain(here)[0], "thresholds": [Q["melts"], Q["grows"]], "sigmas": [sigmas(Q["melts"]), sigmas(Q["grows"])]}
+    with Pool(os.cpu_count()) as p:
+        for name, f in (("per_tracer", Q["information"]), ("ceiling", Q["ceiling"])):
+            out[name] = {}
+            for k, th in worlds.items():
+                r = np.array(p.map(_five_years, [(t, 5900 + i, f) for i, t in enumerate(th)], chunksize=20))
+                out[name][k] = {"gain": np.percentile(r, (10, 50, 90)).tolist(), "grows": float(np.mean(r >= Q["grows"])), "melts": float(np.mean(r <= Q["melts"])), "five_sigma": float(np.mean(r >= FIVE)), "three_sigma": float(np.mean([sigmas(x) >= 3 for x in r]))}
+                print(name, k, {a: round(v, 3) if isinstance(v, float) else np.round(v, 1).tolist() for a, v in out[name][k].items()}, flush=True)
+            save(out, "pari")
+    return out
+
+
+# --- part B: how far the calibration step moved between two versions of the same catalogue ---------------------------------------------------------------------------
+
+def matched():
+    """Supernovae present once in each catalogue, recognised by survey and heliocentric redshift."""
+    rows = []
+    for f in ("DESY5/DES-SN5YR_HD.csv", "DES-Dovekie/DES-Dovekie_HD.csv"):
+        t, seen = {}, {}
+        for q in csv.DictReader(open(os.path.join(DATA, "sn_data", f), encoding="utf-8")):
+            k = (int(float(q["IDSURVEY"])), round(float(q["zHEL"]), P["step"]["decimals"]))
+            seen[k] = seen.get(k, 0) + 1
+            t[k] = q
+        rows.append({k: q for k, q in t.items() if seen[k] == 1})
+    keys = sorted(set(rows[0]) & set(rows[1]))
+    old, new = ([r[k] for k in keys] for r in rows)
+    col = lambda t, c: np.array([float(q[c]) for q in t])  # noqa: E731
+    return col(new, "zHD"), col(old, "MU"), col(new, "MU"), col(new, "MUERR")
+
+
+def step():
+    z, old, new, err = matched()
+    w, near, d = 1 / err**2, z < P["step"]["z"], new - old
+    s = lambda i: np.average(d[i][near[i]], weights=w[i][near[i]]) - np.average(d[i][~near[i]], weights=w[i][~near[i]])  # noqa: E731
+    g, n = np.random.default_rng(59), len(z)
+    a = np.arange(n)
+    boot = [s(g.integers(0, n, n)) for _ in range(P["step"]["bootstrap"])]
+    out = {"n": n, "near": int(near.sum()), "step_mmag": 1e3 * float(s(a)), "error_mmag": 1e3 * float(np.std(boot)), "unweighted_mmag": 1e3 * float(d[near].mean() - d[~near].mean()), "median_mmag": 1e3 * float(np.median(d[near]) - np.median(d[~near]))}
+    print(out, flush=True)
+    # what the step alone does to the signal
+    b = bao()
+    base = [(b, b.y, chol(b.P))]
+    o, v = supernovae("DESY5"), supernovae("DES-Dovekie")
+    d0, d1 = gain(base + [(o, o.mu, o.W)]), gain(base + [(v, v.mu, v.W)])
+    d2 = gain(base + [(o, o.mu + out["step_mmag"] / 1e3 * o.near, o.W)])
+    out["gain"] = {"DES-SN5YR": d0[0], "DES-Dovekie": d1[0], "DES-SN5YR_with_the_step": d2[0], "share_explained": (d0[0] - d2[0]) / (d0[0] - d1[0]), "sigmas": [sigmas(x[0]) for x in (d0, d1, d2)], "w0wa": {k: x[2][0][3:].tolist() for k, x in (("DES-SN5YR", d0), ("DES-Dovekie", d1), ("with_the_step", d2))}}
+    free = {k: gain(base + [(c, c.mu, c.weight(np.inf).W)])[0] for k, c in (("DES-SN5YR", o), ("DES-Dovekie", v))}
+    out["gain_step_free"] = free
+    save(out, "marche")
+    # a constant dark energy, the same hidden step, 3.9 times the supernovae
+    v.weight(None, P["step"]["number"])
+    th = fit(False, base)[0]
+    u = Universe(th)
+    tot = b.P * np.outer(*[np.sqrt(np.where(b.z < 0.3, *P["bet"]["information"]))] * 2)
+    out["false_alarm"] = {}
+    for m in (abs(out["step_mmag"]), *P["step"]["scan_mmag"]):
+        lam = [gain([(b, b.theory(u), chol(tot)), (v, v.theory(u) + sg * m / 1e3 * v.near, v.W)], cmb=u.cmb)[0] for sg in (1, -1)]
+        out["false_alarm"][f"{m:.1f}"] = {"gain": lam, "five_sigma": float(max(ncx2.sf(FIVE, 2, max(x, 1e-9)) for x in lam))}
+        print(f"{m:.1f} mmag", out["false_alarm"][f"{m:.1f}"], flush=True)
+    save(out, "marche")
+    return out
+
+
+# --- part C: number of supernovas against calibration ------------------------------------------------------------------------------------------------------------------
+
+def table():
+    b, v, T = bao(), supernovae("DES-Dovekie"), P["table"]
+    tot = b.P * np.outer(*[np.sqrt(np.where(b.z < 0.3, *P["bet"]["information"]))] * 2)
+    here = [(b, b.y, chol(b.P))]
+    stat = np.diag(1 / v.err**2)
+    out = {}
+    worlds = {k: Universe(np.r_[fit(False, here, w=w)[0][:3], w]) for k, w in P["universes"].items()}
+    for cov, prec in (("all_errors_shrink", v.P0), ("systematics_stay", None)):
+        out[cov] = {}
+        for n in T["number"]:
+            if prec is None:                                              # the part of the covariance that is not the noise of each supernova does not shrink
+                full = np.linalg.inv(v.P0)
+                v.P0, keep = np.linalg.inv(full - np.diag(v.err**2) + np.diag(v.err**2) / n), v.P0
+            for st in T["step_mmag"]:
+                v.weight(None if st == 0 else np.inf if st < 0 else st / 1e3, n if prec is not None else 1.0)
+                for k, u in worlds.items():
+                    lam = gain([(b, b.theory(u), chol(tot)), (v, v.theory(u), v.W)], cmb=u.cmb)[0]
+                    out[cov].setdefault(k, {}).setdefault(str(n), {})["free" if st < 0 else str(st)] = {"gain": lam, "five_sigma": float(ncx2.sf(FIVE, 2, max(lam, 1e-9)))}
+            if prec is None:
+                v.P0 = keep
+            save(out, "tableau")
+            print(cov, n, {k: {s: round(x["five_sigma"], 2) for s, x in q[str(n)].items()} for k, q in out[cov].items()}, flush=True)
+    del stat
+    return out
+
+
+if __name__ == "__main__":
+    {"checks": checks, "pari": bet, "marche": step, "tableau": table}[sys.argv[1]]()

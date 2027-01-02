@@ -1240,6 +1240,16 @@ round58_data:                                                        # read on 2
   swells4_J2141_log_stars: [11.12, 0.05, 0.09]                        # Barnabe et al. 2012 (arXiv:1201.1692), lens and gas and stars together
   geometry_J0841: {z: 0.116, zs: 0.657, bulge_r50: 2.42, disc_r50: 23.43, disc_q: 0.56}
 
+round59:
+  source: "note V109 ; idea of Valentin Richaud. DESI DR2 (arXiv:2503.14738, appendix A and table V), DES-Dovekie (arXiv:2511.07517), LSST DESC requirements (arXiv:1809.01669), dates: newscenter.lbl.gov (15 April 2026), science.nasa.gov (Roman launched on 30 August 2026), DESC talk at DPF 2026 ; read through page summaries. Data: github.com/CobayaSampler/bao_data (bb0c1c9) and sn_data (61d9643)"
+  published: {desi_cmb_gain: 8.0, desi_cmb_sigmas: 3.1, with_supernovae_sigmas: {PantheonPlus: 2.8, Union3: 3.8, DESY5: 4.2, DES-Dovekie: 3.2}, dovekie_w0wa: [-0.803, 0.054, -0.72, 0.21]}
+  universes: {DES-Dovekie: [-0.80, -0.72], PantheonPlus: [-0.838, -0.62], DESY5: [-0.752, -0.86], Union3: [-0.667, -1.09]}
+  bet: {information: [1.13, 1.57], ceiling: [1.67, 1.67], grows: 9.9, melts: 6.3, draws: 1000, sigmas_full_cmb: [2.8, 3.4]}
+  step: {z: 0.1, decimals: 5, bootstrap: 2000, number: 3.9, scan_mmag: [5.0, 10.0, 20.0, 30.0, 40.0], small: 5.0, large: 10.0, expected: [10.0, 40.0]}
+  table: {number: [1, 2, 4, 10, 30], step_mmag: [0, 1, 5, 10, -1]}
+  odds_dark_energy: {today: [62.0, 26.0, 11.0, 1.0], grows: [49.0, 41.0, 9.0, 1.0], melts: [71.0, 15.0, 13.0, 1.0]}
+  agents: {first: {constant: [0.10, 0.41, 0.49], varying_desi_cmb: [0.62, 0.28, 0.10], varying_dovekie: [0.29, 0.52, 0.19]}, second: {grows_if_varying: 0.54, melts_if_constant: 0.55}}
+
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
     dwarf_galaxies: {range: [2.0e+17, 2.0e+20], source: "note V91 (range that the Hubble test would close if confirmed)"}
