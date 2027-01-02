@@ -46,6 +46,13 @@
    232
   ]
  },
+ "by_redshift_error_mmag": [
+  2.0364,
+  2.2148,
+  0.90154,
+  0.98636,
+  2.2592
+ ],
  "without_the_near_ones": {
   "desi_cmb": 8.0883,
   "DESY5": {

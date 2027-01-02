@@ -5,7 +5,9 @@
     python scripts/170_tour59_energie_noire_v109.py pari      # environ 3 min, volet A : cinq ans de DESI, univers simulés
     python scripts/170_tour59_energie_noire_v109.py marche    # environ 1 min, volet B : la marche entre supernovas proches et lointaines, deux versions du même catalogue
     python scripts/170_tour59_energie_noire_v109.py tableau   # environ 5 min, volet C : nombre de supernovas contre étalonnage
-Sorties : results/tour59_{controles,pari,marche,tableau}_v109.json. Hors audit.
+    python scripts/170_tour59_energie_noire_v109.py apres_coup  # environ 2 min : contrôles ajoutés après le résultat
+    python scripts/170_tour59_energie_noire_v109.py relecture   # environ 2 min : points demandés par le second agent au débat 2 (après apres_coup et marche)
+Sorties : results/tour59_{controles,pari,marche,tableau,apres_coup,relecture}_v109.json. Hors audit.
 Données hors dépôt, à cloner dans TOUR59_DATA (par défaut /tmp/t59/dl) : github.com/CobayaSampler/bao_data (bb0c1c9) et sn_data (61d9643).
 
 Distances en Mpc ; horizon sonore : ajustement du tour 20. CMB compressé : annexe A de DESI DR2 (theta_*, omega_b, omega_bc).
@@ -310,6 +312,10 @@ def after():
     edges = [0.0, 0.1, 0.3, 0.5, 0.7, 2.0]
     ref = np.average(d[z >= 0.1], weights=w[z >= 0.1])
     out["by_redshift_mmag"] = {f"{a}-{b}": [1e3 * float(np.average(d[(z >= a) & (z < b)], weights=w[(z >= a) & (z < b)]) - ref), int(((z >= a) & (z < b)).sum())] for a, b in zip(edges[:-1], edges[1:])}
+    def bins(i):
+        r_ = np.average(d[i][z[i] >= 0.1], weights=w[i][z[i] >= 0.1])
+        return [np.average(d[i][(z[i] >= a) & (z[i] < q)], weights=w[i][(z[i] >= a) & (z[i] < q)]) - r_ for a, q in zip(edges[:-1], edges[1:])]
+    out["by_redshift_error_mmag"] = (1e3 * np.std([bins(g.integers(0, n, n)) for _ in range(500)], axis=0)).tolist()
     b = bao()
     base = [(b, b.y, chol(b.P))]
     out["without_the_near_ones"] = {"desi_cmb": gain(base)[0]}
@@ -338,5 +344,67 @@ def after():
     print(json.dumps(rnd(out), indent=1))
 
 
+def review():
+    """Asked by the second agent after the result: the error the old catalogue already announced, the share by other paths, the false alarm if common errors stay, a real cut."""
+    z, old, new, err = matched()
+    M, out = json.load(open(RES("marche"), encoding="utf-8")), {}
+    s, e = M["step_mmag"] / 1e3, M["error_mmag"] / 1e3
+    b = bao()
+    base = [(b, b.y, chol(b.P))]
+    o, v = supernovae("DESY5"), supernovae("DES-Dovekie")
+    a = np.loadtxt(os.path.join(DATA, "sn_data", "DESY5", "covsys_000.txt"))
+    sysc = a[1:].reshape(int(a[0]), int(a[0]))                              # the published common errors of the old catalogue
+    # the same pairs, as rows of the old catalogue
+    q = list(csv.DictReader(open(os.path.join(DATA, "sn_data", "DESY5", "DES-SN5YR_HD.csv"), encoding="utf-8")))
+    k = [(int(float(x["IDSURVEY"])), round(float(x["zHEL"]), P["step"]["decimals"])) for x in q]
+    r = list(csv.DictReader(open(os.path.join(DATA, "sn_data", "DES-Dovekie", "DES-Dovekie_HD.csv"), encoding="utf-8")))
+    c = {}
+    for x in r:
+        y = (int(float(x["IDSURVEY"])), round(float(x["zHEL"]), P["step"]["decimals"]))
+        c[y] = None if y in c else x
+    ia = np.array([i for i, y in enumerate(k) if k.count(y) == 1 and c.get(y)])
+    nz = np.array([float(c[k[i]]["zHD"]) for i in ia])
+    w = np.array([1 / float(c[k[i]]["MUERR"]) ** 2 for i in ia])
+    dmu = np.array([float(c[k[i]]["MU"]) for i in ia]) - o.mu[ia]
+    near, far = nz < P["step"]["z"], nz >= 0.7
+    con = lambda p, n: np.where(p, w, 0) / w[p].sum() - np.where(n, w, 0) / w[n].sum()  # noqa: E731
+    u1, u2, S = con(near, ~near), con(far, near), sysc[np.ix_(ia, ia)]
+    out["announced_common_error_mmag"] = {"pairs": len(ia), "step": 1e3 * float(u1 @ dmu), "on_the_step": 1e3 * float(np.sqrt(u1 @ S @ u1)), "end_to_end": 1e3 * float(u2 @ dmu), "on_end_to_end": 1e3 * float(np.sqrt(u2 @ S @ u2))}
+    # the share of the drop, by other paths
+    g0, g1 = gain(base + [(o, o.mu, o.W)])[0], gain(base + [(v, v.mu, v.W)])[0]
+    g = lambda c_, y: gain(base + [(c_, y, c_.W)])[0]  # noqa: E731
+    share = {"step": (g0 - g(o, o.mu + s * o.near)) / (g0 - g1), "step_minus_error": (g0 - g(o, o.mu + (s + e) * o.near)) / (g0 - g1), "step_plus_error": (g0 - g(o, o.mu + (s - e) * o.near)) / (g0 - g1), "reverse_path": (g(v, v.mu - s * v.near) - g1) / (g0 - g1)}
+    full = sysc + np.diag(o.err**2)
+    both = Sne(o.zhd[ia], o.zhel[ia], o.mu[ia], np.linalg.inv(full[np.ix_(ia, ia)]), o.err[ia])
+    gc = [g(both, both.mu), g(both, both.mu + dmu), g(both, both.mu + s * both.near)]
+    share["same_supernovae_all_new_distances"] = (gc[0] - gc[1]) / (g0 - g1)
+    out["share_of_the_drop"], out["gains_same_supernovae"] = share, gc
+    # the near supernovae really removed
+    out["near_ones_removed"] = {}
+    for name, x in (("DESY5", o), ("DES-Dovekie", v)):
+        i = np.where(x.zhd >= P["step"]["z"])[0]
+        y = Sne(x.zhd[i], x.zhel[i], x.mu[i], np.linalg.inv(np.linalg.inv(x.P0)[np.ix_(i, i)]), x.err[i])
+        d = g(y, y.mu)
+        out["near_ones_removed"][name] = {"gain": d, "sigmas": sigmas(d)}
+    # constant dark energy, the real drift hidden, common errors that do not shrink with the number
+    A = json.load(open(RES("apres_coup"), encoding="utf-8"))
+    val = [x[0] / 1e3 for x in A["by_redshift_mmag"].values()]
+    shape = lambda x: np.interp(np.log(x), np.log(A["real_shape"]["mean_z"]), val)  # noqa: E731
+    u = Universe(fit(False, base)[0])
+    tot = b.P * np.outer(*[np.sqrt(np.where(b.z < 0.3, *P["bet"]["information"]))] * 2)
+    cv = np.linalg.inv(v.P0) - np.diag(v.err**2)
+    ev, U = np.linalg.eigh(cv)
+    cv = (U * np.maximum(ev, 0)) @ U.T                                      # the published errors leave a few slightly negative directions: set to zero
+    out["false_alarm_common_errors_stay"] = {}
+    for name, x, com in (("DES-Dovekie", v, cv), ("DES-SN5YR", o, sysc)):
+        for n in (P["step"]["number"], 10.0, 30.0):
+            y = Sne(x.zhd, x.zhel, x.mu, np.linalg.inv(com + np.diag(x.err**2) / n), x.err)
+            lam = max(gain([(b, b.theory(u), chol(tot)), (y, y.theory(u) + sg * shape(y.zhd), y.W)], cmb=u.cmb)[0] for sg in (1, -1))
+            out["false_alarm_common_errors_stay"][f"{name}_{n:g}x"] = {"gain": lam, "sigmas": sigmas(lam)}
+            print(name, n, round(lam, 2), round(sigmas(lam), 2), flush=True)
+    save(out, "relecture")
+    print(json.dumps(rnd(out), indent=1))
+
+
 if __name__ == "__main__":
-    {"checks": checks, "pari": bet, "marche": step, "tableau": table, "apres_coup": after}[sys.argv[1]]()
+    {"checks": checks, "pari": bet, "marche": step, "tableau": table, "apres_coup": after, "relecture": review}[sys.argv[1]]()
