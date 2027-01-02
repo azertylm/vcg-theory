@@ -123,7 +123,8 @@ def supernovae(name):
         prec[np.triu_indices(n)] = np.load(os.path.join(d, "covtot_inv_000.npz"), allow_pickle=False)["cov"]
         return Sne(t["zHD"], t["zHEL"], t["MU"], prec + prec.T - np.diag(np.diag(prec)), t["MUERR"])
     if name == "DESY5":
-        t = np.genfromtxt(os.path.join(d, "DES-SN5YR_HD.csv"), delimiter=",", names=True, dtype=None, encoding="utf-8")
+        q = list(csv.DictReader(open(os.path.join(d, "DES-SN5YR_HD.csv"), encoding="utf-8")))
+        t = {k: np.array([float(x[k]) for x in q]) for k in ("zHD", "zHEL", "MU", "MUERR_FINAL")}
         a = np.loadtxt(os.path.join(d, "covsys_000.txt"))
         n = int(a[0])
         return Sne(t["zHD"], t["zHEL"], t["MU"], np.linalg.inv(a[1:].reshape(n, n) + np.diag(t["MUERR_FINAL"] ** 2)), t["MUERR_FINAL"])
@@ -207,6 +208,10 @@ def bet():
                 out[name][k] = {"gain": np.percentile(r, (10, 50, 90)).tolist(), "grows": float(np.mean(r >= Q["grows"])), "melts": float(np.mean(r <= Q["melts"])), "five_sigma": float(np.mean(r >= FIVE)), "three_sigma": float(np.mean([sigmas(x) >= 3 for x in r]))}
                 print(name, k, {a: round(v, 3) if isinstance(v, float) else np.round(v, 1).tolist() for a, v in out[name][k].items()}, flush=True)
             save(out, "pari")
+    tot = b.P * np.outer(*[np.sqrt(np.where(b.z < 0.3, *Q["information"]))] * 2)
+    u = Universe(fixed)
+    out["errors_w0_wa_five_years"] = np.sqrt(np.diag(fit(True, [(b, b.theory(u), chol(tot))], u.cmb, start=fixed)[2]))[3:].tolist()
+    save(out, "pari")
     return out
 
 
@@ -289,5 +294,49 @@ def table():
     return out
 
 
+def after():
+    """Added after the result: where the step sits, other choices for it, and what remains without the near supernovae."""
+    z, old, new, err = matched()
+    d, w, out = new - old, 1 / err**2, {}
+    g = np.random.default_rng(590)
+
+    def s(near, far, i):
+        a, c = near[i], far[i]
+        return np.average(d[i][a], weights=w[i][a]) - np.average(d[i][c], weights=w[i][c])
+    n = len(z)
+    for cut in (0.05, 0.08, 0.1, 0.15, 0.2):
+        near, far = z < cut, z >= cut
+        out[f"cut_{cut}"] = {"near": int(near.sum()), "step_mmag": 1e3 * float(s(near, far, np.arange(n))), "error_mmag": 1e3 * float(np.std([s(near, far, g.integers(0, n, n)) for _ in range(500)]))}
+    edges = [0.0, 0.1, 0.3, 0.5, 0.7, 2.0]
+    ref = np.average(d[z >= 0.1], weights=w[z >= 0.1])
+    out["by_redshift_mmag"] = {f"{a}-{b}": [1e3 * float(np.average(d[(z >= a) & (z < b)], weights=w[(z >= a) & (z < b)]) - ref), int(((z >= a) & (z < b)).sum())] for a, b in zip(edges[:-1], edges[1:])}
+    b = bao()
+    base = [(b, b.y, chol(b.P))]
+    out["without_the_near_ones"] = {"desi_cmb": gain(base)[0]}
+    for k in ("DESY5", "DES-Dovekie"):
+        c = supernovae(k)
+        c.weight(np.inf)
+        q = gain(base + [(c, c.mu, c.W)])
+        out["without_the_near_ones"][k] = {"gain": q[0], "sigmas": sigmas(q[0]), "w0wa": q[2][0][3:].tolist(), "errors": np.sqrt(np.diag(q[2][2]))[3:].tolist()}
+    # the change is a slope more than a step: the same questions with its real shape (means by redshift, joined by straight lines in log z)
+    mid = [float(np.average(z[(z >= a) & (z < q)], weights=w[(z >= a) & (z < q)])) for a, q in zip(edges[:-1], edges[1:])]
+    val = [out["by_redshift_mmag"][k][0] / 1e3 for k in out["by_redshift_mmag"]]
+    shape = lambda x: np.interp(np.log(x), np.log(mid), val)  # noqa: E731
+    o, v = supernovae("DESY5"), supernovae("DES-Dovekie")
+    g0, g1 = gain(base + [(o, o.mu, o.W)])[0], gain(base + [(v, v.mu, v.W)])[0]
+    g2 = gain(base + [(o, o.mu + shape(o.zhd), o.W)])[0]
+    out["real_shape"] = {"mean_z": mid, "gain_old_plus_shape": g2, "share_explained": (g0 - g2) / (g0 - g1), "false_alarm": {}}
+    u = Universe(fit(False, base)[0])
+    tot = b.P * np.outer(*[np.sqrt(np.where(b.z < 0.3, *P["bet"]["information"]))] * 2)
+    for n_ in (P["step"]["number"], 10.0, 30.0):
+        for m in (1.0, 2.0):
+            for stp in (None, np.inf):
+                v.weight(stp, n_)
+                lam = max(gain([(b, b.theory(u), chol(tot)), (v, v.theory(u) + sg * m * shape(v.zhd), v.W)], cmb=u.cmb)[0] for sg in (1, -1))
+                out["real_shape"]["false_alarm"][f"{n_:g}x_DES_shape_x{m:g}_{'free_step' if stp else 'no_step'}"] = {"gain": lam, "sigmas": sigmas(lam), "five_sigma": float(ncx2.sf(FIVE, 2, max(lam, 1e-9)))}
+    save(out, "apres_coup")
+    print(json.dumps(rnd(out), indent=1))
+
+
 if __name__ == "__main__":
-    {"checks": checks, "pari": bet, "marche": step, "tableau": table}[sys.argv[1]]()
+    {"checks": checks, "pari": bet, "marche": step, "tableau": table, "apres_coup": after}[sys.argv[1]]()
