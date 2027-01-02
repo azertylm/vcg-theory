@@ -59,6 +59,8 @@ static double etot(const Phys *p, const Rep *q, const Bar *b, const Sh *s) {
     for (int j = 1; j <= s->n; j++) e += s->m[j] * urep(p, q, s->m[j] / vol(s->r, j), s->f[j]);
     return e;
 }
+/* total energy of the present shells ; added after the first results, for the start at equal energy */
+double energy(const Phys *p, int gam, int mode, int n, double *m, double *A, double *f, double *r) { Rep q = {gam, mode}; Sh s = {n, m, A, f, r}; Bar *b = malloc(sizeof(Bar)); bar_init(b, p); double e = etot(p, &q, b, &s); free(b); return e; }
 /* the repulsion rises from nothing to K in `steps` equilibria ; res: energy before, energy after, 1 if solved */
 int settle(const Phys *p, int gam, int mode, int n, double *m, double *A, double *f, double *r, int steps, double *res) {
     Rep q = {gam, mode}; Sh s = {n, m, A, f, r}; Bar *b = malloc(sizeof(Bar)); bar_init(b, p);
