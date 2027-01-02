@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 2 janvier 2027 après le tour 57. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 2 janvier 2027 après le tour 58. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -28,7 +28,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 380 justes sur 547 pour Claude, 209 sur 303 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 380 justes sur 548 pour Claude, 209 sur 303 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -56,10 +56,10 @@
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 92,0 % | 90,5 % |
-| Théories mixtes, dont la VCG | 2,0 % | 1,0 % |
+| Une ou plusieurs particules | 92,0 % | 91,0 % |
+| Théories mixtes, dont la VCG | 2,0 % | 0,8 % |
 | MOND seul | 3,0 % | 2,5 % |
-| Trous noirs nés du Big Bang | 2,5 % | 4,5 % |
+| Trous noirs nés du Big Bang | 2,5 % | 4,2 % |
 | Autre | 0,5 % | 1,5 % |
 
 ## Ce que nous avons abandonné
@@ -88,4 +88,4 @@
 
 1. **Une VCG qui tienne debout.** Les trois chemins suivis sont fermés : deux phases, un seul champ, et la théorie publiée à deux champs (sous réserve du test des pulsars). Il manque partout une cause qui calme la poussière. La matière noire superfluide, une théorie publiée, a cette cause, et son cœur se forme dans ma simulation ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)). Mais la lumière ne sent pas sa force, et trois objections publiées restent ([où on en est](VCG_EN_COURS.md)).
 2. **Un regard extérieur.** Un spécialiste repérerait en une heure ce que nous ne voyons pas.
-3. **Des données nouvelles :** des galaxies hors de l'échantillon SPARC, mesurées une seule fois avec le protocole déjà écrit.
+3. **Des données nouvelles :** des galaxies hors de l'échantillon SPARC, mesurées une seule fois avec le protocole déjà écrit. Et des cartes de vitesse pour une dizaine de spirales qui font loupe : elles diraient si la lumière et le gaz sentent la même gravité ([V108](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md)).

@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 57. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 58. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -23,6 +23,7 @@ Ce que la théorie dit vraiment, et là où elle bloque.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 58 | [La lumière et le gaz sentent-ils la même gravité ?](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) | Pas de verdict. Cinq spirales qui font loupe, 19 vitesses : le test n'aurait vu la réponse que dans 42 % des cas, pour 50 % demandés. À titre indicatif, les données penchent contre des phonons à pleine force (λ = 0,06, de −1,00 à 0,77), pour moitié à cause d'une seule galaxie. Dix spirales mesurées à 5 % trancheraient. Parts inchangées. |
 | 57 | [Un halo qui se condense, à énergie conservée](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) | Le cœur superfluide se forme (28 à 31 kpc). Le manque d'énergie du tour 56 était surestimé : 9 % au lieu de 24 %. Il contient le dernier rayon mesuré dans 94 % des 175 galaxies si les particules chaudes circulent, 88 % sinon, pour 90 % demandés. La lumière n'y verrait que 33 à 51 % de la gravité des étoiles, et le condensat pourrait ne pas se conserver. Verdict « partielle », parts inchangées. |
 | 56 | [La matière noire superfluide se condense-t-elle toute seule ?](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) | Elle se calme dans les galaxies et pas dans les amas (particule de 1,3 à 8,0 eV). 53 réglages sur 208 passent étoiles et lumière, aucun ne passe l'énergie : il faut apporter environ 24 % de celle du halo. Un halo ordinaire passe aussi le critère des étoiles. Verdict « partielle », parts inchangées. |
 | 55 | [AeST avec un petit Q₀, la dernière porte](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) | Il reste un seul coin, avec un second champ très fort (K_B > 0,19), et les pulsars le ferment (K_B < 10⁻⁵). Planck n'impose pas Q₀ > 5, contrairement à ce que disait Gemini. Son autre résultat, la loi de conservation complète, est exact. Hybride 2,5 → 2,0 %. |
@@ -86,6 +87,7 @@ MOND, la VCG et la matière noire à grande distance.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 58 | [La lumière et le gaz sentent-ils la même gravité ?](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) | Pas de verdict. Cinq spirales qui font loupe, 19 vitesses : le test n'aurait vu la réponse que dans 42 % des cas, pour 50 % demandés. À titre indicatif, les données penchent contre des phonons à pleine force (λ = 0,06, de −1,00 à 0,77), pour moitié à cause d'une seule galaxie. Dix spirales mesurées à 5 % trancheraient. Parts inchangées. |
 | 19 | [Lentillage, galaxies rouges contre bleues](NOTE_V69_TOUR_19_ROUGES_BLEUES.md) | MOND devant, mais ce résultat est affaibli au tour 21. |
 | 21 | [Le tour 19 refait sur les profils bruts](NOTE_V71_TOUR_21_PROFILS_BRUTS.md) | Par type, MOND et ΛCDM sont à égalité ; avec isolement spectroscopique, ΛCDM est devant de 5,9. |
 | 22 | [Champ externe de MOND dans trois environnements](NOTE_V72_TOUR_22_TROIS_ENVIRONNEMENTS.md) | ΛCDM devant MOND de 6,0 et devant la VCG de 1,8 ; aucun n'est rejeté. |

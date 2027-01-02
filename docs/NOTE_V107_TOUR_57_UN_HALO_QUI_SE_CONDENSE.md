@@ -1,6 +1,6 @@
 # Note V107 — Tour 57 : un halo qui se condense, à énergie conservée
 
-[← V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V108 →](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md)
 
 *Travail de Claude (IA), exploratoire et non relu. La théorie testée ici est celle de L. Berezhiani et J. Khoury (2015), pas la VCG.*
 
