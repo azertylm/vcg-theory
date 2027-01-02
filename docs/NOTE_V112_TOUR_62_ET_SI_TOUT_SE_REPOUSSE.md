@@ -123,10 +123,10 @@ Même « ouverte » ne fait pas monter les parts : il manque toujours une cause 
 
 | 175 galaxies, réglage retenu : 0,7 eV², a₀ = 0,7, collisions au bord haut | S1 : dernier point dans le cœur | S2 : étoiles | S3 : lumière à 50 kpc | Cœur |
 | :--- | --: | --: | --: | --: |
-| **« Tôt »,** seuil du gaz parfait | **97 %** | +0,03 ± 0,06 dex ✓ | −0,13 dex ✓ | 36 kpc |
-| « Tôt », écart de Hartree-Fock | 98 % | +0,03 ± 0,05 dex ✓ | −0,10 dex ✓ | 39 kpc |
-| « Tard » (0,64 milliard d'années), meilleur réglage | 77 % | +0,04 ± 0,06 dex ✓ | −0,04 dex ✓ | 18 kpc |
-| Même réglage, condensat seul (loi du tour 57) \* | 89 % | +0,04 ± 0,06 dex ✗ | −0,07 dex ✓ | 27 kpc |
+| **« Tôt »,** seuil du gaz parfait | **97 %** | +0,033 ± 0,057 dex ✓ | −0,13 dex ✓ | 36 kpc |
+| « Tôt », écart de Hartree-Fock | 98 % | +0,032 ± 0,054 dex ✓ | −0,10 dex ✓ | 39 kpc |
+| « Tard » (0,64 milliard d'années), meilleur réglage | 77 % | +0,035 ± 0,059 dex ✓ | −0,04 dex ✓ | 18 kpc |
+| Même réglage, condensat seul (loi du tour 57) \* | 89 % | +0,036 ± 0,063 dex ✗, de peu (limite 0,060) | −0,07 dex ✓ | 27 kpc |
 
 **Pourquoi pas « ouverte » ?** Il fallait que les amas perdent 10 % au plus dans les deux départs. Ils perdent 13 %, et jusqu'à 30 % avec l'autre traitement du gaz.
 
