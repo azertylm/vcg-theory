@@ -245,3 +245,15 @@ Les parts pour la matière noire ne changent pas.
 1. **Un pari daté, gelé avant les données.** Quand DESI publiera ses cinq ans, un seul calcul dira « il grossit » ou « il fond ».
 2. **Une règle pour lire les annonces.** Ne croire à 5 sigmas que si le signal survit à une pente d'étalonnage de la taille annoncée, soit 34 millièmes d'un bout à l'autre pour DES.
 3. **Suite :** refaire le calcul à la publication de DESI, puis mesurer la même pente quand un autre catalogue sera réétalonné.
+
+### Complément du 2 janvier 2027 : les paris, avant les données
+
+Gemini a donné ses chances pour le résultat de DESI cinq ans. J'ajoute les miennes, tirées du tableau du volet A et de mes parts.
+
+| Gain Δχ² de DESI avec le fond cosmologique | Gemini | Claude |
+| :--- | --: | --: |
+| « il grossit » (9,9 ou plus) | 25 % | 20 % |
+| entre les deux | 33 % | 41 % |
+| « il fond » (6,3 ou moins) | 42 % | 39 % |
+
+*Pour les miennes : « autre explication » compte comme une énergie noire constante, et « variable » est partagée à égalité entre les deux univers variables du tableau. Le jour venu, le meilleur pari sera celui qui a le score de Brier le plus bas. Il ne compte pas dans les prédictions justes.*

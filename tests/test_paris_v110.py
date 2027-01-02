@@ -25,6 +25,7 @@ def test_protocol_is_frozen():
         t = fh.read()
     assert hashlib.sha256(t[t.index("## 1. Protocole"):t.index("## 2. Résultats")].strip().encode()).hexdigest() == PROTOCOL
 
+
 def test_known_cases():
     r = _result("controles")
     assert abs(r["cold_over_bbks"] - 1) < 0.2 and abs(r["cold_slope"][0] - r["cold_slope"][1]) < 0.05
@@ -63,3 +64,9 @@ def test_the_note_keeps_its_condition():
     with open(NOTE, encoding="utf-8") as fh:
         t = fh.read()
     assert "**Ce verdict est conditionnel.**" in t and "SPARC ne tranche pas" in t and "ce n'est pas une vérification indépendante" in t
+
+
+def test_a_switch_on_density_fails_for_heavy_cores():
+    r, p = _result("densite"), _round()
+    assert all(v["core_1e+12"]["over_allowed"] > 2 and v["core_1e+12"]["delta_chi2"] > 100 for v in r.values())
+    assert sum(v["core_1e+11"]["delta_chi2"] > p["limit"] for v in r.values()) == 3

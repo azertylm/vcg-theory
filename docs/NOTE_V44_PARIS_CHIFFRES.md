@@ -10,8 +10,8 @@ La Note V44 était devenue trop grande. Depuis le 27 décembre 2026, **chaque to
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 92,5 % | 91,0 % |
-| Hybride, dont la VCG | 1,5 % | 0,8 % |
+| Une ou plusieurs particules | 92,5 % | 91,4 % |
+| Hybride, dont la VCG | 1,5 % | 0,4 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,2 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Autre | 0,5 % | 1,5 % |

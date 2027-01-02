@@ -1249,6 +1249,7 @@ round59:
   table: {number: [1, 2, 4, 10, 30], step_mmag: [0, 1, 5, 10, -1]}
   odds_dark_energy: {today: [62.0, 26.0, 11.0, 1.0], grows: [49.0, 41.0, 9.0, 1.0], melts: [71.0, 15.0, 13.0, 1.0]}
   agents: {first: {constant: [0.10, 0.41, 0.49], varying_desi_cmb: [0.62, 0.28, 0.10], varying_dovekie: [0.29, 0.52, 0.19]}, second: {grows_if_varying: 0.54, melts_if_constant: 0.55}}
+  bets_2027: {gemini: [25.0, 33.0, 42.0], claude: [20.0, 41.0, 39.0]}    # grows, in between, melts ; given on 2 January 2027, before the data
 
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted
   black_hole_tests_g:
