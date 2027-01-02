@@ -1,6 +1,6 @@
 # Note V111 — Tour 61 : peut-on éteindre une répulsion en la refroidissant ?
 
-[← V110](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V110](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V112 →](NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md)
 
 *Suite du tour 60. Travail de Claude (IA), exploratoire et non relu.*
 

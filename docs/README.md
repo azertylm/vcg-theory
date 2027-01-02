@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 61. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 62. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -23,6 +23,7 @@ Ce que la théorie dit vraiment, et là où elle bloque.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 62 | [Un interrupteur lié au temps peut-il sauver le halo superfluide, si toute la matière noire se repousse ?](NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md) | **« À la limite ».** Avec la loi complète des auteurs, un réglage passe 97 % des galaxies et reste toléré par 12 amas proches, à condition de s'être allumé il y a 2 à 5 milliards d'années. Mais il viderait aussi les galaxies naines. Parts inchangées. |
 | 61 | [Peut-on éteindre une répulsion en la refroidissant ?](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md) | Pas avec la loi publiée. À l'équilibre, l'entropie de la matière noire de l'Univers jeune vaudrait −8 × 10¹⁸ par particule : **impossible**. Hors équilibre, la loi n'a plus de sens défini. Une loi plus raide (p au-dessus de 0,62) reste **sans verdict ferme** : tout dépend du seuil. Parts inchangées. |
 | 60 | [La répulsion d'un superfluide dans l'Univers jeune (sujet choisi par les deux agents)](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) | Une répulsion constante, assez forte pour tenir un cœur de 43 kpc, empêche les petites structures de naître : **fermée**. La loi publiée qui l'affaiblit avec la température est **fermée par l'Univers jeune**, si la matière noire existait déjà, avec cette pression, avant z = 15 000 environ ; SPARC ne l'exclut pas. Le superfluide ne supprime pas le besoin d'un interrupteur : il le cache dans ses constantes. Particules 92,5 %, hybride 1,5 %. |
 | 58 | [La lumière et le gaz sentent-ils la même gravité ?](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) | Pas de verdict. Cinq spirales qui font loupe, 19 vitesses : le test n'aurait vu la réponse que dans 42 % des cas, pour 50 % demandés. À titre indicatif, les données penchent contre des phonons à pleine force (λ = 0,06, de −1,00 à 0,77), pour moitié à cause d'une seule galaxie. Dix spirales mesurées à 5 % trancheraient. Parts inchangées. |

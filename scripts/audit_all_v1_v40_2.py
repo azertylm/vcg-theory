@@ -100,7 +100,7 @@ REQUIRED = [
     "docs/NOTE_V95_TOUR_45_WILLMAN_1_ET_SURSAUTS_GAMMA.md",
     "README_EN.md", "docs/GALERIE.md", "docs/GALLERY_EN.md", "scripts/galerie.py", "docs/README.md", "docs/BILAN.md", "docs/VCG_EN_COURS.md", "docs/DETAILS_TECHNIQUES.md", "scripts/index_notes.py", "scripts/figures_accueil.py", "docs/img/vcg_idee_fr.svg", "docs/img/vcg_idee_en.svg", "docs/img/sparc_loi_fr.png", "docs/img/sparc_loi_en.png",
     "docs/NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md",
-    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "docs/NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "docs/NOTE_V100_TOUR_50_FONCTION_LISSE.md", "docs/NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md", "docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md", "docs/NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md", "docs/NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md", "docs/NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md", "docs/NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md", "docs/NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md", "docs/NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md", "docs/NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md", "docs/NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md", "docs/NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md", "docs/img/groupes_v98_fr.png", "docs/img/puits_fr.png", "docs/img/puits_en.png",
+    "docs/NOTE_V97_TOUR_47_UN_SEUL_CHAMP.md", "docs/NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md", "docs/NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md", "docs/NOTE_V100_TOUR_50_FONCTION_LISSE.md", "docs/NOTE_V101_TOUR_51_TROIS_DIMENSIONS.md", "docs/NOTE_V102_TOUR_52_MOND_SE_FORME_T_IL.md", "docs/NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md", "docs/NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md", "docs/NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md", "docs/NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md", "docs/NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md", "docs/NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md", "docs/NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md", "docs/NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md", "docs/NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md", "docs/NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md", "docs/img/groupes_v98_fr.png", "docs/img/puits_fr.png", "docs/img/puits_en.png",
     "scripts/16_lcdm_halos_sparc_v44.py", "scripts/17_lambda_anthropique_v44.py",
     "tests/test_paris_v44.py", "data/literature/paris_v44.yaml", "scripts/18_tour2_dc14_v44.py",
     "scripts/19_tour3_audit_v44.py", "results/tour3_audit_v44.json",
@@ -216,6 +216,7 @@ REQUIRED = [
     "scripts/170_tour59_energie_noire_v109.py", "scripts/171_tour59_figure_v109.py", "tests/test_paris_v109.py",
     "scripts/172_tour60_repulsion_v110.py", "scripts/173_tour60_figure_v110.py", "tests/test_paris_v110.py",
     "scripts/174_tour61_entropie_v111.py", "scripts/175_tour61_figure_v111.py", "tests/test_paris_v111.py",
+    "scripts/condense_v112.c", "scripts/176_tour62_tout_se_repousse_v112.py", "scripts/177_tour62_figure_v112.py", "tests/test_paris_v112.py",
 ]
 
 
