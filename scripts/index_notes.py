@@ -17,11 +17,11 @@ OUT = os.path.join(BASE, "docs", "README.md")
 THEMES = [
     ("La VCG : son action, sa règle de phase", "Ce que la théorie dit vraiment, et là où elle bloque.", [58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 36, 30, 27, 26, 25, 16, 15]),
     ("La rotation des galaxies", "La loi de la VCG contre la matière noire, sur 145 galaxies.", list(range(1, 11))),
-    ("L'énergie noire et l'expansion", "La limite sur le champ de temps cosmique, et les autres pistes.", [11, 12, 13, 20, 37]),
+    ("L'énergie noire et l'expansion", "La limite sur le champ de temps cosmique, et les autres pistes.", [59, 11, 12, 13, 20, 37]),
     ("Les petites galaxies", "Satellites de la Voie lactée et d'Andromède.", [14, 17]),
     ("Le lentillage : la lumière déviée par les galaxies", "MOND, la VCG et la matière noire à grande distance.", [58, 19, 21, 22, 31, 32, 33, 34, 35]),
     ("Les étoiles doubles", "Un test de la gravité faible près de nous.", [18]),
-    ("Les idées de Valentin", "Masse inversée, paires de galaxies, élan du Big Bang, inertie, trous noirs.", [20, 27, 28, 29, 37, 38, 39]),
+    ("Les idées de Valentin", "Masse inversée, paires de galaxies, élan du Big Bang, inertie, trous noirs, énergie noire.", [59, 20, 27, 28, 29, 37, 38, 39]),
     ("Les trous noirs nés du Big Bang", "Peuvent-ils être la matière noire ? Comment le savoir ?", [39, 40, 41, 42, 43, 44, 45, 46]),
     ("Les particules", "Lesquelles restent possibles, et qui pourra trancher.", [23, 24, 44, 45]),
 ]

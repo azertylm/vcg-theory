@@ -86,3 +86,54 @@ Scripts : /tmp/t59_chercheur
 - **Accord, avec ses quatre corrections :** un seul poids pour les deux catalogues, « proche » défini par zHD, tous les cas nommés, les deux calculs du pari affichés. Le faux signal à 5 sigmas est montré mais ne compte pas comme une prédiction de plus, puisqu'il découle de la marche.
 - **J'ajoute deux questions aveugles :** la part de la baisse du signal due à cette seule marche (B3), et le cas de 30 fois DES avec une marche inconnue (C1).
 - L'article de DES (arXiv:2511.07517) sera ouvert après le calcul et avant la conclusion.
+
+## Débat 2, échange 1 : le Sceptique (mot pour mot)
+
+*Il répondait à une première conclusion qui disait : « DESI seul ne tranchera pas en 2027. Il faudra des supernovas, donc sans doute Rubin, pas avant 2028-2029. […] Cette petite marche suffit à expliquer les deux tiers de la baisse du signal. Une dérive de cette taille, restée cachée, fabriquerait un faux signal de 2 à 4 sigmas avec 10 à 30 fois plus de supernovas. »*
+
+**Calculs : D'ACCORD.** Mon code (entre parenthèses, la session) : S = −8,69 ± 2,08 (−8,7 ± 2,0) ; même pente ; gains 17,7, 13,1 et 10,6 (18,0, 13,4 et 10,8) ; dérive cachée 1,4, 2,3 et 3,6σ (1,4, 2,4 et 3,7). C1 fausse aussi avec deux autres covariances.
+
+**La conclusion dépasse les chiffres :**
+
+1. **« Pas avant 2028-2029 » contredit le volet C.** DESI cinq ans, 1 × DES, marche à 5 millièmes : 5σ dans 1 % (Pantheon+), 5 % (Dovekie), 20 % (DESY5) et 74 % (Union3) des univers. Levée : « possible dès 2027 avec les supernovas déjà publiées, pas assuré ».
+2. **« 2 à 4 sigmas » suppose que les erreurs communes baissent avec le nombre.** Si elles restent : 1,4 à 1,7σ à 10 × DES, 2,4 à 2,9σ à 30 ×. Levée : donner les deux, et dire « après coup ».
+3. **Fait manquant.** La covariance publiée avec l'ancien catalogue annonçait déjà 20 millièmes d'erreur commune sur cette marche : S en vaut 0,4 fois. Levée : l'écrire.
+4. **« Deux tiers » est fragile.** 51 à 79 % selon l'erreur sur S ; 54 % par le chemin inverse. Sur les 1 659 communes, toutes les nouvelles distances n'expliquent que 43 % de la baisse ; le reste vient des poids et des supernovas changées. Levée : « environ la moitié ». B3 reste juste (règle gelée).
+5. **« Compte autant »** : la règle gelée dit « pas tranché ». Levée : la citer.
+
+**Détails.** D'un bout à l'autre : 17, pas 18. « Sans les proches » est une marche libre ; vrai retrait : 1,5 et 1,2σ. [Huang](https://arxiv.org/abs/2502.04212) (résumé) corrige les proches, sans parler de retrait. [DES](https://arxiv.org/abs/2511.07517) change aussi le modèle SALT3 et une loi de couleur : « réétalonnage et corrections ». « DESI seul » : avec le fond cosmologique.
+
+**Verdict : BLOQUANT** pour la conclusion (points 1 et 2), sans nouveau calcul. Scripts : /tmp/t59_sceptique (d2 à d5)
+
+## Débat 2, échange 1 : le Chercheur (mot pour mot)
+
+**1. Sceptique.** Points 2, 3, 4, 5 et détails : acceptés. Ma prédiction (10 à 40) est fausse.
+
+Point 1 : refusé, pour le chiffre. Le tableau tire des supernovas **nouvelles** ; les publiées sont déjà connues. Avec les vrais catalogues, seul le lot neuf de DESI étant tiré au sort (après coup, 800 univers variables chacun) : 5σ dans 0 % (Pantheon+, DES-Dovekie, Union3) et 2 % (ancien DES), fond cosmologique complet approché. Médianes : 2,9 à 4,3σ. Tes fonctions : 0 et 2 sur 80 (Dovekie, ancien DES).
+
+**2. Deux phrases à remplacer.**
+- « Possible, 1 à 74 % » : « Avec les supernovas déjà publiées, 5 sigmas en 2027 restent très improbables : 2 % au plus. Un nouveau lot aussi précis que DES donnerait 1 à 74 %, si l'énergie noire varie. »
+- « Les proches ont bougé » : c'est une pente. Autres télescopes (z < 0,1) contre DES à 0,1-0,3 : 0,9 ± 3,0 millième. Dans DES seul, z < 0,3 contre le reste : −11,6 ± 2,5 (après coup). Ma marche entre télescopes était fausse.
+
+**3. Pour la suite.** Noter le pari une seule fois, et ne croire un 5σ que s'il survit à une pente d'étalonnage de la taille annoncée (34 millièmes).
+
+Scripts : /tmp/t59_chercheur (d2_*).
+
+Tant que « 1 à 74 % » désigne les supernovas publiées : **PAS D'ACCORD**
+
+## Débat 2, échange 2 : le Sceptique (mot pour mot)
+
+**Point 1 : levé, j'avais tort sur le chiffre.** Mon « 1 à 74 % » tirait des supernovas nouvelles. Refait avec mon code (catalogues réels, 400 univers variables chacun) : 5σ dans 1,0 % (ancien DES), 0,5 % (Union3), 0 % (Dovekie, Pantheon+) ; médianes 4,3, 3,9, 3,3 et 2,9σ. **Point 2 : levé.**
+
+Restent trois phrases :
+1. **« Il faudra »** : écrire « sans doute ». Ni Euclid ni la forme complète de DESI ne sont simulés.
+2. **« Aucun »** vaut pour le fond cosmologique résumé ; avec le fond complet approché, comme dans la phrase suivante : 0,2 %. Écrire « presque aucun ».
+3. **À ajouter.** Même si l'énergie noire est constante, DESI et les supernovas publiées afficheraient encore 2,7 à 4,1σ en 2027 (votre fichier ; mon code : 2,7 à 4,0). Sinon, un « 4 sigmas » passera pour une preuve.
+
+**Verdict : À CORRIGER**, mots seulement, puis publier sans me consulter. Scripts : /tmp/t59_sceptique (d6, d7)
+
+## Débat 2 : la décision
+
+- **Accord des deux agents, toutes les objections sont levées.** J'ai refait chaque contrôle avec mon programme avant de changer le texte (`relecture` et `sachant` dans le script 170).
+- Le Sceptique a bloqué ma première conclusion, avec raison. Le Chercheur a corrigé un chiffre du Sceptique, avec raison aussi.
+- Les trois dernières corrections de mots sont appliquées dans la note.

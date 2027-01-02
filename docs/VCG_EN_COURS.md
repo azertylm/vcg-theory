@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 59](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -20,7 +20,7 @@
 | Le filtre qui protège le Système solaire | ✅ tient | Il lisse la gravité sur 40 parsecs. Sans filtre, Cassini exclut la loi ([V45](NOTE_V45_CASSINI_Q2.md)). Il se branche aussi sur la version à un seul champ ([V99](NOTE_V99_TOUR_49_ESCALIER_REEL_ET_FILTRE.md)). |
 | La stabilité de cette loi | 🟡 à corriger | Elle devient instable là où la gravité dépasse 2,9 × 10⁻¹⁰ m/s². Une loi voisine, stable, décrit aussi bien les galaxies ([V42](NOTE_V42_ACTION_SELLE1.md)). |
 | Le khronon dans l'Univers jeune | 🟡 permis | Son effet sur l'expansion doit rester petit : c₂ < 5,8 × 10⁻³ ([V61](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md)). Dans la version à un seul champ, il doit même être presque nul, sous 1,1 × 10⁻⁸ ([V103](NOTE_V103_TOUR_53_CE_QUI_CALME_LA_POUSSIERE.md)). |
-| L'énergie noire | ➖ pas expliquée | Elle est ajoutée à la main, comme dans le modèle standard ([V43](NOTE_V43_MATIERE_ENERGIE_NOIRES.md)). |
+| L'énergie noire | ➖ pas expliquée | Elle est ajoutée à la main, comme dans le modèle standard ([V43](NOTE_V43_MATIERE_ENERGIE_NOIRES.md)). Est-elle vraiment constante ? Personne ne peut encore le dire ([V109](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md)). |
 | La règle qui dit où le champ s'écoule et où il est au repos | ❌ échoue | Avec un seul champ, ce serait la profondeur du puits de gravité. Testée sur 32 groupes et elliptiques, elle fait moins bien qu'une réponse uniforme ([V98](NOTE_V98_TOUR_48_PREUVE_ET_PROFONDEUR.md)). |
 | Les deux phases, φ = 0 et φ = 1 | ❌ abandonné | La poussière devait être chassée des galaxies. La poussée disponible atteint au mieux 48 % de sa pression ([V86](NOTE_V86_TOUR_36_REGLE_DE_PHASE_DE_L_ACTION.md)). |
 
@@ -224,3 +224,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 1er janvier 2027 | [Tour 56](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) : la matière noire superfluide. Elle se calme au bon endroit, mais il manque l'énergie pour former le cœur |
 | 2 janvier 2027 | [Tour 57](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) : un halo qui se condense, à énergie conservée. Le cœur se forme, mais la force des phonons reste un problème |
 | 2 janvier 2027 | [Tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) : la lumière et le gaz dans cinq spirales qui font loupe. Pas de verdict, les mesures publiées sont trop peu nombreuses |
+| 2 janvier 2027 | [Tour 59](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md) : l'énergie noire est-elle constante (idée de Valentin) ? 2027 ne suffira sans doute pas. Un pari est gelé pour les données complètes de DESI. Ce tour ne teste pas la VCG |

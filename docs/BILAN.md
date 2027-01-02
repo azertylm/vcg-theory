@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 2 janvier 2027 après le tour 58. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 2 janvier 2027 après le tour 59. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -28,7 +28,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 380 justes sur 548 pour Claude, 209 sur 303 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 382 justes sur 552 pour Claude, 210 sur 304 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -43,6 +43,7 @@
 | L'élan du Big Bang et les explosions ([V87](NOTE_V87_TOUR_37_ELAN_DU_BIG_BANG.md)) | Ils ne remplacent pas l'énergie noire. Un changement de phase dans la première seconde pourrait, lui, avoir créé la matière noire. |
 | Le poids de l'inertie ([V88](NOTE_V88_TOUR_38_INERTIE_ET_POIDS.md)) | Il est énorme, mais déjà compté dans la matière ordinaire. Le reste fait au mieux 0,16 % de la matière noire. |
 | Les trous noirs nés du Big Bang ([V89](NOTE_V89_TOUR_39_INERTIE_DU_VIDE_ET_TROUS_NOIRS.md) à [V96](NOTE_V96_TOUR_46_ARCHIVES_DES_SONDES.md)) | Permis sur six facteurs dix de masse. Un test du télescope Hubble les défavorise au milieu, sans trancher. C'est l'idée qui a ouvert le plus de tests. |
+| L'énergie noire est-elle vraiment constante ? ([V109](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md)) | Personne ne peut encore le dire, et 2027 ne suffira sans doute pas. Il faudra sans doute un nouveau lot de supernovas, bien étalonnées : le réglage d'un seul catalogue explique environ la moitié de la baisse récente du signal. Un pari est gelé pour les données complètes de DESI. |
 
 ## La matière noire contre la VCG : où penchent les données
 
