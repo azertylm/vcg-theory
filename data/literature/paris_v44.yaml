@@ -1236,6 +1236,8 @@ round58_data:                                                        # read on 2
     J1251: [0.822, 0.845, 0.862, 0.863]
     J1331: [0.727, 0.726, 0.726, 0.730]
     J0841: [0.717, 0.720, 0.722, 0.725, 0.725, 0.726, 0.726, 0.728]
+  disc_q_corrected: {J0915: 0.46}                                     # asked by the second agent: 0.74 (garbled line of arXiv:1104.5663, table 2) cannot give the seen over circular ratio ; 0.46 is the SDSS axis ratio of the same article
+  swells4_J2141_log_stars: [11.12, 0.05, 0.09]                        # Barnabe et al. 2012 (arXiv:1201.1692), lens and gas and stars together
   geometry_J0841: {z: 0.116, zs: 0.657, bulge_r50: 2.42, disc_r50: 23.43, disc_q: 0.56}
 
 gallery:                                                             # ranges drawn by scripts/galerie.py ; every number comes from the note quoted

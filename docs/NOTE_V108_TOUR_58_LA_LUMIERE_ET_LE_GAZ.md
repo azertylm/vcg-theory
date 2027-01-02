@@ -94,3 +94,118 @@ Son pari sur la version à deux champs n'est pas noté ici : ce tour ne la calcu
 **Ce test n'est pas tout à fait aveugle.** Une recherche m'a montré la masse d'étoiles de J2141, et un agent a lu les titres de deux articles, qui annoncent leur conclusion sur les étoiles. J'ai aussi pu voir ces articles pendant mon entraînement.
 
 ## 2. Résultats
+
+*Écrit le 2 janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **Pas de verdict.** Avec les données publiées, mon test n'aurait vu la réponse que dans 42 % des cas. Il en fallait 50 : la règle écrite d'avance m'arrête là.
+- **À titre indicatif, les données penchent contre des phonons à pleine force.** La force en plus sentie par le gaz vaut λ = 0,06, entre −1,00 et 0,77 à 95 %. À 1, ce serait le superfluide.
+- **Ce penchant est fragile.** Il vient pour moitié d'une seule galaxie, J1331, dont l'angle de la fente n'est pas publié.
+- **On sait ce qui trancherait :** dix spirales de ce type, mesurées à 5 %, donneraient la réponse presque à coup sûr \*.
+- **Les parts ne changent pas.**
+
+![La lumière et le gaz : les données penchent, sans trancher](img/tour58_lumiere_gaz_fr.png)
+
+### Pourquoi le test manque de force
+
+J'attendais 71 à 96 % de chances de voir la réponse. J'avais supposé des mesures à 5 % partout. La réalité est plus maigre : 19 vitesses et 5 rayons d'Einstein en tout.
+
+| Galaxie | Vitesses utilisables | Erreur sur les vitesses | Erreur sur la masse de la loupe |
+| :--- | --: | --: | --: |
+| J2141−0001 | 6 | 5 % | **22 %** |
+| J0915+4211 | 3 | 5 à 10 % | 5 % |
+| J0955+0101 | **2** | 10 à 16 % | 13 % |
+| J1251−0208 | 4 | 5 à 12 % | 5 % |
+| J1331+3638 | 4 | 5 à 9 % | 7 % |
+
+| Chances de voir la réponse | Si λ = 0 | Si λ = 1 |
+| :--- | --: | --: |
+| Prévu avant la lecture | 71 % | 96 % |
+| **Avec les vrais rayons et les vraies erreurs** | **42 %** | **42 %** |
+| Le même calcul, par le second agent | 43 % | 32 % |
+| Projection de chaque galaxie inconnue à 10 % \* | 8 % | 25 % |
+| Dix spirales mesurées à 5 %, angle de la fente connu \* | 98 % | 100 % |
+
+Dans aucun de ces univers inventés le test ne se trompe de sens plus de 2 fois sur 100.
+
+### L'ajustement, à titre indicatif
+
+Le protocole disait de m'arrêter. J'ai quand même ajusté les vraies vitesses, pour savoir de quel côté elles penchent. **Ces chiffres ne valent pas un verdict.**
+
+| | D (il fallait 9) | λ |
+| :--- | --: | --: |
+| **Les cinq galaxies** | **+11,2** | **0,06** (−1,00 à 0,77) |
+| Le second agent, avec un autre programme (avant les corrections ci-dessous) | +12,4, contre 12,0 pour moi | 0,00 (−0,91 à 0,71) |
+| Sans la lumière | +0,2 | libre |
+| a₀ = 0,87 | +17,2 | 0,05 |
+| Erreurs de 8 % | +7,1 | −0,02 |
+| Étoiles à ± 0,25 dex | +11,0 | −0,01 |
+| Masse du halo liée à celle des étoiles | +34,2 | −0,07 |
+| **Sans J1331** | **+5,8** | 0,05 |
+| Avec J0841, écartée d'avance | +40,7 | 0,05 |
+| Projection libre à 5 %, puis 10 % \* | +6,8, puis +4,2 | à 10 % : −1,48 à 1,11 |
+| Disques plus légers permis, jusqu'à un quart d'une masse de Chabrier \* | +8,8 | 0,06 |
+
+**Ce que ce tableau dit :**
+- **Le signal vient de la lumière.** Sans elle, le gaz seul ne dit rien.
+- **Aucun contrôle ne change de signe,** mais plusieurs passent sous 9. Si la projection est inconnue à 10 %, des phonons à pleine force redeviennent permis.
+- **Les étoiles comptent.** Avec des phonons, la masse des disques bute sur la limite basse que j'avais fixée. C'est le Chercheur qui l'a signalé.
+
+### Ce que la lumière verrait
+
+Avec des phonons à pleine force, la lumière ne sentirait que 81 à 85 % de la gravité du gaz au rayon d'Einstein, et 43 à 74 % aux rayons où la rotation est mesurée. **L'écart se voit donc surtout loin du centre, là où la loupe ne mesure rien.** Gemini avait prévenu de ce point.
+
+### Cas connus
+
+| | Moi | Attendu |
+| :--- | --: | --: |
+| Masse dans le rayon d'Einstein, six loupes | égale à 0,3 à 3,2 % près | masses publiées |
+| Étoiles de J0915, J0955, J1251, J1331 (log) | 10,95 ; 11,05 ; 11,35 ; 11,38 | 10,94 ; 11,14 ; 11,35 ; 11,37 |
+| **Étoiles de J2141 (log)** | **11,15** | **10,99, à 0,1 près : manqué** |
+
+Le cas que j'avais choisi d'avance est manqué. Une étude plus précise de la même galaxie donne 11,12 (arXiv:1201.1692), mais je ne change pas de référence après coup. C'est une deuxième raison de ne pas conclure.
+
+### Écarts au protocole
+
+1. **L'effet de projection.** Je devais le calculer moi-même. Pour les quatre galaxies lues sur la figure, l'angle de la fente n'est publié nulle part. J'ai pris l'effet total tracé par les auteurs, et je l'ai décidé avant tout ajustement. Les auteurs ont réglé cet angle en supposant la même gravité pour tous. Le second agent a vérifié que cela ne fabrique pas de faux rejet, et que seule J1331 en dépend vraiment.
+2. **Deux valeurs corrigées après relecture.** L'aplatissement de J0915 était faux (0,46, pas 0,74) et j'oubliais l'inclinaison de J2141 (2 %). D passe de 12,0 à 11,2.
+
+### Verdicts
+
+| | Prédiction | Confiance | Résultat |
+| :--- | :--- | --: | :-: |
+| A1 | Verdict « phonons rejetés » | 50 % | ✗ (pas de verdict) |
+| A2 | λ = 1 est hors de l'intervalle à 95 % | 60 % | oui, non comptée |
+| A3 | λ = 0 est dans l'intervalle à 95 % | 85 % | oui, non comptée |
+| A4 | La masse d'étoiles de J2141 est retrouvée à 0,1 dex | 75 % | non, non comptée |
+| A5 | Le χ² est acceptable | 80 % | oui, non comptée |
+| A6 | Le verdict ne change pas avec a₀ = 0,87 | 85 % | oui, non comptée |
+| A7 | Sans la lumière, D reste entre −4 et 4 | 70 % | oui, non comptée |
+
+**0 sur 1.** Les prédictions A2 à A7 viennent d'un ajustement que le protocole me disait de ne pas faire. Je les affiche sans les compter, à la demande du second agent.
+
+**Pari de Gemini (H1), non compté non plus.** Au rayon d'Einstein, la lumière voit 99 % de la gravité du gaz à la meilleure valeur de λ. Mais elle en verrait encore 83 % avec les phonons : mon critère de 80 % ne séparait rien. C'est mon erreur, pas la sienne.
+
+### Les parts
+
+| Matière noire | Avant | Après | Gemini |
+| :--- | --: | --: | --: |
+| Une ou plusieurs particules | 92,0 % | 92,0 % | 91,0 % |
+| Hybride, dont la VCG | 2,0 % | 2,0 % | 0,8 % |
+| MOND | 3,0 % | 3,0 % | 2,5 % |
+| Trous noirs du Big Bang | 2,5 % | 2,5 % | 4,2 % |
+| Autre | 0,5 % | 0,5 % | 1,5 % |
+
+### Réserves, toujours à citer
+
+- cinq galaxies, 19 vitesses, dont 13 relevées sur une figure (à 3 km/s près) ;
+- gaz froid non compté, halo en boule, disque mince ;
+- un halo ordinaire, MOND et la loi de la VCG passent tous ce test si la lumière y sent la même gravité que le gaz. **Ce n'est donc pas un soutien à la VCG ;**
+- relu par un second agent, qui est le même modèle d'IA : ce n'est pas une vérification indépendante.
+
+### Ce que ce tour change
+
+1. **La question reste ouverte, mais on sait comment la fermer :** des cartes complètes de vitesse pour une dizaine de spirales qui font loupe, au lieu d'une seule fente.
+2. **La meilleure zone n'est pas le centre.** Il faut une rotation mesurée loin et une loupe précise.
+3. **Suite :** chercher si de telles cartes existent déjà pour ces galaxies.

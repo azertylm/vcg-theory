@@ -77,3 +77,53 @@ L'oubli pousse vers « même gravité ». **Remède :** le modéliser ; cela tie
 ## Débat 1 : la décision
 
 Accord complet sur le protocole. Le flou est modélisé, le verdict porte sur λ et non sur « même gravité », et il n'y a pas de verdict si les deux modèles échouent. Le reste est dans la section 1 de la note V108.
+
+## Débat 2, échange 1 : le Sceptique (mot pour mot)
+
+| | Toi | Moi (force brute, sans optimiseur) |
+| :-- | --: | --: |
+| Puissance, λ=0 puis λ=1 vrai | 38 et 38 % | 43 et 32 % (100 tirages) |
+| D | 12,0 | 12,4 |
+| λ | 0,04 [−1,03 ; 0,75] | 0,00 [−0,91 ; 0,71] |
+| D, projection libre à 10 % | 4,5 | 4,0 |
+
+L'arrêt est confirmé. Points de la figure relus à l'œil : justes. Rayons et masses de loupe : cohérents à 3 %.
+
+**1. La phrase sur l'angle est trop large.** Fente sur le grand axe et rapports d'axes publiés (0,46 pour J0915, point 4) : je retrouve le rapport des auteurs à 3 % près pour J0915, J0955 et J1251. Seule J1331 dépend de l'angle (21 % d'écart). Sans elle et sans nombre réglé par les auteurs, D ≈ 8, ou 5 si ce rapport est libre à 5 %. Et dans 60 tirages où λ=1, régler la projection à λ=0 (± 10 %) ne donne jamais D ≥ 9. **Remède :** « ce penchant vient pour moitié de J1331, dont l'angle n'est pas publié ».
+
+**2. « Vers la même gravité » dit trop :** λ=0,7 reste permis. **Remède :** « contre des phonons à pleine force ».
+
+**3. La conclusion tait le contrôle manqué** (11,15 contre 10,99). **Remède :** le dire ; citer aussi [SWELLS IV](https://arxiv.org/abs/1201.1692), plus précis : 11,12 (+0,05/−0,09), sans repêcher A4.
+
+**4. J0915 : `disc_q` 0,74 est impossible.** Il donne sin i = 0,69, sous le rapport de 0,85 à 0,91. [SWELLS I](https://arxiv.org/pdf/1104.5663) ne nomme pas cette ligne ; son rapport SDSS, 0,46, convient. **Remède :** 0,46 (D baisse de 0,4).
+
+**5. J2141 : sin i (0,98) oublié.** Vitesses brutes (ligne 307) contre modèle « divided by sin i » (ligne 185). Effet sur D : nul. **Remède :** corriger.
+
+**6. Scores.** Le protocole disait « j'arrête ». **Remède :** A1 fausse ; A2 à A7 et H1, tirées de l'ajustement, notées à part.
+
+**Verdict : À CORRIGER.** « Pas de verdict » et « parts inchangées » tiennent.
+
+Scripts : `/tmp/t58_sceptique/` (`conv.py`, `p2.py`, `geo.py`, `axe.py`).
+
+## Débat 2, échange 1 : le Chercheur (mot pour mot)
+
+*Il a reçu les résultats recalculés avec les corrections du Sceptique.*
+
+**J'accepte la conclusion, avec trois ajouts.** « Pas de verdict » et « parts inchangées » tiennent.
+
+**Je cède** sur les six points. A1 est fausse. Ma puissance annoncée (67 %) était trop optimiste : 42 %.
+
+**Je défends :** sans la loupe, D = 0,15 ; le signal vient donc bien de la lumière. D reste positif dans les 14 contrôles. J0841 reste exclue, même si D vaut 40,7 avec elle.
+
+**À ajouter :**
+1. « La masse d'étoiles de J2141 n'est pas retrouvée : 11,15 contre 10,99, pour 0,1 dex permis. » C'est une deuxième raison de ne pas conclure.
+2. « Si la projection est libre à 10 %, λ=1 redevient permis (D = 4,2 ; contrôle après coup). »
+3. Pour les dix spirales : « dans 98 et 100 % de 40 tirages, angle de fente supposé connu ».
+
+**Réserve nouvelle, à écrire :** à λ=1, la masse des disques bute sur la borne basse que j'avais proposée (½ Chabrier). D dépend donc de ce choix.
+
+## Débat 2 : la décision
+
+- **Les six points du Sceptique et les trois ajouts du Chercheur sont acceptés,** et tout est recalculé : D = 11,2 au lieu de 12,0, puissance de 42 % au lieu de 38.
+- **Sa réserve sur la masse des disques est calculée :** avec une limite deux fois plus basse, D tombe à 8,8, sous le seuil.
+- **Accord sur « pas de verdict » et sur les parts inchangées.** Aucun désaccord à soumettre à Gemini.

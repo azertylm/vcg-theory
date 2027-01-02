@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 57](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -163,6 +163,16 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 *Détails et réserves dans la [note V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md).*
 
+**Ce que le tour 58 a trouvé :**
+
+- **Pas de verdict.** Cinq galaxies spirales qui font loupe peuvent être pesées deux fois, par la lumière et par le gaz. Mais il y a trop peu de mesures publiées : le test n'aurait vu la réponse que dans 42 % des cas.
+- **À titre indicatif,** les données penchent contre une force à pleine puissance que la lumière ne sentirait pas. La moitié de ce penchant vient d'une seule galaxie.
+- **On sait ce qui trancherait :** une dizaine de ces galaxies, avec des cartes complètes de vitesse.
+
+![La lumière et le gaz : les données penchent, sans trancher](img/tour58_lumiere_gaz_fr.png)
+
+*Détails et réserves dans la [note V108](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md).*
+
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
@@ -178,7 +188,7 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 **La dernière porte, AeST avec un petit Q₀, se ferme au tour 55** ([V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)), sous réserve d'un calcul à faire vérifier.
 
-**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Les points faibles sont la lumière, qui ne sent pas sa force, et la conservation du condensat.
+**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Les points faibles sont la lumière, qui ne sent pas sa force, et la conservation du condensat. Le [tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) a cherché à trancher le premier, sans y arriver faute de mesures.
 
 ## Ce qui réfuterait la VCG
 
@@ -213,3 +223,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 1er janvier 2027 | [Tour 55](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) : AeST avec un petit Q₀. Un seul coin reste possible, et les pulsars le ferment (calcul à vérifier) |
 | 1er janvier 2027 | [Tour 56](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) : la matière noire superfluide. Elle se calme au bon endroit, mais il manque l'énergie pour former le cœur |
 | 2 janvier 2027 | [Tour 57](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) : un halo qui se condense, à énergie conservée. Le cœur se forme, mais la force des phonons reste un problème |
+| 2 janvier 2027 | [Tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) : la lumière et le gaz dans cinq spirales qui font loupe. Pas de verdict, les mesures publiées sont trop peu nombreuses |

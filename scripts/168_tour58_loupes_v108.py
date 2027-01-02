@@ -192,17 +192,23 @@ class Lens:
 
 # --- fit ----------------------------------------------------------------------------------------------------------------------------------------------------------
 
+def width(c, L):
+    """Width of the unknown projection factor ; J2141 has a published inclination and its slit lies on the major axis."""
+    return 0.0 if L.name == "J2141" else c.get(f"projection_{L.name}", c.get("projection", 0.0))
+
+
 def residuals(p, lenses, data, c, lam):
     """data: (speeds, errors, mass in the critical curve, relative error, log bulge, log disc from the colours with a Chabrier mass function, log halo)."""
     n = len(lenses)
     q, ab, ad = p[: 5 * n].reshape(n, 5), p[5 * n], p[5 * n + 1]
     la, r = p[-1] if lam is None else lam, []
-    k = p[5 * n + 2: 6 * n + 2] if c.get("projection") else np.zeros(n)     # after the fact: one unknown projection factor per galaxy
+    wide = [width(c, L) for L in lenses]                                     # after the fact: one unknown projection factor per galaxy
+    k = p[5 * n + 2: 6 * n + 2] if any(wide) else np.zeros(n)
     for L, d, (lb, ld, lm, lc, g), s in zip(lenses, data, q, k):
         v, m = L.see(lb, ld, lm, lc, g, la, c["a0"])
         r += [*((v * (1 + s) - d["v"]) / d["ev"])]
-        if c.get("projection") and L.name != "J2141":
-            r.append(s / c["projection"])
+        if width(c, L):
+            r.append(s / width(c, L))
         if c["use_lens"]:
             r.append((m / d["m"] - 1) / d["em"])
         r += [(lc - conc(lm)) / c["conc"], (lb - d["sps"][0] - ab) / c["stars"], (ld - d["sps"][1] - ad) / c["stars"]]
@@ -223,8 +229,8 @@ def fit(lenses, data, c, lam, starts=STARTS, warm=()):
         lo += [d["sps"][0] - 1.5, d["sps"][1] - 1.5, 9.0, 0.0, 0.0]
         hi += [d["sps"][0] + 1.5, d["sps"][1] + 1.5, 14.5, 2.0, c["slope_max"]]
     lo, hi = lo + [c["imf"][0]] * 2, hi + [c["imf"][1]] * 2
-    free = [0.0] * len(data) if c.get("projection") else []
-    lo, hi = lo + [-0.6 * (L.name != "J2141") - 1e-3 for L, _ in zip(lenses, free)], hi + [0.6 * (L.name != "J2141") + 1e-3 for L, _ in zip(lenses, free)]
+    free = [0.0] * len(data) if any(width(c, L) for L in lenses) else []
+    lo, hi = lo + [-0.6 * (width(c, L) > 0) - 1e-3 for L, _ in zip(lenses, free)], hi + [0.6 * (width(c, L) > 0) + 1e-3 for L, _ in zip(lenses, free)]
     if lam is None:
         lo, hi = lo + [-1.5], hi + [3.0]
     lo, hi = np.array(lo), np.array(hi)
@@ -299,12 +305,13 @@ def observed(names=None, c=None, own_slit=False, gas=None, inc_shift=0.0):
     D, c = yaml.safe_load(open(os.path.join(BASE, "data", "literature", "paris_v44.yaml"), encoding="utf-8"))["round58_data"], c or P["fit"]
     lenses, data = [], []
     for n in names or P["lenses"]:
-        q, d = P["geometry"].get(n) or D[f"geometry_{n}"], D["lenses"][n]
+        q, d = dict(P["geometry"].get(n) or D[f"geometry_{n}"]), D["lenses"][n]
+        q["disc_q"] = D["disc_q_corrected"].get(n, q["disc_q"])
         kpc = comoving(q["z"]) / (1 + q["z"]) * ASEC
         b = d["einstein"][0] * kpc
         if n in D["rotation_table"]:
             t = np.array(D["rotation_table"][n])
-            r, v, e, f = t[:, 0], t[:, 1], t[:, 2], np.ones(len(t))
+            r, v, e, f = t[:, 0], t[:, 1], t[:, 2], np.full(len(t), math.sin(math.radians(q["inc"] + inc_shift)))      # seen speeds, not corrected for the inclination
         else:
             r, v, e = [], [], []
             for x, v1, e1, v2, e2 in D["rotation_figure"][n]:
@@ -439,10 +446,16 @@ def real():
 def after():
     """Added after the result: the projection factor of four galaxies comes from a model with lambda = 0, so let it be free ; and what a better sample would do."""
     out = {"projection_free": {}}
+    if os.path.exists(RES("apres_coup")):                                  # ten fictitious lenses: long, and independent of the data
+        old = json.load(open(RES("apres_coup"), encoding="utf-8"))
+        out.update({k: old[k] for k in ("power_ten_lenses_5_percent",) if k in old})
     for s in (0.05, 0.1, 0.2):
         r = analyse(projection=s, full=s == 0.1)
         out["projection_free"][str(s)] = r
         print("projection", s, "D", round(r["D"], 2), "lambda", round(r["lambda"], 2), r.get("interval_95"), flush=True)
+    # asked by the first agent: at lambda = 1 the discs sit on the lower bound of the protocol (half a Chabrier mass)
+    out["lower_bound_of_the_stars"] = {str(lo): analyse(imf=[lo, P["fit"]["imf"][1]])["D"] for lo in (-0.3, -0.6, -1.2)}
+    print("lower bound", out["lower_bound_of_the_stars"], flush=True)
     L, d = observed()
     c = {**P["fit"], "projection": 0.1}
     f = three(L, d, c)
@@ -452,9 +465,14 @@ def after():
     out["power_real_with_projection_0.1"] = power_real(n=60, projection=0.1)
     print(json.dumps(out["power_real_with_projection_0.1"]), flush=True)
     save(out, "apres_coup")
-    out["power_ten_lenses_5_percent"] = power(n=40, names=P["lenses"] * 2)
-    print(json.dumps(out["power_ten_lenses_5_percent"]), flush=True)
+    out["power_real_with_projection_of_J1331_only"] = power_real(n=60, projection_J1331=0.2)
+    print(json.dumps(out["power_real_with_projection_of_J1331_only"]), flush=True)
+    r = out["projection_of_J1331_free"] = analyse(projection_J1331=0.2, full=True)
+    print("J1331 free: D", round(r["D"], 2), "lambda", round(r["lambda"], 2), r["interval_95"], flush=True)
     save(out, "apres_coup")
+    if "power_ten_lenses_5_percent" not in out:
+        out["power_ten_lenses_5_percent"] = power(n=40, names=P["lenses"] * 2)
+        save(out, "apres_coup")
 
 
 PUBLISHED = {"J0915": 10.94, "J0955": 11.14, "J1251": 11.35, "J1331": 11.37, "J2141": 10.99}      # log stars, lens and rotation together, same gravity: arXiv:1206.4310v2 (table 2), arXiv:1101.1622
