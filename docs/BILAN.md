@@ -57,8 +57,8 @@
 
 | Matière noire | Claude | Gemini |
 | :--- | --: | --: |
-| Une ou plusieurs particules | 92,5 % | 91,0 % |
-| Théories mixtes, dont la VCG | 1,5 % | 0,8 % |
+| Une ou plusieurs particules | 92,5 % | 91,4 % |
+| Théories mixtes, dont la VCG | 1,5 % | 0,4 % |
 | MOND seul | 3,0 % | 2,5 % |
 | Trous noirs nés du Big Bang | 2,5 % | 4,2 % |
 | Autre | 0,5 % | 1,5 % |

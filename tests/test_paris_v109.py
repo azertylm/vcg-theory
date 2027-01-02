@@ -25,6 +25,7 @@ def test_protocol_is_frozen():
         t = fh.read()
     assert hashlib.sha256(t[t.index("## 1. Protocole"):t.index("## 2. Résultats")].strip().encode()).hexdigest() == PROTOCOL
 
+
 def test_known_cases():
     r, p = _result("controles"), _round()["published"]
     assert abs(r["desi_dr2_cmb"]["gain"] - p["desi_cmb_gain"]) < 0.5
@@ -73,3 +74,12 @@ def test_the_slope_sits_inside_des():
     w = _result("sachant")["where_the_slope_sits_mmag"]
     (a, ea, *_), (b, eb, *_) = w["other_telescopes_below_0.1_minus_DES_0.1_0.3"], w["inside_DES_below_0.3_minus_above"]
     assert abs(a) < ea and abs(b) > 4 * eb
+
+
+def test_bets_given_before_the_data():
+    r, t = _round(), _result("pari")["per_tracer"]
+    c, b, d = t["constant"], t["varying_desi_cmb"], t["varying_dovekie"]
+    w = ((0.73, c), (0.14, b), (0.13, d))                                    # constant and another explanation ; varying, half each ; coupled black holes with the first
+    up, down = (sum(p * u[k] for p, u in w) for k in ("grows", "melts"))
+    assert [round(100 * x) for x in (up, 1 - up - down, down)] == r["bets_2027"]["claude"]
+    assert all(abs(sum(v) - 100) < 1e-9 for v in r["bets_2027"].values())

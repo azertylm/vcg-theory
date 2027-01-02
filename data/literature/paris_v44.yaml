@@ -1257,6 +1257,7 @@ gallery:                                                             # ranges dr
     distant_probes: {range: [3.0e+22, 3.0e+23], source: "note V96 (700 shared bursts, if bursts are small enough)"}
     hot_stars: {range: [1.0e+23, 3.5e+23], source: "note V94 (hot subdwarfs of the Small Magellanic Cloud, Rubin, 150 h)"}
   example_galaxy: NGC3198
+  bets_2027: {gemini: [25.0, 33.0, 42.0], claude: [20.0, 41.0, 39.0]}    # grows, in between, melts ; given on 2 January 2027, before the data
 
 round60:
   source: "note V110 ; superfluid dark matter: Berezhiani and Khoury 2015 (arXiv:1507.01019, temperature law and equations 16, 17, 22, 98 to 108), Mistele 2020 (arXiv:2009.03003) ; limits on a constant repulsion: Li, Rindler-Daller and Shapiro 2014 (arXiv:1310.6061), Hartman, Winther and Mota 2022 (arXiv:2108.07496), Diez-Tejedor et al. 2014 (arXiv:1404.1054) ; baryonic Tully-Fisher slope: Lelli et al. 2019 (arXiv:1901.05966) ; read through page summaries. Lyman-alpha data: round50"

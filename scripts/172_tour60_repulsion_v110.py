@@ -6,7 +6,8 @@
     python scripts/172_tour60_repulsion_v110.py draco      # quelques secondes, épreuve B (pour information) : les galaxies naines
     python scripts/172_tour60_repulsion_v110.py pente      # quelques secondes, épreuve C : a0 dépend-il de la vitesse dans SPARC ?
     python scripts/172_tour60_repulsion_v110.py apres_coup # environ 3 min : contrôles ajoutés après le résultat
-Sorties : results/tour60_{controles,jeune,draco,pente,apres_coup}_v110.json.
+    python scripts/172_tour60_repulsion_v110.py densite    # quelques secondes : une bascule qui ne regarde que la densité (complément, idée de Gemini)
+Sorties : results/tour60_{controles,jeune,draco,pente,apres_coup,densite}_v110.json.
 
 Distances en kpc, vitesses en km/s, masses en Msun. Un champ complexe qui tourne, V = m^2 A^2 / 2 + g A^n / n, charge conservée : n = 4 donne P = K rho^2, n = 6 donne P = K rho^3.
 """
@@ -439,5 +440,28 @@ def after():
     return out
 
 
+def density_switch():
+    """Idea of Gemini after the result: can a switch that only looks at the density do it? It must let the repulsion act at the centre of a large core, so it also lets it act in the young Universe as soon as that density is reached."""
+    J, out = json.load(open(RES("jeune"), encoding="utf-8")), {}
+    mean = lambda z: OC * RHO * (1 + z) ** 3  # noqa: E731
+    ev = lambda x, y: y[0]  # noqa: E731
+    ev.terminal, ev.direction = True, -1
+    s = solve_ivp(lambda x, y: [y[1], -max(y[0], 0) ** 0.5 - 2 * y[1] / x], (1e-6, 60), [1, 0], events=ev, rtol=1e-10, atol=1e-12)
+    w = s.t_events[0][0] ** 2 * -s.y_events[0][0][1]
+    for name, (gamma, K) in SETTINGS.items():
+        row = {"allowed_density": mean(J["switch_on"][name]), "allowed_z": J["switch_on"][name]}
+        for m in (1e11, 1e12):
+            if gamma == 2:
+                rho = math.pi * m / (4 * (math.pi * math.sqrt(K / (2 * math.pi * G))) ** 3)
+            else:
+                rho = (m / (4 * math.pi * (1.5 * K / (4 * math.pi * G)) ** 1.5 * w)) ** 0.4
+            z = (rho / mean(0)) ** (1 / 3) - 1
+            row[f"core_{m:.0e}"] = {"central_density": rho, "over_allowed": rho / row["allowed_density"], "same_density_at_z": z, "delta_chi2": lyman(Dark(gamma, K, z))["delta_chi2"] if z > 3.2 else 0.0, "universe_at_z_15000_over_core": mean(15000) / rho}
+        out[name] = row
+    save(out, "densite")
+    print(json.dumps(rnd(out, 3), indent=1))
+    return out
+
+
 if __name__ == "__main__":
-    {"checks": checks, "jeune": young, "draco": draco, "pente": slopes, "apres_coup": after}[sys.argv[1]]()
+    {"checks": checks, "jeune": young, "draco": draco, "pente": slopes, "apres_coup": after, "densite": density_switch}[sys.argv[1]]()

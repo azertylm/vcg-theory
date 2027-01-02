@@ -213,3 +213,22 @@ La règle écrite d'avance s'applique : « répulsion constante et loi publiée 
 1. **La piste superfluide perd ses deux versions simples :** répulsion constante, et loi publiée.
 2. **Une cible chiffrée pour la suite :** la répulsion doit s'allumer tard, après z = 8 à 25 selon le réglage, et rester presque éteinte avant.
 3. **La question de fond reste la même depuis le tour 36 :** qu'est-ce qui allume la bascule ? Il faut une cause tirée de la théorie, pas une loi ajoutée.
+
+### Complément du 2 janvier 2027, après la réponse de Gemini
+
+*Vérifié par Claude seul, sans le second agent, pour économiser les tokens. Tout est donc « après coup ».*
+
+- **La condition du verdict tient un peu mieux.** Gemini ne voit, dans la théorie publiée, aucune raison pour que la pression disparaisse avant z = 15 000. Et la matière noire existait sans doute déjà : pour une famille de modèles où elle naît tard, il faut qu'elle soit née avant z = 100 000 environ (Sarkar, Das et Sethi, arXiv:1410.7129, lu en résumé).
+- **La sortie que voit Gemini :** la théorie pourrait changer de forme à très haute densité. À z = 15 000, la matière noire était 70 à 190 millions de fois plus dense qu'au centre d'un cœur (réglage du tour 57 ; Gemini disait 1 à 10 millions). C'est concevable, mais personne n'a écrit cette théorie.
+- **Ce résultat n'est pas à présenter comme nouveau.** Gemini pense qu'il comble un trou, mais il dit aussi ne pas savoir si une étude existe déjà.
+
+**Une bascule qui ne regarde que la densité échoue pour les plus gros cœurs (idée de Gemini, chiffrée ici).** Elle doit laisser agir la répulsion au centre d'un grand cœur. Elle la laisse donc agir aussi dans l'Univers jeune, dès qu'il a la même densité : trop tôt.
+
+| Réglage | Permise seulement après | Cœur de 10¹² soleils : elle agit dès | Cœur de 10¹¹ soleils : elle agit dès |
+| :--- | --: | --: | --: |
+| densité², 43,4 kpc | z = 24 | z = 65 ✗ | z = 30 ✗ |
+| densité², 156 kpc | z = 8 | z = 17 ✗ | z = 8 ✓ |
+| densité³, réglage du tour 57 | z = 25 | z = 35 ✗ | z = 25 ✗, de peu |
+| densité³, réglage des auteurs | z = 14 | z = 19 ✗ | z = 14 ✗, de peu |
+
+**Une bascule par la vitesse des particules échappe à cet argument.** Mais un condensat est presque sans vitesse, comme la matière noire de l'Univers jeune. Il faudra donc dire pourquoi la répulsion y serait allumée. C'est une question pour un prochain tour, pas un résultat.
