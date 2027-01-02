@@ -1,6 +1,6 @@
 # Note V109 — Tour 59 : l'énergie noire est-elle vraiment constante ?
 
-[← V108](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V108](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V110 →](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md)
 
 *Idée de Valentin Richaud. Travail de Claude (IA), exploratoire et non relu. Ce tour ne teste pas la VCG : elle met l'énergie noire à la main et ne l'explique pas.*
 

@@ -1,0 +1,38 @@
+{
+ "galaxies": 123,
+ "by_upsilon": {
+  "0.4": {
+   "raw": 0.33666,
+   "corrected": 0.48615,
+   "error": 0.094437,
+   "error_bootstrap": 0.094437,
+   "scatter_log_v": 0.064201,
+   "upper_95": 0.64103,
+   "law_rejected": false
+  },
+  "0.5": {
+   "raw": 0.2473,
+   "corrected": 0.39365,
+   "error": 0.09812,
+   "error_bootstrap": 0.09812,
+   "scatter_log_v": 0.062359,
+   "upper_95": 0.55456,
+   "law_rejected": false
+  },
+  "0.6": {
+   "raw": 0.17391,
+   "corrected": 0.31785,
+   "error": 0.099042,
+   "error_bootstrap": 0.099042,
+   "scatter_log_v": 0.061104,
+   "upper_95": 0.48028,
+   "law_rejected": false
+  }
+ },
+ "published_slope_3.85_gives": 0.15,
+ "law_from_halo_mass": {
+  "0.67": 0.4,
+  "0.93": 0.53476,
+  "1.00": 0.57143
+ }
+}

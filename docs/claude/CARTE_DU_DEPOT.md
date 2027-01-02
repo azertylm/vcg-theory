@@ -71,6 +71,7 @@ vcg-theory/
 ├── docs/NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md  # Note V107, tour 57 : simulation d'un halo qui se condense, à énergie conservée
 ├── docs/NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md  # Note V108, tour 58 : la lumière et le gaz dans cinq spirales qui font loupe, pas de verdict
 ├── docs/NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md  # Note V109, tour 59 : l'énergie noire est-elle constante ? Pari gelé pour 2027, étalonnage des supernovas
+├── docs/NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md  # Note V110, tour 60 : la répulsion d'un superfluide dans l'Univers jeune, répulsion constante et loi publiée fermées
 ├── docs/TOURS_EN.md                            # Résumé anglais, une entrée par tour (sorti du README)
 ├── docs/recueils/                              # Recueil des Notes V46-V50 (PDF archivé tel quel, non recalculé) et sa liste de corrections
 ├── docs/NOTE_V45_CASSINI_Q2.md                 # Note V45 : test pré-enregistré de μ₂D contre Cassini (sections 1-8 gelées par empreinte), verdict EXCLU en QUMOND non filtré
@@ -249,6 +250,8 @@ vcg-theory/
 │   ├── 169_tour58_figure_v108.py               # Tour 58 (quelques secondes) : image « pas de verdict »
 │   ├── 170_tour59_energie_noire_v109.py        # Tour 59 (≈ 13 min en tout, hors audit, données CobayaSampler) : options checks, pari, marche, tableau, apres_coup, relecture, sachant ; tests/test_paris_v109.py
 │   ├── 171_tour59_figure_v109.py               # Tour 59 (quelques secondes) : image « les mêmes supernovas, deux étalonnages »
+│   ├── 172_tour60_repulsion_v110.py            # Tour 60 (≈ 1 min en tout, hors audit) : options checks, jeune, draco, pente, apres_coup ; tests/test_paris_v110.py
+│   ├── 173_tour60_figure_v110.py               # Tour 60 (quelques secondes) : image « la répulsion ne s'éteint pas assez »
 │   ├── notes_tours.py                          # Recolle les notes V51 à V77 et vérifie l'empreinte de l'ancienne V44
 │   ├── tour12_likelihoods.py                   # Tour 12 : croissance (DESI, SDSS) et supernovas DES-Dovekie
 │   ├── tour11_likelihoods.py                   # Tour 11 : vraisemblances CMB, lentillage, BAO en numpy, et leurs contrôles
