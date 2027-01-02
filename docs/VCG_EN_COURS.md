@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 1er janvier 2027, après le [tour 57](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 57](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -153,10 +153,11 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 **Ce que le tour 57 a trouvé :**
 
-- **Le cœur superfluide se forme tout seul,** sans apport d'énergie : 34 à 39 kpc en 10 milliards d'années, dans une simulation simple, en boule. Il contient toutes les étoiles mesurées dans 94 à 97 % des 175 galaxies.
+- **Le cœur superfluide se forme,** sans apport d'énergie : 28 à 31 kpc en 10 milliards d'années, dans une simulation simple, en boule.
+- **Il est presque assez grand.** Il contient le dernier rayon mesuré dans 94 % des 175 galaxies dans un scénario, 88 % dans l'autre. Il en fallait 90.
 - **C'est le calme qui manquait à toutes les versions de la VCG.** Il vient d'une cause connue, et il épargne les amas.
-- **Le prix est la lumière.** Elle ne sent pas la force des phonons. Entre 10 et 30 kpc, elle ne verrait que 30 à 53 % de la gravité que sentent les étoiles. Deux tests publiés vont déjà contre la théorie.
-- **Une future VCG devrait se condenser comme ce fluide, mais avec une force que la lumière sent aussi.**
+- **Mais la force est mal faite.** La lumière ne la sent pas, et elle finit par détruire le condensat, en un milliard d'années environ selon une estimation publiée.
+- **Une future VCG devrait se condenser comme ce fluide, avec une force que la lumière sent aussi et qui laisse le condensat en place.**
 
 ![Sans gagner ni perdre d'énergie, le cœur superfluide se forme](img/tour57_coeur_fr.png)
 
@@ -177,7 +178,7 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 **La dernière porte, AeST avec un petit Q₀, se ferme au tour 55** ([V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)), sous réserve d'un calcul à faire vérifier.
 
-**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Le point faible est la lumière, qui ne sent pas sa force.
+**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Les points faibles sont la lumière, qui ne sent pas sa force, et la durée de vie du condensat.
 
 ## Ce qui réfuterait la VCG
 
@@ -211,4 +212,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 1er janvier 2027 | [Tour 54](NOTE_V104_TOUR_54_LA_DATE_DE_DEPART.md) : aucune date de départ ne passe à la fois les galaxies et le lentillage. La version à un seul champ est close. AeST suit la même équation quand la poussière bouge |
 | 1er janvier 2027 | [Tour 55](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md) : AeST avec un petit Q₀. Un seul coin reste possible, et les pulsars le ferment (calcul à vérifier) |
 | 1er janvier 2027 | [Tour 56](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) : la matière noire superfluide. Elle se calme au bon endroit, mais il manque l'énergie pour former le cœur |
-| 1er janvier 2027 | [Tour 57](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) : un halo qui se condense, à énergie conservée. Le cœur se forme ; le point faible devient la lumière |
+| 2 janvier 2027 | [Tour 57](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) : un halo qui se condense, à énergie conservée. Le cœur se forme, mais la force des phonons reste un problème |

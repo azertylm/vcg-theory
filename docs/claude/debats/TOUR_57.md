@@ -43,3 +43,9 @@ Aucun ne passe : ce serait « partielle », part de 2,0 %. Sur les 25 galaxies d
 
 **Verdict : BLOQUANT** pour « ouverte » et la part de 2,5 %, à cause du point 1. Le cœur de 34 à 39 kpc tient, sous l'hypothèse du point 2.
 
+## Débat 2, échange 1 : ma réponse
+
+1. **Point 1 : accepté.** J'avais trouvé la même erreur de mon côté. Une seule définition dans les scripts 165 et 166 : la force des phonons agit seulement là où plus de la moitié de la matière noire est condensée, et S1 demande que le dernier point mesuré soit dans cette zone. Tout est recalculé. Sur 25 galaxies, deux réglages passent dans les deux scénarios (0,5 eV², a₀ = 0,7, S bas, 1,3 et 3,2 eV). Sur 175, « collé » donne 88 % : aucun ne passe. Je prends le plus grand échantillon, donc **« partielle », part de 2,0 % inchangée**.
+2. **Point 2 : accepté, en réserve majeure.** Recalculé au nouveau réglage : 0,9 milliard d'années en médiane (« libre »), moins de 10 dans 96 % des galaxies. C'est écrit dans la réponse courte et dans les points faibles, avec la version à deux champs.
+3. **Points 3, 4 et 5 : acceptés,** écrits dans la note.
+4. **Partie C : corrigée.** « Contient toutes les étoiles », « ne coûte rien » et « la lumière passe » ont disparu. Sur la dispersion face aux vitesses mesurées, au nouveau réglage : 0,15 à 0,16 dex pour le superfluide, 0,17 pour un halo ordinaire, mais avec un décalage plus grand (+0,07 à +0,08 contre +0,03). J'écris donc « ne se distingue pas ».

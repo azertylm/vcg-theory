@@ -87,17 +87,23 @@ La limite de S2 passe de 0,10 à 0,06 dex, car un halo ordinaire (0,08 dex) pass
 
 ## 2. Résultats
 
-*Écrit le 1er janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+*Écrit le 2 janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
 
 ### La réponse courte
 
-- **Le cœur superfluide se forme, sans apport d'énergie.** Dans ma simulation, il atteint 34 à 39 kpc en 10 milliards d'années. Il contient toutes les étoiles mesurées dans 94 à 97 % des 175 galaxies.
-- **Je corrige donc le tour 56.** Il ne manquait pas 24 % d'énergie, mais 9 %. Et ce reste venait de la forme que j'avais imposée au cœur. Laissé libre, il en trouve une autre, un peu plus grande, qui ne coûte rien.
-- **Les étoiles et la lumière passent aussi,** avec un seul réglage pour toutes les galaxies : 5 réglages sur 60 passent tout, dans les deux scénarios.
-- **Verdict gelé : « ouverte ».** Ma part pour les théories mixtes passe de 2,0 à 2,5 %.
-- **Mais deux tests publiés sont contre cette théorie :** les étoiles de la Voie lactée et le lentillage. Ma simulation ne les efface pas.
+- **Le cœur superfluide se forme, sans apport d'énergie de l'extérieur.** Dans ma simulation, il atteint 28 à 31 kpc en 10 milliards d'années, avec un tiers de la matière noire condensé.
+- **Je corrige donc le tour 56.** Il ne manquait pas 24 % d'énergie, mais 9 %. Et ce reste venait de la forme que j'avais imposée au cœur.
+- **Est-il assez grand ? Presque.** Il contient le dernier rayon mesuré dans 94 % des galaxies si les particules chaudes circulent, et dans 88 % si elles restent sur place. Il en fallait 90 %.
+- **Verdict : « partielle ».** Les parts ne changent pas.
+- **Trois objections publiées restent entières :** les étoiles de la Voie lactée, le lentillage, et un condensat qui pourrait ne durer qu'un milliard d'années.
 
 ![Sans gagner ni perdre d'énergie, le cœur superfluide se forme](img/tour57_coeur_fr.png)
+
+### Une erreur corrigée avant de conclure
+
+**Mon premier résultat disait « ouverte ». Il était trop indulgent.** Je mesurais le cœur par son bord extérieur. Or, dans le scénario « collé », les petites galaxies gardent un centre non condensé de quelques kpc, et leurs étoiles sont dedans. J'y comptais quand même la force des phonons.
+
+Un second agent (le Sceptique) et moi avons trouvé cette erreur chacun de notre côté, avant la publication. J'ai appliqué le texte du protocole à la lettre, et tout recalculé : 12 réglages passent dans le scénario libre, 2 dans le scénario collé (7 avant). L'ancien balayage est gardé dans `tour57_simulation_premier_critere_v107.json`. L'échange est dans [le débat du tour 57](claude/debats/TOUR_57.md).
 
 ### Cas connus
 
@@ -108,9 +114,9 @@ La limite de S2 passe de 0,10 à 0,06 dex, car un halo ordinaire (0,08 dex) pass
 | Halo sans collision | inchangé à 0,3 % | inchangé |
 | Effondrement ordinaire : durée, en temps de collision | 277 | 290 |
 | Effondrement ordinaire : pente de la densité | −2,19 | −2,19 |
-| Énergie, aux réglages qui passent dans les deux scénarios | conservée à 0,0002 % près | 1 % |
+| NGC 3917 à 0,31 eV², par un autre chemin (le Sceptique, sans pas de temps) | 42 kpc | 40 à 45 kpc |
 
-Deux défauts ont été corrigés en route, avant le balayage : un départ impossible quand le cœur est minuscule, et des couches vides au centre qui arrêtaient le calcul. Deux fois plus de couches et des pas deux fois plus courts changent la taille du cœur de 2 % dans la galaxie testée (NGC 3917).
+L'énergie est conservée à mieux que 0,001 % aux réglages retenus, pour 1 % permis. Deux défauts de calcul ont été corrigés avant le balayage : un départ impossible quand le cœur est minuscule, et des couches vides au centre.
 
 ### Volet A. Le bilan du tour 56, refait
 
@@ -123,55 +129,52 @@ Deux défauts ont été corrigés en route, avant le balayage : un départ impos
 
 ### Volet B. La simulation
 
-**Ce qui se passe.** Le centre se calme le premier et se condense. Le condensat pousse, s'étale et repousse la matière du centre. L'énergie vient du mouvement des particules, qui diminue. En 10 milliards d'années, un tiers de la matière noire est condensé.
+**Ce qui se passe.** Le centre se calme le premier et se condense. Le condensat pousse, s'étale et repousse la matière du centre. L'énergie vient du mouvement des particules : elles en cèdent 4 % de celle du halo en médiane, jusqu'à 25 % et plus dans les petites galaxies \*.
 
-| Réglage (175 galaxies) | Scénario | Cœur | Étoiles dans le cœur | Étoiles, face à MOND | Lumière à 50 kpc | Passe ? |
+| Réglage (175 galaxies, particule de 1,3 eV) | Scénario | Cœur | S1 : dernier rayon dans le cœur | S2 : étoiles, face à MOND | S3 : lumière à 50 kpc | Passe ? |
 | :--- | :--- | --: | --: | --: | --: | :-: |
-| **Meilleur** : 0,31 eV², a₀ = 0,7, 1,3 eV | libre | 39 kpc | 97 % | +0,01 ± 0,05 dex | −0,03 dex | ✓ |
-| | collé | 34 kpc | 94 % | +0,03 ± 0,04 dex | −0,01 dex | ✓ |
-| **Auteurs** : 0,18 eV², a₀ = 0,87, 1,3 eV | libre | 60 kpc | 99 % | +0,03 ± 0,03 dex | −0,11 dex | ✓ |
-| | collé | 50 kpc | 99 % | +0,10 ± 0,03 dex | −0,03 dex | ✗ |
+| **0,5 eV², a₀ = 0,7** | libre | 31 kpc | 94 % | +0,02 ± 0,05 dex | −0,03 dex | ✓ |
+| | collé | 28 kpc | **88 %** | +0,02 ± 0,05 dex | −0,03 dex | ✗ |
+| 0,31 eV², a₀ = 0,7 | libre | 39 kpc | 97 % | +0,01 ± 0,05 dex | −0,03 dex | ✓ |
+| | collé | 34 kpc | 86 % | +0,02 ± **0,16** dex | −0,01 dex | ✗ |
+| Auteurs : 0,18 eV², a₀ = 0,87 | libre | 60 kpc | 99 % | +0,03 ± 0,03 dex | −0,11 dex | ✓ |
+| | collé | 50 kpc | **65 %** | **−0,16 ± 0,17** dex | −0,03 dex | ✗ |
 
-Sur 25 galaxies, 12 réglages passent dans le scénario libre, 7 dans le scénario collé, et 5 dans les deux. Ils demandent a₀ = 0,7 × 10⁻¹⁰ m/s², m²/α de 0,31 à 0,5 eV², et une particule de 1,3 à 3,2 eV. À 8 eV, le gaz chaud ne se condense pas assez au bord.
-
-**Les deux scénarios se ressemblent.** C'est rassurant, car ils sont opposés sur le sort des particules chaudes.
+**Comment j'ai tranché.** Sur les 25 galaxies du balayage, deux réglages passent dans les deux scénarios (92 % pour S1 en « collé »). Sur les 175, ils échouent de peu (88 %). Le protocole ne disait pas lequel des deux échantillons décide. Je prends le plus grand, et la conclusion la plus prudente.
 
 ### Ce résultat tient-il ? Contrôles après coup \*
 
-| Changement, au meilleur réglage (25 galaxies) | Libre | Collé |
+| Changement, au réglage 0,5 eV² (25 galaxies) | Libre | Collé |
 | :--- | :-: | :-: |
-| 5 ou 13 milliards d'années au lieu de 10 | ✓ | ✓ |
-| Chaleur 10 ou 100 fois mieux conduite | sans objet | ✓ |
-| Chaleur 10 fois moins bien conduite | sans objet | ✗ (étoiles +0,12 dex) |
-| Masse et concentration des halos tirées au hasard | ✓ | ✗ (étoiles +0,057 dex, pour 0,050 permis) |
-| Collisions 6,6 fois plus lentes (la formule de Gemini) | ✗ | ✗ |
+| Aucun | ✓ | ✓ |
+| 5 milliards d'années au lieu de 10 | ✓ | ✗ (88 %) |
+| 13 milliards d'années | ✓ | ✓ |
+| Masse et concentration des halos tirées au hasard | ✓ | ✓ |
+| Chaleur 10 ou 100 fois mieux conduite | sans objet | ✓ (96 à 100 %) |
+| Chaleur 10 fois moins bien conduite | sans objet | ✗ (60 %) |
+| Collisions 6,6 fois plus lentes (la formule de Gemini) | ✗ (88 %) | ✗ (84 %) |
 
-- **Le rythme des collisions compte.** Avec la formule de Gemini, plus lente, le bord bas de la fenêtre ne suffit plus. Mais la fenêtre du tour 56 dépend de la même formule, et se décalerait d'autant.
-- **Les amas restent ordinaires.** Leur cœur ne dépasse pas 9 % de leur rayon, et leur masse change de moins de 5 %.
-- **Face aux vitesses vraiment mesurées (25 galaxies), le superfluide ne fait pas mieux qu'un halo ordinaire :** +0,08 ± 0,18 et +0,05 ± 0,28 dex, contre +0,06 ± 0,14. Il suit mieux la loi MOND, pas mieux les galaxies.
+- **Tout se joue sur la façon dont la chaleur sort du centre.** Un superfluide la conduit sans doute mieux qu'un gaz ordinaire, mais je n'ai pas de source qui donne de combien.
+- **Les deux scénarios ne sont pas de vrais opposés.** Ils partagent le même halo et le même rythme de collisions. Et « collé » n'a les phonons ni dans son mouvement ni dans son énergie.
+- **S1 est en partie imposé.** La fenêtre du tour 56 était choisie pour calmer 90 % des galaxies jusqu'au dernier rayon mesuré.
+- **Les amas restent ordinaires :** cœur d'au plus 7 % de leur rayon, masse changée de moins de 6 %.
 
-### Le point faible : la lumière dans le cœur
+### Les trois points faibles
 
-**C'est la prédiction la plus forte de ce tour.** La lumière ne sent pas les phonons. Dans le cœur, elle devrait donc voir beaucoup moins de gravité que les étoiles \* :
-
-| Distance au centre | 10 kpc | 20 kpc | 30 kpc | dernier rayon mesuré |
-| :--- | --: | --: | --: | --: |
-| Gravité vue par la lumière / par les étoiles, libre | 30 % | 40 % | 47 % | 33 % |
-| Collé | 32 % | 44 % | 53 % | 37 % |
-| Halo ordinaire | 100 % | 100 % | 100 % | 100 % |
-
-Mon critère S3 ne regardait qu'au-delà de 50 kpc. Il ne voyait donc pas ce problème. **Une galaxie spirale qui dévie la lumière d'une galaxie lointaine, et dont on connaît la rotation, peut trancher.**
-
-**Deux tests publiés vont déjà dans ce sens :**
-- la Voie lactée préfère nettement la matière noire ordinaire (Lisanti et al. 2023, ln B ≈ 32, au moins 12 dans leurs tests). Dans ma simulation, les galaxies de cette taille ont un cœur bien plus grand que l'orbite du Soleil. Leur test s'applique donc ;
+**1. La lumière.** Elle ne sent pas les phonons. Dans le cœur, elle verrait donc bien moins de gravité que les étoiles \* : 33 à 35 % à 10 kpc, 48 à 51 % à 20 kpc. Un halo ordinaire donne 100 %. Mon critère S3 ne regardait qu'au-delà de 50 kpc, et ne voyait pas ce problème. **Une galaxie spirale qui fait loupe, et dont on connaît la rotation, peut trancher.** Deux tests publiés vont déjà contre la théorie :
+- la Voie lactée préfère nettement la matière noire ordinaire (Lisanti et al. 2023, ln B ≈ 32, au moins 12 dans leurs tests). Dans ma simulation, les galaxies de cette taille ont un cœur plus grand que l'orbite du Soleil. Leur test s'applique donc ;
 - le lentillage des galaxies est plus fort que ce que prévoit le superfluide (Mistele, McGaugh et Hossenfelder 2023).
+
+**2. La durée de vie \*.** La force qui attire les atomes brise la conservation du condensat (Mistele, arXiv:2009.03003, équation 13). À ce réglage, son estimation donne 0,9 milliard d'années en médiane, et moins de 10 dans 96 % des galaxies. **Ma simulation suppose que le condensat est conservé.** Dans la version simple de la théorie, cette hypothèse est donc fausse. Une version publiée à deux champs la rétablit : un champ porte le condensat, l'autre porte la force. Mon calcul du cœur lui ressemble plus : sans phonons, le cœur libre fait la même taille (32 kpc contre 31).
+
+**3. Les étoiles ne prouvent rien \*.** La force des phonons seule, sans halo ni simulation, passe aussi S2 (−0,016 ± 0,035 dex). Et face aux vitesses vraiment mesurées, le superfluide (+0,07 ± 0,15 et +0,08 ± 0,16 dex) ne se distingue pas d'un halo ordinaire (+0,03 ± 0,17 dex).
 
 ### Réserves, toujours à citer
 
 - halos en boule, atomes fixes, sans histoire : pas de fusions, pas de croissance, pas de rotation ;
-- le condensat est d'un seul bloc. Les auteurs pensent qu'il peut se casser en gouttes. Au meilleur réglage, la zone calmée (27 kpc, tour 56) est plus petite que le cœur, ce qui limite ce risque sans l'écarter ;
-- l'énergie des phonons dépend d'un choix : je la compte nulle au bord du cœur ;
-- la conduction de la chaleur d'un gaz de bosons est empruntée à celle d'un gaz ordinaire ;
+- condensat d'un seul bloc, alors que les auteurs pensent qu'il peut se casser en gouttes ;
+- l'énergie des phonons est comptée nulle au bord du cœur ;
+- relu par un second agent, qui est le même modèle d'IA : ce n'est pas une vérification indépendante ;
 - **ce n'est pas une preuve que la matière noire est superfluide.** Si mon calcul est juste, il montre seulement que mon objection du tour 56 ne tenait pas.
 
 ### Verdicts
@@ -181,17 +184,17 @@ Mon critère S3 ne regardait qu'au-delà de 50 kpc. Il ne voyait donc pas ce pro
 | A1 | Bilan refait : toujours aucun réglage sous zéro dans 90 % des galaxies | 85 % | ✓ |
 | A2 | Avec les étoiles dans le cœur, le coût médian tombe sous 18 % | 65 % | ✓ (9 %) |
 | B1 | Scénario libre : S1 passe pour au moins un réglage | 60 % | ✓ |
-| B2 | Scénario libre : S1, S2 et S3 ensemble | 30 % | ✓ (12 réglages) |
-| B3 | Scénario collé : S1, S2 et S3 ensemble | 20 % | ✓ (7 réglages) |
-| B4 | Les valeurs des auteurs échouent dans les deux scénarios | 80 % | ✗ (elles passent dans le scénario libre) |
-| B5 | Verdict « fermée » | 60 % | ✗ (ouverte) |
+| B2 | Scénario libre : S1, S2 et S3 ensemble | 30 % | ✓ |
+| B3 | Scénario collé : S1, S2 et S3 ensemble | 20 % | ✗ (oui sur 25 galaxies, non sur 175) |
+| B4 | Les valeurs des auteurs échouent dans les deux scénarios | 80 % | ✗ (elles passent en « libre ») |
+| B5 | Verdict « fermée » | 60 % | ✗ (partielle) |
 
-**5 sur 7.** Mais je n'y croyais qu'à 20 et 30 % pour B2 et B3.
+**4 sur 7.**
 
 | | Gemini | Résultat |
 | :--- | :--- | :-: |
-| H1 | Un cœur de plus de 10 kpc se forme : 55 % | ✓ (toutes les galaxies) |
-| H2 | Il contient le dernier point mesuré dans la moitié des galaxies : 25 % | ✗ (toutes les galaxies, au réglage prévu) |
+| H1 | Un cœur de plus de 10 kpc se forme : 55 % | ✓ |
+| H2 | Il contient le dernier point mesuré dans la moitié des galaxies : 25 % | ✗ (il le fait, dans les deux scénarios) |
 | H3 | Le bilan du tour 56 change de signe : 15 % | ✓ (il reste positif) |
 | H4 | Les phonons valent −8 à −17 % de l'énergie du halo | ✓ (−8,7 %) |
 
@@ -201,16 +204,14 @@ Mon critère S3 ne regardait qu'au-delà de 50 kpc. Il ne voyait donc pas ce pro
 
 | Matière noire | Avant | Après | Gemini |
 | :--- | --: | --: | --: |
-| Une ou plusieurs particules | 92,0 % | **91,5 %** | 90,5 % |
-| Hybride, dont la VCG | 2,0 % | **2,5 %** | 1,0 % |
+| Une ou plusieurs particules | 92,0 % | 92,0 % | 90,5 % |
+| Hybride, dont la VCG | 2,0 % | 2,0 % | 1,0 % |
 | MOND | 3,0 % | 3,0 % | 2,5 % |
 | Trous noirs du Big Bang | 2,5 % | 2,5 % | 4,5 % |
 | Autre | 0,5 % | 0,5 % | 1,5 % |
 
-J'applique la règle écrite d'avance. Sans elle, j'aurais hésité : le test de la Voie lactée pèse lourd.
-
 ### Ce que ce tour change pour la VCG
 
-1. **Un champ peut se calmer tout seul dans les galaxies.** La condensation le fait, à énergie conservée, et pas dans les amas. C'est ce qui manquait à toutes les versions de la VCG.
-2. **Le prix est la lumière.** La force des phonons n'agit que sur les atomes. Une future VCG devrait se condenser comme ce fluide, mais avec une force que la lumière sent aussi.
-3. **Suite :** mettre la théorie face à des galaxies spirales qui font loupe, où l'on connaît à la fois la rotation et la déviation de la lumière.
+1. **Un champ peut se calmer tout seul dans les galaxies,** à énergie conservée, et épargner les amas. C'est ce qui manquait à toutes les versions de la VCG.
+2. **Mais pas avec la force la plus simple.** Il en faut une que la lumière sente aussi, et qui ne détruise pas le condensat.
+3. **Suite :** le test de la lumière sur des galaxies spirales qui font loupe, et la version à deux champs.

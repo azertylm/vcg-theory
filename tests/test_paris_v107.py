@@ -63,16 +63,31 @@ def test_round_56_corrected():
     assert lo <= b["inside"]["phonons"][1] <= hi
 
 
+def _setting(m2a, m_ev):
+    return next(q for q in _result("complet")["settings"] if q["setting"][0] == m2a and q["setting"][3] == m_ev)
+
+
 def test_the_verdict_follows_the_rule():
     both, by = _passing(_result("simulation")["rows"])
-    assert len(by) == 60 and len(both) == 5                                            # open
+    assert len(by) == 60 and sorted(both) == [(0.5, 0.7, 0, 1.3), (0.5, 0.7, 0, 3.2)]
     assert all(x["worst_error"] < 0.01 and not x["stalled"] for k in both for x in by[k].values())
-    c = _result("complet")
-    assert c["best"]["loose"]["pass"] and c["best"]["glued"]["pass"] and c["best"]["loose"]["n"] == 175
-    assert not c["authors"]["glued"]["pass"]
+    for m in (1.3, 3.2):                                                               # all the galaxies: one scenario only, so "partial"
+        q = _setting(0.5, m)
+        assert q["loose"]["n"] == 175 and q["loose"]["pass"] and not q["glued"]["pass"] and 0.85 < q["glued"]["covers"] < 0.9
     with open(NOTE, encoding="utf-8") as fh:
         t = fh.read()
-    assert "« ouverte »" in t and "deux tests publiés" in t and "ce n'est pas une preuve" in t and "**91,5 %**" in t
+    assert "« partielle »" in t and "Une erreur corrigée" in t and "ce n'est pas une preuve" in t and "arXiv:2009.03003" in t
+
+
+def test_a_normal_centre_is_not_counted():
+    """The first criterion used the outer edge of the core: it was too kind to the glued scenario."""
+    q = _setting(0.31, 1.3)["glued"]
+    assert q["covers"] < q["covers_outer_edge"] and q["all_points_in"] < 0.8 and q["scatter"] > 0.1
+
+
+def test_the_condensate_may_not_last():
+    r = _result("apres_coup")["life"]
+    assert all(v[k]["gyr"][1] < 3 for v in r.values() for k in ("loose", "glued"))
 
 
 @gcc
@@ -86,7 +101,7 @@ def test_isolated_core_live(mod):
 
 @gcc
 def test_two_galaxies_live(mod):
-    c = _result("complet")["best"]
+    c = _setting(0.5, 1.3)
     it = {q[0]: q for q in mod.S6.galaxies()}
     for name in ("NGC3917", "NGC5907"):
         st = mod.Start(it[name])
@@ -98,5 +113,5 @@ def test_two_galaxies_live(mod):
 def test_light_sees_less_than_the_stars():
     r = _result("apres_coup")
     for k in ("loose", "glued"):
-        assert 0.2 < r[k]["light_over_stars"]["10"] < r[k]["light_over_stars"]["30"] < 0.7
+        assert 0.2 < r[k]["light_over_stars"]["10"] < r[k]["light_over_stars"]["20"] < 0.7
     assert all(q["core_over_r200"][2] < 0.1 for q in r["clusters"].values())
