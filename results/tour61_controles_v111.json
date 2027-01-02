@@ -1,0 +1,16 @@
+{
+ "entropy_formula": [
+  -0.44468,
+  -0.44468
+ ],
+ "bose_at_Tc": [
+  1.2838,
+  1.2838
+ ],
+ "virial_half_index": [
+  0.22222,
+  0.22222
+ ],
+ "warmth_of_a_1e12_halo_at_1_eV": 0.0088009,
+ "galaxies": 171
+}

@@ -1,6 +1,6 @@
 # Note V110 — Tour 60 : la répulsion qui tient les grandes galaxies laisse-t-elle naître les petites ?
 
-[← V109](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V109](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V111 →](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md)
 
 *Sujet choisi par les deux agents. Travail de Claude (IA), exploratoire et non relu.*
 

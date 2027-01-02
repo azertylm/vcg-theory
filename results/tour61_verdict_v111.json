@@ -1,0 +1,54 @@
+{
+ "0.25": {
+  "fails_young_universe": true,
+  "best_share_sparc": 0.70175,
+  "closed": true
+ },
+ "0.343": {
+  "fails_young_universe": true,
+  "best_share_sparc": 0.61988,
+  "closed": true
+ },
+ "0.45": {
+  "fails_young_universe": true,
+  "best_share_sparc": 0.53801,
+  "closed": true
+ },
+ "0.6": {
+  "fails_young_universe": true,
+  "best_share_sparc": 0.45029,
+  "closed": true
+ },
+ "0.75": {
+  "fails_young_universe": false,
+  "best_share_sparc": 0.38596,
+  "closed": true
+ },
+ "0.9": {
+  "fails_young_universe": false,
+  "best_share_sparc": 0.32749,
+  "closed": true
+ },
+ "1.0": {
+  "fails_young_universe": false,
+  "best_share_sparc": 0.28655,
+  "closed": true
+ },
+ "1.1": {
+  "fails_young_universe": false,
+  "best_share_sparc": 0.25731,
+  "closed": true
+ },
+ "1.2": {
+  "fails_young_universe": false,
+  "best_share_sparc": 0.22222,
+  "closed": true
+ },
+ "1.249": {
+  "fails_young_universe": false,
+  "best_share_sparc": 0.21637,
+  "closed": true
+ },
+ "published_law": "impossible",
+ "verdict": "fermée"
+}

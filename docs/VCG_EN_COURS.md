@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 60](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 61](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -183,6 +183,15 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 *Détails et réserves dans la [note V110](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md).*
 
+**Ce que le tour 61 a trouvé :**
+
+- **La loi publiée pour éteindre la répulsion par le froid ne tient pas.** À l'équilibre, le désordre de la matière noire deviendrait négatif, ce qui est impossible. Hors équilibre, la loi n'a plus de sens défini.
+- **Des lois plus raides restent sans verdict ferme.** Mais la température est un mauvais candidat pour l'interrupteur cherché.
+
+![Éteindre la répulsion par le froid : la loi publiée échoue](img/tour61_entropie_fr.png)
+
+*Détails et réserves dans la [note V111](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md).*
+
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
@@ -198,7 +207,7 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 **La dernière porte, AeST avec un petit Q₀, se ferme au tour 55** ([V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)), sous réserve d'un calcul à faire vérifier.
 
-**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Les points faibles sont la lumière, qui ne sent pas sa force, et la conservation du condensat. Le [tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) a cherché à trancher le premier, sans y arriver faute de mesures. **Le [tour 60](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) ferme les deux versions simples du superfluide :** sa répulsion ne s'éteint pas assez dans l'Univers jeune. Il reste à trouver ce qui l'allumerait tard, après z = 8 à 25.
+**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Les points faibles sont la lumière, qui ne sent pas sa force, et la conservation du condensat. Le [tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) a cherché à trancher le premier, sans y arriver faute de mesures. **Le [tour 60](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) ferme les deux versions simples du superfluide :** sa répulsion ne s'éteint pas assez dans l'Univers jeune. Il reste à trouver ce qui l'allumerait tard, après z = 8 à 25. Le [tour 61](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md) montre que la loi de température publiée ne convient pas.
 
 ## Ce qui réfuterait la VCG
 
@@ -236,3 +245,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 2 janvier 2027 | [Tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) : la lumière et le gaz dans cinq spirales qui font loupe. Pas de verdict, les mesures publiées sont trop peu nombreuses |
 | 2 janvier 2027 | [Tour 59](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md) : l'énergie noire est-elle constante (idée de Valentin) ? 2027 ne suffira sans doute pas. Un pari est gelé pour les données complètes de DESI. Ce tour ne teste pas la VCG |
 | 2 janvier 2027 | [Tour 60](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) : la répulsion d'un superfluide dans l'Univers jeune. Constante, elle est fermée ; la loi publiée qui l'affaiblit ne suffit pas non plus |
+| 2 janvier 2027 | [Tour 61](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md) : la loi publiée pour éteindre la répulsion par le froid est impossible à l'équilibre. Pas de verdict ferme pour des lois plus raides |

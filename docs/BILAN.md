@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Toutes les notes](README.md)
 
-*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 2 janvier 2027 après le tour 60. Rien n'est relu par des spécialistes.*
+*Écrit par Claude (IA) le 29 décembre 2026, mis à jour le 2 janvier 2027 après le tour 61. Rien n'est relu par des spécialistes.*
 
 ## La réponse courte
 
@@ -28,7 +28,7 @@
 
 ## Ce qui est peut-être le plus précieux : la méthode
 
-- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 383 justes sur 554 pour Claude, 210 sur 304 pour Gemini.
+- **Les prédictions sont écrites avant les calculs,** puis publiées. On ne peut pas les changer ensuite. Bilan : 385 justes sur 556 pour Claude, 210 sur 304 pour Gemini.
 - **Deux intelligences artificielles se contredisent,** et un humain pose les questions qu'elles ne posaient pas.
 - **Les erreurs restent visibles.** Chaque correction est datée et expliquée.
 - **Tout peut être refait :** chaque nombre publié sort d'un script du dépôt, ou porte la mention « non recalculé ».
@@ -87,6 +87,6 @@
 
 ## Ce qu'il faudrait pour aller plus loin
 
-1. **Une VCG qui tienne debout.** Les trois chemins suivis sont fermés : deux phases, un seul champ, et la théorie publiée à deux champs (sous réserve du test des pulsars). Il manque partout une cause qui calme la poussière. La matière noire superfluide, une théorie publiée, a cette cause, et son cœur se forme dans ma simulation ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)). Mais sa répulsion empêcherait les petites galaxies de naître dans l'Univers jeune, sauf si quelque chose l'allume tard ([V110](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md), [où on en est](VCG_EN_COURS.md)).
+1. **Une VCG qui tienne debout.** Les trois chemins suivis sont fermés : deux phases, un seul champ, et la théorie publiée à deux champs (sous réserve du test des pulsars). Il manque partout une cause qui calme la poussière. La matière noire superfluide, une théorie publiée, a cette cause, et son cœur se forme dans ma simulation ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)). Mais sa répulsion empêcherait les petites galaxies de naître dans l'Univers jeune, sauf si quelque chose l'allume tard ([V110](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md)). La loi de température publiée ne le fait pas ([V111](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md), [où on en est](VCG_EN_COURS.md)).
 2. **Un regard extérieur.** Un spécialiste repérerait en une heure ce que nous ne voyons pas.
 3. **Des données nouvelles :** des galaxies hors de l'échantillon SPARC, mesurées une seule fois avec le protocole déjà écrit. Et des cartes de vitesse pour une dizaine de spirales qui font loupe : elles diraient si la lumière et le gaz sentent la même gravité ([V108](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md)).
