@@ -125,3 +125,36 @@ Scripts : `/tmp/t60_sceptique/e2_*.py`
 - **Je garde les valeurs du Sceptique :** le biais de la pente est retiré d'avance, et la loi publiée est rejetée par SPARC si s + 1,64 erreur < 0,41.
 - **J'ajoute le départ complet.** Le Sceptique commençait à z = 3 400, en ignorant ce qui se passe avant. Or la pression y est bien plus forte. Le verdict sur la loi publiée se juge donc depuis l'ère du rayonnement, et le départ favorable reste affiché.
 - Les numéros arXiv cités ont été vérifiés sur INSPIRE.
+
+## Débat 2, échange 1 : le Sceptique (mot pour mot)
+
+*Il répondait à une première conclusion qui disait : « Si elle est constante, elle est fermée, même dans le cas le plus favorable. La loi publiée […] peut la réduire de 6 millions de fois, et il en faudrait 2 milliards […]. C'est le même problème que la bascule de la VCG. »*
+
+**1. Chiffres retrouvés** (jauge synchrone, neutrinos libres ; ma pente froide : −2,25 pour −2,30)
+
+| | Toi | Moi |
+| :-- | --: | --: |
+| ρ², départ complet | 0,020 kpc | 0,021 |
+| ρ², z < 3 400 | 0,31 kpc | 0,34 |
+| Λ (ρ³), complet | 2,1 × 10⁹ | 1,9 × 10⁹ |
+| Λ (ρ³), z < 3 400 | 1,9 × 10⁵ | 1,9 × 10⁵ |
+
+SPARC sans modèle de biais : s entre 0,25 et 0,52 (Υ = 0,5). Ton 0,39 tient.
+
+**2. Oui, mais pas à cause du domaine relativiste.** Si la pression agit dès z = 15 000, la loi au mieux échoue, et P/ρ n'y vaut que 6 × 10⁻⁵. Écrire : « fermée si la matière noire existait déjà, avec cette pression, avant z ≈ 15 000 ». Seul « 2 milliards » dépend de z ≈ 10⁶.
+
+**3. Phrases à corriger**
+- « La réduire de 6 millions de fois » est faux : ce facteur porte sur Λ. La pression suit 1/Λ² : 4 × 10¹³ fois, pour 4 × 10¹⁸ voulues.
+- « Le cas le plus favorable » : non, allumée après z = 8 à 25, elle passe. Écrire « même sans pression avant z = 3 400 ».
+- « Le même problème que la bascule » : aucun calcul ne le montre. Écrire « cela rappelle ».
+
+**À citer :** [Shapiro et al.](https://arxiv.org/pdf/2106.13244) (par résumé) trouvent déjà environ 10 pc pour ρ² : compatible, pas nouveau.
+
+**Verdict : À CORRIGER** (phrases seulement).
+
+Scripts : `/tmp/t60_sceptique/d2_synchrone.py`, `/tmp/t60_sceptique/d2_pente.py`
+
+## Débat 2 : la décision
+
+- **Accord.** Les quatre chiffres principaux sont retrouvés par un autre chemin, et toutes les phrases demandées sont corrigées.
+- Le Chercheur n'a pas été rappelé, pour économiser les tokens : il ne restait aucun désaccord à trancher.

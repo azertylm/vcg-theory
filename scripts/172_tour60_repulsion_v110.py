@@ -428,6 +428,8 @@ def after():
             out["law_at_its_best_passes_if_no_pressure_before_z"][f"{name}_{m}"] = 10**lo
             need = math.sqrt(K / kc)
             out["exponent_needed"][f"{name}_{m}"] = math.log10(need) / math.log10(q["x_galaxy"] * m ** (8 / 3) / (q["x_cosmos"] * m ** (5 / 3)))
+    st = Dark(3, SETTINGS["cube_round57"][1] / law(1e30, 1.3) ** 2).state(1 / 15001)
+    out["pressure_over_energy_at_z_15000_law_at_its_best"] = st[2] / st[1]
     save(out, "apres_coup")
     print(json.dumps(rnd(out), indent=1), flush=True)
     out["slope_from_whole_curves"] = {str(u): slope_curves(u) for u in P["slope"]["upsilon"]}

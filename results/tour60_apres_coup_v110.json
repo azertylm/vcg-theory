@@ -19,6 +19,7 @@
   "cube_authors_0.6": 0.37087,
   "cube_authors_1.3": 0.36627
  },
+ "pressure_over_energy_at_z_15000_law_at_its_best": 5.3152e-05,
  "slope_from_whole_curves": {
   "0.4": {
    "galaxies": 123,

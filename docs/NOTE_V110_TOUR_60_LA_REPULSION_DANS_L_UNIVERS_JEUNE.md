@@ -93,3 +93,123 @@ Je ne compte pas les deux autres, presque connues d'avance : la répulsion const
 | répulsion constante ouverte | 91,5 % | 2,5 % | 3,0 % | 2,5 % | 0,5 % |
 
 ## 2. Résultats
+
+*Écrit le 2 janvier 2027, après le calcul. Les lignes marquées \* sont des contrôles ajoutés après coup.*
+
+### La réponse courte
+
+- **Une répulsion constante est fermée.** Assez forte pour tenir un cœur de 43 kpc, elle empêche les petites structures de naître, même si on ignore sa pression avant z = 3 400. Le plus grand cœur permis mesure alors 0,3 kpc.
+- **La loi publiée qui l'affaiblit ne suffit pas,** si la matière noire existait déjà, avec cette pression, avant z = 15 000 environ. C'est le cas dans la théorie. Il faudrait alors affaiblir la répulsion environ 100 000 fois plus que cette loi ne le permet.
+- **SPARC n'exclut pas cette loi.** Les deux épreuves ne disent donc pas la même chose, et seule celle de l'Univers jeune la ferme.
+- **Le superfluide ne supprime pas le besoin d'un interrupteur : il le cache dans ses constantes.** Cela rappelle la bascule de la VCG, qui attend elle aussi sa cause.
+
+![La répulsion ne s'éteint pas assez dans l'Univers jeune](img/tour60_repulsion_fr.png)
+
+### Épreuve A. La répulsion constante
+
+*Départ favorable : pression ignorée avant z = 3 400. Départ complet : pression présente depuis l'ère du rayonnement.*
+
+| Réglage | Départ favorable | Départ complet | Répulsion permise seulement après |
+| :--- | :-: | :-: | --: |
+| densité², boule de 43,4 kpc | ✗ | ✗ | z = 24 |
+| densité², 156 kpc (Mistele) | ✗ | ✗ | z = 8 |
+| densité³, réglage du tour 57 | ✗ | ✗ | z = 25 |
+| densité³, réglage des auteurs | ✗ | ✗ | z = 14 |
+
+**Verdict : fermée.** La croissance n'est pas seulement freinée : les grumeaux oscillent au lieu de grandir.
+
+| Le plus grand cœur permis (densité²) | Condensé | Non condensé |
+| :--- | --: | --: |
+| Départ favorable | 0,31 kpc | 0,22 kpc |
+| Départ complet | 0,020 kpc | 0,014 kpc |
+| Le second agent, avec un autre programme | 0,34 et 0,021 kpc | |
+| **Taille nécessaire** | **43,4 kpc** | |
+
+Pour cette version, le résultat n'est pas nouveau : Shapiro et al. (arXiv:2106.13244, lu en résumé) trouvaient déjà environ 0,01 kpc.
+
+### Épreuve A. La loi publiée
+
+Cette loi rend une constante de la théorie, Λ, plus grande dans le cosmos que dans une galaxie. La répulsion baisse comme le carré de Λ.
+
+| | Facteur sur Λ | Passe ? |
+| :--- | --: | :-: |
+| La loi, à sa valeur publiée (κ = 10⁴) | 4 000 à 6 700 | ✗ dans les deux départs |
+| La loi, au mieux (κ très grand) | 5 à 6 millions | ✗ avec le départ complet, ✓ avec le départ favorable |
+| Nécessaire, départ favorable | 200 000 | |
+| **Nécessaire, départ complet** | **2 milliards** | |
+
+*Réglage du tour 57. Avec celui des auteurs, il faut 4 fois plus. Le second agent trouve 200 000 et 1,9 milliard, avec un autre programme.*
+
+**Verdict : fermée par l'Univers jeune,** selon la règle écrite d'avance (départ complet, toute valeur de κ).
+
+**Ce verdict est conditionnel.** Il vaut si la matière noire existait déjà, avec cette pression, avant z = 15 000 environ. Si la pression n'apparaît qu'après z = 7 000 à 15 000, selon le réglage, la loi peut passer \*. À z = 15 000, cette pression ne vaut que 0,005 % de l'énergie de la matière noire \* : la théorie y est donc encore dans son domaine. Seul le chiffre de 2 milliards dépend de ce qui se passe bien avant, vers z = 1 million.
+
+**Une façon simple de comprendre la limite \*.** Une onde de pression ne doit pas avoir parcouru plus de 1 Mpc environ avant que la matière domine (0,9 et 1,1 Mpc pour les deux versions). Au-delà, elle efface les petites structures.
+
+### Épreuve B. Draco, pour information
+
+Pour être aussi dense que Draco, une boule de matière noire avec cette répulsion devrait peser **18 000 milliards de soleils**, soit plus de dix fois la Voie lactée (densité², 43,4 kpc). La répulsion doit donc aussi s'éteindre dans les petites galaxies. Les auteurs de la théorie ont une autre explication pour Draco : cette épreuve ne compte pas.
+
+### Épreuve C. SPARC n'exclut pas la loi publiée
+
+| Poids des étoiles | s mesuré, biais retiré | Limite à 95 % | Loi exclue (sous 0,41) ? |
+| :--- | --: | --: | :-: |
+| 0,4 | 0,49 ± 0,09 | 0,64 | non |
+| 0,5 | 0,39 ± 0,10 | 0,55 | non |
+| 0,6 | 0,32 ± 0,10 | 0,48 | non |
+
+*123 galaxies. Sans dépendance, s vaut 0. La loi publiée donne 0,41 à 0,58.*
+
+**Ce n'est pas un indice en faveur de la loi.** La mesure change beaucoup avec le poids des étoiles. Avec les courbes de rotation entières \*, elle donne 0,44, 0,25 et 0,04 (± 0,13) pour les trois poids. SPARC ne tranche pas.
+
+### Cas connus
+
+| | Moi | Attendu |
+| :--- | --: | --: |
+| Croissance de la matière froide, face à la formule BBKS | 1,07 | 1,00 (à 20 % près) |
+| Pente de la matière froide (ajouté avant le résultat) | −2,279 | −2,299 (CLASS, tour 50) |
+| Petite pression, densité² puis densité³ | 0,9851 et 0,9940 | 0,9850 et 0,9940 |
+| Pression d'une boule de 5 kpc à z = 3 400 | 0,0010 | 0,001 |
+| Galaxies fictives, s = 0 et 0,5 | 0,00 et 0,50 | 0 et 0,5 |
+
+*Ces contrôles ont servi : ils ont révélé qu'il manquait l'amortissement de la lumière dans mon calcul. Je l'ai corrigé avant de lire le résultat.*
+
+### Verdicts
+
+| | Prédiction | Confiance | Résultat |
+| :--- | :--- | --: | :-: |
+| A1 | Aucune valeur de κ ne sauve la loi publiée avec le départ complet | 80 % | ✓ |
+| A2 | Départ complet, densité² : plus grand cœur entre 0,1 et 0,4 kpc | 70 % | ✗ (0,020) |
+
+**1 sur 2.** Gemini n'avait pas fait de prédiction.
+
+### Les parts
+
+La règle écrite d'avance s'applique : « répulsion constante et loi publiée fermées ».
+
+| | Particules | Hybride, dont la VCG | MOND | Trous noirs | Autre |
+| :--- | --: | --: | --: | --: | --: |
+| Avant | 92,0 % | 2,0 % | 3,0 % | 2,5 % | 0,5 % |
+| **Maintenant** | **92,5 %** | **1,5 %** | 3,0 % | 2,5 % | 0,5 % |
+
+*Ce sont des avis de Claude, pas des probabilités mesurées.*
+
+### Ce que le débat a corrigé
+
+- **Avant le calcul,** le second agent a fait sortir Draco du verdict et séparer les deux verdicts. J'ai ajouté le départ complet, qui manquait à son estimation.
+- **Après le calcul,** il a retrouvé les quatre chiffres principaux avec un autre programme (autre jauge, neutrinos libres). Il a fait corriger trois phrases : la réduction portait sur Λ et non sur la répulsion, le « cas le plus favorable » ne l'était pas vraiment, et la ressemblance avec la bascule de la VCG n'est pas démontrée.
+- Il ne reste aucun désaccord. Pour économiser les tokens, je n'ai pas rappelé le premier agent, puisque toutes les corrections étaient acceptées.
+
+### Réserves, toujours à citer
+
+- calcul linéaire simplifié : lumière et neutrinos en un seul fluide, atomes libres après z = 1 090, force des phonons sur les atomes négligée ;
+- une seule échelle testée : celle de la forêt Lyman-α de DESI, à z = 3 ;
+- le verdict sur la loi publiée est conditionnel : la matière noire doit exister, avec cette pression, avant z = 15 000 environ ;
+- une autre loi de température reste possible (exposant de 0,34 à 0,37 au lieu de 0,25 \*), mais sans cause connue ;
+- relu par un second agent, qui est le même modèle d'IA : ce n'est pas une vérification indépendante.
+
+### Ce que ce tour change
+
+1. **La piste superfluide perd ses deux versions simples :** répulsion constante, et loi publiée.
+2. **Une cible chiffrée pour la suite :** la répulsion doit s'allumer tard, après z = 8 à 25 selon le réglage, et rester presque éteinte avant.
+3. **La question de fond reste la même depuis le tour 36 :** qu'est-ce qui allume la bascule ? Il faut une cause tirée de la théorie, pas une loi ajoutée.

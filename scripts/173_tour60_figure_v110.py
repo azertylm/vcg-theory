@@ -21,7 +21,7 @@ need = J["largest"]["cube"]
 # the repulsion goes as 1 / Lambda^2
 rows = [("La loi publiée,\nà sa valeur publiée", law["published"]["full"]["ratio"] ** 2, BLUE),
         ("La loi publiée,\nau mieux", law["largest_possible_ratio"] ** 2, BLUE),
-        ("Ce qu'il faudrait au moins,\ncas le plus favorable", need["favourable_condensed"]["lambda_ratio_needed"] ** 2, ORANGE),
+        ("Ce qu'il faudrait, sans pression\navant z = 3 400", need["favourable_condensed"]["lambda_ratio_needed"] ** 2, ORANGE),
         ("Ce qu'il faudrait si la matière noire\nexiste depuis le début", need["full_condensed"]["lambda_ratio_needed"] ** 2, ORANGE)]
 
 

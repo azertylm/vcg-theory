@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 59. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 60. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -23,6 +23,7 @@ Ce que la théorie dit vraiment, et là où elle bloque.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 60 | [La répulsion d'un superfluide dans l'Univers jeune (sujet choisi par les deux agents)](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) | Une répulsion constante, assez forte pour tenir un cœur de 43 kpc, empêche les petites structures de naître : **fermée**. La loi publiée qui l'affaiblit avec la température est **fermée par l'Univers jeune**, si la matière noire existait déjà, avec cette pression, avant z = 15 000 environ ; SPARC ne l'exclut pas. Le superfluide ne supprime pas le besoin d'un interrupteur : il le cache dans ses constantes. Particules 92,5 %, hybride 1,5 %. |
 | 58 | [La lumière et le gaz sentent-ils la même gravité ?](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) | Pas de verdict. Cinq spirales qui font loupe, 19 vitesses : le test n'aurait vu la réponse que dans 42 % des cas, pour 50 % demandés. À titre indicatif, les données penchent contre des phonons à pleine force (λ = 0,06, de −1,00 à 0,77), pour moitié à cause d'une seule galaxie. Dix spirales mesurées à 5 % trancheraient. Parts inchangées. |
 | 57 | [Un halo qui se condense, à énergie conservée](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) | Le cœur superfluide se forme (28 à 31 kpc). Le manque d'énergie du tour 56 était surestimé : 9 % au lieu de 24 %. Il contient le dernier rayon mesuré dans 94 % des 175 galaxies si les particules chaudes circulent, 88 % sinon, pour 90 % demandés. La lumière n'y verrait que 33 à 51 % de la gravité des étoiles, et le condensat pourrait ne pas se conserver. Verdict « partielle », parts inchangées. |
 | 56 | [La matière noire superfluide se condense-t-elle toute seule ?](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md) | Elle se calme dans les galaxies et pas dans les amas (particule de 1,3 à 8,0 eV). 53 réglages sur 208 passent étoiles et lumière, aucun ne passe l'énergie : il faut apporter environ 24 % de celle du halo. Un halo ordinaire passe aussi le critère des étoiles. Verdict « partielle », parts inchangées. |
