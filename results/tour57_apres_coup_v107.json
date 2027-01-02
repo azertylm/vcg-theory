@@ -166,6 +166,14 @@
    "S2": true,
    "S3": true,
    "pass": true
+  },
+  "gas_receives": {
+   "n": 25,
+   "receives": 11,
+   "largest_gain": 0.157023,
+   "largest_cost": 0.396784,
+   "lightest_halo_that_receives": 11.319,
+   "heaviest_halo_that_pays": 11.1845
   }
  },
  "glued": {
@@ -374,6 +382,31 @@
    "S2": true,
    "S3": true,
    "pass": true
+  },
+  "heat_x10_all_galaxies": {
+   "n": 175,
+   "core_kpc": [
+    24.528,
+    28.4865,
+    42.3982
+   ],
+   "covers": 0.897143,
+   "median": 0.0252075,
+   "scatter": 0.0547263,
+   "all_points_in": 0.897143,
+   "no_phonon": -0.439576,
+   "light": [
+    -0.0253632,
+    -0.0326292,
+    -0.0165284
+   ],
+   "condensed": 0.364591,
+   "worst_error": 6.95703e-10,
+   "stalled": 0,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "pass": false
   }
  },
  "clusters": {

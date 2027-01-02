@@ -3,6 +3,7 @@
 
     python scripts/166_tour57_controles_v107.py            # environ 10 min, après « simule »
     python scripts/166_tour57_controles_v107.py amas       # environ 1 min : les amas seuls
+    python scripts/166_tour57_controles_v107.py relecture  # environ 5 min, après les deux autres : points demandés par le second agent
 Sortie : results/tour57_apres_coup_v107.json. Hors audit, gcc.
 """
 import importlib.util
@@ -141,8 +142,23 @@ def clusters(key, out):
             out["clusters"][f"{n}_{kind}"] = {"core_over_r200": np.percentile(r[:, 0], (0, 50, 100)).tolist(), "core_kpc": np.percentile(r[:, 1], (0, 50, 100)).tolist(), "mass_change_dex": dict(zip(("0.1 r200", "0.2 r200", "R500"), np.median(r[:, 2:], 0).tolist()))}
 
 
+def review(key, out):
+    """Asked by the second agent: heat carried 10 times better on the 175 galaxies, and who gives or receives energy ("loose", 25 galaxies)."""
+    items = S6.galaxies()
+    out["glued"]["heat_x10_all_galaxies"] = short(batch([T.Start(q) for q in items], "glued", key, kappa=10.0))
+    st = [T.Start(q) for q in items[::7]]
+    w = [(float(np.log10(s.h.m)), -float(q[1]["heat"])) for s, q in zip(st, batch(st, "loose", key))]
+    out["loose"]["gas_receives"] = {"n": len(w), "receives": sum(h < 0 for _, h in w), "largest_gain": -min(h for _, h in w), "largest_cost": max(h for _, h in w), "lightest_halo_that_receives": min(m for m, h in w if h < 0), "heaviest_halo_that_pays": max(m for m, h in w if h > 0)}
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["amas"]:                                     # clusters alone
+    if sys.argv[1:] == ["relecture"]:
+        d = json.load(open(OUT, encoding="utf-8"))
+        k = d["setting"]
+        review((k["m2_over_alpha"], k["a0"], k["S"], k["m_ev"]), d)
+        save(d)
+        print(d["glued"]["heat_x10_all_galaxies"], d["loose"]["gas_receives"])
+    elif sys.argv[1:] == ["amas"]:                                     # clusters alone
         d = json.load(open(OUT, encoding="utf-8"))
         k = d["setting"]
         clusters((k["m2_over_alpha"], k["a0"], k["S"], k["m_ev"]), d)

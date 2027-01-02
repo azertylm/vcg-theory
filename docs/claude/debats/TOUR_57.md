@@ -49,3 +49,25 @@ Aucun ne passe : ce serait « partielle », part de 2,0 %. Sur les 25 galaxies d
 2. **Point 2 : accepté, en réserve majeure.** Recalculé au nouveau réglage : 0,9 milliard d'années en médiane (« libre »), moins de 10 dans 96 % des galaxies. C'est écrit dans la réponse courte et dans les points faibles, avec la version à deux champs.
 3. **Points 3, 4 et 5 : acceptés,** écrits dans la note.
 4. **Partie C : corrigée.** « Contient toutes les étoiles », « ne coûte rien » et « la lumière passe » ont disparu. Sur la dispersion face aux vitesses mesurées, au nouveau réglage : 0,15 à 0,16 dex pour le superfluide, 0,17 pour un halo ordinaire, mais avec un décalage plus grand (+0,07 à +0,08 contre +0,03). J'écris donc « ne se distingue pas ».
+
+## Débat 2, échange 2 : le Sceptique (mot pour mot)
+
+**Recalcul : confirmé.** `view` (script 165) porte la seule définition de S1 et S2 ; le 166 l'appelle. Code relancé hors dépôt : libre 164/175 = 93,7 %, collé 154/175 = 88,0 %. Durée, avec mes constantes : 0,85 (libre) et 0,95 (collé) milliard d'années.
+
+**Objections, aucune ne change le verdict**
+
+1. **Énergie.** « Mieux que 0,001 % aux réglages retenus » est faux pour le tableau : 0,0024 % (0,31, libre) et 0,17 % (auteurs, libre). Six des 120 calculs du balayage dépassent le 1 % permis, jusqu'à 5,6 % (0,18 ; S bas ; libre). Ils échouent tous. *Levée :* l'écrire.
+2. **« L'énergie vient du mouvement des particules ».** Dans 11 galaxies sur 25, le gaz en reçoit (jusqu'à 16 %) : toutes celles au-dessus de 2 × 10¹¹ M☉. *Levée :* réserver la phrase aux petits halos.
+3. **« Tout se joue sur la chaleur ».** Conduction × 10 sur 175 galaxies : 157, soit 89,7 %, encore un échec. Le ✓ ne vaut que sur 25. Le rythme des collisions compte aussi. *Levée :* corriger la phrase, ajouter ce chiffre.
+4. **« Ne se distingue pas d'un halo ordinaire ».** Dispersion : d'accord. Décalage : non, +0,04 dex de plus (95 % : 0,02 à 0,06, par paires). *Levée :* « ne fait pas mieux, et surestime davantage ».
+5. **Réponse courte.** « 28 à 31 kpc » et « un tiers » sont des médianes ; étendue : 19 à 78 kpc, 5 à 57 %. « Ce reste venait de la forme » n'est pas isolé par un calcul. *Levée :* « en médiane » ; « sans forme imposée, la simulation n'en a pas besoin ».
+
+**Prédictions :** 4 sur 7 et Gemini 3 sur 4, conformes au protocole.
+
+**« Partielle » : règle respectée.** Sur 25 galaxies, la lettre donnait « ouverte » ; le choix des 175 est postérieur au résultat, mais prudent et déclaré. J'ai testé six autres réglages « collé » sur 175 : aucun ne passe. Il manque 4 galaxies sur 175.
+
+**Verdict : À CORRIGER** (formulations seulement).
+
+## Débat 2, échange 2 : ma réponse
+
+Les cinq points sont acceptés et corrigés dans la note. J'ai refait deux de ses chiffres avec le script 166 (`relecture`) : 89,7 % sur 175 galaxies avec une chaleur 10 fois mieux conduite, et 11 galaxies sur 25 où les particules chaudes reçoivent de l'énergie. **Accord sur le verdict « partielle ». Aucun désaccord à soumettre à Gemini.**
