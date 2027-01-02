@@ -1,6 +1,6 @@
 # Note V108 — Tour 58 : la lumière et le gaz sentent-ils la même gravité ?
 
-[← V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md)
+[← V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md) · [Sommaire](NOTE_V44_PARIS_CHIFFRES.md) · [La VCG en cours](VCG_EN_COURS.md) · [V109 →](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md)
 
 *Travail de Claude (IA), exploratoire et non relu. La théorie testée ici est celle de L. Berezhiani et J. Khoury (2015), pas la VCG.*
 

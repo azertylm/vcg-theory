@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [La VCG en cours](VCG_EN_COURS.md) · [Le bilan](BILAN.md) · [15 images](GALERIE.md) · [Les mêmes notes dans l'ordre des tours](NOTE_V44_PARIS_CHIFFRES.md) · [English](TOURS_EN.md)
 
-Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 58. Certaines notes apparaissent dans deux thèmes.
+Un tour est une question, avec des prédictions écrites avant le calcul. Il y en a eu 59. Certaines notes apparaissent dans deux thèmes.
 
 *Travail exploratoire assisté par IA, non relu par des pairs.*
 
@@ -66,6 +66,7 @@ La limite sur le champ de temps cosmique, et les autres pistes.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 59 | [L'énergie noire est-elle vraiment constante ? (idée de Valentin)](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md) | Personne ne peut encore le dire, et 2027 ne suffira sans doute pas : 5 sigmas dans presque aucun univers simulé avec DESI et le fond cosmologique, 1 à 2 % au plus avec les supernovas déjà publiées. Il faudra sans doute un nouveau lot de supernovas et un bon étalonnage. Celui de DES a bougé de 9 millièmes de magnitude, ce qui explique environ la moitié de la baisse du signal. Pari gelé pour les données complètes de DESI. Ce tour ne teste pas la VCG. Parts inchangées. |
 | 11 | [Énergie noire et c₂](NOTE_V61_TOUR_11_ENERGIE_NOIRE_C2.md) | c₂ < 5,8 × 10⁻³ à 95 % ; préférence de 2,8σ, qui n'est pas propre à la VCG. |
 | 12 | [Neutrinos, A_L et w₀wₐ](NOTE_V62_TOUR_12_NEUTRINOS_AL_W0WA.md) | Avec des neutrinos libres, la préférence pour c₂ tombe à 2,2σ. |
 | 13 | [Profondeur optique τ et lentillage KiDS](NOTE_V63_TOUR_13_TAU_KIDS.md) | Le déclin de 18 % n'est ni réfuté ni soutenu (1,5σ). |
@@ -107,10 +108,11 @@ Un test de la gravité faible près de nous.
 
 ## Les idées de Valentin
 
-Masse inversée, paires de galaxies, élan du Big Bang, inertie, trous noirs.
+Masse inversée, paires de galaxies, élan du Big Bang, inertie, trous noirs, énergie noire.
 
 | Tour | Question | Réponse en une phrase |
 | --: | :--- | :--- |
+| 59 | [L'énergie noire est-elle vraiment constante ? (idée de Valentin)](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md) | Personne ne peut encore le dire, et 2027 ne suffira sans doute pas : 5 sigmas dans presque aucun univers simulé avec DESI et le fond cosmologique, 1 à 2 % au plus avec les supernovas déjà publiées. Il faudra sans doute un nouveau lot de supernovas et un bon étalonnage. Celui de DES a bougé de 9 millièmes de magnitude, ce qui explique environ la moitié de la baisse du signal. Pari gelé pour les données complètes de DESI. Ce tour ne teste pas la VCG. Parts inchangées. |
 | 20 | [Des trous noirs qui grossissent comme énergie noire (idée de Valentin)](NOTE_V70_TOUR_20_TROUS_NOIRS_COUPLES.md) | Jeu égal avec Λ sur l'expansion ; idée publiée par Farrah en 2023. |
 | 27 | [Bilan d'énergie de la bulle, et la « masse inversée » de Valentin](NOTE_V77_TOUR_27_ENERGIE_MASSE_INVERSEE.md) | Le bilan échoue ; deux galaxies voisines isolées pèseraient 72 à 77 % de leur somme. |
 | 28 | [Un et un font-ils deux ? Deux galaxies voisines contre leur somme (idée de Valentin)](NOTE_V78_TOUR_28_PAIRES_DE_GALAXIES.md) | Dans MOND, la paire pèse 74 % de la somme ; mais le test ne donnera que 2,1σ avec Rubin. |

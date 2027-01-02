@@ -1,0 +1,156 @@
+{
+ "cut_0.05": {
+  "near": 131,
+  "step_mmag": -11.169,
+  "error_mmag": 2.3578
+ },
+ "cut_0.08": {
+  "near": 183,
+  "step_mmag": -8.4096,
+  "error_mmag": 2.1176
+ },
+ "cut_0.1": {
+  "near": 186,
+  "step_mmag": -8.6893,
+  "error_mmag": 1.9076
+ },
+ "cut_0.15": {
+  "near": 198,
+  "step_mmag": -8.0195,
+  "error_mmag": 2.0558
+ },
+ "cut_0.2": {
+  "near": 220,
+  "step_mmag": -8.5497,
+  "error_mmag": 1.9693
+ },
+ "by_redshift_mmag": {
+  "0.0-0.1": [
+   -8.6893,
+   186
+  ],
+  "0.1-0.3": [
+   -9.4746,
+   181
+  ],
+  "0.3-0.5": [
+   -2.6438,
+   510
+  ],
+  "0.5-0.7": [
+   4.4546,
+   550
+  ],
+  "0.7-2.0": [
+   8.5349,
+   232
+  ]
+ },
+ "by_redshift_error_mmag": [
+  2.0364,
+  2.2148,
+  0.90154,
+  0.98636,
+  2.2592
+ ],
+ "without_the_near_ones": {
+  "desi_cmb": 8.0883,
+  "DESY5": {
+   "gain": 4.2241,
+   "sigmas": 1.5506,
+   "w0wa": [
+    -0.81747,
+    -0.63086
+   ],
+   "errors": [
+    0.10735,
+    0.35444
+   ]
+  },
+  "DES-Dovekie": {
+   "gain": 3.1231,
+   "sigmas": 1.2541,
+   "w0wa": [
+    -0.87571,
+    -0.48344
+   ],
+   "errors": [
+    0.098137,
+    0.33178
+   ]
+  }
+ },
+ "real_shape": {
+  "mean_z": [
+   0.045979,
+   0.23371,
+   0.39295,
+   0.59731,
+   0.81899
+  ],
+  "gain_old_plus_shape": 12.696,
+  "share_explained": 0.743,
+  "false_alarm": {
+   "3.9x_DES_shape_x1_no_step": {
+    "gain": 3.7313,
+    "sigmas": 1.4228,
+    "five_sigma": 0.00052145
+   },
+   "3.9x_DES_shape_x1_free_step": {
+    "gain": 3.9066,
+    "sigmas": 1.4691,
+    "five_sigma": 0.00060753
+   },
+   "3.9x_DES_shape_x2_no_step": {
+    "gain": 14.96,
+    "sigmas": 3.4483,
+    "five_sigma": 0.08329
+   },
+   "3.9x_DES_shape_x2_free_step": {
+    "gain": 15.629,
+    "sigmas": 3.5376,
+    "five_sigma": 0.096981
+   },
+   "10x_DES_shape_x1_no_step": {
+    "gain": 8.1498,
+    "sigmas": 2.3868,
+    "five_sigma": 0.0086676
+   },
+   "10x_DES_shape_x1_free_step": {
+    "gain": 9.1842,
+    "sigmas": 2.5713,
+    "five_sigma": 0.01365
+   },
+   "10x_DES_shape_x2_no_step": {
+    "gain": 33.065,
+    "sigmas": 5.4015,
+    "five_sigma": 0.68419
+   },
+   "10x_DES_shape_x2_free_step": {
+    "gain": 36.792,
+    "sigmas": 5.7266,
+    "five_sigma": 0.78595
+   },
+   "30x_DES_shape_x1_no_step": {
+    "gain": 16.74,
+    "sigmas": 3.6817,
+    "five_sigma": 0.1225
+   },
+   "30x_DES_shape_x1_free_step": {
+    "gain": 19.994,
+    "sigmas": 4.0775,
+    "five_sigma": 0.2156
+   },
+   "30x_DES_shape_x2_no_step": {
+    "gain": 69.477,
+    "sigmas": 8.0513,
+    "five_sigma": 0.99885
+   },
+   "30x_DES_shape_x2_free_step": {
+    "gain": 80.726,
+    "sigmas": 8.7132,
+    "five_sigma": 0.99989
+   }
+  }
+ }
+}

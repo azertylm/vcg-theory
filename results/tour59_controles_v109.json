@@ -1,0 +1,47 @@
+{
+ "desi_dr2_cmb": {
+  "gain": 8.0883,
+  "sigmas": 2.3755,
+  "w0wa": [
+   -0.44342,
+   -1.6507
+  ],
+  "errors": [
+   0.23931,
+   0.69799
+  ]
+ },
+ "desi_dr1_cmb": {
+  "gain": 5.9872,
+  "sigmas": 1.959
+ },
+ "with_dovekie": {
+  "gain": 10.847,
+  "sigmas": 2.847,
+  "w0wa": [
+   -0.82009,
+   -0.64456
+  ],
+  "errors": [
+   0.05835,
+   0.24117
+  ]
+ },
+ "published": {
+  "desi_cmb_gain": 8.0,
+  "desi_cmb_sigmas": 3.1,
+  "with_supernovae_sigmas": {
+   "PantheonPlus": 2.8,
+   "Union3": 3.8,
+   "DESY5": 4.2,
+   "DES-Dovekie": 3.2
+  },
+  "dovekie_w0wa": [
+   -0.803,
+   0.054,
+   -0.72,
+   0.21
+  ]
+ },
+ "five_sigma_gain": 28.744
+}

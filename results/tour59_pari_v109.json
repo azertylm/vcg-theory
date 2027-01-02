@@ -1,0 +1,85 @@
+{
+ "today": 8.0883,
+ "thresholds": [
+  6.3,
+  9.9
+ ],
+ "sigmas": [
+  2.0251,
+  2.6929
+ ],
+ "per_tracer": {
+  "constant": {
+   "gain": [
+    3.5973,
+    6.4382,
+    9.9041
+   ],
+   "grows": 0.101,
+   "melts": 0.482,
+   "five_sigma": 0.0,
+   "three_sigma": 0.028
+  },
+  "varying_desi_cmb": {
+   "gain": [
+    6.3,
+    10.951,
+    16.283
+   ],
+   "grows": 0.588,
+   "melts": 0.1,
+   "five_sigma": 0.0,
+   "three_sigma": 0.405
+  },
+  "varying_dovekie": {
+   "gain": [
+    5.2693,
+    8.3856,
+    12.267
+   ],
+   "grows": 0.305,
+   "melts": 0.209,
+   "five_sigma": 0.0,
+   "three_sigma": 0.129
+  }
+ },
+ "ceiling": {
+  "constant": {
+   "gain": [
+    3.4052,
+    6.1004,
+    9.9944
+   ],
+   "grows": 0.103,
+   "melts": 0.525,
+   "five_sigma": 0.0,
+   "three_sigma": 0.034
+  },
+  "varying_desi_cmb": {
+   "gain": [
+    6.7172,
+    11.659,
+    18.008
+   ],
+   "grows": 0.643,
+   "melts": 0.084,
+   "five_sigma": 0.001,
+   "three_sigma": 0.49
+  },
+  "varying_dovekie": {
+   "gain": [
+    5.1238,
+    8.3831,
+    12.506
+   ],
+   "grows": 0.309,
+   "melts": 0.223,
+   "five_sigma": 0.0,
+   "three_sigma": 0.15
+  }
+ },
+ "errors_w0_wa_five_years": [
+  0.18443,
+  0.52772
+ ]
+}

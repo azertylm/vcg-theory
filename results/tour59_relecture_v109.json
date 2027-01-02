@@ -1,0 +1,57 @@
+{
+ "announced_common_error_mmag": {
+  "pairs": 1659,
+  "step": -8.6893,
+  "on_the_step": 20.345,
+  "end_to_end": 17.224,
+  "on_end_to_end": 33.5
+ },
+ "share_of_the_drop": {
+  "step": 0.65028,
+  "step_minus_error": 0.51091,
+  "step_plus_error": 0.78388,
+  "reverse_path": 0.54149,
+  "same_supernovae_all_new_distances": 0.43604
+ },
+ "gains_same_supernovae": [
+  16.495,
+  13.357,
+  12.115
+ ],
+ "near_ones_removed": {
+  "DESY5": {
+   "gain": 3.9279,
+   "sigmas": 1.4747
+  },
+  "DES-Dovekie": {
+   "gain": 2.8756,
+   "sigmas": 1.1814
+  }
+ },
+ "false_alarm_common_errors_stay": {
+  "DES-Dovekie_3.9x": {
+   "gain": 2.6106,
+   "sigmas": 1.1006
+  },
+  "DES-Dovekie_10x": {
+   "gain": 5.1308,
+   "sigmas": 1.769
+  },
+  "DES-Dovekie_30x": {
+   "gain": 11.443,
+   "sigmas": 2.9407
+  },
+  "DES-SN5YR_3.9x": {
+   "gain": 2.0,
+   "sigmas": 0.90045
+  },
+  "DES-SN5YR_10x": {
+   "gain": 3.9338,
+   "sigmas": 1.4762
+  },
+  "DES-SN5YR_30x": {
+   "gain": 8.6733,
+   "sigmas": 2.4816
+  }
+ }
+}
