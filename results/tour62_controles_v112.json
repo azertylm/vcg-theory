@@ -1,0 +1,71 @@
+{
+ "law": {
+  "cubed": [
+   4.82928,
+   4.816
+  ],
+  "squared": [
+   1.84203,
+   1.84
+  ],
+  "ok": true
+ },
+ "round57": {
+  "covers": 0.88,
+  "expected": 0.88,
+  "ok": true
+ },
+ "cold_ball": {
+  "ok": true,
+  "density^3": [
+   70.718,
+   71.0391
+  ],
+  "density^2": [
+   42.604,
+   43.4
+  ]
+ },
+ "work": {
+  "ok": true,
+  "density^3": [
+   458752000000000.0,
+   458753000000000.0
+  ],
+  "density^2": [
+   935507000000000.0,
+   935507000000000.0
+  ]
+ },
+ "simple_halo": {
+  "ok": true,
+  "only_condensate": {
+   "condensed": 0.134757,
+   "inside_50kpc": [
+    251548000000.0,
+    251337000000.0
+   ],
+   "ordinary_halo": 273838000000.0,
+   "error": -1.56002e-15
+  },
+  "full": {
+   "condensed": 0.0782424,
+   "inside_50kpc": [
+    133893000000.0,
+    133803000000.0
+   ],
+   "ordinary_halo": 273838000000.0,
+   "error": -1.60954e-15
+  },
+  "full_gap": {
+   "condensed": 0.0775134,
+   "inside_50kpc": [
+    129641000000.0,
+    129565000000.0
+   ],
+   "ordinary_halo": 273838000000.0,
+   "error": 0.0
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,23 @@
+{
+ "verdict": "à la limite",
+ "best_share": {
+  "early": 0.982857,
+  "late": 0.765714
+ },
+ "best_share_with_stars_and_light": {
+  "early": 0.982857,
+  "late": 0.765714
+ },
+ "tolerated_settings": 39,
+ "settings": 54,
+ "F1": true,
+ "F2": false,
+ "F3": false,
+ "odds": [
+  92.5,
+  1.5,
+  3.0,
+  2.5,
+  0.5
+ ]
+}

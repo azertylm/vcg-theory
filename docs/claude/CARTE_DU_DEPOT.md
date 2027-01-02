@@ -73,6 +73,7 @@ vcg-theory/
 ├── docs/NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md  # Note V109, tour 59 : l'énergie noire est-elle constante ? Pari gelé pour 2027, étalonnage des supernovas
 ├── docs/NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md  # Note V110, tour 60 : la répulsion d'un superfluide dans l'Univers jeune, répulsion constante et loi publiée fermées
 ├── docs/NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md  # Note V111, tour 61 : la loi de température publiée demande une entropie négative dans l'Univers jeune
+├── docs/NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md  # Note V112, tour 62 : toute la matière noire se repousse ; un interrupteur lié au temps est « à la limite »
 ├── docs/TOURS_EN.md                            # Résumé anglais, une entrée par tour (sorti du README)
 ├── docs/recueils/                              # Recueil des Notes V46-V50 (PDF archivé tel quel, non recalculé) et sa liste de corrections
 ├── docs/NOTE_V45_CASSINI_Q2.md                 # Note V45 : test pré-enregistré de μ₂D contre Cassini (sections 1-8 gelées par empreinte), verdict EXCLU en QUMOND non filtré
@@ -255,6 +256,9 @@ vcg-theory/
 │   ├── 173_tour60_figure_v110.py               # Tour 60 (quelques secondes) : image « la répulsion ne s'éteint pas assez »
 │   ├── 174_tour61_entropie_v111.py             # Tour 61 (quelques secondes, hors audit) : options checks, jeune, sparc, verdict ; tests/test_paris_v111.py
 │   ├── 175_tour61_figure_v111.py               # Tour 61 (quelques secondes) : image « éteindre la répulsion par le froid »
+│   ├── condense_v112.c                         # Tour 62 : simulation du tour 57 avec la loi complète (inclut condense_v107.c)
+│   ├── 176_tour62_tout_se_repousse_v112.py     # Tour 62 (environ 15 min, hors audit, gcc) : options checks, amas, galaxies, verdict, apres, petits ; tests/test_paris_v112.py
+│   ├── 177_tour62_figure_v112.py               # Tour 62 (quelques secondes) : image « et si toute la matière noire se repousse ? »
 │   ├── notes_tours.py                          # Recolle les notes V51 à V77 et vérifie l'empreinte de l'ancienne V44
 │   ├── tour12_likelihoods.py                   # Tour 12 : croissance (DESI, SDSS) et supernovas DES-Dovekie
 │   ├── tour11_likelihoods.py                   # Tour 11 : vraisemblances CMB, lentillage, BAO en numpy, et leurs contrôles

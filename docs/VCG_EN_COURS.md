@@ -2,7 +2,7 @@
 
 [← Accueil](../README.md) · [Le bilan](BILAN.md) · [Toutes les notes](README.md) · [Synthèse V38.3](SYNTHESE_V38.3_FR.md)
 
-*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 61](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md). Travail exploratoire, non relu par des pairs.*
+*Page vivante, mise à jour à chaque tour. Dernière mise à jour : 2 janvier 2027, après le [tour 62](NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md). Travail exploratoire, non relu par des pairs.*
 
 ![Schéma de la VCG : un seul champ de temps, deux comportements](img/vcg_idee_fr.svg)
 
@@ -155,7 +155,7 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 - **Le cœur superfluide se forme,** sans apport d'énergie : 28 à 31 kpc en médiane, en 10 milliards d'années, dans une simulation simple, en boule.
 - **Il est presque assez grand.** Il contient le dernier rayon mesuré dans 94 % des 175 galaxies dans un scénario, 88 % dans l'autre. Il en fallait 90.
-- **C'est le calme qui manquait à toutes les versions de la VCG.** Il vient d'une cause connue, et il épargne les amas.
+- **C'est le calme qui manquait à toutes les versions de la VCG.** Il vient d'une cause connue, et il épargne les amas. *(Corrigé au tour 62 : avec la loi complète, pas à ce réglage.)*
 - **Mais la force est mal faite.** La lumière ne la sent pas, et elle empêche de supposer que le condensat se conserve plus d'un milliard d'années environ, selon une formule publiée.
 - **Une future VCG devrait se condenser comme ce fluide, avec une force que la lumière sent aussi et qui conserve le condensat.**
 
@@ -192,6 +192,17 @@ Des physiciens professionnels ont déjà écrit des équations de ce type : Skor
 
 *Détails et réserves dans la [note V111](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md).*
 
+**Ce que le tour 62 a trouvé :**
+
+- **Toute la matière noire se repousse, pas seulement la partie condensée.** C'est ce que disent les équations des auteurs, et je l'avais oublié au tour 57.
+- **Les grandes galaxies s'en portent mieux :** le cœur grandit, et 97 % d'entre elles passent. Douze amas proches le tolèrent de justesse, avec une répulsion presque trois fois plus faible.
+- **Un interrupteur lié au temps est « à la limite » :** il se serait allumé il y a 2 à 5 milliards d'années.
+- **Mais il viderait aussi les galaxies naines,** ce qui ne colle pas aux mesures. Il doit donc sans doute dépendre aussi du lieu.
+
+![Et si toute la matière noire se repousse ? À la limite](img/tour62_tout_se_repousse_fr.png)
+
+*Détails et réserves dans la [note V112](NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md).*
+
 Cinq conditions, écrites avant le calcul, disent si cette version mérite de devenir la nouvelle VCG. J'en ai ajouté une sixième, oubliée au départ :
 
 | | Condition | V38.3 | Un seul champ | En bref |
@@ -207,7 +218,7 @@ Cinq conditions, écrites avant le calcul, disent si cette version mérite de de
 
 **La dernière porte, AeST avec un petit Q₀, se ferme au tour 55** ([V105](NOTE_V105_TOUR_55_LA_DERNIERE_PORTE.md)), sous réserve d'un calcul à faire vérifier.
 
-**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Les points faibles sont la lumière, qui ne sent pas sa force, et la conservation du condensat. Le [tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) a cherché à trancher le premier, sans y arriver faute de mesures. **Le [tour 60](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) ferme les deux versions simples du superfluide :** sa répulsion ne s'éteint pas assez dans l'Univers jeune. Il reste à trouver ce qui l'allumerait tard, après z = 8 à 25. Le [tour 61](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md) montre que la loi de température publiée ne convient pas.
+**La suite :** il faut une cause connue qui calme la poussière. La condensation en est une : un fluide assez froid et assez dense devient superfluide et s'ordonne tout seul. Cette théorie est publiée depuis 2015 (Berezhiani et Khoury). Elle ressemble à la VCG d'origine, et elle a des difficultés connues avec le lentillage. **Testée au tour 56** ([V106](NOTE_V106_TOUR_56_MATIERE_NOIRE_SUPERFLUIDE.md)) : elle calme bien la matière noire. **Au tour 57** ([V107](NOTE_V107_TOUR_57_UN_HALO_QUI_SE_CONDENSE.md)), une simulation montre que le cœur se forme, à énergie conservée. Les points faibles sont la lumière, qui ne sent pas sa force, et la conservation du condensat. Le [tour 58](NOTE_V108_TOUR_58_LA_LUMIERE_ET_LE_GAZ.md) a cherché à trancher le premier, sans y arriver faute de mesures. **Le [tour 60](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) ferme les deux versions simples du superfluide :** sa répulsion ne s'éteint pas assez dans l'Univers jeune. Il reste à trouver ce qui l'allumerait tard, après z = 8 à 25. Le [tour 61](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md) montre que la loi de température publiée ne convient pas. Le [tour 62](NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md) montre qu'une date d'allumage ne suffit sans doute pas non plus : il faut épargner les galaxies naines.
 
 ## Ce qui réfuterait la VCG
 
@@ -246,3 +257,4 @@ Le tour 25 a fait le calcul pour les télescopes à venir : sans doute [pas avan
 | 2 janvier 2027 | [Tour 59](NOTE_V109_TOUR_59_L_ENERGIE_NOIRE_EST_ELLE_CONSTANTE.md) : l'énergie noire est-elle constante (idée de Valentin) ? 2027 ne suffira sans doute pas. Un pari est gelé pour les données complètes de DESI. Ce tour ne teste pas la VCG |
 | 2 janvier 2027 | [Tour 60](NOTE_V110_TOUR_60_LA_REPULSION_DANS_L_UNIVERS_JEUNE.md) : la répulsion d'un superfluide dans l'Univers jeune. Constante, elle est fermée ; la loi publiée qui l'affaiblit ne suffit pas non plus |
 | 2 janvier 2027 | [Tour 61](NOTE_V111_TOUR_61_ETEINDRE_LA_REPULSION_PAR_LE_FROID.md) : la loi publiée pour éteindre la répulsion par le froid est impossible à l'équilibre. Pas de verdict ferme pour des lois plus raides |
+| 2 janvier 2027 | [Tour 62](NOTE_V112_TOUR_62_ET_SI_TOUT_SE_REPOUSSE.md) : si toute la matière noire se repousse, un interrupteur lié au temps est « à la limite » pour les galaxies et les amas, mais il viderait les naines |
